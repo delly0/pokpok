@@ -22,8 +22,7 @@ const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
 const WHEN = ["upcoming", "past", "all"];
 const VIEWS = [
   { id: "calendar", label: "Calendar" },
-  { id: "timeline", label: "Timeline" },
-  { id: "list", label: "List" },
+  { id: "releases", label: "Releases" },
   { id: "watchlist", label: "Watchlist" },
   { id: "settings", label: "Settings" },
 ];
@@ -276,9 +275,9 @@ function CalendarView({ items, today, open }) {
   );
 }
 
-function TimelineView({ items, today, open, watch, toggle }) {
+function ReleasesView({ items, today, open, watch, toggle, empty = "Nothing matches these filters." }) {
   const groups = groupByMonth(items);
-  if (!groups.length) return <p className="muted">Nothing matches these filters.</p>;
+  if (!groups.length) return <p className="muted">{empty}</p>;
   return (
     <section className="timeline">
       {groups.map((g) => (
@@ -313,32 +312,6 @@ function TimelineView({ items, today, open, watch, toggle }) {
   );
 }
 
-function ListView({ items, today, open, watch, toggle }) {
-  if (!items.length) return <p className="muted">Nothing matches these filters.</p>;
-  return (
-    <ul className="grid">
-      {items.map((r) => (
-        <li key={r.id} className="tile" onClick={() => open(r.id)}>
-          <WatchButton id={r.id} watch={watch} toggle={toggle} />
-          <PackArt release={r} width={96} />
-          <div className="tile-body">
-            <span className={`chip t-${r.type}`}>{r.type}</span>
-            <div className="card-title">{r.name}</div>
-            <div className="muted">
-              {formatDate(r.date, false)}
-              {r.confirmed ? "" : " (unconfirmed)"}
-            </div>
-            <div className="row-gap">
-              <Badge status={statusOf(r, today)} />
-              <span className="muted small">{countdownText(r.date, today)}</span>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function WatchlistView({ today, watch, toggle, open }) {
   const items = releases.filter((r) => watch.includes(r.id)).sort((a, b) => a.date.localeCompare(b.date));
   const soon = items.filter((r) => {
@@ -361,7 +334,7 @@ function WatchlistView({ today, watch, toggle, open }) {
       {items.length === 0 ? (
         <p>Nothing here yet. Tap the ☆ on any release to follow it.</p>
       ) : (
-        <ListView items={items} today={today} open={open} watch={watch} toggle={toggle} />
+        <ReleasesView items={items} today={today} open={open} watch={watch} toggle={toggle} />
       )}
     </section>
   );
@@ -464,7 +437,8 @@ function SettingsView({ prefs, setPrefs }) {
 
 export default function App() {
   const today = todayISO();
-  const [view, setView] = useStored("rr-view", "calendar");
+  const [viewRaw, setView] = useStored("rr-view", "calendar");
+  const view = ["timeline", "list"].includes(viewRaw) ? "releases" : VIEWS.some((v) => v.id === viewRaw) ? viewRaw : "calendar";
   const [themeRaw, setTheme] = useStored("rr-theme", null);
   const theme = initialTheme(themeRaw);
   const [prefs, setPrefs] = useStored("rr-prefs", DEFAULT_PREFS);
@@ -538,6 +512,7 @@ export default function App() {
       </nav>
 
       <main className="wrap">
+        {(view === "calendar" || view === "releases") && (
         <header className="hero">
           <h1>Never miss a Pokémon TCG drop ✨</h1>
           <p className="muted">
@@ -549,14 +524,14 @@ export default function App() {
             </button>
           )}
         </header>
+        )}
 
         {view !== "watchlist" && view !== "settings" && (
-          <Filters type={type} setType={setType} region={region} setRegion={setRegion} when={when} setWhen={setWhen} showWhen={view === "list"} />
+          <Filters type={type} setType={setType} region={region} setRegion={setRegion} when={when} setWhen={setWhen} showWhen={view === "releases"} />
         )}
 
         {view === "calendar" && <CalendarView items={filtered} today={today} open={setSelected} />}
-        {view === "timeline" && <TimelineView items={filtered} today={today} open={setSelected} watch={watch} toggle={toggle} />}
-        {view === "list" && <ListView items={listItems} today={today} open={setSelected} watch={watch} toggle={toggle} />}
+        {view === "releases" && <ReleasesView items={listItems} today={today} open={setSelected} watch={watch} toggle={toggle} />}
         {view === "watchlist" && <WatchlistView today={today} watch={watch} toggle={toggle} open={setSelected} />}
         {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} />}
       </main>
