@@ -18,3 +18,20 @@ Edit `src/data.js`. Each release can have `products`, `links`, `listings` and an
 - Watchlist and theme are saved in the browser (localStorage) for now.
 - Retailer "search" links are web searches limited to a shop, not product links.
 - Unofficial fan project, not affiliated with The Pokémon Company, Nintendo or any retailer.
+
+## Push alerts (no sign-in)
+
+Each device that turns alerts on gets reminders for releases starred on the Watchlist.
+
+- `public/sw.js` shows notifications; `src/push.js` handles permission and subscribing.
+- `api/subscribe.js`, `api/unsubscribe.js`, `api/test.js`, `api/vapid.js` store devices and send test alerts.
+- `api/cron.js` runs daily at 21:00 UTC (7am Brisbane, see `vercel.json`) and sends 30, 7 and 1 day countdown reminders. Each reminder is claimed in the database first, so it can never send twice.
+
+### One-time setup
+
+1. In Vercel: your project, Storage tab, create an **Upstash Redis** database and connect it to this project (it adds the `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables).
+2. Redeploy. The signing keys are created automatically on first use and kept in that database.
+3. Optional: add a `CRON_SECRET` environment variable (any long random string) so only Vercel can trigger the daily run.
+4. Open the site, go to Settings, tap **Turn on alerts**, then **Send test**. On iPhone, add the site to the Home Screen first.
+
+Without the database, the API answers "Alerts are not set up on the server yet" and nothing else changes.

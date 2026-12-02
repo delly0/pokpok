@@ -15,6 +15,7 @@ import {
 } from "./lib.js";
 import Logo from "./Logo.jsx";
 import PackArt from "./PackArt.jsx";
+import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, syncPush } from "./push.js";
 
 const TYPES = ["all", "main", "special", "premium", "promo"];
 const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
@@ -25,18 +26,16 @@ const VIEWS = [
   { id: "settings", label: "Settings" },
 ];
 const DEFAULT_PREFS = {
-  push: true,
-  sms: false,
-  phone: "",
   triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true },
   lead: { "30": true, "7": true, "1": true },
 };
+// Third value: whether the alert actually works yet (the others need price tracking).
 const TRIGGER_LABELS = [
-  ["announced", "New set or product announced"],
-  ["countdown", "Release countdown for items I watch"],
-  ["preorder", "Preorders open for items I watch"],
-  ["stock", "Back in stock or price drop"],
-  ["dateChange", "Release date changed or delayed"],
+  ["announced", "New set or product announced", false],
+  ["countdown", "Release countdown for items I watch", true],
+  ["preorder", "Preorders open for items I watch", false],
+  ["stock", "Back in stock or price drop", false],
+  ["dateChange", "Release date changed or delayed", false],
 ];
 
 function initialTheme(stored) {
@@ -346,83 +345,119 @@ function WatchlistView({ today, watch, toggle, open }) {
   );
 }
 
-function SettingsView({ prefs, setPrefs }) {
-  const [perm, setPerm] = useState(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+function SettingsView({ prefs, setPrefs, watch }) {
+  const [device, setDevice] = useState("checking");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
   const set = (patch) => setPrefs({ ...prefs, ...patch });
   const setTrigger = (k) => set({ triggers: { ...prefs.triggers, [k]: !prefs.triggers[k] } });
   const setLead = (k) => set({ lead: { ...prefs.lead, [k]: !prefs.lead[k] } });
-  const ask = async () => {
-    if (typeof Notification === "undefined") return;
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      if (!pushSupported()) return alive && setDevice("unsupported");
+      if (Notification.permission === "denied") return alive && setDevice("blocked");
+      const sub = await currentSubscription();
+      if (alive) setDevice(sub && Notification.permission === "granted" ? "on" : "off");
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const run = async (fn, okText) => {
+    setBusy(true);
+    setMsg("");
     try {
-      setPerm(await Notification.requestPermission());
-    } catch {
-      /* permission prompt unavailable */
+      await fn();
+      if (okText) setMsg(okText);
+    } catch (e) {
+      setMsg(e.message || "Something went wrong.");
+      if (typeof Notification !== "undefined" && Notification.permission === "denied") setDevice("blocked");
     }
+    setBusy(false);
   };
-  const permText = {
-    granted: "Allowed on this device",
-    denied: "Blocked in your browser settings",
-    default: "Not asked yet",
-    unsupported: "This browser does not support notifications",
-  }[perm];
+  const turnOn = () =>
+    run(async () => {
+      await enablePush(prefs, watch);
+      setDevice("on");
+    }, "Alerts are on for this device.");
+  const turnOff = () =>
+    run(async () => {
+      await disablePush();
+      setDevice("off");
+    }, "Alerts are off for this device.");
+  const test = () => run(() => sendTest(), "Test alert sent. It should arrive in a few seconds.");
+
+  const statusText = {
+    checking: "Checking…",
+    unsupported: "This browser does not support push notifications",
+    blocked: "Blocked in your browser settings",
+    off: "Off",
+    on: "On",
+  }[device];
 
   return (
     <section className="settings">
       <h2>Settings</h2>
-      <div className="notice">
-        Alerts are not sending yet. Your choices are saved on this device and will apply when accounts launch.
-      </div>
+      <div className="notice">Alerts are free push notifications. Turn them on for each device you want them on.</div>
 
       <div className="panel">
         <h3>Push notifications</h3>
-        <label className="setting">
-          <span>
-            Push alerts (on by default)
-            <small>Banners on your phone or computer, free.</small>
-          </span>
-          <input type="checkbox" checked={prefs.push} onChange={() => set({ push: !prefs.push })} />
-        </label>
         <div className="setting">
           <span>
             This device
-            <small>{permText}</small>
+            <small>{statusText}</small>
           </span>
-          <button className="btn" onClick={ask} disabled={perm === "granted" || perm === "unsupported" || perm === "denied"}>
-            Allow on this device
-          </button>
+          {device === "on" ? (
+            <button className="btn" onClick={turnOff} disabled={busy}>
+              Turn off
+            </button>
+          ) : (
+            <button className="btn" onClick={turnOn} disabled={busy || device === "unsupported" || device === "blocked" || device === "checking"}>
+              Turn on alerts
+            </button>
+          )}
         </div>
-        <p className="muted small">On iPhone, add the site to your Home Screen first (Share, then Add to Home Screen).</p>
+        {device === "on" && (
+          <div className="setting">
+            <span>
+              Send a test alert
+              <small>Checks that this device receives alerts.</small>
+            </span>
+            <button className="btn" onClick={test} disabled={busy}>
+              Send test
+            </button>
+          </div>
+        )}
+        {msg && (
+          <p className="muted small" role="status" aria-live="polite">
+            {msg}
+          </p>
+        )}
+        <p className="muted small">On iPhone, add the site to your Home Screen first (Share, then Add to Home Screen), then turn alerts on from there.</p>
       </div>
 
       <div className="panel">
         <h3>Text messages (SMS)</h3>
-        <label className="setting">
+        <div className="setting">
           <span>
-            Also send me a text
-            <small>Off by default. Standard SMS rates may apply to the sender.</small>
+            Text me too
+            <small>Coming later. Push is the only alert type for now.</small>
           </span>
-          <input type="checkbox" checked={prefs.sms} onChange={() => set({ sms: !prefs.sms })} />
-        </label>
-        {prefs.sms && (
-          <div className="setting">
-            <input
-              className="input"
-              type="tel"
-              inputMode="tel"
-              placeholder="Mobile number"
-              value={prefs.phone}
-              onChange={(e) => set({ phone: e.target.value })}
-              aria-label="Mobile number"
-            />
-          </div>
-        )}
+          <input type="checkbox" disabled aria-label="Text messages, coming later" />
+        </div>
       </div>
 
       <div className="panel">
         <h3>What to alert me about</h3>
-        {TRIGGER_LABELS.map(([key, label]) => (
+        {TRIGGER_LABELS.map(([key, label, ready]) => (
           <label key={key} className="setting">
-            <span>{label}</span>
+            <span>
+              {label}
+              {!ready && <small>Needs price tracking, coming soon</small>}
+            </span>
             <input type="checkbox" checked={prefs.triggers[key]} onChange={() => setTrigger(key)} />
           </label>
         ))}
@@ -436,6 +471,7 @@ function SettingsView({ prefs, setPrefs }) {
             <input type="checkbox" checked={!!prefs.lead[key]} onChange={() => setLead(key)} />
           </label>
         ))}
+        <p className="muted small">Reminders go out at 7am Brisbane time for releases you have starred on the Watchlist.</p>
       </div>
     </section>
   );
@@ -462,6 +498,12 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
+  // Keep the server copy of your alert choices and watchlist current (does nothing if alerts are off).
+  useEffect(() => {
+    const t = setTimeout(() => syncPush(prefs, watch), 800);
+    return () => clearTimeout(t);
+  }, [prefs, watch]);
 
   // Card click: show that card's month in the calendar, highlight the date, scroll up to it.
   const jumpToDate = (r) => {
@@ -583,7 +625,7 @@ export default function App() {
           </>
         )}
         {view === "watchlist" && <WatchlistView today={today} watch={watch} toggle={toggle} open={setSelected} />}
-        {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} />}
+        {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} watch={watch} />}
       </main>
 
       <footer className="foot muted">Unofficial fan project. Not affiliated with The Pokémon Company, Nintendo or any retailer.</footer>
