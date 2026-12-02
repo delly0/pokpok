@@ -1,59 +1,40 @@
-/* Three themes, switched with data-theme on <html>. */
+/* Two modes, switched with data-theme on <html>. Same purple-led palette in both. */
 :root,
-:root[data-theme="candy"] {
-  --bg: #fff5fa;
-  --bg2: #f1ebff;
+:root[data-theme="day"] {
+  --bg: #faf5ff;
+  --bg2: #eee8ff;
   --card: #ffffff;
-  --fg: #3b2f4a;
-  --muted: #8b7c9b;
-  --line: #f0dcea;
-  --accent: #ff8fb8;
-  --accent2: #9b8cff;
-  --accent-ink: #c2417a;
-  --shadow: 0 6px 20px rgba(155, 140, 255, 0.15);
-  --t-main: #ffd6e7;
-  --t-special: #e2d9ff;
-  --t-premium: #ffe9a8;
-  --t-promo: #c9f0e4;
-  --chip-ink: #4a3a5c;
+  --fg: #35294d;
+  --muted: #8777a3;
+  --line: #e6dbf7;
+  --accent: #b18cff;
+  --accent2: #ff9ccb;
+  --accent-ink: #7a49d6;
+  --shadow: 0 6px 20px rgba(150, 120, 230, 0.16);
+  --t-main: #e4d6ff;
+  --t-special: #ffd9ea;
+  --t-premium: #ffe9b8;
+  --t-promo: #d2f1e8;
+  --chip-ink: #43335e;
   --ok: #2f9e6e;
   --bad: #d6456b;
 }
-:root[data-theme="matcha"] {
-  --bg: #f7fbf2;
-  --bg2: #fdf6e3;
-  --card: #ffffff;
-  --fg: #2f3b2c;
-  --muted: #7b8a73;
-  --line: #e3ecd8;
-  --accent: #8fcf8a;
-  --accent2: #f2c46d;
-  --accent-ink: #3f7f46;
-  --shadow: 0 6px 20px rgba(120, 160, 100, 0.15);
-  --t-main: #d9efd2;
-  --t-special: #fbe7b6;
-  --t-premium: #f6d3c3;
-  --t-promo: #d3e8f5;
-  --chip-ink: #33422f;
-  --ok: #2f8f4e;
-  --bad: #c2563f;
-}
-:root[data-theme="midnight"] {
-  --bg: #15132b;
-  --bg2: #221c45;
-  --card: #1f1c3d;
-  --fg: #f1ecff;
-  --muted: #a79fcb;
-  --line: #342f5e;
-  --accent: #ff8fb8;
-  --accent2: #8a7dff;
-  --accent-ink: #ffb3d1;
+:root[data-theme="night"] {
+  --bg: #17122b;
+  --bg2: #241a47;
+  --card: #211a40;
+  --fg: #f3edff;
+  --muted: #aa9fd0;
+  --line: #382d66;
+  --accent: #b18cff;
+  --accent2: #ff9ccb;
+  --accent-ink: #cdb4ff;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-  --t-main: #5a2f62;
-  --t-special: #3b3585;
+  --t-main: #4b3590;
+  --t-special: #6b3a73;
   --t-premium: #6a5420;
   --t-promo: #1f5a55;
-  --chip-ink: #fbeaff;
+  --chip-ink: #f6eeff;
   --ok: #6ee0a4;
   --bad: #ff8aa6;
 }
@@ -170,3 +151,17 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
   .cal-chip { font-size: 0.62rem; padding: 1px 6px; }
   .nav-right .btn { display: none; }
 }
+
+/* mode toggle */
+.mode { font: inherit; font-size: 1.1rem; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+
+/* settings */
+.settings { display: grid; gap: 16px; max-width: 640px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+.panel h3 { margin: 0 0 4px; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.setting:first-of-type { border-top: 0; }
+.setting small { display: block; color: var(--muted); }
+.setting input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+.input { font: inherit; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 100%; max-width: 280px; }
+.notice { background: var(--bg); border: 1px dashed var(--accent); border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; }

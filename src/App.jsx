@@ -25,12 +25,33 @@ const VIEWS = [
   { id: "timeline", label: "Timeline" },
   { id: "list", label: "List" },
   { id: "watchlist", label: "Watchlist" },
+  { id: "settings", label: "Settings" },
 ];
-const THEMES = [
-  { id: "candy", label: "Candy Cloud", dots: ["#ffd6e7", "#c9b8ff"] },
-  { id: "matcha", label: "Matcha Cream", dots: ["#d9efd2", "#f6e7b8"] },
-  { id: "midnight", label: "Midnight Sparkle", dots: ["#1d1b3a", "#ff8fb8"] },
+const DEFAULT_PREFS = {
+  push: true,
+  sms: false,
+  phone: "",
+  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true },
+  lead: { "30": true, "7": true, "1": true },
+};
+const TRIGGER_LABELS = [
+  ["announced", "New set or product announced"],
+  ["countdown", "Release countdown for items I watch"],
+  ["preorder", "Preorders open for items I watch"],
+  ["stock", "Back in stock or price drop"],
+  ["dateChange", "Release date changed or delayed"],
 ];
+
+function initialTheme(stored) {
+  if (stored === "day" || stored === "night") return stored;
+  if (stored === "midnight") return "night";
+  if (stored) return "day";
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+  } catch {
+    return "day";
+  }
+}
 
 function useStored(key, initial) {
   const [value, setValue] = useState(() => {
@@ -327,7 +348,7 @@ function WatchlistView({ today, watch, toggle, open }) {
   return (
     <section>
       <h2>Your watchlist</h2>
-      <p className="muted">Saved in this browser only for now. Accounts and phone alerts come next.</p>
+      <p className="muted">Saved in this browser only for now. Accounts and alerts come next (see Settings).</p>
       {soon.length > 0 && (
         <div className="banner">
           {soon.map((r) => (
@@ -346,10 +367,107 @@ function WatchlistView({ today, watch, toggle, open }) {
   );
 }
 
+function SettingsView({ prefs, setPrefs }) {
+  const [perm, setPerm] = useState(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+  const set = (patch) => setPrefs({ ...prefs, ...patch });
+  const setTrigger = (k) => set({ triggers: { ...prefs.triggers, [k]: !prefs.triggers[k] } });
+  const setLead = (k) => set({ lead: { ...prefs.lead, [k]: !prefs.lead[k] } });
+  const ask = async () => {
+    if (typeof Notification === "undefined") return;
+    try {
+      setPerm(await Notification.requestPermission());
+    } catch {
+      /* permission prompt unavailable */
+    }
+  };
+  const permText = {
+    granted: "Allowed on this device",
+    denied: "Blocked in your browser settings",
+    default: "Not asked yet",
+    unsupported: "This browser does not support notifications",
+  }[perm];
+
+  return (
+    <section className="settings">
+      <h2>Settings</h2>
+      <div className="notice">
+        Alerts are not sending yet. Your choices are saved on this device and will apply when accounts launch.
+      </div>
+
+      <div className="panel">
+        <h3>Push notifications</h3>
+        <label className="setting">
+          <span>
+            Push alerts (on by default)
+            <small>Banners on your phone or computer, free.</small>
+          </span>
+          <input type="checkbox" checked={prefs.push} onChange={() => set({ push: !prefs.push })} />
+        </label>
+        <div className="setting">
+          <span>
+            This device
+            <small>{permText}</small>
+          </span>
+          <button className="btn" onClick={ask} disabled={perm === "granted" || perm === "unsupported" || perm === "denied"}>
+            Allow on this device
+          </button>
+        </div>
+        <p className="muted small">On iPhone, add the site to your Home Screen first (Share, then Add to Home Screen).</p>
+      </div>
+
+      <div className="panel">
+        <h3>Text messages (SMS)</h3>
+        <label className="setting">
+          <span>
+            Also send me a text
+            <small>Off by default. Standard SMS rates may apply to the sender.</small>
+          </span>
+          <input type="checkbox" checked={prefs.sms} onChange={() => set({ sms: !prefs.sms })} />
+        </label>
+        {prefs.sms && (
+          <div className="setting">
+            <input
+              className="input"
+              type="tel"
+              inputMode="tel"
+              placeholder="Mobile number"
+              value={prefs.phone}
+              onChange={(e) => set({ phone: e.target.value })}
+              aria-label="Mobile number"
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="panel">
+        <h3>What to alert me about</h3>
+        {TRIGGER_LABELS.map(([key, label]) => (
+          <label key={key} className="setting">
+            <span>{label}</span>
+            <input type="checkbox" checked={prefs.triggers[key]} onChange={() => setTrigger(key)} />
+          </label>
+        ))}
+      </div>
+
+      <div className="panel">
+        <h3>Countdown reminders</h3>
+        {[["30", "30 days before"], ["7", "7 days before"], ["1", "1 day before"]].map(([key, label]) => (
+          <label key={key} className="setting">
+            <span>{label}</span>
+            <input type="checkbox" checked={!!prefs.lead[key]} onChange={() => setLead(key)} />
+          </label>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   const today = todayISO();
   const [view, setView] = useStored("rr-view", "calendar");
-  const [theme, setTheme] = useStored("rr-theme", "candy");
+  const [themeRaw, setTheme] = useStored("rr-theme", null);
+  const theme = initialTheme(themeRaw);
+  const [prefs, setPrefs] = useStored("rr-prefs", DEFAULT_PREFS);
   const [watch, setWatch] = useStored("rr-watch", []);
   const [type, setType] = useState("all");
   const [region, setRegion] = useState("all");
@@ -404,19 +522,14 @@ export default function App() {
             ))}
           </div>
           <div className="nav-right">
-            <div className="themes" role="group" aria-label="Theme">
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  className={`theme-dot ${theme === t.id ? "on" : ""}`}
-                  style={{ background: `linear-gradient(135deg, ${t.dots[0]} 50%, ${t.dots[1]} 50%)` }}
-                  onClick={() => setTheme(t.id)}
-                  title={t.label}
-                  aria-label={`${t.label} theme`}
-                  aria-pressed={theme === t.id}
-                />
-              ))}
-            </div>
+            <button
+              className="mode"
+              onClick={() => setTheme(theme === "night" ? "day" : "night")}
+              title={theme === "night" ? "Switch to day mode" : "Switch to night mode"}
+              aria-label={theme === "night" ? "Switch to day mode" : "Switch to night mode"}
+            >
+              {theme === "night" ? "☀️" : "🌙"}
+            </button>
             <button className="btn ghost" disabled title="Accounts and phone alerts are the next feature">
               Sign in · soon
             </button>
@@ -437,7 +550,7 @@ export default function App() {
           )}
         </header>
 
-        {view !== "watchlist" && (
+        {view !== "watchlist" && view !== "settings" && (
           <Filters type={type} setType={setType} region={region} setRegion={setRegion} when={when} setWhen={setWhen} showWhen={view === "list"} />
         )}
 
@@ -445,6 +558,7 @@ export default function App() {
         {view === "timeline" && <TimelineView items={filtered} today={today} open={setSelected} watch={watch} toggle={toggle} />}
         {view === "list" && <ListView items={listItems} today={today} open={setSelected} watch={watch} toggle={toggle} />}
         {view === "watchlist" && <WatchlistView today={today} watch={watch} toggle={toggle} open={setSelected} />}
+        {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} />}
       </main>
 
       <footer className="foot muted">Unofficial fan project. Not affiliated with The Pokémon Company, Nintendo or any retailer.</footer>
