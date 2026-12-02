@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { releases, asOf, retailerSearches } from "./data.js";
+import { asOf, retailerSearches } from "./data.js";
+import { releases, scrapedAt } from "./releases.js";
 import {
   STATUS_LABELS,
   LISTING_LABELS,
@@ -593,7 +594,8 @@ export default function App() {
         <header className="hero">
           <h1>Never miss a Pokémon TCG drop ✨</h1>
           <p className="muted">
-            Hand-seeded data as of {formatDate(asOf)}. Always confirm dates and prices with the retailer.
+            Release data hand-checked as of {formatDate(asOf)}.
+            {scrapedAt ? ` Retailer prices last read ${formatDate(todayISO(new Date(scrapedAt)), false)}.` : ""} Always confirm dates and prices with the retailer.
           </p>
           {next && (
             <button className="next" onClick={() => setSelected(next.id)}>

@@ -1,4 +1,5 @@
 // Checks src/data.js for mistakes before you publish.
+import { readFileSync } from "node:fs";
 import { releases } from "../src/data.js";
 
 const TYPES = new Set(["main", "special", "premium", "promo"]);
@@ -28,8 +29,20 @@ for (const r of releases) {
   }
 }
 
+const targets = JSON.parse(readFileSync(new URL("../data/targets.json", import.meta.url), "utf8"));
+const releaseIds = new Set(releases.map((r) => r.id));
+const targetIds = new Set();
+for (const t of targets) {
+  const where = `target "${t.id}"`;
+  if (!t.id || targetIds.has(t.id)) errors.push(`${where}: missing or duplicate id`);
+  targetIds.add(t.id);
+  if (!releaseIds.has(t.releaseId)) errors.push(`${where}: releaseId "${t.releaseId}" is not in src/data.js`);
+  if (!t.retailer) errors.push(`${where}: missing retailer`);
+  if (!isUrl(t.url)) errors.push(`${where}: bad url`);
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`OK: ${releases.length} releases validated`);
+console.log(`OK: ${releases.length} releases and ${targets.length} scrape targets validated`);

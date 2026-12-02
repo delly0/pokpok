@@ -35,3 +35,20 @@ Each device that turns alerts on gets reminders for releases starred on the Watc
 4. Open the site, go to Settings, tap **Turn on alerts**, then **Send test**. On iPhone, add the site to the Home Screen first.
 
 Without the database, the API answers "Alerts are not set up on the server yet" and nothing else changes.
+
+## Price scraper
+
+`scripts/scrape.mjs` reads the product pages listed in `data/targets.json` once a day (GitHub job in `.github/workflows/scrape.yml`, 6:30am Brisbane) and records price and stock status.
+
+- Every check is appended to `data/observations.jsonl` (the price history).
+- `src/listings.json` holds the latest result per product; the site merges it into each card's retailer table.
+- Before reading a shop, it fetches that shop's robots.txt and skips anything disallowed, waits at least 8 seconds between requests, and identifies itself as ReleaseRadarBot.
+- Status comes from the page's structured product data (schema.org). If a page has none, the status stays "unknown" instead of guessing from page text.
+- If every page fails in a run, the job fails and GitHub emails you.
+
+Add a product: append to `data/targets.json` (`id`, `releaseId` from `src/data.js`, `retailer`, `url`), then `npm run validate`.
+
+```bash
+npm run test:scrape   # offline tests
+npm run scrape        # needs network access to the shop
+```
