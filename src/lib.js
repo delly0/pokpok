@@ -1,5 +1,5 @@
-// Derived status and helpers. Status is computed from the date and the
-// retailer listings so the data file only holds facts.
+// Derived status and helpers. The data file only holds facts; status is
+// worked out from the date and the retailer listings.
 
 export const STATUS_LABELS = {
   announced: "Announced",
@@ -7,7 +7,6 @@ export const STATUS_LABELS = {
   selling: "Selling",
   out_of_stock: "Selling, out of stock",
   released: "Released",
-  unknown: "Unknown",
 };
 
 export const LISTING_LABELS = {
@@ -19,24 +18,20 @@ export const LISTING_LABELS = {
 };
 
 export function todayISO(now = new Date()) {
-  // Brisbane is UTC+10 with no daylight saving; keep dates in local calendar terms.
+  // Brisbane is UTC+10 with no daylight saving.
   const local = new Date(now.getTime() + 10 * 60 * 60 * 1000);
   return local.toISOString().slice(0, 10);
 }
 
 export function daysUntil(dateISO, today = todayISO()) {
-  const a = Date.parse(today + "T00:00:00Z");
-  const b = Date.parse(dateISO + "T00:00:00Z");
-  return Math.round((b - a) / 86400000);
+  return Math.round((Date.parse(dateISO + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 86400000);
 }
 
 export function statusOf(release, today = todayISO()) {
   const listings = release.listings || [];
-  const past = daysUntil(release.date, today) < 0;
-  if (!past) {
+  if (daysUntil(release.date, today) >= 0) {
     return listings.some((l) => l.status === "preorder") ? "preorder" : "announced";
   }
-  if (listings.length === 0) return "released";
   if (listings.some((l) => l.status === "selling")) return "selling";
   if (listings.some((l) => l.status === "out_of_stock" || l.status === "sold_out_final")) return "out_of_stock";
   return "released";
@@ -51,9 +46,15 @@ export function cheapestFirst(listings) {
   });
 }
 
-export function formatDate(dateISO) {
+export function formatDate(dateISO, long = true) {
   const d = new Date(dateISO + "T00:00:00Z");
-  return d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return d.toLocaleDateString("en-AU", {
+    weekday: long ? "short" : undefined,
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 export function countdownText(dateISO, today = todayISO()) {
@@ -61,36 +62,41 @@ export function countdownText(dateISO, today = todayISO()) {
   if (n === 0) return "Today";
   if (n === 1) return "Tomorrow";
   if (n > 1) return `In ${n} days`;
+  if (n === -1) return "Yesterday";
   return `${-n} days ago`;
 }
 
-// Build an .ics file so releases show up in Google or Apple Calendar.
-export function buildICS(releases) {
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pokemon Release Radar//EN", "CALSCALE:GREGORIAN"];
-  for (const r of releases) {
-    const d = r.date.replace(/-/g, "");
-    const next = new Date(Date.parse(r.date + "T00:00:00Z") + 86400000).toISOString().slice(0, 10).replace(/-/g, "");
-    lines.push(
-      "BEGIN:VEVENT",
-      `UID:${r.id}@release-radar`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${d}`,
-      `DTEND;VALUE=DATE:${next}`,
-      `SUMMARY:${escapeICS(r.name)}${r.confirmed ? "" : " (unconfirmed)"}`,
-      `DESCRIPTION:${escapeICS(r.notes || "")}`,
-      "BEGIN:VALARM",
-      "TRIGGER:-P1D",
-      "ACTION:DISPLAY",
-      `DESCRIPTION:${escapeICS(r.name)} releases tomorrow`,
-      "END:VALARM",
-      "END:VEVENT"
-    );
+// Monday-first month grid. Returns an array of ISO dates or null padding.
+export function monthGrid(year, month) {
+  const first = new Date(Date.UTC(year, month, 1));
+  const offset = (first.getUTCDay() + 6) % 7;
+  const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const cells = Array(offset).fill(null);
+  for (let d = 1; d <= days; d++) {
+    cells.push(`${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`);
   }
-  lines.push("END:VCALENDAR");
-  return lines.join("\r\n");
+  while (cells.length % 7) cells.push(null);
+  return cells;
 }
 
-function escapeICS(s) {
-  return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+export function monthLabel(year, month) {
+  return new Date(Date.UTC(year, month, 1)).toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+export function groupByMonth(items) {
+  const groups = [];
+  for (const r of items) {
+    const key = r.date.slice(0, 7);
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== key) {
+      g = { key, year: Number(key.slice(0, 4)), month: Number(key.slice(5, 7)) - 1, items: [] };
+      groups.push(g);
+    }
+    g.items.push(r);
+  }
+  return groups;
+}
+
+export function searchUrl(release, site) {
+  return `https://www.google.com/search?q=${encodeURIComponent(`${release.name} site:${site}`)}`;
 }

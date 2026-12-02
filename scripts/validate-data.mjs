@@ -1,10 +1,10 @@
-// Checks src/data.js for mistakes before you publish: duplicate ids, bad dates,
-// unknown types, regions or statuses, and missing source links.
+// Checks src/data.js for mistakes before you publish.
 import { releases } from "../src/data.js";
 
 const TYPES = new Set(["main", "special", "premium", "promo"]);
 const REGIONS = new Set(["AU", "US", "JP", "GLOBAL"]);
 const STATUSES = new Set(["preorder", "selling", "out_of_stock", "sold_out_final", "unknown"]);
+const isUrl = (u) => typeof u === "string" && /^https?:\/\//.test(u);
 const errors = [];
 const seen = new Set();
 
@@ -17,11 +17,14 @@ for (const r of releases) {
   if (!TYPES.has(r.type)) errors.push(`${where}: unknown type "${r.type}"`);
   if (!REGIONS.has(r.region)) errors.push(`${where}: unknown region "${r.region}"`);
   if (typeof r.confirmed !== "boolean") errors.push(`${where}: confirmed must be true or false`);
-  if (!r.source || !/^https?:\/\//.test(r.source)) errors.push(`${where}: missing or invalid source url`);
+  if (!Array.isArray(r.links) || r.links.length === 0) errors.push(`${where}: needs at least one link`);
+  for (const l of r.links || []) if (!l.label || !isUrl(l.url)) errors.push(`${where}: bad link ${JSON.stringify(l)}`);
+  for (const p of r.products || []) if (!p.name || !p.detail) errors.push(`${where}: product needs name and detail`);
+  if (r.image && !isUrl(r.image)) errors.push(`${where}: image must be a url`);
   for (const l of r.listings || []) {
     if (!STATUSES.has(l.status)) errors.push(`${where}: listing "${l.retailer}" has unknown status "${l.status}"`);
     if (l.price != null && typeof l.price !== "number") errors.push(`${where}: listing "${l.retailer}" price must be a number or null`);
-    if (!l.url || !/^https?:\/\//.test(l.url)) errors.push(`${where}: listing "${l.retailer}" missing url`);
+    if (!isUrl(l.url)) errors.push(`${where}: listing "${l.retailer}" missing url`);
   }
 }
 
