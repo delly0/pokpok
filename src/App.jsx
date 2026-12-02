@@ -10,7 +10,6 @@ import {
   countdownText,
   monthGrid,
   monthLabel,
-  groupByMonth,
   searchUrl,
   todayISO,
 } from "./lib.js";
@@ -22,7 +21,6 @@ const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
 const WHEN = ["upcoming", "past", "all"];
 const VIEWS = [
   { id: "calendar", label: "Calendar" },
-  { id: "releases", label: "Releases" },
   { id: "watchlist", label: "Watchlist" },
   { id: "settings", label: "Settings" },
 ];
@@ -201,7 +199,7 @@ function Detail({ release, today, watch, toggle, onClose }) {
 function Filters({ type, setType, region, setRegion, when, setWhen, showWhen }) {
   return (
     <section className="filters">
-      {showWhen && <Select label="When" value={when} options={WHEN} onChange={setWhen} />}
+      {showWhen && <Select label="Show" value={when} options={WHEN} onChange={setWhen} />}
       <Select label="Type" value={type} options={TYPES} onChange={setType} />
       <Select label="Region" value={region} options={REGIONS} onChange={setRegion} />
     </section>
@@ -223,9 +221,8 @@ function Select({ label, value, options, onChange }) {
   );
 }
 
-function CalendarView({ items, today, open }) {
+function CalendarView({ items, today, cursor, setCursor, pickedDate, onDate }) {
   const start = new Date(today + "T00:00:00Z");
-  const [cursor, setCursor] = useState({ y: start.getUTCFullYear(), m: start.getUTCMonth() });
   const cells = monthGrid(cursor.y, cursor.m);
   const byDate = useMemo(() => {
     const map = {};
@@ -239,7 +236,7 @@ function CalendarView({ items, today, open }) {
   };
 
   return (
-    <section>
+    <section id="calendar" className="cal">
       <div className="cal-head">
         <button className="btn" onClick={() => shift(-1)} aria-label="Previous month">
           ←
@@ -258,57 +255,66 @@ function CalendarView({ items, today, open }) {
             {d}
           </div>
         ))}
-        {cells.map((iso, i) => (
-          <div key={i} className={`cal-cell ${iso ? "" : "empty"} ${iso === today ? "today" : ""}`}>
-            {iso && <span className="cal-num">{Number(iso.slice(8))}</span>}
-            {iso &&
-              (byDate[iso] || []).map((r) => (
-                <button key={r.id} className={`chip cal-chip t-${r.type}`} onClick={() => open(r.id)} title={r.name}>
+        {cells.map((iso, i) => {
+          const list = iso ? byDate[iso] || [] : [];
+          const cls = ["cal-cell", !iso && "empty", iso === today && "today", iso && iso === pickedDate && "picked", list.length > 0 && "has"]
+            .filter(Boolean)
+            .join(" ");
+          return (
+            <div key={i} className={cls} onClick={list.length ? () => onDate(iso, list) : undefined}>
+              {iso && <span className="cal-num">{Number(iso.slice(8))}</span>}
+              {list.map((r) => (
+                <button
+                  key={r.id}
+                  className={`chip cal-chip t-${r.type}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDate(iso, [r]);
+                  }}
+                  title={r.name}
+                >
                   {r.name}
                 </button>
               ))}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
-      <p className="muted small">Tap a release to see the pack, links and retailers.</p>
+      <p className="muted small">Tap a date to open its release. Tap a card below to jump to its date.</p>
     </section>
   );
 }
 
-function ReleasesView({ items, today, open, watch, toggle, empty = "Nothing matches these filters." }) {
-  const groups = groupByMonth(items);
-  if (!groups.length) return <p className="muted">{empty}</p>;
+function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, empty = "Nothing matches these filters." }) {
+  if (!items.length) return <p className="muted">{empty}</p>;
   return (
-    <section className="timeline">
-      {groups.map((g) => (
-        <div key={g.key}>
-          <h2 className="tl-month">{monthLabel(g.year, g.month)}</h2>
-          {g.items.map((r) => {
-            const past = daysUntil(r.date, today) < 0;
-            return (
-              <div key={r.id} className={`tl-row ${past ? "past" : ""}`}>
-                <div className="tl-date">
-                  <strong>{Number(r.date.slice(8))}</strong>
-                  <span>{new Date(r.date + "T00:00:00Z").toLocaleDateString("en-AU", { weekday: "short", timeZone: "UTC" })}</span>
-                </div>
-                <button className="tl-card" onClick={() => open(r.id)}>
-                  <PackArt release={r} width={54} />
-                  <div className="tl-text">
-                    <div className="card-title">{r.name}</div>
-                    <div className="muted">
-                      {r.region} · {r.type}
-                      {r.confirmed ? "" : " · unconfirmed"} · {countdownText(r.date, today)}
-                    </div>
-                  </div>
-                  <Badge status={statusOf(r, today)} />
-                </button>
-                <WatchButton id={r.id} watch={watch} toggle={toggle} />
-              </div>
-            );
-          })}
-        </div>
+    <ul className="grid">
+      {items.map((r) => (
+        <li key={r.id} className={`tile ${pickedDate === r.date ? "picked" : ""}`}>
+          <button className="tile-main" onClick={() => onPick(r)}>
+            <PackArt release={r} width={84} />
+            <span className="tile-body">
+              <span className={`chip t-${r.type}`}>{r.type}</span>
+              <span className="card-title">{r.name}</span>
+              <span className="muted">
+                {formatDate(r.date, false)}
+                {r.confirmed ? "" : " (unconfirmed)"} · {r.region}
+              </span>
+              <span className="row-gap">
+                <Badge status={statusOf(r, today)} />
+                <span className="muted small">{countdownText(r.date, today)}</span>
+              </span>
+            </span>
+          </button>
+          <WatchButton id={r.id} watch={watch} toggle={toggle} />
+          {onDetails && (
+            <button className="link-btn" onClick={() => onDetails(r.id)}>
+              Details →
+            </button>
+          )}
+        </li>
       ))}
-    </section>
+    </ul>
   );
 }
 
@@ -334,7 +340,7 @@ function WatchlistView({ today, watch, toggle, open }) {
       {items.length === 0 ? (
         <p>Nothing here yet. Tap the ☆ on any release to follow it.</p>
       ) : (
-        <ReleasesView items={items} today={today} open={open} watch={watch} toggle={toggle} />
+        <Tiles items={items} today={today} onPick={(r) => open(r.id)} watch={watch} toggle={toggle} />
       )}
     </section>
   );
@@ -438,7 +444,7 @@ function SettingsView({ prefs, setPrefs }) {
 export default function App() {
   const today = todayISO();
   const [viewRaw, setView] = useStored("rr-view", "calendar");
-  const view = ["timeline", "list"].includes(viewRaw) ? "releases" : VIEWS.some((v) => v.id === viewRaw) ? viewRaw : "calendar";
+  const view = VIEWS.some((v) => v.id === viewRaw) ? viewRaw : "calendar";
   const [themeRaw, setTheme] = useStored("rr-theme", null);
   const theme = initialTheme(themeRaw);
   const [prefs, setPrefs] = useStored("rr-prefs", DEFAULT_PREFS);
@@ -447,10 +453,39 @@ export default function App() {
   const [region, setRegion] = useState("all");
   const [when, setWhen] = useState("upcoming");
   const [selected, setSelected] = useState(null);
+  const [cursor, setCursor] = useState(() => {
+    const d = new Date(today + "T00:00:00Z");
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() };
+  });
+  const [pickedDate, setPickedDate] = useState(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
+  // Card click: show that card's month in the calendar, highlight the date, scroll up to it.
+  const jumpToDate = (r) => {
+    const d = new Date(r.date + "T00:00:00Z");
+    setCursor({ y: d.getUTCFullYear(), m: d.getUTCMonth() });
+    setPickedDate(r.date);
+    requestAnimationFrame(() => {
+      const el = document.getElementById("calendar");
+      if (!el) return;
+      let smooth = true;
+      try {
+        smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch {
+        /* default to smooth */
+      }
+      el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    });
+  };
+
+  // Date click: highlight it and open the release (when exactly one falls on that day).
+  const pickDate = (iso, list) => {
+    setPickedDate(iso);
+    if (list.length === 1) setSelected(list[0].id);
+  };
 
   const toggle = (id) => setWatch((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
 
@@ -512,7 +547,7 @@ export default function App() {
       </nav>
 
       <main className="wrap">
-        {(view === "calendar" || view === "releases") && (
+        {view === "calendar" && (
         <header className="hero">
           <h1>Never miss a Pokémon TCG drop ✨</h1>
           <p className="muted">
@@ -527,11 +562,26 @@ export default function App() {
         )}
 
         {view !== "watchlist" && view !== "settings" && (
-          <Filters type={type} setType={setType} region={region} setRegion={setRegion} when={when} setWhen={setWhen} showWhen={view === "releases"} />
+          <Filters type={type} setType={setType} region={region} setRegion={setRegion} when={when} setWhen={setWhen} showWhen={view === "calendar"} />
         )}
 
-        {view === "calendar" && <CalendarView items={filtered} today={today} open={setSelected} />}
-        {view === "releases" && <ReleasesView items={listItems} today={today} open={setSelected} watch={watch} toggle={toggle} />}
+        {view === "calendar" && (
+          <>
+            <CalendarView items={filtered} today={today} cursor={cursor} setCursor={setCursor} pickedDate={pickedDate} onDate={pickDate} />
+            <section className="cards-sec">
+              <h2>{when === "past" ? "Past releases" : when === "all" ? "All releases" : "Upcoming releases"}</h2>
+              <Tiles
+                items={listItems}
+                today={today}
+                onPick={jumpToDate}
+                onDetails={setSelected}
+                watch={watch}
+                toggle={toggle}
+                pickedDate={pickedDate}
+              />
+            </section>
+          </>
+        )}
         {view === "watchlist" && <WatchlistView today={today} watch={watch} toggle={toggle} open={setSelected} />}
         {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} />}
       </main>
