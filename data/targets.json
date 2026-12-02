@@ -1,8 +1,23 @@
 [
   {
-    "id": "ebgames-30th-upc-espeon",
-    "releaseId": "30th-celebration-upc",
-    "retailer": "EB Games AU",
-    "url": "https://www.ebgames.com.au/product/other/378902-pokemon-tcg-30th-celebration-ultra-premium-collection-espeon"
+    "id": "kollecter-30th-etb",
+    "releaseId": "30th-celebration",
+    "retailer": "Kollecter",
+    "label": "Elite Trainer Box",
+    "url": "https://www.kollecter.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+  },
+  {
+    "id": "irresistibleforce-30th-etb",
+    "releaseId": "30th-celebration",
+    "retailer": "Irresistible Force",
+    "label": "Elite Trainer Box",
+    "url": "https://www.irresistibleforce.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+  },
+  {
+    "id": "fpvfaster-30th-etb",
+    "releaseId": "30th-celebration",
+    "retailer": "FPV Faster",
+    "label": "Elite Trainer Box",
+    "url": "https://www.fpvfaster.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
   }
 ]

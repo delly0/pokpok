@@ -57,7 +57,7 @@ check("title is cleaned", pageTitle(ld({})) === "Test Page");
 
 // listings
 const targets = [
-  { id: "a", releaseId: "rel1", retailer: "Shop A", url: "https://a.example/p" },
+  { id: "a", releaseId: "rel1", retailer: "Shop A", label: "ETB", url: "https://a.example/p" },
   { id: "b", releaseId: "rel1", retailer: "Shop B", url: "https://b.example/p" },
   { id: "c", releaseId: "rel2", retailer: "Shop C", url: "https://c.example/p" },
   { id: "d", releaseId: "rel2", retailer: "Shop D", url: "https://d.example/p" },
@@ -71,6 +71,7 @@ const obs = [
 ];
 const out = buildListings(obs, targets);
 check("latest successful observation wins, failures ignored", out.rel1[0].price === 45 && out.rel1[0].status === "selling", JSON.stringify(out));
+check("product label carried through", out.rel1[0].label === "ETB");
 check("date shown in Brisbane time (20:00Z is next day)", out.rel1[0].checked === "2026-12-03", out.rel1[0].checked);
 check("non-AUD price hidden but status kept", out.rel1[1].price === null && out.rel1[1].status === "selling");
 check("useless unknown rows skipped", !out.rel2);

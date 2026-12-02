@@ -109,11 +109,12 @@ function Listings({ listings }) {
         </thead>
         <tbody>
           {cheapestFirst(listings).map((l) => (
-            <tr key={l.retailer}>
+            <tr key={`${l.retailer}-${l.url}`}>
               <td>
                 <a href={l.url} target="_blank" rel="noreferrer">
                   {l.retailer}
                 </a>
+                {l.label ? <span className="muted small"> · {l.label}</span> : null}
               </td>
               <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
               <td>{LISTING_LABELS[l.status]}</td>

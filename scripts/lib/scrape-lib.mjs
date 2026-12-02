@@ -162,6 +162,7 @@ export function buildListings(observations, targets) {
     if (price == null && o.status === "unknown") continue; // nothing useful to show
     (byRelease[t.releaseId] ||= []).push({
       retailer: t.retailer,
+      label: t.label || null,
       price,
       status: o.status,
       checked: brisbaneDate(o.t),
