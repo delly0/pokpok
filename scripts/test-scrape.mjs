@@ -1,5 +1,5 @@
 // Offline tests for the scraper's parsing, robots.txt and listing logic. Run: npm run test:scrape
-import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseMeta, parseProduct, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
+import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseProduct, parseShopifyJs, shopifyUrl, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
 
 let fails = 0;
 const check = (name, ok, extra = "") => {
@@ -44,11 +44,15 @@ check("json-ld sold out", r && r.status === "sold_out_final");
 check("json-ld ignores non-products", parseJsonLd(ld({ "@type": "Organization", name: "x" })) === null);
 check("json-ld survives bad json", parseJsonLd('<script type="application/ld+json">{oops</script>') === null);
 
-// meta fallback
-const meta = '<meta property="product:price:amount" content="89.95"><meta content="AUD" property="product:price:currency"><meta property="product:availability" content="in stock">';
-r = parseMeta(meta);
-check("meta tags", r && r.price === 89.95 && r.currency === "AUD" && r.status === "selling" && r.method === "meta", JSON.stringify(r));
-check("meta absent returns null", parseMeta("<html></html>") === null);
+// Shopify .js endpoint
+let sp = parseShopifyJs(JSON.stringify({ title: "ETB", tags: [], variants: [{ price: 12999, available: false }] }), "AUD");
+check("shopify sold out", sp && sp.price === 129.99 && sp.status === "out_of_stock" && sp.currency === "AUD" && sp.method === "shopify-js", JSON.stringify(sp));
+sp = parseShopifyJs(JSON.stringify({ title: "ETB", variants: [{ price: 12999, available: false }, { price: 13999, available: true }] }), "AUD");
+check("shopify uses cheapest in-stock variant", sp && sp.price === 139.99 && sp.status === "selling", JSON.stringify(sp));
+sp = parseShopifyJs(JSON.stringify({ title: "Box", tags: ["Pre-Order"], variants: [{ price: "439.00", available: true }] }), "AUD");
+check("shopify preorder from tags, decimal price string", sp && sp.price === 439 && sp.status === "preorder", JSON.stringify(sp));
+check("shopify rejects non-product json", parseShopifyJs("{}") === null && parseShopifyJs("<html>") === null && parseShopifyJs(JSON.stringify({ variants: [{ price: 0, available: true }] })) === null);
+check("shopify url gets .js, no query", shopifyUrl("https://x.com.au/products/a-b/?variant=1#top").href === "https://x.com.au/products/a-b.js" && shopifyUrl("https://x.com.au/products/a-b.js").pathname === "/products/a-b.js");
 
 // page text is never used for status
 r = parseProduct("<html><body><nav>Pre-orders</nav><button>Add to cart</button> $12.00</body></html>");

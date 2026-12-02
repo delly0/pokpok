@@ -39,6 +39,8 @@ for (const t of targets) {
   if (!releaseIds.has(t.releaseId)) errors.push(`${where}: releaseId "${t.releaseId}" is not in src/data.js`);
   if (!t.retailer) errors.push(`${where}: missing retailer`);
   if (!isUrl(t.url)) errors.push(`${where}: bad url`);
+  if (t.adapter && t.adapter !== "shopify") errors.push(`${where}: unknown adapter "${t.adapter}"`);
+  if (t.adapter === "shopify" && !t.currency) errors.push(`${where}: shopify targets need a currency (e.g. AUD)`);
 }
 
 if (errors.length) {

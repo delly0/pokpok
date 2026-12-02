@@ -43,7 +43,7 @@ Without the database, the API answers "Alerts are not set up on the server yet" 
 - Every check is appended to `data/observations.jsonl` (the price history).
 - `src/listings.json` holds the latest result per product; the site merges it into each card's retailer table.
 - Before reading a shop, it fetches that shop's robots.txt and skips anything disallowed, waits at least 8 seconds between requests, and identifies itself as ReleaseRadarBot.
-- Status comes from the page's structured product data (schema.org). If a page has none, the status stays "unknown" instead of guessing from page text.
+- Status comes from structured product data: schema.org markup on the page, or for Shopify-style shops (`"adapter": "shopify"` in targets) the shop's own `/products/<handle>.js` data. If neither is available the status stays "unknown" instead of guessing from page text or meta tags.
 - If every page fails in a run, the job fails and GitHub emails you.
 
 Add a product: append to `data/targets.json` (`id`, `releaseId` from `src/data.js`, `retailer`, `url`), then `npm run validate`.

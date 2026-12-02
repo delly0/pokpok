@@ -1,7 +1,17 @@
 // Reads each product page in data/targets.json and records price and status.
 // Run by the daily GitHub job (.github/workflows/scrape.yml), or locally with: npm run scrape
 import { readFile, writeFile, appendFile, mkdir } from "node:fs/promises";
-import { USER_AGENT, parseRobots, rulesFor, isAllowed, parseProduct, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
+import {
+  USER_AGENT,
+  parseRobots,
+  rulesFor,
+  isAllowed,
+  parseProduct,
+  parseShopifyJs,
+  shopifyUrl,
+  pageTitle,
+  buildListings,
+} from "./lib/scrape-lib.mjs";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
@@ -43,6 +53,8 @@ let lastFetchAt = 0;
 
 for (const t of targets) {
   const u = new URL(t.url);
+  const shopify = t.adapter === "shopify";
+  const target = shopify ? shopifyUrl(t.url) : u;
   const obs = { t: new Date().toISOString(), id: t.id, releaseId: t.releaseId, retailer: t.retailer, url: t.url, ok: false };
   try {
     if (!robotsCache.has(u.origin)) {
@@ -52,20 +64,26 @@ for (const t of targets) {
     const robots = robotsCache.get(u.origin);
     if (!robots.ok) {
       obs.error = robots.reason;
-    } else if (!isAllowed(robots.rules, u.pathname + u.search)) {
+    } else if (!isAllowed(robots.rules, target.pathname + target.search)) {
       obs.error = "Disallowed by robots.txt";
     } else {
       const gap = Math.max(MIN_DELAY_MS, Math.min((robots.delay || 0) * 1000, 30000));
       const wait = gap - (Date.now() - lastFetchAt);
       if (wait > 0) await sleep(wait);
       lastFetchAt = Date.now();
-      const res = await get(t.url, "text/html,application/xhtml+xml");
+      const res = await get(target.href, shopify ? "application/json" : "text/html,application/xhtml+xml");
       obs.http = res.status;
       if (!res.ok) {
         obs.error = res.status === 403 || res.status === 429 ? `Blocked or rate limited (${res.status})` : `HTTP ${res.status}`;
       } else {
-        const html = (await res.text()).slice(0, 2_000_000);
-        Object.assign(obs, parseProduct(html), { ok: true, title: pageTitle(html) });
+        const body = (await res.text()).slice(0, 2_000_000);
+        if (shopify) {
+          const parsed = parseShopifyJs(body, t.currency || null);
+          if (parsed) Object.assign(obs, parsed, { ok: true });
+          else obs.error = "Not readable as a Shopify product";
+        } else {
+          Object.assign(obs, parseProduct(body), { ok: true, title: pageTitle(body) });
+        }
       }
     }
   } catch (e) {

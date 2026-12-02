@@ -115,31 +115,48 @@ export function parseJsonLd(html) {
   return null;
 }
 
-function metaContent(html, names) {
-  for (const n of names) {
-    const a = html.match(new RegExp(`<meta[^>]+(?:property|name|itemprop)=["']${n}["'][^>]*content=["']([^"']+)["']`, "i"));
-    const b = html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name|itemprop)=["']${n}["']`, "i"));
-    const hit = a || b;
-    if (hit) return hit[1];
-  }
-  return null;
-}
-
-export function parseMeta(html) {
-  const price = Number(String(metaContent(html, ["product:price:amount", "og:price:amount"]) || "").replace(/,/g, ""));
-  const status = mapAvailability(metaContent(html, ["product:availability", "og:availability"]));
-  if (!(Number.isFinite(price) && price > 0) && status === "unknown") return null;
-  return {
-    price: Number.isFinite(price) && price > 0 ? price : null,
-    currency: metaContent(html, ["product:price:currency", "og:price:currency"]),
-    status,
-    method: "meta",
-  };
-}
-
-// Page text is deliberately not used for stock status: menus and banners say "pre-order" on every page.
+// Page text and meta tags are deliberately not used: menus and banners say "pre-order" on every page,
+// and one shop's meta price disagreed with the price on its own page.
 export function parseProduct(html) {
-  return parseJsonLd(html) || parseMeta(html) || { price: null, currency: null, status: "unknown", method: "none" };
+  return parseJsonLd(html) || { price: null, currency: null, status: "unknown", method: "none" };
+}
+
+// ---------- Shopify shops: /products/<handle>.js is the same data their own themes read ----------
+
+export function shopifyUrl(url) {
+  const u = new URL(url);
+  u.hash = "";
+  u.search = "";
+  u.pathname = u.pathname.replace(/\/+$/, "").replace(/\.js$/, "") + ".js";
+  return u;
+}
+
+function toDollars(v) {
+  if (typeof v === "number") return Number.isInteger(v) ? v / 100 : v; // .js gives whole cents
+  const s = String(v ?? "").trim();
+  if (!s) return NaN;
+  return s.includes(".") ? Number(s) : Number(s) / 100;
+}
+
+// The currency is not in the data, so the target file states it (the shops are .com.au).
+export function parseShopifyJs(text, currency = null) {
+  let p;
+  try {
+    p = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  const variants = Array.isArray(p && p.variants) ? p.variants : [];
+  const priced = variants
+    .map((v) => ({ price: toDollars(v.price), available: v.available === true }))
+    .filter((v) => Number.isFinite(v.price) && v.price > 0);
+  if (!priced.length) return null;
+  const inStock = priced.filter((v) => v.available);
+  const pool = inStock.length ? inStock : priced;
+  const price = Math.round(Math.min(...pool.map((v) => v.price)) * 100) / 100;
+  const preorder = /pre-?order/i.test(`${[].concat(p.tags || []).join(" ")} ${p.title || ""}`);
+  const status = inStock.length ? (preorder ? "preorder" : "selling") : "out_of_stock";
+  return { price, currency, status, name: p.title || null, method: "shopify-js" };
 }
 
 export function pageTitle(html) {
