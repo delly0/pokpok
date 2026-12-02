@@ -1,4 +1,15 @@
 {
-  "updated": "2026-12-02T23:38:20.797Z",
-  "byRelease": {}
+  "updated": "2026-12-02T23:43:25.309Z",
+  "byRelease": {
+    "30th-celebration": [
+      {
+        "retailer": "FPV Faster",
+        "label": "Elite Trainer Box",
+        "price": 129.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.fpvfaster.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+      }
+    ]
+  }
 }
