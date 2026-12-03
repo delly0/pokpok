@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T10:52:45.738Z";
+export const generatedAt = "2026-12-03T10:57:15.234Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -116,6 +116,9 @@ export const shopDates = {
     "2026-06-05": 1,
     "2026-05-22": 1
   },
+  "unbroken-bonds-booster-box": {
+    "2019-05-03": 1
+  },
   "flowing-fists": {
     "2027-02-06": 1
   },
@@ -139,6 +142,20 @@ export const shopDates = {
   }
 };
 export const generatedProducts = [
+  {
+    "id": "30th-celebration-ultra-premium-collection",
+    "name": "30th Celebration Ultra-Premium Collection",
+    "date": "2026-11-13",
+    "shops": 1,
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-night-release-date-13-nov-2026"
+  },
+  {
+    "id": "deck-crafter-s-collection",
+    "name": "Deck Crafter’s Collection",
+    "date": "2026-11-13",
+    "shops": 1,
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-deck-crafter-s-collection-release-date-13-nov-2026"
+  },
   {
     "id": "black-bolt-white-flare-unova-heavy-hitters-premium-collection",
     "name": "Black Bolt & White Flare Unova Heavy Hitters Premium Collection",
@@ -180,6 +197,27 @@ export const generatedProducts = [
     "date": "2027-02-12",
     "shops": 1,
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-rayquaza-ex-premium-tournament-collection"
+  },
+  {
+    "id": "unbroken-bonds-booster-box",
+    "name": "Unbroken Bonds Booster Box",
+    "date": "3019-05-03",
+    "shops": 1,
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-booster-box-release-date-03-05-3019"
+  },
+  {
+    "id": "unbroken-bonds-booster-pack",
+    "name": "Unbroken Bonds Booster Pack",
+    "date": "3019-05-03",
+    "shops": 1,
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-booster-pack-release-date-03-05-3019"
+  },
+  {
+    "id": "unbroken-bonds-elite-trainer-box",
+    "name": "Unbroken Bonds Elite Trainer Box",
+    "date": "3019-05-03",
+    "shops": 1,
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-elite-trainer-box-release-date-03-05-3019"
   }
 ];
 export const generatedJpSets = [
