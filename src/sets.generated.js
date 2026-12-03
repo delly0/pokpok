@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T22:12:19.800Z";
+export const generatedAt = "2026-12-03T22:30:57.624Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -84,13 +84,15 @@ export const generatedSets = [
 ];
 export const shopDates = {
   "30th-celebration": {
-    "2026-09-16": 1,
-    "2026-10-02": 1,
-    "2026-11-20": 1,
-    "2026-10-30": 1
+    "2026-09-16": 2,
+    "2026-10-02": 3,
+    "2026-11-20": 2,
+    "2026-10-30": 2,
+    "2026-11-06": 1,
+    "2026-12-04": 1
   },
   "perfect-order": {
-    "2026-03-27": 1,
+    "2026-03-27": 2,
     "2026-04-10": 1
   },
   "ascended-heroes": {
@@ -101,7 +103,7 @@ export const shopDates = {
     "2026-02-06": 1
   },
   "pitch-black": {
-    "2026-07-17": 1
+    "2026-07-17": 2
   },
   "phantasmal-flames": {
     "2025-11-14": 1
@@ -110,11 +112,13 @@ export const shopDates = {
     "2025-09-26": 1
   },
   "delta-reign": {
-    "2026-11-06": 1
+    "2026-11-06": 1,
+    "2026-11-20": 1,
+    "2026-10-06": 1
   },
   "chaos-rising": {
     "2026-06-05": 1,
-    "2026-05-22": 1
+    "2026-05-22": 2
   },
   "flowing-fists": {
     "2027-02-06": 1
@@ -136,14 +140,21 @@ export const shopDates = {
   },
   "mega-forces-tin": {
     "2026-12-11": 1
+  },
+  "deck-crafter-s-collection": {
+    "2026-11-13": 1
+  },
+  "30th-celebration-ultra-premium-collection": {
+    "2026-11-13": 1,
+    "2026-11-06": 1
   }
 };
 export const generatedProducts = [
   {
     "id": "30th-celebration-ultra-premium-collection",
     "name": "30th Celebration Ultra-Premium Collection",
-    "date": "2026-11-13",
-    "shops": 1,
+    "date": "2026-11-06",
+    "shops": 2,
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-night-release-date-13-nov-2026"
   },
   {
@@ -152,6 +163,20 @@ export const generatedProducts = [
     "date": "2026-11-13",
     "shops": 1,
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-deck-crafter-s-collection-release-date-13-nov-2026"
+  },
+  {
+    "id": "tcg-30th-celebration-ultra-premium-collection",
+    "name": "TCG - 30th Celebration Ultra Premium Collection",
+    "date": "2026-11-13",
+    "shops": 1,
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-night"
+  },
+  {
+    "id": "tcg-deck-crafter-s-collection",
+    "name": "TCG - Deck Crafter's Collection",
+    "date": "2026-11-13",
+    "shops": 1,
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-deck-crafters-collection"
   },
   {
     "id": "black-bolt-white-flare-unova-heavy-hitters-premium-collection",
