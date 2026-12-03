@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T03:26:12.837Z",
+  "updated": "2026-12-03T09:32:26.212Z",
   "byRelease": {
     "30th-celebration": [
       {
@@ -158,7 +158,7 @@
         "retailer": "Gameology",
         "label": "30th Celebration Tin (Random Select)",
         "price": 68,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-03",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-tin-random-select"
       },
@@ -748,7 +748,7 @@
         "retailer": "Pokébox",
         "label": "Booster Pack",
         "price": 9.99,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-03",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-booster-pack"
       },
@@ -1051,6 +1051,160 @@
         "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-5-pitch-black-three-booster-blister"
       }
     ],
+    "phantasmal-flames": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 24.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Mega Evolution ME02 - Phantasmal Flames - Sleeved Blister",
+        "price": 19.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-sleeved-blister"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Box",
+        "price": 599.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-booster-box"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 269.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Mega Evolution ME02 - Phantasmal Flames Three Booster Bliste",
+        "price": 29.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-three-booster-blister"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 149.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 170,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 255,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Mega Evolution Phantasmal Flames Hanging Blister Pack",
+        "price": 29,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-hanging-blister-pack"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Mega Evolution Phantasmal Flames Build & Battle Box",
+        "price": 156,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-build-battle-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Mega Evolution Phantasmal Flames Three Booster Blisters (Pai",
+        "price": 170,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-three-booster-blisters-pair"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Mega Evolution Phantasmal Flames Checklane Blisters (Pair)",
+        "price": 46,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-checklane-blisters-pair"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Box",
+        "price": 363,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-box-release-date-14-nov-2025"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Elite Trainer Box",
+        "price": 102,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box-release-date-21-nov-2025"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Bundle",
+        "price": 47,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-bundle-release-date-14-nov-2025"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Pack",
+        "price": 8,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-pack-release-date-14-nov-2025"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Mega Evolution Phantasmal Flames Build & Battle Box",
+        "price": 80,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-build-battle-box"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Mega Evolution Phantasmal Flames Three Booster Blister (Rele",
+        "price": 22,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-three-booster-blister-release-date-14-nov-2025"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Elite Trainer Box",
+        "price": 149.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mystery-bundle-with-pokemon-mega-evolutions-2-phantasmal-flames-elite-trainer-box"
+      }
+    ],
     "delta-reign": [
       {
         "retailer": "Pokébox",
@@ -1095,7 +1249,7 @@
       {
         "retailer": "Gameology",
         "label": "Elite Trainer Box",
-        "price": 135,
+        "price": 113,
         "status": "selling",
         "checked": "2026-12-03",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box"
@@ -1103,7 +1257,7 @@
       {
         "retailer": "Gameology",
         "label": "Booster Bundle",
-        "price": 68,
+        "price": 78,
         "status": "selling",
         "checked": "2026-12-03",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-bundle"
@@ -1153,7 +1307,7 @@
       {
         "retailer": "Gameology",
         "label": "Ultra Premium Collection",
-        "price": 396,
+        "price": 410,
         "status": "out_of_stock",
         "checked": "2026-12-03",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
