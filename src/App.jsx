@@ -127,6 +127,57 @@ function Listings({ listings }) {
   );
 }
 
+function Marketplace({ ebay, release }) {
+  const kinds = ebay ? Object.entries(ebay.kinds || {}) : [];
+  const link = `https://www.ebay.com.au/sch/i.html?_nkw=${encodeURIComponent("pokemon " + release.name)}&LH_BIN=1&LH_ItemCondition=1000&_sop=15`;
+  return (
+    <>
+      <h3>Marketplace (eBay AU)</h3>
+      {kinds.length ? (
+        <div className="table-wrap">
+          <table className="listings">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Cheapest</th>
+                <th>Median</th>
+                <th>Listings</th>
+              </tr>
+            </thead>
+            <tbody>
+              {kinds.map(([kind, k]) => (
+                <tr key={kind}>
+                  <td>
+                    {k.cheapest[0]?.url ? (
+                      <a href={k.cheapest[0].url} target="_blank" rel="noreferrer">
+                        {kind}
+                      </a>
+                    ) : (
+                      kind
+                    )}
+                  </td>
+                  <td>A${k.min}</td>
+                  <td>A${k.median}</td>
+                  <td>{k.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="muted">No eBay data yet.</p>
+      )}
+      <p className="muted small">
+        Brand new, Buy It Now, item price only (postage extra). Asking prices, not sold prices.
+        {ebay?.checked ? ` Checked ${ebay.checked.slice(0, 10)}.` : ""}{" "}
+        <a href={link} target="_blank" rel="noreferrer">
+          See on eBay ↗
+        </a>
+      </p>
+    </>
+  );
+}
+
 function Detail({ release, today, watch, toggle, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -192,6 +243,7 @@ function Detail({ release, today, watch, toggle, onClose }) {
 
         <h3>Retailers</h3>
         <Listings listings={release.listings} />
+        <Marketplace ebay={release.ebay} release={release} />
       </div>
     </div>
   );

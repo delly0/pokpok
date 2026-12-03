@@ -52,3 +52,11 @@ Add a product: append to `data/targets.json` (`id`, `releaseId` from `src/data.j
 npm run test:scrape   # offline tests
 npm run scrape        # needs network access to the shop
 ```
+
+### Shop catalogues
+
+`data/shops.json` lists Shopify shops. For each one the scraper reads `<shop>/collections/<name>/products.json` (first path that works), keeps sealed Pokémon products whose title matches a release's `keywords` in `src/data.js`, and shows the cheapest in-stock row per shop, release and product type. Same politeness rules as above. Each run records which path worked and how many products matched (`source: "catalog-run"` lines in `data/observations.jsonl`). Add a shop: append to `data/shops.json`, then `npm run validate`. Add `keywords` (lowercase) to a new release so products can find it.
+
+### eBay Australia
+
+`scripts/ebay.mjs` uses eBay's Browse API (brand new, Buy It Now, AUD) and writes `src/market.json` plus `data/market-history.jsonl`. It needs a free eBay developer keyset stored as GitHub secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`; without them it skips. These are asking prices, not sold prices.

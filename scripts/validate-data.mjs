@@ -43,8 +43,21 @@ for (const t of targets) {
   if (t.adapter === "shopify" && !t.currency) errors.push(`${where}: shopify targets need a currency (e.g. AUD)`);
 }
 
+const shops = JSON.parse(readFileSync(new URL("../data/shops.json", import.meta.url), "utf8"));
+const shopIds = new Set();
+for (const sh of shops) {
+  const where = `shop "${sh.id}"`;
+  if (!sh.id || shopIds.has(sh.id)) errors.push(`${where}: missing or duplicate id`);
+  shopIds.add(sh.id);
+  if (!sh.retailer) errors.push(`${where}: missing retailer`);
+  if (!/^https:\/\/[^/]+$/.test(sh.origin || "")) errors.push(`${where}: origin must be like https://shop.com.au (no trailing slash)`);
+  if (!sh.currency) errors.push(`${where}: missing currency`);
+  if (!Array.isArray(sh.paths) || !sh.paths.length || sh.paths.some((p) => !/^\/collections\/[a-z0-9-]+$/.test(p))) errors.push(`${where}: paths must look like /collections/pokemon-tcg`);
+}
+for (const r of releases) for (const k of r.keywords || []) if (!/^[a-z0-9 ]+$/.test(k)) errors.push(`release "${r.id}": keyword "${k}" must be lowercase letters, numbers and spaces`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`OK: ${releases.length} releases and ${targets.length} scrape targets validated`);
+console.log(`OK: ${releases.length} releases and ${targets.length} scrape targets and ${shops.length} shop catalogues validated`);

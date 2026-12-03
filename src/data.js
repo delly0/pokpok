@@ -13,6 +13,7 @@
 export const releases = [
   {
     id: "valentines-box-2027",
+    keywords: ["valentines box", "valentine s box"],
     name: "Valentine's Day Box",
     type: "special",
     region: "GLOBAL",
@@ -25,6 +26,7 @@ export const releases = [
   },
   {
     id: "pokemon-day-2027",
+    keywords: ["pokemon day 2027", "pokemon day"],
     name: "Pokémon Day 2027 Collection",
     type: "promo",
     region: "US",
@@ -37,6 +39,7 @@ export const releases = [
   },
   {
     id: "flowing-fists",
+    keywords: ["flowing fists"],
     name: "Mega Evolution: Flowing Fists",
     type: "main",
     region: "GLOBAL",
@@ -52,6 +55,7 @@ export const releases = [
   },
   {
     id: "mega-x-mega-parade",
+    keywords: ["mega x mega parade"],
     name: "MEGA x MEGA Parade",
     type: "special",
     region: "JP",
@@ -64,6 +68,7 @@ export const releases = [
   },
   {
     id: "30th-celebration-upc",
+    keywords: ["30th celebration ultra premium collection", "30th celebration upc"],
     name: "30th Celebration Ultra Premium Collection (Espeon)",
     type: "premium",
     region: "AU",
@@ -94,6 +99,7 @@ export const releases = [
   },
   {
     id: "30th-celebration",
+    keywords: ["30th celebration"],
     name: "30th Celebration",
     type: "main",
     region: "GLOBAL",
@@ -109,6 +115,7 @@ export const releases = [
   },
   {
     id: "pitch-black",
+    keywords: ["pitch black"],
     name: "Mega Evolution: Pitch Black",
     type: "main",
     region: "GLOBAL",
@@ -121,6 +128,7 @@ export const releases = [
   },
   {
     id: "perfect-order",
+    keywords: ["perfect order"],
     name: "Mega Evolution: Perfect Order",
     type: "main",
     region: "GLOBAL",
@@ -133,10 +141,37 @@ export const releases = [
   },
   {
     id: "ascended-heroes",
+    keywords: ["ascended heroes"],
     name: "Mega Evolution: Ascended Heroes",
     type: "main",
     region: "GLOBAL",
     date: "2026-01-30",
+    confirmed: true,
+    notes: "",
+    products: [],
+    links: [{ label: "2026 calendar (ICv2)", url: "https://icv2.com/articles/news/view/61079/pokemon-tcg-2026-product-calendar" }],
+    listings: [],
+  },
+  {
+    id: "delta-reign",
+    keywords: ["delta reign"],
+    name: "Delta Reign",
+    type: "main",
+    region: "GLOBAL",
+    date: "2026-11-06",
+    confirmed: false,
+    notes: "Date from the ICv2 2026 calendar (US/global). Check the AU date before relying on it.",
+    products: [],
+    links: [{ label: "2026 calendar (ICv2)", url: "https://icv2.com/articles/news/view/61079/pokemon-tcg-2026-product-calendar" }],
+    listings: [],
+  },
+  {
+    id: "chaos-rising",
+    keywords: ["chaos rising"],
+    name: "Chaos Rising",
+    type: "main",
+    region: "GLOBAL",
+    date: "2026-05-22",
     confirmed: true,
     notes: "",
     products: [],

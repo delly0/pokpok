@@ -1,4 +1,6 @@
 // Offline tests for the scraper's parsing, robots.txt and listing logic. Run: npm run test:scrape
+import { classify, matchRelease, parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
+import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseProduct, parseShopifyJs, shopifyUrl, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
 
 let fails = 0;
@@ -79,6 +81,57 @@ check("product label carried through", out.rel1[0].label === "ETB");
 check("date shown in Brisbane time (20:00Z is next day)", out.rel1[0].checked === "2026-12-03", out.rel1[0].checked);
 check("non-AUD price hidden but status kept", out.rel1[1].price === null && out.rel1[1].status === "selling");
 check("useless unknown rows skipped", !out.rel2);
+
+// catalogue reader
+const rels = [
+  { id: "main", keywords: ["30th celebration"] },
+  { id: "upc", keywords: ["30th celebration ultra premium collection", "30th celebration upc"] },
+  { id: "pb", keywords: ["pitch black"] },
+];
+check("classify kinds", classify("Pokemon TCG: 30th Celebration Elite Trainer Box") === "Elite Trainer Box" && classify("Mega Evolution Pitch Black Booster Bundle") === "Booster Bundle" && classify("30th Celebration Mini Tin - Pikachu") === "Mini Tin" && classify("30th Celebration Booster Box Case (6 Displays)") === "Case");
+check("classify rejects singles, graded, accessories, other languages", classify("Pikachu PSA 10 30th Celebration") === null && classify("30th Celebration Card Sleeves") === null && classify("Pitch Black Booster Box Japanese") === null && classify("30th Celebration Pikachu single card") === null);
+check("longest keyword wins", matchRelease("30th Celebration Ultra Premium Collection", rels) === "upc" && matchRelease("30th Celebration Elite Trainer Box", rels) === "main");
+check("no match returns null", matchRelease("Scarlet & Violet Booster Box", rels) === null);
+const shop = { id: "s", retailer: "Shop S", origin: "https://s.example", currency: "AUD" };
+const cat = JSON.stringify({ products: [
+  { handle: "etb", title: "Pokemon TCG 30th Celebration Elite Trainer Box", tags: [], variants: [{ price: "129.99", available: false }] },
+  { handle: "etb2", title: "Pokemon TCG 30th Celebration Elite Trainer Box (Pre-Order)", tags: ["pre-order"], variants: [{ price: "119.00", available: true }] },
+  { handle: "pb", title: "Pitch Black Booster Bundle", tags: "tcg, sealed", variants: [{ price: "59.95", available: true }, { price: "64.95", available: true }] },
+  { handle: "sleeves", title: "30th Celebration Card Sleeves", variants: [{ price: "9.00", available: true }] },
+  { handle: "other", title: "Lorcana Booster Box", variants: [{ price: "200.00", available: true }] },
+  { handle: "free", title: "30th Celebration Booster Bundle", variants: [{ price: "0.00", available: true }] },
+] });
+check("catalogue parse", parseCatalog(cat).length === 6 && parseCatalog("<html>") === null && parseCatalog("{}") === null);
+const rows = extractProducts(parseCatalog(cat), { shop, releases: rels });
+check("only sealed, matched, priced products kept", rows.length === 3 && !rows.some((x) => /sleeves|other|free/.test(x.id)), JSON.stringify(rows.map((x) => x.id)));
+check("catalogue price, status, url", rows[0].price === 129.99 && rows[0].status === "out_of_stock" && rows[0].url === "https://s.example/products/etb" && rows[1].status === "preorder" && rows[2].price === 59.95 && rows[2].releaseId === "pb");
+const cobs = [
+  { source: "catalog-run", ok: true, shopId: "s", run: "r1" },
+  ...rows.map((x) => ({ source: "catalog", ok: true, shopId: "s", run: "r1", t: "2026-12-02T20:00:00Z", ...x })),
+  { source: "catalog", ok: true, shopId: "s", run: "r0", t: "2026-12-01T20:00:00Z", ...rows[2], id: "cat:s:old", price: 1 },
+  { source: "catalog-run", ok: false, shopId: "gone", run: "r2", error: "HTTP 404" },
+];
+const cl = buildCatalogListings(cobs);
+check("one row per shop, release and kind; in-stock beats sold out", cl.length === 2 && cl.find((x) => x.label === "Elite Trainer Box").status === "preorder", JSON.stringify(cl.map((x) => [x.label, x.status])));
+check("rows from older runs dropped", !cl.some((x) => x.id === "cat:s:old"));
+check("failed shop run adds nothing", !cl.some((x) => x.shopId === "gone"));
+
+// eBay
+const tr = tokenRequest("id", "sec");
+check("ebay token request", tr.init.headers.Authorization === "Basic " + Buffer.from("id:sec").toString("base64") && /grant_type=client_credentials/.test(tr.init.body));
+check("ebay search url is AU new Buy-It-Now", /q=pokemon%20x/.test(searchUrl("pokemon x")) && /AUD/.test(decodeURIComponent(searchUrl("q"))) && /FIXED_PRICE/.test(decodeURIComponent(searchUrl("q"))));
+const em = summariseListings([
+  { title: "Pokemon 30th Celebration Elite Trainer Box SEALED", price: { value: "200.00", currency: "AUD" }, itemWebUrl: "https://ebay.example/1" },
+  { title: "Pokemon 30th Celebration Elite Trainer Box", price: { value: "180.50", currency: "AUD" }, itemWebUrl: "https://ebay.example/2" },
+  { title: "30th Celebration Elite Trainer Box", price: { value: "150.00", currency: "USD" } },
+  { title: "30th Celebration Elite Trainer Box PSA 10", price: { value: "999", currency: "AUD" } },
+  { title: "30th Celebration Pikachu card", price: { value: "5", currency: "AUD" } },
+  { title: "Pitch Black Elite Trainer Box", price: { value: "99", currency: "AUD" } },
+  { title: "30th Celebration Booster Bundle", price: { value: "abc", currency: "AUD" } },
+], "main", rels);
+check("ebay summary keeps only matching sealed AUD items", Object.keys(em).join() === "Elite Trainer Box" && em["Elite Trainer Box"].count === 2, JSON.stringify(em));
+check("ebay min, median, cheapest sorted", em["Elite Trainer Box"].min === 180.5 && em["Elite Trainer Box"].median === 190.25 && em["Elite Trainer Box"].cheapest[0].url === "https://ebay.example/2");
+check("ebay empty input", Object.keys(summariseListings(undefined, "main", rels)).length === 0);
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

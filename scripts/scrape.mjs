@@ -11,10 +11,14 @@ import {
   shopifyUrl,
   pageTitle,
   buildListings,
+  brisbaneDate,
 } from "./lib/scrape-lib.mjs";
+import { parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
+import { releases } from "../src/data.js";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
+const SHOPS = new URL("../data/shops.json", import.meta.url);
 const OUT = new URL("../src/listings.json", import.meta.url);
 const MIN_DELAY_MS = 8000;
 
@@ -50,6 +54,24 @@ const targets = JSON.parse(await readFile(TARGETS, "utf8"));
 const robotsCache = new Map();
 const observations = [];
 let lastFetchAt = 0;
+
+// Fetches a URL only if the shop's robots.txt allows it, at least 8 seconds after the previous request.
+// Returns { res } or { error }.
+async function politeGet(url, accept) {
+  const u = new URL(url);
+  if (!robotsCache.has(u.origin)) {
+    robotsCache.set(u.origin, await loadRobots(u.origin));
+    lastFetchAt = Date.now();
+  }
+  const robots = robotsCache.get(u.origin);
+  if (!robots.ok) return { error: robots.reason };
+  if (!isAllowed(robots.rules, u.pathname + u.search)) return { error: "Disallowed by robots.txt" };
+  const gap = Math.max(MIN_DELAY_MS, Math.min((robots.delay || 0) * 1000, 30000));
+  const wait = gap - (Date.now() - lastFetchAt);
+  if (wait > 0) await sleep(wait);
+  lastFetchAt = Date.now();
+  return { res: await get(url, accept) };
+}
 
 for (const t of targets) {
   const u = new URL(t.url);
@@ -93,6 +115,66 @@ for (const t of targets) {
   console.log(JSON.stringify({ id: obs.id, ok: obs.ok, http: obs.http, status: obs.status, price: obs.price, method: obs.method, error: obs.error }));
 }
 
+
+// ---------- shop catalogues: one request covers many products ----------
+let shops = [];
+try {
+  shops = JSON.parse(await readFile(SHOPS, "utf8"));
+} catch {
+  /* no shops file */
+}
+const run = new Date().toISOString();
+let catalogOk = false;
+for (const shop of shops) {
+  const rec = { t: run, run, id: `shop:${shop.id}`, shopId: shop.id, source: "catalog-run", retailer: shop.retailer, ok: false };
+  try {
+    // Try each candidate collection until one reads as a catalogue with products in it.
+    for (const path of shop.paths) {
+      const products = [];
+      let failed = null;
+      for (let page = 1; page <= (shop.maxPages || 4); page++) {
+        const url = `${shop.origin}${path}/products.json?limit=250&page=${page}`;
+        const r = await politeGet(url, "application/json");
+        if (r.error) {
+          failed = r.error;
+          break;
+        }
+        rec.http = r.res.status;
+        if (!r.res.ok) {
+          failed = `HTTP ${r.res.status}`;
+          break;
+        }
+        const list = parseCatalog((await r.res.text()).slice(0, 8_000_000));
+        if (!list) {
+          failed = "Not readable as a Shopify catalogue";
+          break;
+        }
+        products.push(...list);
+        if (list.length < 250) break;
+      }
+      if (failed && !products.length) {
+        rec.error = failed;
+        if (/robots/i.test(failed) && !/Disallowed/.test(failed)) break; // robots.txt unreadable: skip the shop
+        continue;
+      }
+      if (!products.length) continue;
+      const rows = extractProducts(products, { shop, releases });
+      rec.ok = true;
+      rec.path = path;
+      rec.products = products.length;
+      rec.matched = rows.length;
+      delete rec.error;
+      for (const row of rows) observations.push({ t: run, run, shopId: shop.id, source: "catalog", ok: true, method: "shopify-catalog", ...row });
+      break;
+    }
+  } catch (e) {
+    rec.error = `Request failed (${e.name})`;
+  }
+  if (rec.ok) catalogOk = true;
+  observations.push(rec);
+  console.log(JSON.stringify({ shop: shop.id, ok: rec.ok, path: rec.path, products: rec.products, matched: rec.matched, error: rec.error }));
+}
+
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
 if (observations.length) await appendFile(OBS, observations.map((o) => JSON.stringify(o)).join("\n") + "\n");
 
@@ -112,9 +194,22 @@ try {
 } catch {
   /* no history yet */
 }
-await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), byRelease: buildListings(all, targets) }, null, 2) + "\n");
+const byRelease = buildListings(all, targets);
+const pinned = new Set(targets.map((t) => t.url));
+for (const o of buildCatalogListings(all)) {
+  if (pinned.has(o.url)) continue; // a hand-picked target for the same page wins
+  (byRelease[o.releaseId] ||= []).push({
+    retailer: o.retailer,
+    label: o.label,
+    price: o.price,
+    status: o.status,
+    checked: brisbaneDate(o.t),
+    url: o.url,
+  });
+}
+await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), byRelease }, null, 2) + "\n");
 
 const okCount = observations.filter((o) => o.ok).length;
 console.log(`${okCount} of ${observations.length} pages read`);
 // A failed run makes GitHub email you, which is how you hear that a shop changed its page.
-if (observations.length && okCount === 0) process.exit(1);
+if (observations.length && okCount === 0 && !catalogOk) process.exit(1);

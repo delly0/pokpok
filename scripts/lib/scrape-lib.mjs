@@ -166,7 +166,7 @@ export function pageTitle(html) {
 
 // ---------- turning observations into what the site shows ----------
 
-const brisbaneDate = (iso) => new Date(Date.parse(iso) + 10 * 3600 * 1000).toISOString().slice(0, 10);
+export const brisbaneDate = (iso) => new Date(Date.parse(iso) + 10 * 3600 * 1000).toISOString().slice(0, 10);
 
 export function buildListings(observations, targets) {
   const latest = new Map();

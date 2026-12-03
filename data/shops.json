@@ -1,0 +1,10 @@
+[
+  { "id": "pokebox", "retailer": "Pokébox", "origin": "https://pokebox.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg", "/collections/pokemon"] },
+  { "id": "gameology", "retailer": "Gameology", "origin": "https://www.gameology.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-trading-card-game"] },
+  { "id": "gamescorner", "retailer": "The Games Corner", "origin": "https://www.thegamescorner.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-cards"] },
+  { "id": "hobbyco", "retailer": "HobbyCo", "origin": "https://www.hobbyco.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-cards"] },
+  { "id": "hobbykitz", "retailer": "Hobbykitz", "origin": "https://www.hobbykitz.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-cards"] },
+  { "id": "gumnut", "retailer": "Gumnut", "origin": "https://www.gumnut.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg"] },
+  { "id": "onestoppokeshop", "retailer": "One Stop Poke Shop", "origin": "https://onestoppokeshop.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg", "/collections/pokemon", "/collections/all"] },
+  { "id": "fpvfaster", "retailer": "FPV Faster", "origin": "https://www.fpvfaster.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg", "/collections/pokemon", "/collections/pokemon-cards"] }
+]
