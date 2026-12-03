@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Find sets and release dates
+        run: node scripts/sets.mjs
+        continue-on-error: true
       - name: Read product pages
         run: node scripts/scrape.mjs
       - name: Read eBay Australia listings
@@ -37,7 +40,7 @@ jobs:
         run: |
           git config user.name "release-radar-bot"
           git config user.email "release-radar-bot@users.noreply.github.com"
-          git add data src/listings.json src/market.json
+          git add data src/listings.json src/market.json src/sets.generated.js
           if git diff --cached --quiet; then
             echo "No changes to save"
           else

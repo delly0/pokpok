@@ -1,5 +1,5 @@
 // Release data with scraped retailer rows merged in. The scraper writes src/listings.json daily.
-import { releases as base } from "./data.js";
+import { releases as base } from "./allReleases.js";
 import scraped from "./listings.json";
 import market from "./market.json";
 

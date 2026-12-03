@@ -1,5 +1,5 @@
 // Runs once a day (see vercel.json) and sends countdown reminders for watched releases.
-import { releases } from "../src/data.js";
+import { releases } from "../src/allReleases.js";
 import { daysUntil, todayISO, formatDate, countdownText } from "../src/lib.js";
 import { dbReady, redis, configurePush, sendTo, removeSub, notReady } from "./_lib.js";
 

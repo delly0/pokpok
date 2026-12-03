@@ -51,16 +51,54 @@ export function classify(title, tags = [], productType = "") {
 
 // A release matches when its keywords appear in the product title; the longest keyword wins,
 // so "30th celebration ultra premium collection" beats "30th celebration".
+// weakKeywords are only used when nothing else matches (the base "Mega Evolution" set is named like the whole series).
 export function matchRelease(title, releases) {
   const t = ` ${norm(title)} `;
-  let best = null;
-  for (const r of releases) {
-    for (const k of r.keywords || []) {
-      const kw = norm(k);
-      if (kw && t.includes(` ${kw} `) && (!best || kw.length > best.len)) best = { id: r.id, len: kw.length };
+  for (const field of ["keywords", "weakKeywords"]) {
+    let best = null;
+    for (const r of releases) {
+      for (const k of r[field] || []) {
+        const kw = norm(k);
+        if (kw && t.includes(` ${kw} `) && (!best || kw.length > best.len)) best = { id: r.id, len: kw.length };
+      }
     }
+    if (best) return best.id;
   }
-  return best ? best.id : null;
+  return null;
+}
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const iso = (y, m, d) => (m >= 1 && m <= 12 && d >= 1 && d <= 31 ? `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : null);
+
+// Shop descriptions often say "Release Date : 06-February-2027" (or 06/02/2027, day first in Australia).
+export function parseReleaseDate(html) {
+  const text = String(html || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+  let m = /release date\s*:?\s*(\d{1,2})(?:st|nd|rd|th)?[\s\-\/,]+([a-z]{3,9})[\s\-\/,]+(\d{4})/i.exec(text);
+  if (m) {
+    const mo = MONTHS.findIndex((x) => x.startsWith(m[2].toLowerCase().slice(0, 3)));
+    return mo >= 0 ? iso(m[3], mo + 1, Number(m[1])) : null;
+  }
+  m = /release date\s*:?\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/i.exec(text);
+  return m ? iso(m[3], Number(m[2]), Number(m[1])) : null;
+}
+
+// The date Australian shops give for each release: the most common one from the latest run of each shop.
+export function auDates(observations) {
+  const lastRun = new Map();
+  for (const o of observations) if (o.source === "catalog-run" && o.ok) lastRun.set(o.shopId, o.run);
+  const votes = {};
+  for (const o of observations) {
+    if (o.source !== "catalog" || !o.releaseDate || lastRun.get(o.shopId) !== o.run) continue;
+    const v = (votes[o.releaseId] ||= {});
+    const shops = (v[o.releaseDate] ||= new Set());
+    shops.add(o.shopId);
+  }
+  const out = {};
+  for (const [id, byDate] of Object.entries(votes)) {
+    const best = Object.entries(byDate).sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))[0];
+    out[id] = best[0];
+  }
+  return out;
 }
 
 // Catalogue prices are decimal strings ("129.99"), unlike the per-product .js endpoint which uses cents.
@@ -106,6 +144,7 @@ export function extractProducts(products, { shop, releases }) {
       url: `${shop.origin}/products/${p.handle}`,
       price,
       currency: shop.currency,
+      releaseDate: parseReleaseDate(p.body_html),
       status: inStock.length ? (preorder ? "preorder" : "selling") : "out_of_stock",
     });
   }

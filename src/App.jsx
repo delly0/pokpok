@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { asOf, retailerSearches } from "./data.js";
+import { retailerSearches } from "./data.js";
+import { generatedAt } from "./sets.generated.js";
 import { releases, scrapedAt } from "./releases.js";
 import {
   STATUS_LABELS,
@@ -712,7 +713,7 @@ export default function App() {
         <header className="hero">
           <h1>Never miss a Pokémon TCG drop ✨</h1>
           <p className="muted">
-            Release data hand-checked as of {formatDate(asOf)}.
+            {Number.isNaN(Date.parse(generatedAt)) ? "Release dates are read automatically from public set lists." : `Release dates checked ${formatDate(todayISO(new Date(generatedAt)), false)}.`}
             {scrapedAt ? ` Retailer prices last read ${formatDate(todayISO(new Date(scrapedAt)), false)}.` : ""} Always confirm dates and prices with the retailer.
           </p>
           {next && (

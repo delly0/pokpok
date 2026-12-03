@@ -1,7 +1,8 @@
 // Checks src/data.js for mistakes before you publish.
 import { readFileSync } from "node:fs";
-import { releases } from "../src/data.js";
+import { releases } from "../src/allReleases.js";
 
+import { generatedSets } from "../src/sets.generated.js";
 const TYPES = new Set(["main", "special", "premium", "promo"]);
 const REGIONS = new Set(["AU", "US", "JP", "GLOBAL"]);
 const STATUSES = new Set(["preorder", "selling", "out_of_stock", "sold_out_final", "unknown"]);
@@ -29,6 +30,7 @@ for (const r of releases) {
   }
 }
 
+for (const g of generatedSets) if (!/^\d{4}-\d{2}-\d{2}$/.test(g.date)) errors.push(`generated set "${g.id}": bad date`);
 const targets = JSON.parse(readFileSync(new URL("../data/targets.json", import.meta.url), "utf8"));
 const releaseIds = new Set(releases.map((r) => r.id));
 const targetIds = new Set();

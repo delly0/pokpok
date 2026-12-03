@@ -2,7 +2,7 @@
 // Pure functions, no network. Dates there are English/international dates; Australian dates can differ.
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
-const DATE_RE = new RegExp(`\\b(${MONTHS.join("|")})\\s+(\\d{1,2}),\\s+(\\d{4})\\b`, "i");
+const DATE_RE = new RegExp(`\\b(${MONTHS.join("|")})\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, "i");
 
 const clean = (html) =>
   html
@@ -40,6 +40,53 @@ export function parseExpansionRows(html) {
     if (name) rows.push({ name, date: toISO(dateCell) });
   }
   return rows;
+}
+
+export const slugify = (name) => norm(name).replace(/ /g, "-");
+
+// api.pokemontcg.io /v2/sets -> [{ name, date }]; dates look like "2026/11/06".
+export function parseApiSets(json) {
+  const out = [];
+  for (const s of (json && json.data) || []) {
+    const m = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(s.releaseDate || "");
+    if (s.name && m) out.push({ name: s.name, date: `${m[1]}-${m[2]}-${m[3]}`, series: s.series || null });
+  }
+  return out;
+}
+
+const SPECIAL = /celebration|heroes|prismatic|fates|black bolt|white flare|classic collection/i;
+
+// Combines two independent lists of English release dates into the sets the site shows.
+// Both agree -> confirmed. One source only -> confirmed only once the set is already out.
+// They disagree -> Serebii's date (it announces earlier), marked unconfirmed.
+export function mergeSets(listA, listB, { since = "2025-09-01", today }) {
+  const byKey = new Map();
+  const add = (list, src) => {
+    for (const r of list) {
+      if (r.date < since) continue;
+      const key = norm(r.name);
+      const cur = byKey.get(key) || { name: r.name.replace(/\s+/g, " ").trim(), dates: {} };
+      cur.dates[src] = r.date;
+      byKey.set(key, cur);
+    }
+  };
+  add(listA, "a");
+  add(listB, "b");
+  const out = [];
+  for (const [key, v] of byKey) {
+    const { a, b } = v.dates;
+    const date = a || b;
+    const confirmed = a && b ? a === b : date <= today;
+    out.push({
+      id: slugify(v.name),
+      name: v.name,
+      type: SPECIAL.test(v.name) ? "special" : "main",
+      date,
+      confirmed,
+      conflict: a && b && a !== b ? { serebii: a, pokemontcgio: b } : null,
+    });
+  }
+  return out.sort((x, y) => x.date.localeCompare(y.date) || x.id.localeCompare(y.id));
 }
 
 // Compares scraped rows to our releases by keyword. Never changes data; only reports.

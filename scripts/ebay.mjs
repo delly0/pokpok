@@ -2,7 +2,7 @@
 // data/market-history.jsonl (one line per release per day, for price trends later).
 // Needs EBAY_CLIENT_ID and EBAY_CLIENT_SECRET (a free eBay developer keyset). Without them it does nothing.
 import { readFile, writeFile, appendFile, mkdir } from "node:fs/promises";
-import { releases } from "../src/data.js";
+import { releases } from "../src/allReleases.js";
 import { USER_AGENT } from "./lib/scrape-lib.mjs";
 import { tokenRequest, searchUrl, summariseListings, EBAY_MARKETPLACE } from "./lib/ebay-lib.mjs";
 

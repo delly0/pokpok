@@ -14,7 +14,7 @@ import {
   brisbaneDate,
 } from "./lib/scrape-lib.mjs";
 import { parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
-import { releases } from "../src/data.js";
+import { releases } from "../src/allReleases.js";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);

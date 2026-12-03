@@ -136,18 +136,42 @@ check("ebay summary keeps only matching sealed AUD items", Object.keys(em).join(
 check("ebay min, median, cheapest sorted", em["Elite Trainer Box"].min === 180.5 && em["Elite Trainer Box"].median === 190.25 && em["Elite Trainer Box"].cheapest[0].url === "https://ebay.example/2");
 check("ebay empty input", Object.keys(summariseListings(undefined, "main", rels)).length === 0);
 
-// release date cross-check
-const wiki = `<table><tr><th>Set no.</th><th>Name</th><th>Release date</th></tr>
-<tr><td>ME3</td><td><a>Mega Evolution—Perfect Order</a></td><td>Main Series Expansion</td><td>March 27<sup>[1]</sup>, 2026</td></tr>
-<tr><td>ME2.5</td><td>Mega Evolution&#8212;Ascended Heroes</td><td>Special Expansion</td><td>January 30, 2026</td></tr>
-<tr><td>ME9</td><td>Mega Evolution—Brand New Set</td><td>December 11, 2026</td></tr>
-<tr><td>X</td><td>No date here</td><td>TBA</td></tr></table>`;
-check("toISO", toISO("January 5, 2026") === "2026-01-05" && toISO("September 2025") === null);
+// release dates: Serebii-style rows, API rows, merge, AU dates
+import { parseApiSets, mergeSets, slugify } from "./lib/dates-lib.mjs";
+import { parseReleaseDate, auDates } from "./lib/catalog-lib.mjs";
+import { buildReleases } from "../src/allReleases.js";
+const wiki = `<table><tr><th>Logo</th><th>Set Name</th><th>Cards</th><th>Release Date</th></tr>
+<tr><td><img src="x"></td><td><a>Flowing Fists</a></td><td>145</td><td>February 6th 2027</td></tr>
+<tr><td></td><td>Perfect Order</td><td>124</td><td>March 27th 2026</td></tr>
+<tr><td></td><td>Ancient Set</td><td>1</td><td>January 1st 2020</td></tr>
+<tr><td></td><td>No date here</td><td>TBA</td></tr></table>`;
+check("toISO handles ordinals", toISO("February 6th 2027") === "2027-02-06" && toISO("January 5, 2026") === "2026-01-05" && toISO("September 2025") === null);
 const wrows = parseExpansionRows(wiki);
-check("expansion rows parsed", wrows.length === 3 && wrows[0].date === "2026-03-27" && /Perfect Order/.test(wrows[0].name), JSON.stringify(wrows));
-const cmp = compareDates(wrows, [{ id: "po", date: "2026-03-20", keywords: ["perfect order"] }, { id: "ah", date: "2026-01-30", keywords: ["ascended heroes"] }], "2026-12-03");
-check("date mismatch reported, match not", cmp.mismatches.length === 1 && cmp.mismatches[0].id === "po" && cmp.mismatches[0].theirs === "2026-03-27", JSON.stringify(cmp));
-check("upcoming unknown sets reported", cmp.unknown.length === 1 && cmp.unknown[0].date === "2026-12-11");
+check("set rows parsed", wrows.length === 3 && wrows[0].name === "Flowing Fists" && wrows[0].date === "2027-02-06", JSON.stringify(wrows));
+const api = parseApiSets({ data: [{ name: "Perfect Order", releaseDate: "2026/03/27", series: "Mega Evolution" }, { name: "Bad", releaseDate: "soon" }] });
+check("api rows parsed", api.length === 1 && api[0].date === "2026-03-27");
+const ms = mergeSets(wrows, [{ name: "Perfect Order", date: "2026-03-27" }, { name: "Delta Reign", date: "2026-11-06" }, { name: "Flowing Fists", date: "2027-02-05" }], { today: "2026-12-03" });
+const byId = Object.fromEntries(ms.map((x) => [x.id, x]));
+check("both agree is confirmed; old sets dropped", byId["perfect-order"].confirmed === true && !byId["ancient-set"] && ms.length === 3, JSON.stringify(ms));
+check("one source only, future: unconfirmed; past: confirmed", byId["delta-reign"].confirmed === true && mergeSets([{ name: "Soon", date: "2027-05-01" }], [], { today: "2026-12-03" })[0].confirmed === false);
+check("disagreement keeps Serebii date, unconfirmed, flagged", byId["flowing-fists"].date === "2027-02-06" && byId["flowing-fists"].confirmed === false && byId["flowing-fists"].conflict.pokemontcgio === "2027-02-05");
+check("slugify", slugify("30th Celebration: Classic Collection") === "30th-celebration-classic-collection");
+check("shop release date text", parseReleaseDate("<p>Pre-order Product Release Date : 06-February-2027 Strive</p>") === "2027-02-06" && parseReleaseDate("Release Date: 6/2/2027") === "2027-02-06" && parseReleaseDate("no date") === null && parseReleaseDate("Release date: 31-Foo-2027") === null);
+const aobs = [
+  { source: "catalog-run", ok: true, shopId: "a", run: "1" }, { source: "catalog-run", ok: true, shopId: "b", run: "1" }, { source: "catalog-run", ok: true, shopId: "c", run: "1" },
+  { source: "catalog", shopId: "a", run: "1", releaseId: "ff", releaseDate: "2027-02-06" },
+  { source: "catalog", shopId: "b", run: "1", releaseId: "ff", releaseDate: "2027-02-06" },
+  { source: "catalog", shopId: "c", run: "1", releaseId: "ff", releaseDate: "2027-02-05" },
+  { source: "catalog", shopId: "c", run: "0", releaseId: "zz", releaseDate: "2020-01-01" },
+];
+check("AU date is the one most shops agree on", auDates(aobs).ff === "2027-02-06" && !auDates(aobs).zz);
+const built = buildReleases(
+  [{ id: "fx", name: "Hand", type: "main", date: "1999-01-01", confirmed: true, links: [{ label: "x", url: "https://x" }], listings: [], notes: "Hand note." }, { id: "one-off", date: "2027-03-01" }],
+  [{ id: "fx", name: "Flowing Fists", type: "main", date: "2027-02-06", auDate: "2027-02-07", confirmed: false, conflict: null }, { id: "mega-evolution", name: "Mega Evolution", type: "main", date: "2025-09-26", confirmed: true }]
+);
+check("generated date wins, hand notes kept, AU date noted", built[0].date === "2027-02-07" && /Hand note/.test(built[0].notes) && /Global date 2027-02-06/.test(built[0].notes) && built[0].keywords[0] === "flowing fists");
+check("hand-only entries kept; base set keyword is weak", built.some((r) => r.id === "one-off") && built[1].weakKeywords && !built[1].keywords);
+check("weak keyword only used when nothing else matches", matchRelease("Mega Evolution Pitch Black Booster", [{ id: "a", weakKeywords: ["mega evolution"] }, { id: "b", keywords: ["pitch black"] }]) === "b" && matchRelease("Mega Evolution Elite Trainer Box", [{ id: "a", weakKeywords: ["mega evolution"] }, { id: "b", keywords: ["pitch black"] }]) === "a");
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);
