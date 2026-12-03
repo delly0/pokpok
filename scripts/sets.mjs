@@ -10,7 +10,7 @@ import { auDates } from "./lib/catalog-lib.mjs";
 const OUT = new URL("../src/sets.generated.js", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
 const SEREBII = "https://www.serebii.net/card/english.shtml";
-const API = "https://api.pokemontcg.io/v2/sets?orderBy=-releaseDate&pageSize=40&select=id,name,series,releaseDate";
+const API = "https://api.pokemontcg.io/v2/sets?orderBy=-releaseDate&pageSize=15&select=id,name,series,releaseDate";
 const today = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 10);
 
 async function get(url, accept) {
@@ -23,19 +23,21 @@ async function get(url, accept) {
   }
 }
 
+const status = { at: new Date().toISOString(), errors: [] };
 let a = [];
 let b = [];
 try {
   const u = new URL(SEREBII);
   const rr = await get(`${u.origin}/robots.txt`, "text/plain");
   const allowed = !rr.ok || isAllowed(rulesFor(parseRobots(await rr.text())).rules, u.pathname);
-  if (!allowed) console.log("sets: Serebii disallowed by robots.txt");
+  if (!allowed) { status.errors.push("Serebii disallowed by robots.txt"); console.log("sets: Serebii disallowed by robots.txt"); }
   else {
     const res = await get(SEREBII, "text/html");
     if (!res.ok) throw new Error(`Serebii HTTP ${res.status}`);
     a = parseExpansionRows(await res.text());
   }
 } catch (e) {
+  status.errors.push("Serebii: " + e.message);
   console.log("sets: Serebii failed:", e.message);
 }
 try {
@@ -43,14 +45,18 @@ try {
   if (!res.ok) throw new Error(`pokemontcg.io HTTP ${res.status}`);
   b = parseApiSets(await res.json());
 } catch (e) {
+  status.errors.push("pokemontcg.io: " + e.message);
   console.log("sets: pokemontcg.io failed:", e.message);
 }
 console.log(`sets: Serebii ${a.length} rows, pokemontcg.io ${b.length} rows`);
+Object.assign(status, { serebiiRows: a.length, apiRows: b.length });
+const saveStatus = (extra) => writeFile(new URL("../data/sets-status.json", import.meta.url), JSON.stringify({ ...status, ...extra }, null, 2) + "\n");
 
 const merged = mergeSets(a, b, { today });
 // Safety: never replace a good list with an empty or tiny one.
 if (merged.length < 5) {
   console.log("sets: too few sets found, keeping the existing file");
+  await saveStatus({ wrote: false, merged: merged.length });
   process.exit(a.length || b.length ? 0 : 1);
 }
 
@@ -73,4 +79,5 @@ const file =
   `export const generatedAt = ${JSON.stringify(new Date().toISOString())};\n` +
   `export const generatedSets = ${JSON.stringify(sets, null, 2)};\n`;
 await writeFile(OUT, file);
+await saveStatus({ wrote: true, merged: sets.length });
 console.log(`sets: wrote ${sets.length} sets, ${sets.filter((s) => s.auDate).length} with Australian dates, ${sets.filter((s) => s.conflict).length} conflicts`);
