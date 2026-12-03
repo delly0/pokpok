@@ -224,5 +224,7 @@ check("variant and date suffixes are cleaned so shops group together", cleanProd
 const upcT = extractCandidates([{ handle: "u", title: "Pokemon TCG 30th Celebration Ultra Premium Collection - Day - Release Date 13-Nov-2026", variants: [{ price: "399.00", available: true }] }], { shop: cshop, releases: rels, today: "2026-12-03" });
 check("release date can come from the title", upcT.length === 1 && upcT[0].releaseDate === "2026-11-13" && upcT[0].name === "30th Celebration Ultra Premium Collection", JSON.stringify(upcT));
 
+check("absurd shop dates (year 3019) are ignored", extractCandidates([{ handle: "t", title: "Pokemon TCG Typo Box", body_html: "Release Date : 03-May-3019", variants: [{ price: "9.00", available: true }] }], { shop: cshop, releases: rels, today: "2026-12-03" }).length === 0 && discoverProducts([{ source: "catalog-run", ok: true, shopId: "a", run: "1" }, { source: "catalog-candidate", shopId: "a", run: "1", name: "Typo Box", releaseDate: "3019-05-03", url: "https://a" }], "2026-12-03").length === 0);
+
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

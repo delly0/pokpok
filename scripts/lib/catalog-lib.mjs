@@ -168,6 +168,7 @@ export function cleanProductName(title) {
 // Sealed products that match no release but print a release date: candidates for the calendar.
 export function extractCandidates(products, { shop, releases, today, path = "" }) {
   const cutoff = new Date(Date.parse(today) - 60 * 864e5).toISOString().slice(0, 10);
+  const horizon = new Date(Date.parse(today) + 430 * 864e5).toISOString().slice(0, 10); // shop typos like year 3019
   const rows = [];
   for (const p of products) {
     if (!p || !p.handle || !p.title) continue;
@@ -178,7 +179,7 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
     // Products of a set stay with the set, except a set's Ultra Premium Collection, which is its own release.
     if (matchRelease(p.title, releases) && kind !== "Ultra Premium Collection") continue;
     const releaseDate = parseReleaseDate(`${p.title} ${p.body_html || ""}`); // some shops put the date in the title
-    if (!releaseDate || releaseDate < cutoff) continue;
+    if (!releaseDate || releaseDate < cutoff || releaseDate > horizon) continue;
     const variants = (Array.isArray(p.variants) ? p.variants : []).filter((v) => priceOf(v.price) > 0);
     if (!variants.length) continue;
     const name = cleanProductName(p.title);
@@ -200,11 +201,12 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
 // The date is the one most shops print (then the earliest). Nothing is kept past two months after release.
 export function discoverProducts(observations, today) {
   const cutoff = new Date(Date.parse(today) - 60 * 864e5).toISOString().slice(0, 10);
+  const horizon = new Date(Date.parse(today) + 430 * 864e5).toISOString().slice(0, 10);
   const lastRun = new Map();
   for (const o of observations) if (o.source === "catalog-run" && o.ok) lastRun.set(o.shopId, o.run);
   const groups = new Map();
   for (const o of observations) {
-    if (o.source !== "catalog-candidate" || lastRun.get(o.shopId) !== o.run || o.releaseDate < cutoff) continue;
+    if (o.source !== "catalog-candidate" || lastRun.get(o.shopId) !== o.run || o.releaseDate < cutoff || o.releaseDate > horizon) continue;
     const key = norm(o.name);
     const g = groups.get(key) || { name: o.name, dates: {}, shops: new Set(), url: o.url, preorder: false };
     (g.dates[o.releaseDate] ||= new Set()).add(o.shopId);
