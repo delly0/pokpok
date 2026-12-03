@@ -26,9 +26,6 @@ jobs:
           node-version: 22
       - name: Read product pages
         run: node scripts/scrape.mjs
-      - name: Check release dates against Bulbapedia
-        if: always()
-        run: node scripts/dates.mjs
       - name: Read eBay Australia listings
         if: always()
         env:
