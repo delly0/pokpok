@@ -184,3 +184,4 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
 .tile .star { position: absolute; top: 8px; right: 10px; }
 .link-btn { align-self: flex-end; font: inherit; font-weight: 600; font-size: 0.85rem; background: none; border: 0; color: var(--accent-ink); padding: 0 16px 12px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } html { scroll-behavior: auto; } }
+.panel + .panel { margin-top: 16px; }

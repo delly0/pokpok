@@ -23,6 +23,7 @@ const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
 const WHEN = ["upcoming", "past", "all"];
 const VIEWS = [
   { id: "calendar", label: "Calendar" },
+  { id: "preorders", label: "Preorders" },
   { id: "watchlist", label: "Watchlist" },
   { id: "settings", label: "Settings" },
 ];
@@ -381,6 +382,60 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
   );
 }
 
+// Every release that has at least one shop with preorders open, cheapest first.
+function PreordersView({ today, open }) {
+  const items = releases
+    .map((r) => ({ r, rows: cheapestFirst(r.listings.filter((l) => l.status === "preorder")) }))
+    .filter((x) => x.rows.length && daysUntil(x.r.date, today) >= -14)
+    .sort((a, b) => a.r.date.localeCompare(b.r.date));
+  return (
+    <section>
+      <h2>Where to preorder</h2>
+      <p className="muted">Shops with preorders open right now, cheapest first. Read from shop catalogues once a day.</p>
+      {items.length === 0 ? (
+        <p>No open preorders found yet. Shops usually list them a few weeks before release.</p>
+      ) : (
+        items.map(({ r, rows }) => (
+          <div className="panel" key={r.id}>
+            <h3>
+              <button className="link-btn" onClick={() => open(r.id)}>
+                {r.name}
+              </button>{" "}
+              <span className="muted small">{formatDate(r.date)} · {countdownText(r.date, today)}</span>
+            </h3>
+            <div className="table-wrap">
+              <table className="listings">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Shop</th>
+                    <th>Price (AUD)</th>
+                    <th>Checked</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((l) => (
+                    <tr key={l.url}>
+                      <td>
+                        <a href={l.url} target="_blank" rel="noreferrer">
+                          {l.label || "Product"}
+                        </a>
+                      </td>
+                      <td>{l.retailer}</td>
+                      <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
+                      <td>{l.checked}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      )}
+    </section>
+  );
+}
+
 function WatchlistView({ today, watch, toggle, open }) {
   const items = releases.filter((r) => watch.includes(r.id)).sort((a, b) => a.date.localeCompare(b.date));
   const soon = items.filter((r) => {
@@ -689,6 +744,7 @@ export default function App() {
             </section>
           </>
         )}
+        {view === "preorders" && <PreordersView today={today} open={setSelected} />}
         {view === "watchlist" && <WatchlistView today={today} watch={watch} toggle={toggle} open={setSelected} />}
         {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} watch={watch} />}
       </main>

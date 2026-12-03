@@ -10,6 +10,7 @@
     "validate": "node scripts/validate-data.mjs",
     "scrape": "node scripts/scrape.mjs",
     "ebay": "node scripts/ebay.mjs",
+    "dates": "node scripts/dates.mjs",
     "test:scrape": "node scripts/test-scrape.mjs"
   },
   "dependencies": {

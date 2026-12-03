@@ -1,6 +1,7 @@
 // Offline tests for the scraper's parsing, robots.txt and listing logic. Run: npm run test:scrape
 import { classify, matchRelease, parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
+import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
 import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseProduct, parseShopifyJs, shopifyUrl, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
 
 let fails = 0;
@@ -134,6 +135,19 @@ const em = summariseListings([
 check("ebay summary keeps only matching sealed AUD items", Object.keys(em).join() === "Elite Trainer Box" && em["Elite Trainer Box"].count === 2, JSON.stringify(em));
 check("ebay min, median, cheapest sorted", em["Elite Trainer Box"].min === 180.5 && em["Elite Trainer Box"].median === 190.25 && em["Elite Trainer Box"].cheapest[0].url === "https://ebay.example/2");
 check("ebay empty input", Object.keys(summariseListings(undefined, "main", rels)).length === 0);
+
+// release date cross-check
+const wiki = `<table><tr><th>Set no.</th><th>Name</th><th>Release date</th></tr>
+<tr><td>ME3</td><td><a>Mega Evolution—Perfect Order</a></td><td>Main Series Expansion</td><td>March 27<sup>[1]</sup>, 2026</td></tr>
+<tr><td>ME2.5</td><td>Mega Evolution&#8212;Ascended Heroes</td><td>Special Expansion</td><td>January 30, 2026</td></tr>
+<tr><td>ME9</td><td>Mega Evolution—Brand New Set</td><td>December 11, 2026</td></tr>
+<tr><td>X</td><td>No date here</td><td>TBA</td></tr></table>`;
+check("toISO", toISO("January 5, 2026") === "2026-01-05" && toISO("September 2025") === null);
+const wrows = parseExpansionRows(wiki);
+check("expansion rows parsed", wrows.length === 3 && wrows[0].date === "2026-03-27" && /Perfect Order/.test(wrows[0].name), JSON.stringify(wrows));
+const cmp = compareDates(wrows, [{ id: "po", date: "2026-03-20", keywords: ["perfect order"] }, { id: "ah", date: "2026-01-30", keywords: ["ascended heroes"] }], "2026-12-03");
+check("date mismatch reported, match not", cmp.mismatches.length === 1 && cmp.mismatches[0].id === "po" && cmp.mismatches[0].theirs === "2026-03-27", JSON.stringify(cmp));
+check("upcoming unknown sets reported", cmp.unknown.length === 1 && cmp.unknown[0].date === "2026-12-11");
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);
