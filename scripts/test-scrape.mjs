@@ -138,7 +138,7 @@ check("ebay empty input", Object.keys(summariseListings(undefined, "main", rels)
 
 // release dates: Serebii-style rows, API rows, merge, AU dates
 import { parseApiSets, mergeSets, slugify } from "./lib/dates-lib.mjs";
-import { parseReleaseDate, shopDates } from "./lib/catalog-lib.mjs";
+import { parseReleaseDate, shopDates, cleanProductName, extractCandidates, discoverProducts } from "./lib/catalog-lib.mjs";
 import { buildReleases } from "../src/allReleases.js";
 const wiki = `<table><tr><th>Logo</th><th>Set Name</th><th>Cards</th><th>Release Date</th></tr>
 <tr><td><img src="x"></td><td><a>Flowing Fists</a></td><td>145</td><td>February 6th 2027</td></tr>
@@ -174,6 +174,36 @@ check("generated date wins, hand notes kept, shop date confirms it", built[0].da
 check("one-off products take the shops' date; two shops confirm", built.find((r) => r.id === "one-off").date === "2027-03-05" && built.find((r) => r.id === "one-off").confirmed === true && built.find((r) => r.id === "solo").confirmed === false);
 check("base set keyword is weak", built[1].weakKeywords && !built[1].keywords);
 check("weak keyword only used when nothing else matches", matchRelease("Mega Evolution Pitch Black Booster", [{ id: "a", weakKeywords: ["mega evolution"] }, { id: "b", keywords: ["pitch black"] }]) === "b" && matchRelease("Mega Evolution Elite Trainer Box", [{ id: "a", weakKeywords: ["mega evolution"] }, { id: "b", keywords: ["pitch black"] }]) === "a");
+
+// one-off product discovery
+check("product names are cleaned", cleanProductName("Pokemon TCG: Valentine’s Box (Pre-Order)") === "Valentine’s Box" && cleanProductName("Pokemon TCG Pokemon Day 2027 Collection - Pre-order") === "Pokemon Day 2027 Collection");
+const cshop = { id: "g", retailer: "G", origin: "https://g.example", currency: "AUD" };
+const cprods = [
+  { handle: "vb", title: "Pokemon TCG Valentine’s Box (Pre-Order)", tags: ["preorder"], body_html: "<p>Release Date : 22-January-2027</p>", variants: [{ price: "29.00", available: true }] },
+  { handle: "old", title: "Pokemon TCG Spring Collection", body_html: "Release Date : 01-January-2026", variants: [{ price: "29.00", available: true }] },
+  { handle: "nodate", title: "Pokemon TCG Mystery Box", body_html: "soon", variants: [{ price: "29.00", available: true }] },
+  { handle: "set", title: "30th Celebration Mini Tin", body_html: "Release Date : 22-January-2027", variants: [{ price: "29.00", available: true }] },
+  { handle: "sleeves", title: "Valentine Card Sleeves", body_html: "Release Date : 22-January-2027", variants: [{ price: "9.00", available: true }] },
+  { handle: "lego", title: "Lego Valentine Box", vendor: "Lego", body_html: "Release Date : 22-January-2027", variants: [{ price: "29.00", available: true }] },
+];
+const cc = extractCandidates(cprods, { shop: cshop, releases: rels, today: "2026-12-03" });
+check("candidates: only undated-set, sealed, dated, recent", cc.length === 2 && cc[0].name === "Valentine’s Box" && cc[0].preorder === true, JSON.stringify(cc.map((x) => x.name)));
+check("candidates skip non-Pokemon in /collections/all", extractCandidates(cprods, { shop: cshop, releases: rels, today: "2026-12-03", path: "/collections/all" }).length === 1);
+const dobs = [
+  { source: "catalog-run", ok: true, shopId: "a", run: "1" }, { source: "catalog-run", ok: true, shopId: "b", run: "1" },
+  { source: "catalog-candidate", shopId: "a", run: "1", name: "Valentine’s Box", releaseDate: "2027-01-22", preorder: true, url: "https://a/p" },
+  { source: "catalog-candidate", shopId: "b", run: "1", name: "Valentine’s box", releaseDate: "2027-01-27", preorder: false, url: "https://b/p" },
+  { source: "catalog-candidate", shopId: "a", run: "1", name: "Lone Tin", releaseDate: "2027-01-22", preorder: false, url: "https://a/q" },
+  { source: "catalog-candidate", shopId: "a", run: "1", name: "Lone Preorder Tin", releaseDate: "2027-01-22", preorder: true, url: "https://a/r" },
+  { source: "catalog-candidate", shopId: "a", run: "0", name: "Old Run", releaseDate: "2027-01-22", preorder: true, url: "https://a/s" },
+  { source: "catalog-candidate", shopId: "a", run: "1", name: "Long Gone", releaseDate: "2026-10-01", preorder: true, url: "https://a/t" },
+];
+const found = discoverProducts(dobs, "2026-12-03");
+check("products grouped across shops, tie goes to earliest date", found.find((x) => x.name === "Valentine’s Box").shops === 2 && found.find((x) => x.name === "Valentine’s Box").date === "2027-01-22", JSON.stringify(found));
+check("single non-preorder, old run and long-gone products dropped", found.length === 2 && found.some((x) => x.name === "Lone Preorder Tin"), JSON.stringify(found.map((x) => x.name)));
+const withP = buildReleases([{ id: "hand-vb", name: "Hand VB", keywords: ["valentine s box"], notes: "Hand.", links: [{ label: "x", url: "https://x" }], date: "2020-01-01", confirmed: false }], [], {}, found);
+check("discovered product reuses hand entry's id and notes, takes shop date", withP.filter((r) => r.id === "hand-vb").length === 1 && withP.find((r) => r.id === "hand-vb").date === "2027-01-22" && withP.find((r) => r.id === "hand-vb").notes === "Hand." && withP.find((r) => r.id === "hand-vb").confirmed === true);
+check("new product gets AU region, special type, shop link", withP.find((r) => r.name === "Lone Preorder Tin").region === "AU" && withP.find((r) => r.name === "Lone Preorder Tin").links[0].url === "https://a/r");
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

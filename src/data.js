@@ -16,32 +16,6 @@
 
 export const releases = [
   {
-    id: "valentines-box-2027",
-    keywords: ["valentines box", "valentine s box"],
-    name: "Valentine's Day Box",
-    type: "special",
-    region: "GLOBAL",
-    date: "2027-01-27",
-    confirmed: false,
-    notes: "First Valentine's Day themed TCG product. Reported by PokéBeach, not yet officially confirmed.",
-    products: [{ name: "Valentine's Day Box", detail: "20 booster packs of 3 cards each, plus 5 sticker sheets" }],
-    links: [{ label: "Report (Zatu)", url: "https://zatu.com/en-fr/blogs/news/pokemon-tcg-could-be-getting-its-first-valentine-s-day-set" }],
-    listings: [],
-  },
-  {
-    id: "pokemon-day-2027",
-    keywords: ["pokemon day 2027", "pokemon day"],
-    name: "Pokémon Day 2027 Collection",
-    type: "promo",
-    region: "US",
-    date: "2027-01-29",
-    confirmed: true,
-    notes: "US retail date and US$14.99 price. AU date not checked yet.",
-    products: [{ name: "Pokémon Day 2027 Collection", detail: "Stamped foil Pikachu promo, collectible coin, 3 booster packs, TCG Live code card" }],
-    links: [{ label: "Announcement (ICv2)", url: "https://icv2.com/print/article/63870" }],
-    listings: [],
-  },
-  {
     id: "mega-x-mega-parade",
     keywords: ["mega x mega parade"],
     name: "MEGA x MEGA Parade",

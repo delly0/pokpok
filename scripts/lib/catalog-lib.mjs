@@ -148,6 +148,77 @@ export function extractProducts(products, { shop, releases }) {
   return rows;
 }
 
+// ---------- one-off products that belong to no set (Valentine's box, Pokémon Day collection, ...) ----------
+
+// Shop names carry noise ("Pokemon TCG:", "(Pre-Order)", "(Random Select)") that differs between shops.
+export function cleanProductName(title) {
+  return String(title)
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/^pok[eé]mon( tcg)?\s*[:\-–]?\s*/i, "")
+    .replace(/\bpok[eé]mon\s+tcg\b\s*[:\-–]?/gi, " ")
+    .replace(/\bpre-?orders?\b/gi, " ")
+    .replace(/\s*[-–]\s*$/, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 70);
+}
+
+// Sealed products that match no release but print a release date: candidates for the calendar.
+export function extractCandidates(products, { shop, releases, today, path = "" }) {
+  const cutoff = new Date(Date.parse(today) - 14 * 864e5).toISOString().slice(0, 10);
+  const rows = [];
+  for (const p of products) {
+    if (!p || !p.handle || !p.title) continue;
+    const tags = Array.isArray(p.tags) ? p.tags : String(p.tags || "").split(",");
+    if (/\/all$/.test(path) && !/pok[eé]mon/i.test(`${p.title} ${tags.join(" ")} ${p.vendor || ""}`)) continue;
+    const kind = classify(p.title, tags, p.product_type);
+    if (!kind || kind === "Display" || kind === "Case") continue;
+    if (matchRelease(p.title, releases)) continue;
+    const releaseDate = parseReleaseDate(p.body_html);
+    if (!releaseDate || releaseDate < cutoff) continue;
+    const variants = (Array.isArray(p.variants) ? p.variants : []).filter((v) => priceOf(v.price) > 0);
+    if (!variants.length) continue;
+    const name = cleanProductName(p.title);
+    if (norm(name).length < 4) continue;
+    rows.push({
+      id: `cand:${shop.id}:${p.handle}`,
+      title: String(p.title).slice(0, 140),
+      name,
+      url: `${shop.origin}/products/${p.handle}`,
+      releaseDate,
+      kind,
+      preorder: /pre-?order/i.test(`${tags.join(" ")} ${p.title}`),
+    });
+  }
+  return rows;
+}
+
+// Groups candidates from the latest run of each shop by cleaned name: { id, name, date, shops, url }.
+// The date is the one most shops print (then the earliest). Nothing is kept past two weeks after release.
+export function discoverProducts(observations, today) {
+  const cutoff = new Date(Date.parse(today) - 14 * 864e5).toISOString().slice(0, 10);
+  const lastRun = new Map();
+  for (const o of observations) if (o.source === "catalog-run" && o.ok) lastRun.set(o.shopId, o.run);
+  const groups = new Map();
+  for (const o of observations) {
+    if (o.source !== "catalog-candidate" || lastRun.get(o.shopId) !== o.run || o.releaseDate < cutoff) continue;
+    const key = norm(o.name);
+    const g = groups.get(key) || { name: o.name, dates: {}, shops: new Set(), url: o.url, preorder: false };
+    (g.dates[o.releaseDate] ||= new Set()).add(o.shopId);
+    g.shops.add(o.shopId);
+    g.preorder ||= o.preorder;
+    groups.set(key, g);
+  }
+  const out = [];
+  for (const [key, g] of groups) {
+    // One shop is enough only when it calls the product a pre-order; otherwise two shops must list it.
+    if (g.shops.size < 2 && !g.preorder) continue;
+    const best = Object.entries(g.dates).sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))[0][0];
+    out.push({ id: key.replace(/ /g, "-"), name: g.name, date: best, shops: g.shops.size, url: g.url });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
 // Latest successful run per shop decides which products are current; one row per shop, release and kind
 // (the cheapest in-stock one, otherwise the cheapest).
 export function buildCatalogListings(observations) {

@@ -5,7 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { USER_AGENT, parseRobots, rulesFor, isAllowed } from "./lib/scrape-lib.mjs";
 import { parseExpansionRows, parseApiSets, mergeSets } from "./lib/dates-lib.mjs";
-import { shopDates } from "./lib/catalog-lib.mjs";
+import { shopDates, discoverProducts } from "./lib/catalog-lib.mjs";
 
 const OUT = new URL("../src/sets.generated.js", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
@@ -77,6 +77,7 @@ if (merged.length < 5) {
 }
 
 let shop = {};
+let products = [];
 try {
   const obs = (await readFile(OBS, "utf8")).split("\n").filter(Boolean).map((l) => {
     try {
@@ -86,6 +87,7 @@ try {
     }
   }).filter(Boolean);
   shop = shopDates(obs);
+  products = discoverProducts(obs, today);
 } catch {
   /* no observations yet */
 }
@@ -94,7 +96,8 @@ const file =
   "// Written by scripts/sets.mjs. Do not edit by hand.\n" +
   `export const generatedAt = ${JSON.stringify(new Date().toISOString())};\n` +
   `export const generatedSets = ${JSON.stringify(sets, null, 2)};\n` +
-  `export const shopDates = ${JSON.stringify(shop, null, 2)};\n`;
+  `export const shopDates = ${JSON.stringify(shop, null, 2)};\n` +
+  `export const generatedProducts = ${JSON.stringify(products, null, 2)};\n`;
 await writeFile(OUT, file);
 await saveStatus({ wrote: true, merged: sets.length });
-console.log(`sets: wrote ${sets.length} sets, shop dates for ${Object.keys(shop).length} releases, ${sets.filter((s) => s.conflict).length} conflicts`);
+console.log(`sets: wrote ${sets.length} sets, shop dates for ${Object.keys(shop).length} releases, ${products.length} one-off products, ${sets.filter((s) => s.conflict).length} conflicts`);

@@ -1,14 +1,14 @@
 // The full release list: sets found automatically (src/sets.generated.js, written by scripts/sets.mjs)
 // plus the few hand-written entries in src/data.js. Pure JS so the site, the scripts and the API can all import it.
 import { releases as hand } from "./data.js";
-import { generatedSets, shopDates } from "./sets.generated.js";
+import { generatedSets, shopDates, generatedProducts } from "./sets.generated.js";
 
 const SERIES_NAME = "mega evolution"; // the base set shares its name with the whole series
 
 const lower = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 // shop: { releaseId: { date: numberOfShops } } read from Australian shop descriptions.
-export function buildReleases(handList, generated, shop = {}) {
+export function buildReleases(handList, generated, shop = {}, products = []) {
   const used = new Set();
   const out = generated.map((g) => {
     const overlay = handList.find((h) => h.id === g.id) || {};
@@ -36,6 +36,26 @@ export function buildReleases(handList, generated, shop = {}) {
       ...(base === SERIES_NAME ? { weakKeywords: [base] } : { keywords: [base] }),
     };
   });
+  // One-off products found in Australian shops. A hand entry whose id or keywords match adds notes, contents and links.
+  for (const p of products) {
+    const nm = lower(p.name);
+    const overlay = handList.find((h) => h.id === p.id || (h.keywords || []).some((k) => nm.includes(lower(k)))) || {};
+    if (overlay.id) used.add(overlay.id);
+    out.push({
+      id: overlay.id || p.id,
+      name: overlay.name || p.name,
+      type: overlay.type || "special",
+      region: overlay.region || "AU",
+      date: p.date,
+      confirmed: p.shops >= 2,
+      notes: overlay.notes || "",
+      products: overlay.products || [],
+      links: overlay.links || [{ label: "Shop listing", url: p.url }],
+      image: overlay.image,
+      listings: overlay.listings || [],
+      keywords: [...new Set([nm, ...(overlay.keywords || [])])],
+    });
+  }
   for (const h of handList) {
     if (used.has(h.id)) continue;
     // One-off products have no set list, so the shops' own date (most shops agree, then earliest) replaces the hand date.
@@ -45,4 +65,4 @@ export function buildReleases(handList, generated, shop = {}) {
   return out;
 }
 
-export const releases = buildReleases(hand, generatedSets, shopDates);
+export const releases = buildReleases(hand, generatedSets, shopDates, generatedProducts);

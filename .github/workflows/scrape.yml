@@ -29,6 +29,9 @@ jobs:
         continue-on-error: true
       - name: Read product pages
         run: node scripts/scrape.mjs
+      - name: Update one-off products from what shops just listed
+        run: node scripts/sets.mjs
+        continue-on-error: true
       - name: Read eBay Australia listings
         if: always()
         env:

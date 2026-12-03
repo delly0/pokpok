@@ -13,7 +13,7 @@ import {
   buildListings,
   brisbaneDate,
 } from "./lib/scrape-lib.mjs";
-import { parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
+import { parseCatalog, extractProducts, extractCandidates, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { releases } from "../src/allReleases.js";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
@@ -164,6 +164,8 @@ for (const shop of shops) {
       rec.products = products.length;
       rec.matched = rows.length;
       delete rec.error;
+      const today = brisbaneDate(run);
+      for (const c of extractCandidates(products, { shop, releases, today, path })) observations.push({ t: run, run, shopId: shop.id, source: "catalog-candidate", ok: true, ...c });
       for (const row of rows) observations.push({ t: run, run, shopId: shop.id, source: "catalog", ok: true, method: "shopify-catalog", ...row });
       break;
     }

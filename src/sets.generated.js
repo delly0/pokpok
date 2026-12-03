@@ -129,3 +129,4 @@ export const shopDates = {
     "2027-01-29": 1
   }
 };
+export const generatedProducts = [];
