@@ -64,3 +64,7 @@ npm run scrape        # needs network access to the shop
 ### Change alerts
 
 The daily job compares each run with the last one and writes `src/events.generated.js`: a preorder opening, a restock, a price drop (5% and at least A$2), a new release, or a changed release date. `api/cron.js` (7am Brisbane) sends them to devices that turned that alert type on in Settings. Everything except new-release announcements only goes out for releases on the Watchlist. A newly added shop only sets a baseline, so it does not trigger alerts. Each alert is claimed in the database first, so none is sent twice; more than three at once arrive as a single summary. `npm run test:alerts` runs the alert logic against a fake database and push service.
+
+### Price history
+
+`scripts/history.mjs` runs after each scrape. It keeps one reading per product type per day (cheapest in-stock Australian shop price, and cheapest listed price when sold out everywhere) in `data/history.json`, which is kept forever, and writes `src/history.generated.js` for the charts on each release card. Only like-for-like products (Elite Trainer Box, Booster Bundle, Booster Box, Booster Pack, Ultra Premium Collection) are charted. eBay median asking prices join as a dashed line once eBay is set up. `data/observations.jsonl` is trimmed to the last 14 days after each run; the history file is what lasts.

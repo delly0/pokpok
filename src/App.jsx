@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { retailerSearches } from "./data.js";
 import { generatedAt } from "./sets.generated.js";
+import { history } from "./history.generated.js";
 import { releases, scrapedAt } from "./releases.js";
 import {
   STATUS_LABELS,
@@ -139,6 +140,80 @@ function Listings({ listings }) {
   );
 }
 
+const W = 320;
+const H = 150;
+const PAD = { l: 44, r: 10, t: 10, b: 24 };
+
+function PriceChart({ shop, ebay }) {
+  const pts = shop.map(([d, low, any]) => ({ d, v: low ?? any, out: low == null })).filter((p) => p.v != null);
+  const eb = ebay.map(([d, v]) => ({ d, v }));
+  const all = [...pts, ...eb];
+  const days = all.map((p) => Date.parse(p.d));
+  const t0 = Math.min(...days);
+  const t1 = Math.max(...days);
+  const lo = Math.min(...all.map((p) => p.v));
+  const hi = Math.max(...all.map((p) => p.v));
+  const span = hi - lo || 1;
+  const x = (d) => PAD.l + (t1 === t0 ? 0.5 : (Date.parse(d) - t0) / (t1 - t0)) * (W - PAD.l - PAD.r);
+  const y = (v) => PAD.t + (1 - (v - lo) / span) * (H - PAD.t - PAD.b);
+  const path = (list) => list.map((p, i) => `${i ? "L" : "M"}${x(p.d).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+  return (
+    <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Lowest shop price went from A$${first.v} on ${first.d} to A$${last.v} on ${last.d}`}>
+      <line x1={PAD.l} x2={W - PAD.r} y1={y(lo)} y2={y(lo)} className="chart-grid" />
+      <line x1={PAD.l} x2={W - PAD.r} y1={y(hi)} y2={y(hi)} className="chart-grid" />
+      <text x={PAD.l - 6} y={y(hi) + 4} className="chart-label" textAnchor="end">A${Math.round(hi)}</text>
+      <text x={PAD.l - 6} y={y(lo) + 4} className="chart-label" textAnchor="end">A${Math.round(lo)}</text>
+      <text x={PAD.l} y={H - 6} className="chart-label">{first.d.slice(5)}</text>
+      <text x={W - PAD.r} y={H - 6} className="chart-label" textAnchor="end">{last.d.slice(5)}</text>
+      {eb.length > 0 && <path d={path(eb)} className="chart-ebay" />}
+      <path d={path(pts)} className="chart-line" />
+      {pts.map((p) => (
+        <circle key={p.d} cx={x(p.d)} cy={y(p.v)} r="3.5" className={p.out ? "chart-dot out" : "chart-dot"} />
+      ))}
+    </svg>
+  );
+}
+
+function PriceHistory({ release }) {
+  const h = history[release.id] || {};
+  const kinds = Object.keys(h).filter((k) => h[k].shop.length || h[k].ebay.length);
+  const [kind, setKind] = useState(kinds.includes("Elite Trainer Box") ? "Elite Trainer Box" : kinds[0]);
+  if (!kinds.length) return null;
+  const cur = h[kind] || h[kinds[0]];
+  const days = new Set([...cur.shop.map((p) => p[0]), ...cur.ebay.map((p) => p[0])]).size;
+  const priced = cur.shop.filter((p) => (p[1] ?? p[2]) != null);
+  const first = priced[0];
+  const last = priced[priced.length - 1];
+  const now = last ? last[1] ?? last[2] : null;
+  const change = first && last && days > 1 ? Math.round(((now - (first[1] ?? first[2])) / (first[1] ?? first[2])) * 100) : null;
+  return (
+    <>
+      <h3>Price history</h3>
+      <div className="row-gap">
+        {kinds.map((k) => (
+          <button key={k} className={`pill soft${k === kind ? " on" : ""}`} onClick={() => setKind(k)}>
+            {k}
+          </button>
+        ))}
+      </div>
+      {days >= 2 && priced.length ? (
+        <>
+          <PriceChart shop={cur.shop} ebay={cur.ebay} />
+          <p className="muted small">
+            Cheapest shop price {last[1] == null ? "(sold out, last listed)" : "in stock"}: A${now}
+            {change != null ? ` (${change > 0 ? "+" : ""}${change}% since ${first[0]})` : ""}.
+            {cur.ebay.length ? " Dashed line: eBay median asking price." : ""} Open dots mean sold out everywhere.
+          </p>
+        </>
+      ) : (
+        <p className="muted">Collecting prices once a day ({days} {days === 1 ? "day" : "days"} so far). The chart appears after a few readings and gets useful after a couple of weeks.</p>
+      )}
+    </>
+  );
+}
+
 function Marketplace({ ebay, release }) {
   const kinds = ebay ? Object.entries(ebay.kinds || {}) : [];
   const link = `https://www.ebay.com.au/sch/i.html?_nkw=${encodeURIComponent("pokemon " + release.name)}&LH_BIN=1&LH_ItemCondition=1000&_sop=15`;
@@ -255,6 +330,7 @@ function Detail({ release, today, watch, toggle, onClose }) {
 
         <h3>Retailers</h3>
         <Listings listings={release.listings} />
+        <PriceHistory key={release.id} release={release} />
         <Marketplace ebay={release.ebay} release={release} />
       </div>
     </div>

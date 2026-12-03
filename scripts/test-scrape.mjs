@@ -3,6 +3,7 @@ import { classify, matchRelease, parseCatalog, extractProducts, buildCatalogList
 import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
 import { diffListings, diffReleases, mergeEvents } from "./lib/events-lib.mjs";
+import { shopPoints, ebayPoints, mergeHistory, toSiteHistory, pruneObservations } from "./lib/history-lib.mjs";
 import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseProduct, parseShopifyJs, shopifyUrl, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
 
 let fails = 0;
@@ -243,6 +244,26 @@ check("new release and date change detected", rv.map((e) => e.type).sort().join(
 check("empty previous list is a baseline", diffReleases([], [{ id: "a", name: "A", date: "2027-01-01" }], "2026-12-04").length === 0);
 const me = mergeEvents([{ id: "x", day: "2026-11-01" }, { id: "y", day: "2026-12-01" }], [{ id: "y", day: "2026-12-04" }, { id: "z", day: "2026-12-04" }], "2026-12-04");
 check("events merge: no duplicates, old ones pruned", me.map((e) => e.id).join() === "y,z", JSON.stringify(me));
+
+// price history
+const hrow = (o) => ({ source: "catalog", ok: true, currency: "AUD", releaseId: "r", kind: "Elite Trainer Box", ...o });
+const hobs = [
+  hrow({ shopId: "a", run: "1", t: "2026-12-03T01:00:00Z", price: 100, status: "selling" }),
+  hrow({ shopId: "a", run: "2", t: "2026-12-03T05:00:00Z", price: 95, status: "selling" }), // later read the same day wins
+  hrow({ shopId: "b", run: "2", t: "2026-12-03T05:00:00Z", price: 80, status: "out_of_stock" }),
+  hrow({ shopId: "a", run: "3", t: "2026-12-04T05:00:00Z", price: 90, status: "out_of_stock" }),
+  hrow({ shopId: "b", run: "3", t: "2026-12-04T05:00:00Z", price: 85, status: "out_of_stock" }),
+  hrow({ shopId: "a", run: "3", t: "2026-12-04T05:00:00Z", price: 20, kind: "Tin", status: "selling" }), // not like-for-like
+  hrow({ shopId: "a", run: "3", t: "2026-12-04T05:00:00Z", price: 50, currency: "USD", status: "selling" }),
+];
+const hsp = shopPoints(hobs);
+check("history: cheapest in stock vs cheapest listed, latest read per day", JSON.stringify(hsp["r|Elite Trainer Box"]) === JSON.stringify({ "2026-12-03": [95, 80], "2026-12-04": [null, 85] }) && !hsp["r|Tin"], JSON.stringify(hsp));
+check("history: ebay median per day", JSON.stringify(ebayPoints([{ t: "2026-12-03T05:00:00Z", releaseId: "r", kind: "Elite Trainer Box", median: 150 }, { t: "2026-12-03T06:00:00Z", releaseId: "r", kind: "Elite Trainer Box", median: 155 }])) === JSON.stringify({ "r|Elite Trainer Box": { "2026-12-03": 155 } }));
+const store = mergeHistory({ "r|Elite Trainer Box": { shop: { "2026-11-30": [110, 110], "2026-12-03": [1, 1] } } }, hsp, {});
+const site = toSiteHistory(store);
+check("history: merge keeps old days, new reading replaces same day, sorted", JSON.stringify(site.r["Elite Trainer Box"].shop.map((p) => p[0])) === JSON.stringify(["2026-11-30", "2026-12-03", "2026-12-04"]) && site.r["Elite Trainer Box"].shop[1][1] === 95);
+const pr = pruneObservations([{ t: "2026-11-01T00:00:00Z" }, { t: "2026-12-03T00:00:00Z" }, {}], "2026-12-04");
+check("old observations pruned after 14 days", pr.length === 2 && pr[0].t.startsWith("2026-12"));
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

@@ -11,6 +11,7 @@
     "scrape": "node scripts/scrape.mjs",
     "ebay": "node scripts/ebay.mjs",
     "sets": "node scripts/sets.mjs",
+    "history": "node scripts/history.mjs",
     "test:scrape": "node scripts/test-scrape.mjs",
     "test:alerts": "node scripts/test-alerts.mjs"
   },

@@ -185,3 +185,13 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
 .link-btn { align-self: flex-end; font: inherit; font-weight: 600; font-size: 0.85rem; background: none; border: 0; color: var(--accent-ink); padding: 0 16px 12px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } html { scroll-behavior: auto; } }
 .panel + .panel { margin-top: 16px; }
+
+/* price history chart */
+.chart { width: 100%; height: auto; display: block; margin: 8px 0 4px; }
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-label { fill: var(--muted); font-size: 10px; font-family: inherit; }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart-ebay { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-dasharray: 5 4; }
+.chart-dot { fill: var(--accent); }
+.chart-dot.out { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+.pill.on { background: var(--accent); color: #fff; }
