@@ -2,6 +2,7 @@
 import { classify, matchRelease, parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
+import { diffListings, diffReleases, mergeEvents } from "./lib/events-lib.mjs";
 import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseProduct, parseShopifyJs, shopifyUrl, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
 
 let fails = 0;
@@ -225,6 +226,23 @@ const upcT = extractCandidates([{ handle: "u", title: "Pokemon TCG 30th Celebrat
 check("release date can come from the title", upcT.length === 1 && upcT[0].releaseDate === "2026-11-13" && upcT[0].name === "30th Celebration Ultra Premium Collection", JSON.stringify(upcT));
 
 check("absurd shop dates (year 3019) are ignored", extractCandidates([{ handle: "t", title: "Pokemon TCG Typo Box", body_html: "Release Date : 03-May-3019", variants: [{ price: "9.00", available: true }] }], { shop: cshop, releases: rels, today: "2026-12-03" }).length === 0 && discoverProducts([{ source: "catalog-run", ok: true, shopId: "a", run: "1" }, { source: "catalog-candidate", shopId: "a", run: "1", name: "Typo Box", releaseDate: "3019-05-03", url: "https://a" }], "2026-12-03").length === 0);
+
+// change events for alerts
+const L = (o) => ({ retailer: "A", releaseId: "r", label: "Elite Trainer Box", url: "https://a/1", price: 100, status: "selling", ...o });
+const prevL = { r: [L({ status: "out_of_stock" }), L({ label: "Booster Bundle", url: "https://a/2", status: "selling", price: 60 }), L({ label: "Tin", url: "https://a/3", status: "selling", price: 40 }), L({ retailer: "Old", url: "https://o/1", status: "selling" })] };
+const nextL = { r: [L({ status: "selling" }), L({ label: "Booster Bundle", url: "https://a/2", status: "selling", price: 50 }), L({ label: "Tin", url: "https://a/3", status: "selling", price: 39 }), L({ label: "New Box", url: "https://a/4", status: "preorder", price: 70 }), L({ retailer: "Brand New Shop", url: "https://n/1", status: "preorder", price: 70 }), L({ retailer: "Old", url: "https://o/1", status: "preorder" })] };
+const evs = diffListings(prevL, nextL, "2026-12-04");
+const types = evs.map((e) => e.type).sort().join();
+check("restock, price drop, new preorder, status to preorder detected", types === "preorder,preorder,price_drop,restock", types);
+check("tiny price change (A$1) is not a drop", !evs.some((e) => e.label === "Tin"));
+check("a brand new shop is a baseline, no alerts", !evs.some((e) => e.retailer === "Brand New Shop"));
+check("price drop carries old and new price", evs.find((e) => e.type === "price_drop").prev === 60 && evs.find((e) => e.type === "price_drop").price === 50);
+check("same data gives no events", diffListings(nextL, nextL, "2026-12-04").length === 0);
+const rv = diffReleases([{ id: "a", name: "A", date: "2027-01-01" }, { id: "b", name: "B", date: "2027-02-01" }], [{ id: "a", name: "A", date: "2027-01-08" }, { id: "b", name: "B", date: "2027-02-01" }, { id: "c", name: "C", date: "2027-03-01" }], "2026-12-04");
+check("new release and date change detected", rv.map((e) => e.type).sort().join() === "announced,dateChange" && rv.find((e) => e.type === "dateChange").prev === "2027-01-01");
+check("empty previous list is a baseline", diffReleases([], [{ id: "a", name: "A", date: "2027-01-01" }], "2026-12-04").length === 0);
+const me = mergeEvents([{ id: "x", day: "2026-11-01" }, { id: "y", day: "2026-12-01" }], [{ id: "y", day: "2026-12-04" }, { id: "z", day: "2026-12-04" }], "2026-12-04");
+check("events merge: no duplicates, old ones pruned", me.map((e) => e.id).join() === "y,z", JSON.stringify(me));
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

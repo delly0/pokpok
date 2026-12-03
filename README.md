@@ -60,3 +60,7 @@ npm run scrape        # needs network access to the shop
 ### eBay Australia
 
 `scripts/ebay.mjs` uses eBay's Browse API (brand new, Buy It Now, AUD) and writes `src/market.json` plus `data/market-history.jsonl`. It needs a free eBay developer keyset stored as GitHub secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`; without them it skips. These are asking prices, not sold prices.
+
+### Change alerts
+
+The daily job compares each run with the last one and writes `src/events.generated.js`: a preorder opening, a restock, a price drop (5% and at least A$2), a new release, or a changed release date. `api/cron.js` (7am Brisbane) sends them to devices that turned that alert type on in Settings. Everything except new-release announcements only goes out for releases on the Watchlist. A newly added shop only sets a baseline, so it does not trigger alerts. Each alert is claimed in the database first, so none is sent twice; more than three at once arrive as a single summary. `npm run test:alerts` runs the alert logic against a fake database and push service.

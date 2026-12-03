@@ -15,6 +15,7 @@ import {
 } from "./lib/scrape-lib.mjs";
 import { parseCatalog, extractProducts, extractCandidates, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { releases } from "../src/allReleases.js";
+import { diffListings, mergeEvents, readEvents, eventsSource } from "./lib/events-lib.mjs";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
@@ -209,6 +210,18 @@ for (const o of buildCatalogListings(all)) {
     url: o.url,
   });
 }
+// What changed since the last run becomes alert events (a shop's very first run is only a baseline).
+let prevListings = {};
+try {
+  prevListings = JSON.parse(await readFile(OUT, "utf8")).byRelease || {};
+} catch {
+  /* first run */
+}
+const EVENTS = new URL("../src/events.generated.js", import.meta.url);
+const day = brisbaneDate(new Date().toISOString());
+const changes = Object.keys(prevListings).length ? diffListings(prevListings, byRelease, day) : [];
+await writeFile(EVENTS, eventsSource(mergeEvents(await readEvents(EVENTS), changes, day)));
+console.log(`${changes.length} changes since last run`);
 await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), byRelease }, null, 2) + "\n");
 
 const okCount = observations.filter((o) => o.ok).length;

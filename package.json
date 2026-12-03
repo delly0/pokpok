@@ -11,7 +11,8 @@
     "scrape": "node scripts/scrape.mjs",
     "ebay": "node scripts/ebay.mjs",
     "sets": "node scripts/sets.mjs",
-    "test:scrape": "node scripts/test-scrape.mjs"
+    "test:scrape": "node scripts/test-scrape.mjs",
+    "test:alerts": "node scripts/test-alerts.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

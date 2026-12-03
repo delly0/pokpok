@@ -32,13 +32,13 @@ const DEFAULT_PREFS = {
   triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true },
   lead: { "30": true, "7": true, "1": true },
 };
-// Third value: whether the alert actually works yet (the others need price tracking).
+// Third value: whether the alert works yet (false shows a "coming soon" note).
 const TRIGGER_LABELS = [
-  ["announced", "New set or product announced", false],
+  ["announced", "New set or product announced", true],
   ["countdown", "Release countdown for items I watch", true],
-  ["preorder", "Preorders open for items I watch", false],
-  ["stock", "Back in stock or price drop", false],
-  ["dateChange", "Release date changed or delayed", false],
+  ["preorder", "Preorders open for items I watch", true],
+  ["stock", "Back in stock or price drop for items I watch", true],
+  ["dateChange", "Release date changed or delayed for items I watch", true],
 ];
 
 function initialTheme(stored) {
@@ -576,7 +576,7 @@ function SettingsView({ prefs, setPrefs, watch }) {
           <label key={key} className="setting">
             <span>
               {label}
-              {!ready && <small>Needs price tracking, coming soon</small>}
+              {!ready && <small>Coming soon</small>}
             </span>
             <input type="checkbox" checked={prefs.triggers[key]} onChange={() => setTrigger(key)} />
           </label>

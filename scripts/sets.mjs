@@ -5,6 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { USER_AGENT, parseRobots, rulesFor, isAllowed } from "./lib/scrape-lib.mjs";
 import { parseExpansionRows, parseApiSets, mergeSets, mergeJpSets } from "./lib/dates-lib.mjs";
+import { diffReleases, mergeEvents, readEvents, eventsSource } from "./lib/events-lib.mjs";
 import { shopDates, discoverProducts } from "./lib/catalog-lib.mjs";
 
 const OUT = new URL("../src/sets.generated.js", import.meta.url);
@@ -106,6 +107,21 @@ try {
   /* no observations yet */
 }
 const sets = merged;
+// New releases and changed dates become alert events (comparing with the file written last time).
+const EVENTS = new URL("../src/events.generated.js", import.meta.url);
+let prev = [];
+try {
+  const old = await import(OUT.href + "?t=" + Date.now());
+  prev = [...(old.generatedSets || []), ...(old.generatedProducts || []), ...(old.generatedJpSets || [])].filter((x) => x.id && x.date);
+} catch {
+  /* no previous file */
+}
+const nowList = [...sets, ...products, ...jpSets];
+if (prev.length) {
+  const changes = diffReleases(prev, nowList, today);
+  await writeFile(EVENTS, eventsSource(mergeEvents(await readEvents(EVENTS), changes, today)));
+  console.log(`sets: ${changes.length} announcements or date changes`);
+}
 const file =
   "// Written by scripts/sets.mjs. Do not edit by hand.\n" +
   `export const generatedAt = ${JSON.stringify(new Date().toISOString())};\n` +
