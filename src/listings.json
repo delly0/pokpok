@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T10:48:15.897Z",
+  "updated": "2026-12-03T10:52:32.599Z",
   "byRelease": {
     "30th-celebration": [
       {
@@ -1481,6 +1481,66 @@
         "status": "preorder",
         "checked": "2026-12-03",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-three-booster-blister"
+      }
+    ],
+    "black-bolt-white-flare-unova-heavy-hitters-premium-collection": [
+      {
+        "retailer": "Gameology",
+        "label": "Black Bolt & White Flare Unova Heavy Hitters Premium Collect",
+        "price": 170,
+        "status": "preorder",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-black-bolt-white-flare-unova-heavy-hitters-premium-collection"
+      }
+    ],
+    "valentine-s-box": [
+      {
+        "retailer": "Gameology",
+        "label": "Valentine’s Box",
+        "price": 29,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-valentine-s-box"
+      }
+    ],
+    "pokemon-day-2027-collection": [
+      {
+        "retailer": "Gameology",
+        "label": "Pokemon Day 2027 Collection",
+        "price": 29,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-pokemon-day-2027-collection"
+      }
+    ],
+    "mega-rayquaza-ex-premium-tournament-collection": [
+      {
+        "retailer": "Gameology",
+        "label": "Mega Rayquaza ex Premium Tournament Collection",
+        "price": 92,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-rayquaza-ex-premium-tournament-collection"
+      }
+    ],
+    "mega-greninja-ex-league-battle-deck": [
+      {
+        "retailer": "Gameology",
+        "label": "Mega Greninja ex League Battle Deck",
+        "price": 50,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck"
+      }
+    ],
+    "mega-forces-tin": [
+      {
+        "retailer": "Gameology",
+        "label": "Mega Forces Tin (Set of 3)",
+        "price": 121,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-forces-tin-set-of-3"
       }
     ]
   }

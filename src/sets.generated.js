@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T10:48:22.798Z";
+export const generatedAt = "2026-12-03T10:52:45.738Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -118,6 +118,24 @@ export const shopDates = {
   },
   "flowing-fists": {
     "2027-02-06": 1
+  },
+  "black-bolt-white-flare-unova-heavy-hitters-premium-collection": {
+    "2026-12-11": 1
+  },
+  "valentine-s-box": {
+    "2027-01-22": 1
+  },
+  "pokemon-day-2027-collection": {
+    "2027-01-29": 1
+  },
+  "mega-rayquaza-ex-premium-tournament-collection": {
+    "2027-02-12": 1
+  },
+  "mega-greninja-ex-league-battle-deck": {
+    "2026-12-11": 1
+  },
+  "mega-forces-tin": {
+    "2026-12-11": 1
   }
 };
 export const generatedProducts = [
