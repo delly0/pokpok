@@ -214,8 +214,6 @@ export function discoverProducts(observations, today) {
   }
   const out = [];
   for (const [key, g] of groups) {
-    // One shop is enough only when it calls the product a pre-order; otherwise two shops must list it.
-    if (g.shops.size < 2 && !g.preorder) continue;
     const best = Object.entries(g.dates).sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))[0][0];
     out.push({ id: key.replace(/ /g, "-"), name: g.name, date: best, shops: g.shops.size, url: g.url });
   }

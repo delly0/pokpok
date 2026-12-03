@@ -200,7 +200,7 @@ const dobs = [
 ];
 const found = discoverProducts(dobs, "2026-12-03");
 check("products grouped across shops, tie goes to earliest date", found.find((x) => x.name === "Valentine’s Box").shops === 2 && found.find((x) => x.name === "Valentine’s Box").date === "2027-01-22", JSON.stringify(found));
-check("single non-preorder, old run and long-gone products dropped", found.length === 2 && found.some((x) => x.name === "Lone Preorder Tin"), JSON.stringify(found.map((x) => x.name)));
+check("old runs and long-gone products dropped, single-shop products kept but unconfirmed", found.length === 3 && !found.some((x) => /Old Run|Long Gone/.test(x.name)) && found.find((x) => x.name === "Lone Tin").shops === 1, JSON.stringify(found.map((x) => x.name)));
 const withP = buildReleases([{ id: "hand-vb", name: "Hand VB", keywords: ["valentine s box"], notes: "Hand.", links: [{ label: "x", url: "https://x" }], date: "2020-01-01", confirmed: false }], [], {}, found);
 check("discovered product reuses hand entry's id and notes, takes shop date", withP.filter((r) => r.id === "hand-vb").length === 1 && withP.find((r) => r.id === "hand-vb").date === "2027-01-22" && withP.find((r) => r.id === "hand-vb").notes === "Hand." && withP.find((r) => r.id === "hand-vb").confirmed === true);
 check("new product gets AU region, special type, shop link", withP.find((r) => r.name === "Lone Preorder Tin").region === "AU" && withP.find((r) => r.name === "Lone Preorder Tin").links[0].url === "https://a/r");
