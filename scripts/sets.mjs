@@ -5,7 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { USER_AGENT, parseRobots, rulesFor, isAllowed } from "./lib/scrape-lib.mjs";
 import { parseExpansionRows, parseApiSets, mergeSets } from "./lib/dates-lib.mjs";
-import { auDates } from "./lib/catalog-lib.mjs";
+import { shopDates } from "./lib/catalog-lib.mjs";
 
 const OUT = new URL("../src/sets.generated.js", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
@@ -40,19 +40,35 @@ try {
   status.errors.push("Serebii: " + e.message);
   console.log("sets: Serebii failed:", e.message);
 }
-try {
-  const res = await get(API, "application/json");
-  if (!res.ok) throw new Error(`pokemontcg.io HTTP ${res.status}`);
-  b = parseApiSets(await res.json());
-} catch (e) {
-  status.errors.push("pokemontcg.io: " + e.message);
-  console.log("sets: pokemontcg.io failed:", e.message);
+// pokemontcg.io is known to answer 500 now and then, so try a few times.
+for (let attempt = 1; attempt <= 3 && !b.length; attempt++) {
+  try {
+    const res = await get(API, "application/json");
+    if (!res.ok) throw new Error(`pokemontcg.io HTTP ${res.status}`);
+    b = parseApiSets(await res.json());
+    status.errors = status.errors.filter((x) => !x.startsWith("pokemontcg.io"));
+  } catch (e) {
+    status.errors = status.errors.filter((x) => !x.startsWith("pokemontcg.io"));
+    status.errors.push("pokemontcg.io: " + e.message);
+    console.log(`sets: pokemontcg.io attempt ${attempt} failed:`, e.message);
+    if (attempt < 3) await new Promise((r) => setTimeout(r, 6000));
+  }
 }
 console.log(`sets: Serebii ${a.length} rows, pokemontcg.io ${b.length} rows`);
 Object.assign(status, { serebiiRows: a.length, apiRows: b.length });
 const saveStatus = (extra) => writeFile(new URL("../data/sets-status.json", import.meta.url), JSON.stringify({ ...status, ...extra }, null, 2) + "\n");
 
 const merged = mergeSets(a, b, { today });
+// If a source was down, keep sets we already knew that only it could supply.
+if (status.errors.length) {
+  try {
+    const old = (await import(OUT.href + "?t=" + Date.now())).generatedSets;
+    for (const o of old) if (!merged.some((m) => m.id === o.id)) merged.push(o);
+    merged.sort((x, y) => x.date.localeCompare(y.date) || x.id.localeCompare(y.id));
+  } catch {
+    /* no previous file */
+  }
+}
 // Safety: never replace a good list with an empty or tiny one.
 if (merged.length < 5) {
   console.log("sets: too few sets found, keeping the existing file");
@@ -60,7 +76,7 @@ if (merged.length < 5) {
   process.exit(a.length || b.length ? 0 : 1);
 }
 
-let au = {};
+let shop = {};
 try {
   const obs = (await readFile(OBS, "utf8")).split("\n").filter(Boolean).map((l) => {
     try {
@@ -69,15 +85,16 @@ try {
       return null;
     }
   }).filter(Boolean);
-  au = auDates(obs);
+  shop = shopDates(obs);
 } catch {
   /* no observations yet */
 }
-const sets = merged.map((s) => (au[s.id] ? { ...s, auDate: au[s.id] } : s));
+const sets = merged;
 const file =
   "// Written by scripts/sets.mjs. Do not edit by hand.\n" +
   `export const generatedAt = ${JSON.stringify(new Date().toISOString())};\n` +
-  `export const generatedSets = ${JSON.stringify(sets, null, 2)};\n`;
+  `export const generatedSets = ${JSON.stringify(sets, null, 2)};\n` +
+  `export const shopDates = ${JSON.stringify(shop, null, 2)};\n`;
 await writeFile(OUT, file);
 await saveStatus({ wrote: true, merged: sets.length });
-console.log(`sets: wrote ${sets.length} sets, ${sets.filter((s) => s.auDate).length} with Australian dates, ${sets.filter((s) => s.conflict).length} conflicts`);
+console.log(`sets: wrote ${sets.length} sets, shop dates for ${Object.keys(shop).length} releases, ${sets.filter((s) => s.conflict).length} conflicts`);

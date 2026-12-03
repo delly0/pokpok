@@ -74,3 +74,50 @@ export const generatedSets = [
     "conflict": null
   }
 ];
+export const shopDates = {
+  "30th-celebration": {
+    "2026-09-16": 1,
+    "2026-10-02": 1,
+    "2026-11-20": 1,
+    "2026-10-30": 1
+  },
+  "perfect-order": {
+    "2026-03-27": 1,
+    "2026-04-10": 1
+  },
+  "ascended-heroes": {
+    "2026-04-24": 1,
+    "2026-02-20": 1,
+    "2026-07-21": 1,
+    "2026-02-13": 1,
+    "2026-02-06": 1
+  },
+  "pitch-black": {
+    "2026-07-17": 1
+  },
+  "phantasmal-flames": {
+    "2025-11-14": 1
+  },
+  "mega-evolution": {
+    "2025-09-26": 1
+  },
+  "delta-reign": {
+    "2026-11-06": 1
+  },
+  "30th-celebration-upc": {
+    "2026-11-06": 1
+  },
+  "chaos-rising": {
+    "2026-06-05": 1,
+    "2026-05-22": 1
+  },
+  "flowing-fists": {
+    "2027-02-06": 1
+  },
+  "valentines-box-2027": {
+    "2027-01-22": 1
+  },
+  "pokemon-day-2027": {
+    "2027-01-29": 1
+  }
+};

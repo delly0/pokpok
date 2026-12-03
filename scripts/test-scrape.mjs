@@ -138,7 +138,7 @@ check("ebay empty input", Object.keys(summariseListings(undefined, "main", rels)
 
 // release dates: Serebii-style rows, API rows, merge, AU dates
 import { parseApiSets, mergeSets, slugify } from "./lib/dates-lib.mjs";
-import { parseReleaseDate, auDates } from "./lib/catalog-lib.mjs";
+import { parseReleaseDate, shopDates } from "./lib/catalog-lib.mjs";
 import { buildReleases } from "../src/allReleases.js";
 const wiki = `<table><tr><th>Logo</th><th>Set Name</th><th>Cards</th><th>Release Date</th></tr>
 <tr><td><img src="x"></td><td><a>Flowing Fists</a></td><td>145</td><td>February 6th 2027</td></tr>
@@ -164,13 +164,15 @@ const aobs = [
   { source: "catalog", shopId: "c", run: "1", releaseId: "ff", releaseDate: "2027-02-05" },
   { source: "catalog", shopId: "c", run: "0", releaseId: "zz", releaseDate: "2020-01-01" },
 ];
-check("AU date is the one most shops agree on", auDates(aobs).ff === "2027-02-06" && !auDates(aobs).zz);
+check("shop dates count shops per date, latest run only", JSON.stringify(shopDates(aobs).ff) === JSON.stringify({ "2027-02-06": 2, "2027-02-05": 1 }) && !shopDates(aobs).zz, JSON.stringify(shopDates(aobs)));
 const built = buildReleases(
-  [{ id: "fx", name: "Hand", type: "main", date: "1999-01-01", confirmed: true, links: [{ label: "x", url: "https://x" }], listings: [], notes: "Hand note." }, { id: "one-off", date: "2027-03-01" }],
-  [{ id: "fx", name: "Flowing Fists", type: "main", date: "2027-02-06", auDate: "2027-02-07", confirmed: false, conflict: null }, { id: "mega-evolution", name: "Mega Evolution", type: "main", date: "2025-09-26", confirmed: true }]
+  [{ id: "fx", name: "Hand", type: "main", date: "1999-01-01", confirmed: true, links: [{ label: "x", url: "https://x" }], listings: [], notes: "Hand note." }, { id: "one-off", date: "2027-03-01", confirmed: false }, { id: "solo", date: "2027-03-01", confirmed: false }],
+  [{ id: "fx", name: "Flowing Fists", type: "main", date: "2027-02-06", confirmed: false, conflict: null }, { id: "mega-evolution", name: "Mega Evolution", type: "main", date: "2025-09-26", confirmed: true }],
+  { fx: { "2027-02-06": 1 }, "one-off": { "2027-03-05": 2, "2027-03-09": 1 }, solo: { "2027-03-09": 1 } }
 );
-check("generated date wins, hand notes kept, AU date noted", built[0].date === "2027-02-07" && /Hand note/.test(built[0].notes) && /Global date 2027-02-06/.test(built[0].notes) && built[0].keywords[0] === "flowing fists");
-check("hand-only entries kept; base set keyword is weak", built.some((r) => r.id === "one-off") && built[1].weakKeywords && !built[1].keywords);
+check("generated date wins, hand notes kept, shop date confirms it", built[0].date === "2027-02-06" && built[0].confirmed === true && /Hand note/.test(built[0].notes) && built[0].keywords[0] === "flowing fists");
+check("one-off products take the shops' date; two shops confirm", built.find((r) => r.id === "one-off").date === "2027-03-05" && built.find((r) => r.id === "one-off").confirmed === true && built.find((r) => r.id === "solo").confirmed === false);
+check("base set keyword is weak", built[1].weakKeywords && !built[1].keywords);
 check("weak keyword only used when nothing else matches", matchRelease("Mega Evolution Pitch Black Booster", [{ id: "a", weakKeywords: ["mega evolution"] }, { id: "b", keywords: ["pitch black"] }]) === "b" && matchRelease("Mega Evolution Elite Trainer Box", [{ id: "a", weakKeywords: ["mega evolution"] }, { id: "b", keywords: ["pitch black"] }]) === "a");
 
 console.log(fails ? `${fails} failed` : "all passed");

@@ -82,22 +82,19 @@ export function parseReleaseDate(html) {
   return m ? iso(m[3], Number(m[2]), Number(m[1])) : null;
 }
 
-// The date Australian shops give for each release: the most common one from the latest run of each shop.
-export function auDates(observations) {
+// Release dates Australian shops print in product descriptions, from the latest run of each shop:
+// { releaseId: { "2027-02-06": numberOfShops } }. Product dates can differ from the set's date
+// (a premium collection may come weeks later), so callers only use them to confirm a date or for one-off products.
+export function shopDates(observations) {
   const lastRun = new Map();
   for (const o of observations) if (o.source === "catalog-run" && o.ok) lastRun.set(o.shopId, o.run);
-  const votes = {};
+  const seen = {};
   for (const o of observations) {
     if (o.source !== "catalog" || !o.releaseDate || lastRun.get(o.shopId) !== o.run) continue;
-    const v = (votes[o.releaseId] ||= {});
-    const shops = (v[o.releaseDate] ||= new Set());
-    shops.add(o.shopId);
+    ((seen[o.releaseId] ||= {})[o.releaseDate] ||= new Set()).add(o.shopId);
   }
   const out = {};
-  for (const [id, byDate] of Object.entries(votes)) {
-    const best = Object.entries(byDate).sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))[0];
-    out[id] = best[0];
-  }
+  for (const [id, byDate] of Object.entries(seen)) out[id] = Object.fromEntries(Object.entries(byDate).map(([d, shops]) => [d, shops.size]));
   return out;
 }
 
