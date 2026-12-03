@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T23:45:20.740Z",
+  "updated": "2026-12-03T03:22:04.196Z",
   "byRelease": {
     "30th-celebration": [
       {
@@ -9,6 +9,968 @@
         "status": "out_of_stock",
         "checked": "2026-12-03",
         "url": "https://www.fpvfaster.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 22.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 139.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-booster-bundle"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 249.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Mini Tin",
+        "price": 29.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-mini-tin-assorted"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Collection",
+        "price": 29.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-knock-out-collection"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Tin",
+        "price": 59.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-tin-assorted"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Battle Deck",
+        "price": 49.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-battle-deck-espeon-ex-umbreon-ex-assorted"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 170,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 113,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 39,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-knock-out-collection"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Mini Tin",
+        "price": 39,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-mini-tin-random-select"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Battle Deck",
+        "price": 68,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-battle-deck-espeon-ex-umbreon-ex-random-select"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Tin",
+        "price": 68,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-tin-random-select"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Battle Deck",
+        "price": 37,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-battle-deck-espeon-ex-release-date-30-oct-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Elite Trainer Box",
+        "price": 182,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Collection",
+        "price": 47,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-tech-sticker-collection-lucario-release-date-16-sep-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Tin",
+        "price": 77,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-tin-greninja-ex-release-date-6-nov-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Bundle",
+        "price": 93,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-booster-bundle-release-date-2-oct-2026"
+      }
+    ],
+    "ascended-heroes": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 24.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 169.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 299.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Collection",
+        "price": 44.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-collection-erika-larry-assorted"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Mini Tin",
+        "price": 49.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mini-tin-assorted"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 269,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 128,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 121,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-collection-erika-larry-pair"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Mini Tin",
+        "price": 283,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mini-tin-set-of-5"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Tin",
+        "price": 269,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-tins-set-of-3"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Elite Trainer Box",
+        "price": 108,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box-release-date-20-feb-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Collection",
+        "price": 22,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-collection-larry-s-komala-release-date-20-feb-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Mini Tin",
+        "price": 37,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mini-tin-release-date-20-feb-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Bundle",
+        "price": 120,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle-release-date-24-april-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Tin",
+        "price": 74,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-tin-mega-feraligatr-ex-release-date-4-sep-2026"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Booster Bundle",
+        "price": 69.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolution-ascended-heroes-booster-bundle"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Elite Trainer Box",
+        "price": 109.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolution-ascended-heroes-elite-trainer-box"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Mini Tin",
+        "price": 21.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolution-ascended-heroes-mini-tin"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Collection",
+        "price": 54.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolution-ascended-heroes-ex-box"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Blister",
+        "price": 34.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolution-ascended-heroes-tech-sticker-blister"
+      }
+    ],
+    "perfect-order": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 9.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Box",
+        "price": 299.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-booster-box"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 149.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 79.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-booster-bundle"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Blister",
+        "price": 9.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-sleeved-blister"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Collection",
+        "price": 69.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-perfect-order-build-battle-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 135,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 85,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Blister",
+        "price": 16,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/mega-evolution-perfect-order-checklane-blister-makuhita-pokemon-tcg"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 113,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-build-battle-box"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Box",
+        "price": 184,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-box-release-date-27-mar-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Collection",
+        "price": 31,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-perfect-order-build-battle-box-release-date-10-apr-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Elite Trainer Box",
+        "price": 74,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-perfect-order-elite-trainer-box-release-date-27-mar-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Blister",
+        "price": 16,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-perfect-order-3-booster-blister-release-date-27-mar-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Bundle",
+        "price": 34,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-bundle-release-date-27-mar-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Pack",
+        "price": 7,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-pack-release-date-27-mar-2026"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Booster Bundle",
+        "price": 59.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-3-perfect-order-booster-bundle"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Blister",
+        "price": 39.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-3-perfect-order-three-booster-blister"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Elite Trainer Box",
+        "price": 149.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-3-perfect-order-elite-trainer-box"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Collection",
+        "price": 49.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-3-perfect-order-build-battle-box"
+      },
+      {
+        "retailer": "One Stop Poke Shop",
+        "label": "Booster Box",
+        "price": 300,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-perfect-order-booster-box-36-pack-sealed"
+      }
+    ],
+    "chaos-rising": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 9.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 79.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-booster-bundle"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Box",
+        "price": 349.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-booster-box"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 159.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Blister",
+        "price": 34.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-3-booster-blister"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Collection",
+        "price": 69.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-build-battle-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 128,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 71,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Blister",
+        "price": 36,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-three-booster-blister"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 64,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-build-battle-box"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Box",
+        "price": 184,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-booster-box-release-date-22-may-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Collection",
+        "price": 40,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolutions-chaos-rising-build-battle-box-releaase-date-5-june-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Elite Trainer Box",
+        "price": 74,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-elite-trainer-box-release-date-22-may-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Pack",
+        "price": 7,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-booster-pack-release-date-22-may-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Blister",
+        "price": 8,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolutions-chaos-rising-checklane-blister"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Elite Trainer Box",
+        "price": 109.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-4-chaos-rising-elite-trainer-box"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Booster Bundle",
+        "price": 59.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-4-chaos-rising-booster-bundle"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Blister",
+        "price": 29.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-4-chaos-rising-three-booster-blister"
+      },
+      {
+        "retailer": "One Stop Poke Shop",
+        "label": "Booster Pack",
+        "price": 9,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-chaos-rising-booster-pack-individual-pack"
+      }
+    ],
+    "pitch-black": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 10.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 79.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-booster-bundle"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 149.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Box",
+        "price": 319.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-booster-box"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Blister",
+        "price": 11.99,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-blister-pack"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 135,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-pitch-black-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 85,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-pitch-black-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Blister",
+        "price": 32,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/mega-evolution-pitch-black-three-booster-blister-pokemon-tcg"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 78,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-pitch-black-build-and-battle-box"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Collection",
+        "price": 37,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolutions-pitch-black-build-battle-box"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Elite Trainer Box",
+        "price": 80,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-pitch-black-elite-trainer-box-release-date-17-july-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Blister",
+        "price": 22,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-pitch-black-three-booster-blister-release-date-17-july-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Bundle",
+        "price": 37,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-pitch-black-booster-bundle-release-date-17-july-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Pack",
+        "price": 7,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-pitch-black-booster-pack-early-release-date-13-july-2026"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Elite Trainer Box",
+        "price": 109.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-5-pitch-black-elite-trainer-box"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Booster Bundle",
+        "price": 59.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-5-pitch-black-booster-bundle"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Blister",
+        "price": 29.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-mega-evolutions-5-pitch-black-three-booster-blister"
+      }
+    ],
+    "delta-reign": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Box",
+        "price": 349.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-box"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 9.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-pack"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Elite Trainer Box",
+        "price": 169.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-elite-trainer-box-etb"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Bundle",
+        "price": 59.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-bundle"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Blister",
+        "price": 27.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-3-booster-blister"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 135,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 68,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Blister",
+        "price": 36,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-three-booster-blister"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Bundle",
+        "price": 37,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-bundle-release-date-6-nov-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Booster Pack",
+        "price": 7,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-pack-early-release-date-2-nov-2026"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Blister",
+        "price": 19,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-three-booster-blister-release-date-6-nov-2026"
+      }
+    ],
+    "30th-celebration-upc": [
+      {
+        "retailer": "Pokébox",
+        "label": "Ultra Premium Collection",
+        "price": 749.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/usa-import-pokemon-tcg-30th-celebration-ultra-premium-collection-night-umbreon"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Ultra Premium Collection",
+        "price": 396,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Ultra Premium Collection",
+        "price": 338,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-release-date-13-nov-2026"
+      }
+    ],
+    "pokemon-day-2027": [
+      {
+        "retailer": "Pokébox",
+        "label": "Collection",
+        "price": 79.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://pokebox.com.au/products/pokemon-tcg-pokemon-day-2026-collection"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 106,
+        "status": "selling",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-pokemon-day-2026-collection"
+      },
+      {
+        "retailer": "The Games Corner",
+        "label": "Collection",
+        "price": 50,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-pokemon-day-2026-collection-release-date-6-feb-2026"
+      },
+      {
+        "retailer": "HobbyCo",
+        "label": "Collection",
+        "price": 31.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.hobbyco.com.au/products/tcg-pokemon-day-2026-collection"
+      }
+    ],
+    "flowing-fists": [
+      {
+        "retailer": "Gameology",
+        "label": "Elite Trainer Box",
+        "price": 85,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-elite-trainer-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Box",
+        "price": 212,
+        "status": "preorder",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Bundle",
+        "price": 50,
+        "status": "preorder",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-bundle"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Blister",
+        "price": 25,
+        "status": "preorder",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-three-booster-blister"
+      }
+    ],
+    "valentines-box-2027": [
+      {
+        "retailer": "Gameology",
+        "label": "Collection",
+        "price": 29,
+        "status": "out_of_stock",
+        "checked": "2026-12-03",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-valentine-s-box"
       }
     ]
   }
