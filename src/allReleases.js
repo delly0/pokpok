@@ -61,6 +61,7 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
     out.push({
       id: overlay.id || p.id,
       name: overlay.name || p.name,
+      product: true, // found from shop listings; not a set
       type: overlay.type || "special",
       region: overlay.region || "AU",
       date: p.date,

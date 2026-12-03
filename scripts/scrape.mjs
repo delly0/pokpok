@@ -165,7 +165,7 @@ for (const shop of shops) {
       rec.matched = rows.length;
       delete rec.error;
       const today = brisbaneDate(run);
-      for (const c of extractCandidates(products, { shop, releases, today, path })) observations.push({ t: run, run, shopId: shop.id, source: "catalog-candidate", ok: true, ...c });
+      for (const c of extractCandidates(products, { shop, releases: releases.filter((r) => !r.product), today, path })) observations.push({ t: run, run, shopId: shop.id, source: "catalog-candidate", ok: true, ...c });
       for (const row of rows) observations.push({ t: run, run, shopId: shop.id, source: "catalog", ok: true, method: "shopify-catalog", ...row });
       break;
     }

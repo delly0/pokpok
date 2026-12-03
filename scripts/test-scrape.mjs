@@ -214,5 +214,11 @@ check("Ultra Premium Collection is its own release even though it names a set", 
 const jpBuilt = buildReleases([], [], {}, [], jps);
 check("Japanese set becomes a JP release without keywords", jpBuilt[0].region === "JP" && !jpBuilt[0].keywords && jpBuilt[0].links.length === 1);
 
+// imports are not Australian product; discovered products must stay discoverable
+check("imports are skipped", classify("USA Import 30th Celebration Ultra Premium Collection") === null);
+const noProd = extractCandidates(cprods, { shop: cshop, releases: [...rels, { id: "valentine-s-box", product: true, keywords: ["valentine s box"] }].filter((r) => !r.product), today: "2026-12-03" });
+check("a product that already became a release is still a candidate", noProd.some((x) => x.name === "Valentine’s Box"));
+check("buildReleases marks discovered products", buildReleases([], [], {}, found)[0].product === true);
+
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

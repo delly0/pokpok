@@ -12,7 +12,7 @@ const norm = (s) =>
 
 // Things that are not sealed Pokémon product: singles, graded slabs, accessories, other languages.
 const NOT_SEALED =
-  /\b(psa|bgs|cgc|graded|slab|single|singles|sleeves?|binder|deck box|playmat|portfolio|toploader|top loader|plush|figure|keychain|pin|poster|code card|japanese|korean|chinese|indonesian|thai)\b/;
+  /\b(psa|bgs|cgc|graded|slab|single|singles|sleeves?|binder|deck box|playmat|portfolio|toploader|top loader|plush|figure|keychain|pin|poster|code card|japanese|korean|chinese|indonesian|thai|import|imported)\b/;
 
 // Order matters: the first match wins, so more specific kinds come first.
 const KINDS = [
