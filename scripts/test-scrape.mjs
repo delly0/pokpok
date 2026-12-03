@@ -104,6 +104,8 @@ const cat = JSON.stringify({ products: [
 check("catalogue parse", parseCatalog(cat).length === 6 && parseCatalog("<html>") === null && parseCatalog("{}") === null);
 const rows = extractProducts(parseCatalog(cat), { shop, releases: rels });
 check("only sealed, matched, priced products kept", rows.length === 3 && !rows.some((x) => /sleeves|other|free/.test(x.id)), JSON.stringify(rows.map((x) => x.id)));
+check("non-standard kinds keep own label, standard use kind", rows[0].label === "Elite Trainer Box" && extractProducts([{ handle: "c", title: "Pokemon TCG: 30th Celebration Pikachu Collection", variants: [{ price: "40.00", available: true }] }], { shop, releases: rels })[0].label === "30th Celebration Pikachu Collection");
+check("displays and cases skipped", extractProducts([{ handle: "d", title: "30th Celebration Mini Tin Display", variants: [{ price: "300", available: true }] }, { handle: "e", title: "30th Celebration Booster Box Case", variants: [{ price: "900", available: true }] }], { shop, releases: rels }).length === 0);
 check("catalogue price, status, url", rows[0].price === 129.99 && rows[0].status === "out_of_stock" && rows[0].url === "https://s.example/products/etb" && rows[1].status === "preorder" && rows[2].price === 59.95 && rows[2].releaseId === "pb");
 const cobs = [
   { source: "catalog-run", ok: true, shopId: "s", run: "r1" },

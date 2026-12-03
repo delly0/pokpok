@@ -17,6 +17,7 @@ const NOT_SEALED =
 // Order matters: the first match wins, so more specific kinds come first.
 const KINDS = [
   ["Case", /\b(case|carton)\b/],
+  ["Display", /(?<!booster )\bdisplay\b/], // tin, bundle or collection displays: many units, not comparable to one box
   ["Ultra Premium Collection", /\bultra premium\b|\bupc\b/],
   ["Elite Trainer Box", /\belite trainer box\b|\betb\b/],
   ["Booster Bundle", /\bbooster bundle\b/],
@@ -28,6 +29,17 @@ const KINDS = [
   ["Booster Pack", /\bbooster packs?\b|\bsleeved booster\b/],
   ["Collection", /\bcollection\b|\bpremium\b|\bbox set\b|\bbox\b/],
 ];
+
+// Kinds that are the same product everywhere, so one row per shop is right. Everything else
+// (collections, tins, blisters, decks) varies by product, so each product keeps its own row.
+export const STANDARD_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "Booster Box", "Booster Pack", "Ultra Premium Collection"]);
+
+const shortTitle = (t) =>
+  String(t)
+    .replace(/^pok[eé]mon( tcg)?\s*[:\-–]?\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
 
 export function classify(title, tags = [], productType = "") {
   const hay = norm(`${title} ${[].concat(tags).join(" ")} ${productType}`);
@@ -73,7 +85,7 @@ export function extractProducts(products, { shop, releases }) {
     if (!p || !p.handle || !p.title) continue;
     const tags = Array.isArray(p.tags) ? p.tags : String(p.tags || "").split(",");
     const kind = classify(p.title, tags, p.product_type);
-    if (!kind) continue;
+    if (!kind || kind === "Display" || kind === "Case") continue; // multi-unit lots are not comparable
     const releaseId = matchRelease(p.title, releases);
     if (!releaseId) continue;
     const variants = (Array.isArray(p.variants) ? p.variants : [])
@@ -88,7 +100,8 @@ export function extractProducts(products, { shop, releases }) {
       id: `cat:${shop.id}:${p.handle}`,
       releaseId,
       retailer: shop.retailer,
-      label: kind,
+      kind,
+      label: STANDARD_KINDS.has(kind) ? kind : shortTitle(p.title),
       title: String(p.title).slice(0, 140),
       url: `${shop.origin}/products/${p.handle}`,
       price,
@@ -108,7 +121,7 @@ export function buildCatalogListings(observations) {
   for (const o of observations) {
     if (o.source !== "catalog" || !o.ok || lastRun.get(o.shopId) !== o.run) continue;
     if (o.currency !== "AUD") continue;
-    const key = `${o.retailer}|${o.releaseId}|${o.label}`;
+    const key = `${o.retailer}|${o.releaseId}|${STANDARD_KINDS.has(o.kind) ? o.kind : o.id}`;
     const cur = best.get(key);
     const rank = (x) => (x.status === "out_of_stock" ? 1 : 0);
     if (!cur || rank(o) < rank(cur) || (rank(o) === rank(cur) && o.price < cur.price)) best.set(key, o);

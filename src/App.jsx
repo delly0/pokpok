@@ -92,7 +92,10 @@ function WatchButton({ id, watch, toggle, label }) {
   );
 }
 
+const LISTING_ROWS = 10;
+
 function Listings({ listings }) {
+  const [all, setAll] = useState(false);
   if (!listings.length) {
     return <p className="muted">No retailer prices tracked yet. Use the search links above.</p>;
   }
@@ -108,7 +111,9 @@ function Listings({ listings }) {
           </tr>
         </thead>
         <tbody>
-          {cheapestFirst(listings).map((l) => (
+          {cheapestFirst(listings)
+            .slice(0, all ? undefined : LISTING_ROWS)
+            .map((l) => (
             <tr key={`${l.retailer}-${l.url}`}>
               <td>
                 <a href={l.url} target="_blank" rel="noreferrer">
@@ -123,6 +128,11 @@ function Listings({ listings }) {
           ))}
         </tbody>
       </table>
+      {listings.length > LISTING_ROWS ? (
+        <button className="link-btn" onClick={() => setAll(!all)}>
+          {all ? "Show fewer" : `Show all ${listings.length}`}
+        </button>
+      ) : null}
     </div>
   );
 }

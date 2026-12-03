@@ -38,7 +38,9 @@ export function statusOf(release, today = todayISO()) {
 }
 
 export function cheapestFirst(listings) {
+  const gone = (l) => (l.status === "out_of_stock" || l.status === "sold_out_final" ? 1 : 0);
   return [...listings].sort((a, b) => {
+    if (gone(a) !== gone(b)) return gone(a) - gone(b); // available first
     if (a.price == null && b.price == null) return 0;
     if (a.price == null) return 1;
     if (b.price == null) return -1;
