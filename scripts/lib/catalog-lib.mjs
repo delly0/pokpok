@@ -157,6 +157,8 @@ export function cleanProductName(title) {
     .replace(/^pok[eé]mon( tcg)?\s*[:\-–]?\s*/i, "")
     .replace(/\bpok[eé]mon\s+tcg\b\s*[:\-–]?/gi, " ")
     .replace(/\bpre-?orders?\b/gi, " ")
+    .replace(/[-–]?\s*release date.*$/i, " ")
+    .replace(/[-–]?\s*\b(day\s*night|day|night)\b\s*$/i, " ")
     .replace(/\s*[-–]\s*$/, "")
     .replace(/\s+/g, " ")
     .trim()
@@ -175,7 +177,7 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
     if (!kind || kind === "Display" || kind === "Case") continue;
     // Products of a set stay with the set, except a set's Ultra Premium Collection, which is its own release.
     if (matchRelease(p.title, releases) && kind !== "Ultra Premium Collection") continue;
-    const releaseDate = parseReleaseDate(p.body_html);
+    const releaseDate = parseReleaseDate(`${p.title} ${p.body_html || ""}`); // some shops put the date in the title
     if (!releaseDate || releaseDate < cutoff) continue;
     const variants = (Array.isArray(p.variants) ? p.variants : []).filter((v) => priceOf(v.price) > 0);
     if (!variants.length) continue;

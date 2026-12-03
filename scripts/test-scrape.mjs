@@ -220,5 +220,9 @@ const noProd = extractCandidates(cprods, { shop: cshop, releases: [...rels, { id
 check("a product that already became a release is still a candidate", noProd.some((x) => x.name === "Valentine’s Box"));
 check("buildReleases marks discovered products", buildReleases([], [], {}, found)[0].product === true);
 
+check("variant and date suffixes are cleaned so shops group together", cleanProductName("Pokemon TCG 30th Celebration Ultra Premium Collection - Night - Release Date 13 Nov 2026") === "30th Celebration Ultra Premium Collection" && cleanProductName("Pokemon TCG 30th Celebration Ultra Premium Collection Day Night (Random Select)") === "30th Celebration Ultra Premium Collection");
+const upcT = extractCandidates([{ handle: "u", title: "Pokemon TCG 30th Celebration Ultra Premium Collection - Day - Release Date 13-Nov-2026", variants: [{ price: "399.00", available: true }] }], { shop: cshop, releases: rels, today: "2026-12-03" });
+check("release date can come from the title", upcT.length === 1 && upcT[0].releaseDate === "2026-11-13" && upcT[0].name === "30th Celebration Ultra Premium Collection", JSON.stringify(upcT));
+
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);
