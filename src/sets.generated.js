@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "seed";
+export const generatedAt = "2026-12-03T10:05:23.241Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -52,14 +52,6 @@ export const generatedSets = [
   {
     "id": "30th-celebration",
     "name": "30th Celebration",
-    "type": "special",
-    "date": "2026-09-16",
-    "confirmed": true,
-    "conflict": null
-  },
-  {
-    "id": "30th-celebration-classic-collection",
-    "name": "30th Celebration: Classic Collection",
     "type": "special",
     "date": "2026-09-16",
     "confirmed": true,

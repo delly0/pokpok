@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-03T10:05:22.499Z",
+  "errors": [
+    "pokemontcg.io: pokemontcg.io HTTP 500"
+  ],
+  "serebiiRows": 126,
+  "apiRows": 0,
+  "wrote": true,
+  "merged": 9
+}
