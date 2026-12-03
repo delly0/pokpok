@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T10:44:32.274Z";
+export const generatedAt = "2026-12-03T10:48:22.798Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -86,7 +86,6 @@ export const shopDates = {
   "30th-celebration": {
     "2026-09-16": 1,
     "2026-10-02": 1,
-    "2026-11-06": 1,
     "2026-11-20": 1,
     "2026-10-30": 1
   },
@@ -119,33 +118,50 @@ export const shopDates = {
   },
   "flowing-fists": {
     "2027-02-06": 1
-  },
-  "black-bolt-white-flare-unova-heavy-hitters-premium-collection": {
-    "2026-12-11": 1
-  },
-  "valentine-s-box": {
-    "2027-01-22": 1
-  },
-  "pokemon-day-2027-collection": {
-    "2027-01-29": 1
-  },
-  "mega-rayquaza-ex-premium-tournament-collection": {
-    "2027-02-12": 1
-  },
-  "mega-greninja-ex-league-battle-deck": {
-    "2026-12-11": 1
-  },
-  "mega-forces-tin": {
-    "2026-12-11": 1
   }
 };
 export const generatedProducts = [
   {
-    "id": "usa-import-30th-celebration-ultra-premium-collection-day",
-    "name": "*USA IMPORT* 30th Celebration Ultra-Premium Collection - Day",
-    "date": "2026-11-06",
+    "id": "black-bolt-white-flare-unova-heavy-hitters-premium-collection",
+    "name": "Black Bolt & White Flare Unova Heavy Hitters Premium Collection",
+    "date": "2026-12-11",
     "shops": 1,
-    "url": "https://pokebox.com.au/products/usa-import-pokemon-tcg-30th-celebration-ultra-premium-collection-day-espeon"
+    "url": "https://www.gameology.com.au/products/pokemon-black-bolt-white-flare-unova-heavy-hitters-premium-collection"
+  },
+  {
+    "id": "mega-forces-tin",
+    "name": "Mega Forces Tin",
+    "date": "2026-12-11",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-forces-tin-set-of-3"
+  },
+  {
+    "id": "mega-greninja-ex-league-battle-deck",
+    "name": "Mega Greninja ex League Battle Deck",
+    "date": "2026-12-11",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck"
+  },
+  {
+    "id": "valentine-s-box",
+    "name": "Valentine’s Box",
+    "date": "2027-01-22",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-valentine-s-box"
+  },
+  {
+    "id": "pokemon-day-2027-collection",
+    "name": "Pokemon Day 2027 Collection",
+    "date": "2027-01-29",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-pokemon-day-2027-collection"
+  },
+  {
+    "id": "mega-rayquaza-ex-premium-tournament-collection",
+    "name": "Mega Rayquaza ex Premium Tournament Collection",
+    "date": "2027-02-12",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-rayquaza-ex-premium-tournament-collection"
   }
 ];
 export const generatedJpSets = [
