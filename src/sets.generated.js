@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T22:30:57.624Z";
+export const generatedAt = "2026-12-03T22:35:13.870Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -141,10 +141,10 @@ export const shopDates = {
   "mega-forces-tin": {
     "2026-12-11": 1
   },
-  "deck-crafter-s-collection": {
+  "tcg-deck-crafter-s-collection": {
     "2026-11-13": 1
   },
-  "30th-celebration-ultra-premium-collection": {
+  "tcg-30th-celebration-ultra-premium-collection": {
     "2026-11-13": 1,
     "2026-11-06": 1
   }
