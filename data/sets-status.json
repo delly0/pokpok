@@ -1,10 +1,23 @@
 {
-  "at": "2026-12-03T10:35:56.531Z",
-  "errors": [
-    "pokemontcg.io: pokemontcg.io HTTP 500"
+  "at": "2026-12-03T10:44:30.570Z",
+  "errors": [],
+  "jpRows": 164,
+  "jpSample": [
+    {
+      "name": "Aura Seeker",
+      "date": "2026-11-27"
+    },
+    {
+      "name": "30th Celebration Japan",
+      "date": "2026-09-18"
+    },
+    {
+      "name": "Storm Emeralda",
+      "date": "2026-07-24"
+    }
   ],
   "serebiiRows": 126,
-  "apiRows": 0,
+  "apiRows": 15,
   "wrote": true,
   "merged": 10
 }
