@@ -165,7 +165,7 @@ export function cleanProductName(title) {
 
 // Sealed products that match no release but print a release date: candidates for the calendar.
 export function extractCandidates(products, { shop, releases, today, path = "" }) {
-  const cutoff = new Date(Date.parse(today) - 14 * 864e5).toISOString().slice(0, 10);
+  const cutoff = new Date(Date.parse(today) - 60 * 864e5).toISOString().slice(0, 10);
   const rows = [];
   for (const p of products) {
     if (!p || !p.handle || !p.title) continue;
@@ -173,7 +173,8 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
     if (/\/all$/.test(path) && !/pok[eé]mon/i.test(`${p.title} ${tags.join(" ")} ${p.vendor || ""}`)) continue;
     const kind = classify(p.title, tags, p.product_type);
     if (!kind || kind === "Display" || kind === "Case") continue;
-    if (matchRelease(p.title, releases)) continue;
+    // Products of a set stay with the set, except a set's Ultra Premium Collection, which is its own release.
+    if (matchRelease(p.title, releases) && kind !== "Ultra Premium Collection") continue;
     const releaseDate = parseReleaseDate(p.body_html);
     if (!releaseDate || releaseDate < cutoff) continue;
     const variants = (Array.isArray(p.variants) ? p.variants : []).filter((v) => priceOf(v.price) > 0);
@@ -194,9 +195,9 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
 }
 
 // Groups candidates from the latest run of each shop by cleaned name: { id, name, date, shops, url }.
-// The date is the one most shops print (then the earliest). Nothing is kept past two weeks after release.
+// The date is the one most shops print (then the earliest). Nothing is kept past two months after release.
 export function discoverProducts(observations, today) {
-  const cutoff = new Date(Date.parse(today) - 14 * 864e5).toISOString().slice(0, 10);
+  const cutoff = new Date(Date.parse(today) - 60 * 864e5).toISOString().slice(0, 10);
   const lastRun = new Map();
   for (const o of observations) if (o.source === "catalog-run" && o.ok) lastRun.set(o.shopId, o.run);
   const groups = new Map();

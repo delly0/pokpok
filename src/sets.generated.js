@@ -167,3 +167,4 @@ export const generatedProducts = [
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-rayquaza-ex-premium-tournament-collection"
   }
 ];
+export const generatedJpSets = [];

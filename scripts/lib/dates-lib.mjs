@@ -105,3 +105,19 @@ export function compareDates(rows, releases, today) {
   const unknown = rows.filter((row) => !matched.has(row) && row.date >= today).map((row) => ({ name: row.name, date: row.date }));
   return { mismatches, unknown };
 }
+
+// Japanese sets still to come (or out within the last 30 days), from a Serebii-style table.
+// Skips names that are already English sets. One source only, so these are never "confirmed" before release.
+export function mergeJpSets(rows, englishNames, { today }) {
+  const cutoff = new Date(Date.parse(today) - 30 * 864e5).toISOString().slice(0, 10);
+  const skip = new Set(englishNames.map(norm));
+  const seen = new Set();
+  const out = [];
+  for (const r of rows) {
+    const key = norm(r.name);
+    if (r.date < cutoff || skip.has(key) || seen.has(key) || key.length < 4) continue;
+    seen.add(key);
+    out.push({ id: "jp-" + slugify(r.name), name: r.name.replace(/\s+/g, " ").trim(), type: "main", date: r.date, confirmed: r.date <= today });
+  }
+  return out.sort((x, y) => x.date.localeCompare(y.date) || x.id.localeCompare(y.id));
+}

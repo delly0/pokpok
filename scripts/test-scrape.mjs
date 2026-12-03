@@ -137,7 +137,7 @@ check("ebay min, median, cheapest sorted", em["Elite Trainer Box"].min === 180.5
 check("ebay empty input", Object.keys(summariseListings(undefined, "main", rels)).length === 0);
 
 // release dates: Serebii-style rows, API rows, merge, AU dates
-import { parseApiSets, mergeSets, slugify } from "./lib/dates-lib.mjs";
+import { parseApiSets, mergeSets, mergeJpSets, slugify } from "./lib/dates-lib.mjs";
 import { parseReleaseDate, shopDates, cleanProductName, extractCandidates, discoverProducts } from "./lib/catalog-lib.mjs";
 import { buildReleases } from "../src/allReleases.js";
 const wiki = `<table><tr><th>Logo</th><th>Set Name</th><th>Cards</th><th>Release Date</th></tr>
@@ -204,6 +204,15 @@ check("single non-preorder, old run and long-gone products dropped", found.lengt
 const withP = buildReleases([{ id: "hand-vb", name: "Hand VB", keywords: ["valentine s box"], notes: "Hand.", links: [{ label: "x", url: "https://x" }], date: "2020-01-01", confirmed: false }], [], {}, found);
 check("discovered product reuses hand entry's id and notes, takes shop date", withP.filter((r) => r.id === "hand-vb").length === 1 && withP.find((r) => r.id === "hand-vb").date === "2027-01-22" && withP.find((r) => r.id === "hand-vb").notes === "Hand." && withP.find((r) => r.id === "hand-vb").confirmed === true);
 check("new product gets AU region, special type, shop link", withP.find((r) => r.name === "Lone Preorder Tin").region === "AU" && withP.find((r) => r.name === "Lone Preorder Tin").links[0].url === "https://a/r");
+
+// Japanese sets and the Ultra Premium Collection
+const jps = mergeJpSets([{ name: "Mega X Mega Parade", date: "2027-02-19" }, { name: "Pitch Black", date: "2026-07-17" }, { name: "Old JP Set", date: "2026-01-01" }, { name: "Mega X Mega Parade", date: "2027-02-19" }], ["Pitch Black"], { today: "2026-12-03" });
+check("Japanese sets: future only, no English duplicates, no repeats", jps.length === 1 && jps[0].id === "jp-mega-x-mega-parade" && jps[0].confirmed === false, JSON.stringify(jps));
+const upcProds = [{ handle: "upc", title: "Pokemon TCG 30th Celebration Ultra Premium Collection", body_html: "Release Date : 06-November-2026", variants: [{ price: "399.00", available: false }] }];
+const upc = extractCandidates(upcProds, { shop: cshop, releases: rels, today: "2026-12-03" });
+check("Ultra Premium Collection is its own release even though it names a set", upc.length === 1 && upc[0].releaseDate === "2026-11-06", JSON.stringify(upc));
+const jpBuilt = buildReleases([], [], {}, [], jps);
+check("Japanese set becomes a JP release without keywords", jpBuilt[0].region === "JP" && !jpBuilt[0].keywords && jpBuilt[0].links.length === 1);
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

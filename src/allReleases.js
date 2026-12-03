@@ -1,14 +1,14 @@
 // The full release list: sets found automatically (src/sets.generated.js, written by scripts/sets.mjs)
 // plus the few hand-written entries in src/data.js. Pure JS so the site, the scripts and the API can all import it.
 import { releases as hand } from "./data.js";
-import { generatedSets, shopDates, generatedProducts } from "./sets.generated.js";
+import { generatedSets, shopDates, generatedProducts, generatedJpSets } from "./sets.generated.js";
 
 const SERIES_NAME = "mega evolution"; // the base set shares its name with the whole series
 
 const lower = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 // shop: { releaseId: { date: numberOfShops } } read from Australian shop descriptions.
-export function buildReleases(handList, generated, shop = {}, products = []) {
+export function buildReleases(handList, generated, shop = {}, products = [], jpSets = []) {
   const used = new Set();
   const out = generated.map((g) => {
     const overlay = handList.find((h) => h.id === g.id) || {};
@@ -36,6 +36,23 @@ export function buildReleases(handList, generated, shop = {}, products = []) {
       ...(base === SERIES_NAME ? { weakKeywords: [base] } : { keywords: [base] }),
     };
   });
+  // Japanese sets (no keywords: Australian shops do not stock them under these names).
+  for (const j of jpSets) {
+    const overlay = handList.find((h) => h.id === j.id) || {};
+    if (overlay.id) used.add(overlay.id);
+    out.push({
+      id: j.id,
+      name: j.name,
+      type: overlay.type || j.type,
+      region: "JP",
+      date: j.date,
+      confirmed: j.confirmed,
+      notes: overlay.notes || "Japanese release; English and Australian dates come later.",
+      products: overlay.products || [],
+      links: overlay.links || [{ label: "Japanese set list (Serebii)", url: "https://www.serebii.net/card/japanese.shtml" }],
+      listings: [],
+    });
+  }
   // One-off products found in Australian shops. A hand entry whose id or keywords match adds notes, contents and links.
   for (const p of products) {
     const nm = lower(p.name);
@@ -65,4 +82,4 @@ export function buildReleases(handList, generated, shop = {}, products = []) {
   return out;
 }
 
-export const releases = buildReleases(hand, generatedSets, shopDates, generatedProducts);
+export const releases = buildReleases(hand, generatedSets, shopDates, generatedProducts, generatedJpSets);

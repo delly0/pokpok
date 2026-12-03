@@ -4,12 +4,13 @@
 // If a source fails, the previous file is kept.
 import { readFile, writeFile } from "node:fs/promises";
 import { USER_AGENT, parseRobots, rulesFor, isAllowed } from "./lib/scrape-lib.mjs";
-import { parseExpansionRows, parseApiSets, mergeSets } from "./lib/dates-lib.mjs";
+import { parseExpansionRows, parseApiSets, mergeSets, mergeJpSets } from "./lib/dates-lib.mjs";
 import { shopDates, discoverProducts } from "./lib/catalog-lib.mjs";
 
 const OUT = new URL("../src/sets.generated.js", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
 const SEREBII = "https://www.serebii.net/card/english.shtml";
+const SEREBII_JP = "https://www.serebii.net/card/japanese.shtml";
 const API = "https://api.pokemontcg.io/v2/sets?orderBy=-releaseDate&pageSize=15&select=id,name,series,releaseDate";
 const today = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 10);
 
@@ -40,6 +41,18 @@ try {
   status.errors.push("Serebii: " + e.message);
   console.log("sets: Serebii failed:", e.message);
 }
+let jp = [];
+try {
+  const res = await get(SEREBII_JP, "text/html"); // same host and robots rules as above
+  if (!res.ok) throw new Error(`Serebii Japanese HTTP ${res.status}`);
+  jp = parseExpansionRows(await res.text());
+} catch (e) {
+  status.errors.push("Serebii JP: " + e.message);
+  console.log("sets: Serebii Japanese failed:", e.message);
+}
+status.jpRows = jp.length;
+status.jpSample = jp.slice(0, 3);
+
 // pokemontcg.io is known to answer 500 now and then, so try a few times.
 for (let attempt = 1; attempt <= 3 && !b.length; attempt++) {
   try {
@@ -59,6 +72,7 @@ Object.assign(status, { serebiiRows: a.length, apiRows: b.length });
 const saveStatus = (extra) => writeFile(new URL("../data/sets-status.json", import.meta.url), JSON.stringify({ ...status, ...extra }, null, 2) + "\n");
 
 const merged = mergeSets(a, b, { today });
+const jpSets = mergeJpSets(jp, merged.map((m) => m.name), { today });
 // If a source was down, keep sets we already knew that only it could supply.
 if (status.errors.length) {
   try {
@@ -97,7 +111,8 @@ const file =
   `export const generatedAt = ${JSON.stringify(new Date().toISOString())};\n` +
   `export const generatedSets = ${JSON.stringify(sets, null, 2)};\n` +
   `export const shopDates = ${JSON.stringify(shop, null, 2)};\n` +
-  `export const generatedProducts = ${JSON.stringify(products, null, 2)};\n`;
+  `export const generatedProducts = ${JSON.stringify(products, null, 2)};\n` +
+  `export const generatedJpSets = ${JSON.stringify(jpSets, null, 2)};\n`;
 await writeFile(OUT, file);
 await saveStatus({ wrote: true, merged: sets.length });
-console.log(`sets: wrote ${sets.length} sets, shop dates for ${Object.keys(shop).length} releases, ${products.length} one-off products, ${sets.filter((s) => s.conflict).length} conflicts`);
+console.log(`sets: wrote ${sets.length} sets, shop dates for ${Object.keys(shop).length} releases, ${products.length} one-off products, ${jpSets.length} Japanese sets, ${sets.filter((s) => s.conflict).length} conflicts`);
