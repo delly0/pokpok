@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T10:57:15.234Z";
+export const generatedAt = "2026-12-03T11:01:24.004Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -116,9 +116,6 @@ export const shopDates = {
     "2026-06-05": 1,
     "2026-05-22": 1
   },
-  "unbroken-bonds-booster-box": {
-    "2019-05-03": 1
-  },
   "flowing-fists": {
     "2027-02-06": 1
   },
@@ -197,27 +194,6 @@ export const generatedProducts = [
     "date": "2027-02-12",
     "shops": 1,
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-rayquaza-ex-premium-tournament-collection"
-  },
-  {
-    "id": "unbroken-bonds-booster-box",
-    "name": "Unbroken Bonds Booster Box",
-    "date": "3019-05-03",
-    "shops": 1,
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-booster-box-release-date-03-05-3019"
-  },
-  {
-    "id": "unbroken-bonds-booster-pack",
-    "name": "Unbroken Bonds Booster Pack",
-    "date": "3019-05-03",
-    "shops": 1,
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-booster-pack-release-date-03-05-3019"
-  },
-  {
-    "id": "unbroken-bonds-elite-trainer-box",
-    "name": "Unbroken Bonds Elite Trainer Box",
-    "date": "3019-05-03",
-    "shops": 1,
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-elite-trainer-box-release-date-03-05-3019"
   }
 ];
 export const generatedJpSets = [

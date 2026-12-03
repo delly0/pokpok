@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T10:57:02.785Z",
+  "updated": "2026-12-03T11:01:11.301Z",
   "byRelease": {
     "30th-celebration": [
       {
@@ -1433,24 +1433,6 @@
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-three-booster-blister-release-date-6-nov-2026"
       }
     ],
-    "unbroken-bonds-booster-box": [
-      {
-        "retailer": "Pokébox",
-        "label": "Booster Box",
-        "price": 3499.99,
-        "status": "out_of_stock",
-        "checked": "2026-12-03",
-        "url": "https://pokebox.com.au/products/pokemon-tcg-sun-moon-unbroken-bonds-booster-box"
-      },
-      {
-        "retailer": "The Games Corner",
-        "label": "Booster Box",
-        "price": 307,
-        "status": "out_of_stock",
-        "checked": "2026-12-03",
-        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-booster-box-release-date-03-05-3019"
-      }
-    ],
     "30th-celebration-ultra-premium-collection": [
       {
         "retailer": "Gameology",
@@ -1579,26 +1561,6 @@
         "status": "out_of_stock",
         "checked": "2026-12-03",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-forces-tin-set-of-3"
-      }
-    ],
-    "unbroken-bonds-booster-pack": [
-      {
-        "retailer": "The Games Corner",
-        "label": "Booster Pack",
-        "price": 13,
-        "status": "out_of_stock",
-        "checked": "2026-12-03",
-        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-booster-pack-release-date-03-05-3019"
-      }
-    ],
-    "unbroken-bonds-elite-trainer-box": [
-      {
-        "retailer": "The Games Corner",
-        "label": "Elite Trainer Box",
-        "price": 40,
-        "status": "out_of_stock",
-        "checked": "2026-12-03",
-        "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unbroken-bonds-elite-trainer-box-release-date-03-05-3019"
       }
     ]
   }
