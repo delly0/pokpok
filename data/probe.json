@@ -1,0 +1,139 @@
+{
+  "at": "2026-12-03T09:59:27.175Z",
+  "out": [
+    {
+      "id": "pokemontcg-io",
+      "url": "https://api.pokemontcg.io/v2/sets?orderBy=-releaseDate&pageSize=12&select=id,name,series,releaseDate,updatedAt",
+      "http": 200,
+      "type": "application/json; charset=utf-8",
+      "length": 1586,
+      "sample": "{\"data\":[{\"id\":\"me6\",\"name\":\"Delta Reign\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/11/06\",\"updatedAt\":\"2026/11/06 15:00:00\"},{\"id\":\"me55c\",\"name\":\"30th Celebration: Classic Collection\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/09/16\",\"updatedAt\":\"2026/09/14 15:00:00\"},{\"id\":\"me55\",\"name\":\"30th Celebration\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/09/16\",\"updatedAt\":\"2026/09/14 15:00:00\"},{\"id\":\"me5\",\"name\":\"Pitch Black\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/07/17\",\"updatedAt\":\"2026/07/16 15:00:00\"},{\"id\":\"me4\",\"name\":\"Chaos Rising\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/05/22\",\"updatedAt\":\"2026/05/21 15:00:00\"},{\"id\":\"me3\",\"name\":\"Perfect Order\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/03/27\",\"updatedAt\":\"2026/003/26 15:00:00\"},{\"id\":\"me2pt5\",\"name\":\"Ascended Heroes\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2026/01/30\",\"updatedAt\":\"2026/01/30 15:00:00\"},{\"id\":\"me2\",\"name\":\"Phantasmal Flames\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2025/11/14\",\"updatedAt\":\"2025/09/25 15:00:00\"},{\"id\":\"me1\",\"name\":\"Mega Evolution\",\"series\":\"Mega Evolution\",\"releaseDate\":\"2025/09/26\",\"updatedAt\":\"2025/09/25 15:00:00\"},{\"id\":\"rsv10pt5\",\"name\":\"White Flare\",\"series\":\"Scarlet & Violet\",\"releaseDate\":\"2025/07/18\",\"updatedAt\":\"2025/07/17 15:00:00\"},{\"id\":\"zsv10pt5\",\"name\":\"Black Bolt\",\"series\":\"Scarlet & Violet\",\"releaseDate\":\"2025/07/18\",\"updatedAt\":\"2025/07/17 15:00:00\"},{\"id\":\"sv10\",\"name\":\"Destined Rivals\",\"series\":\"Scarlet & Violet\",\"releaseDate\":\"2025/05/30\",\"updatedAt\":\"2025/05/29 22:00:00\"}],\"page\":1,\"pageSize\":12,\"count\":12,\"totalCount\":177}"
+    },
+    {
+      "id": "tcgdex",
+      "url": "https://api.tcgdex.net/v2/en/sets",
+      "http": 200,
+      "type": "application/json; charset=utf-8",
+      "length": 35749,
+      "sample": [
+        {
+          "id": "me02.5",
+          "name": "Ascended Heroes",
+          "logo": "https://assets.tcgdex.net/en/me/me02.5/logo",
+          "symbol": "https://assets.tcgdex.net/univ/me/me02.5/symbol",
+          "cardCount": {
+            "total": 295,
+            "official": 217
+          }
+        },
+        {
+          "id": "B2a",
+          "name": "Paldean Wonders",
+          "cardCount": {
+            "total": 131,
+            "official": 93
+          }
+        },
+        {
+          "id": "me03",
+          "name": "Perfect Order",
+          "logo": "https://assets.tcgdex.net/en/me/me03/logo",
+          "symbol": "https://assets.tcgdex.net/univ/me/me03/symbol",
+          "cardCount": {
+            "total": 124,
+            "official": 88
+          }
+        },
+        {
+          "id": "me04",
+          "name": "Chaos Rising",
+          "logo": "https://assets.tcgdex.net/en/me/me04/logo",
+          "symbol": "https://assets.tcgdex.net/univ/me/me04/symbol",
+          "cardCount": {
+            "total": 122,
+            "official": 86
+          }
+        },
+        {
+          "id": "me05",
+          "name": "Pitch Black",
+          "logo": "https://assets.tcgdex.net/en/me/me05/logo",
+          "symbol": "https://assets.tcgdex.net/univ/me/me05/symbol",
+          "cardCount": {
+            "total": 120,
+            "official": 84
+          }
+        },
+        {
+          "id": "30th",
+          "name": "30th Celebration",
+          "cardCount": {
+            "total": 161,
+            "official": 128
+          }
+        },
+        {
+          "id": "30th-c",
+          "name": "30th Classic Collection",
+          "cardCount": {
+            "total": 30,
+            "official": 30
+          }
+        },
+        {
+          "id": "me06",
+          "name": "Delta Reign",
+          "cardCount": {
+            "total": 141,
+            "official": 103
+          }
+        }
+      ],
+      "count": 221
+    },
+    {
+      "id": "pokemon-com",
+      "url": "https://www.pokemon.com/us/pokemon-tcg/trading-card-expansions",
+      "http": 200,
+      "type": "text/html",
+      "length": 1037,
+      "sample": " Request unsuccessful. Incapsula incident ID: 605000451032892591-1209335517827369844 "
+    },
+    {
+      "id": "press-pokemon",
+      "url": "https://press.pokemon.com/en/releases",
+      "http": 404,
+      "type": "text/html; charset=utf-8",
+      "length": 3071,
+      "sample": "\r\n\r\n<!DOCTYPE html>\r\n<html class=\"page\">\r\n<head>\r\n\t<title>Error 404 - Page not found - The Pok&#233;mon Company North America Official Press Site</title>\r\n\r\n\t<meta http-equiv=\"Content-Type\" content=\"t"
+    },
+    {
+      "id": "serebii-sets",
+      "url": "https://www.serebii.net/card/english.shtml",
+      "http": 200,
+      "type": "text/html; charset=ISO-8859-1",
+      "length": 99548,
+      "sample": "ng card sets are the sets that have been released in English. These are the bulk of the cards that you will find in various tournements and trading with your various friends English Sets Logo Icon Set Name Number of Cards Release Date Flowing Fists 145 February 6th 2027 Delta Reign 171 November 6th 2026 30th Celebration 210 September 16th 2026 Pitch Black 130 July 17th 2026 Chaos Rising 122 May 22nd 2026 Perfect Order 124 March 27th 2026 Ascended Heroes 295 January 30th 2026 Phantasmal Flames 130 November 14th 2025 Mega Evolution 173 September 26th 2025 White Flare 173 July 18th 2025 Black Bolt 172 July 18th 2025 Destined Rivals 244 May 30th 2025 Journey Together 191 March 28th 2025 Prismatic Evolutions 191 January 17th 2025 Surging Sparks 250 November 8th 2024 Stellar Crown 175 September 13th 2024 Shrouded Fable 99 August 2nd 2024 Twilight Masquerade 226 May 24th 2024 Temporal Forces 218 March 22nd 2024 Paldean Fates 245 January 26th 2024 Paradox Rift 266 November 3rd 2023 151 207 September 22nd 2023 Obsidian Flames 230 August 11th 2023 Paldea Evolved 279 June 4th 2023 Scarlet Violet 258 March 31st 2023 Crown Zenith 229 January 20th 2023 Silver Tempest 225 November 11th 2022 Lost Origin 247 September 9th 2022 Pokemon GO 78 July 1st 2022 Astral Radiance 219 May 28th 2022 Brilliant Stars 215 February 25th 2022 Fusion Strike 284 November 12th 2021 Celebrations 50 October 8th 2021 Evolving Skies 237 August 27th 2021 Chilling Reign 238 June 18th 2021 Battle Styles 183 March 19th 2021 Shining Fates 195 February 19th 2021 Vivid Voltage 205 November 13th 2020 Champion's Path 83 September 25th 2020 Darkness Ablaze 201 August 14th 2020 Rebel Clash 209 May 1st 2020 Sword Shield 216 February 7th 2020 Cosmic Eclipse 271 November 1st 2019 Hidden Fates 163 August 23rd 2018 Unified Mi"
+    },
+    {
+      "id": "gameology-flowing-fists-js",
+      "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box.js",
+      "http": 200,
+      "type": "text/javascript; charset=utf-8",
+      "length": 8339,
+      "sample": {
+        "title": "Pokemon TCG Mega Evolution Flowing Fists Booster Box",
+        "tags": [
+          "feed-cl0-Pokemon",
+          "Linked Products (TCGs) Name: Booster Box",
+          "Order Limit",
+          "preorder",
+          "TCG NOT Printed in China",
+          "TCG Over RRP"
+        ],
+        "description": " Pre-order Product Release Date : 06-February-2027 Strive for a New Zenith of Strength! New powers and unlocked potential give Mega Lucario Z ex the cool confidence to go with the flow! It’s joined by Mega Absol Z ex, Mega Garchomp Z ex, Mega Glimmora ex, and more strong Pokémon, all pushing to reach their full potential and battle their way to the top. Get in the zone and discover the zen of battle in the Pokémon TCG: Mega Evolution—Flowing Fists expansion! Over 110 cards More new Mega Evolution Pokémon ex, including the Pokémon TCG debut of Z Mega Evolutions More than 30 Pokémon, Trainer, and Special Energy cards with special illustrations ",
+        "published_at": "2026-11-28T14:35:07+11:00"
+      }
+    }
+  ]
+}
