@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-03T10:09:49.922Z";
+export const generatedAt = "2026-12-03T10:36:09.489Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -121,12 +121,49 @@ export const shopDates = {
   },
   "flowing-fists": {
     "2027-02-06": 1
-  },
-  "valentines-box-2027": {
-    "2027-01-22": 1
-  },
-  "pokemon-day-2027": {
-    "2027-01-29": 1
   }
 };
-export const generatedProducts = [];
+export const generatedProducts = [
+  {
+    "id": "black-bolt-white-flare-unova-heavy-hitters-premium-collection",
+    "name": "Black Bolt & White Flare Unova Heavy Hitters Premium Collection",
+    "date": "2026-12-11",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-black-bolt-white-flare-unova-heavy-hitters-premium-collection"
+  },
+  {
+    "id": "mega-forces-tin",
+    "name": "Mega Forces Tin",
+    "date": "2026-12-11",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-forces-tin-set-of-3"
+  },
+  {
+    "id": "mega-greninja-ex-league-battle-deck",
+    "name": "Mega Greninja ex League Battle Deck",
+    "date": "2026-12-11",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck"
+  },
+  {
+    "id": "valentine-s-box",
+    "name": "Valentine’s Box",
+    "date": "2027-01-22",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-valentine-s-box"
+  },
+  {
+    "id": "pokemon-day-2027-collection",
+    "name": "Pokemon Day 2027 Collection",
+    "date": "2027-01-29",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-pokemon-day-2027-collection"
+  },
+  {
+    "id": "mega-rayquaza-ex-premium-tournament-collection",
+    "name": "Mega Rayquaza ex Premium Tournament Collection",
+    "date": "2027-02-12",
+    "shops": 1,
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-rayquaza-ex-premium-tournament-collection"
+  }
+];
