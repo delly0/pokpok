@@ -261,6 +261,16 @@ function Marketplace({ ebay, release }) {
           See on eBay ↗
         </a>
       </p>
+      <p className="muted small">
+        Secondhand and local sellers (no price data, opens a search with your own login and location):{" "}
+        <a href={`https://www.facebook.com/marketplace/search/?query=${encodeURIComponent("pokemon " + release.name)}`} target="_blank" rel="noreferrer">
+          Facebook Marketplace ↗
+        </a>{" "}
+        ·{" "}
+        <a href={`https://www.gumtree.com.au/s-${encodeURIComponent("pokemon " + release.name).replace(/%20/g, "+")}/k0`} target="_blank" rel="noreferrer">
+          Gumtree ↗
+        </a>
+      </p>
     </>
   );
 }
