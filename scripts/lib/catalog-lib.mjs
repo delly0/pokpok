@@ -114,6 +114,16 @@ export function parseCatalog(text) {
 }
 
 // Turns one catalogue page into rows for the products that match a release and are sealed product.
+function detailFields(p) {
+  const c = parseContents(p.body_html);
+  const out = {};
+  const image = imageOf(p);
+  if (image) out.image = image;
+  if (c.packs) out.packs = c.packs;
+  if (c.items.length) out.contents = c.items;
+  return out;
+}
+
 export function extractProducts(products, { shop, releases }) {
   const rows = [];
   for (const p of products) {
@@ -142,10 +152,73 @@ export function extractProducts(products, { shop, releases }) {
       price,
       currency: shop.currency,
       releaseDate: parseReleaseDate(p.body_html),
+      ...detailFields(p),
       status: inStock.length ? (preorder ? "preorder" : "selling") : "out_of_stock",
     });
   }
   return rows;
+}
+
+
+// ---------- picture and contents ----------
+
+// The first product photo, resized by the shop's own CDN so cards stay light.
+export function imageOf(p) {
+  const src = (Array.isArray(p.images) && p.images[0] && p.images[0].src) || (p.image && p.image.src) || null;
+  if (!src || !/^https:\/\//.test(src)) return null;
+  try {
+    const u = new URL(src);
+    if (/cdn\.shopify\.com$/.test(u.hostname)) u.searchParams.set("width", "480");
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+const ENTITIES = { "&amp;": "&", "&nbsp;": " ", "&#39;": "'", "&quot;": '"', "&eacute;": "é", "&rsquo;": "’", "&lsquo;": "‘", "&ndash;": "–", "&times;": "×" };
+const ITEM_WORDS = /\b(booster packs?|packs?|promo|cards?|coins?|binder|sleeves?|dice|damage counters?|deck box|playmat|code card|tin|figure|pin|pins|badge|poster|stickers?|album|portfolio|marker|condition|plush|deck)\b/i;
+
+// Reads what a box contains from a shop description: { packs, items }.
+// Looks at list items first (most shops list contents as bullets), then at "includes ..." sentences.
+export function parseContents(html) {
+  const raw = String(html || "");
+  const text = raw
+    .replace(/<\/(li|p|div|h\d|tr)>|<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, (m) => ENTITIES[m.toLowerCase()] ?? " ")
+    .replace(/[ \t]+/g, " ");
+  const lines = text.split("\n").map((l) => l.replace(/^[\s•\-–*·]+/, "").trim()).filter(Boolean);
+  const hasCount = (l) => /\b\d+\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|a|an)\b/i.test(l);
+  const items = [];
+  const seen = new Set();
+  const push = (l) => {
+    const t = l.replace(/\s+/g, " ").replace(/[.;,]+$/, "").trim();
+    const key = t.toLowerCase();
+    if (t.length < 3 || t.length > 90 || seen.has(key)) return;
+    seen.add(key);
+    items.push(t);
+  };
+  // list items that look like contents
+  const lis = (raw.match(/<li[\s\S]*?<\/li>/gi) || []).map((x) => x.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, (m) => ENTITIES[m.toLowerCase()] ?? " ").replace(/\s+/g, " ").trim());
+  for (const l of lis) if (ITEM_WORDS.test(l) && hasCount(l)) push(l);
+  // otherwise: "Includes: 9 booster packs, 65 sleeves and a dice set" style sentences
+  if (!items.length) {
+    for (const l of lines) {
+      const m = /\b(?:includes?|contains?|comes with|inside)\b[:\s]*(.+)/i.exec(l);
+      if (!m) continue;
+      for (const part of m[1].split(/,|;|\band\b|\+/i)) if (ITEM_WORDS.test(part) && hasCount(part)) push(part);
+    }
+  }
+  // total pack count: "36 booster packs", "contains 9 packs"
+  let packs = null;
+  for (const l of items.length ? items : lines) {
+    const m = /\b(\d{1,3})\s*(?:x\s*)?(?:pok[eé]mon\s*(?:tcg\s*)?)?(?:booster\s*)?packs?\b/i.exec(l);
+    if (m && Number(m[1]) >= 1 && Number(m[1]) <= 100) {
+      packs = Number(m[1]);
+      break;
+    }
+  }
+  return { packs, items: items.slice(0, 8) };
 }
 
 // ---------- one-off products that belong to no set (Valentine's box, Pokémon Day collection, ...) ----------
@@ -192,6 +265,7 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
       releaseDate,
       kind,
       preorder: /pre-?order/i.test(`${tags.join(" ")} ${p.title}`),
+      ...detailFields(p),
     });
   }
   return rows;

@@ -195,3 +195,12 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
 .chart-dot { fill: var(--accent); }
 .chart-dot.out { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
 .pill.on { background: var(--accent); color: #fff; }
+
+/* product type chip, product photos, contents */
+.chip.kind { background: transparent; color: var(--accent-ink); border: 1px solid var(--accent-ink); text-transform: none; letter-spacing: 0; font-weight: 700; }
+.tile-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pack-img { border-radius: 12px; background: #fff; object-fit: contain; height: auto; max-height: 200px; }
+.contents { margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px; background: var(--card); }
+.contents summary { cursor: pointer; font-weight: 800; padding: 10px 0; }
+.contents-kind h4 { margin: 10px 0 4px; }
+.contents-kind ul { margin: 0 0 8px; padding-left: 20px; }

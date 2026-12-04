@@ -4,6 +4,8 @@ import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
 import { diffListings, diffReleases, mergeEvents } from "./lib/events-lib.mjs";
 import { shopPoints, ebayPoints, mergeHistory, toSiteHistory, pruneObservations } from "./lib/history-lib.mjs";
+import { buildDetails } from "./lib/details-lib.mjs";
+import { parseContents, imageOf } from "./lib/catalog-lib.mjs";
 import { parseRobots, rulesFor, isAllowed, parseJsonLd, parseProduct, parseShopifyJs, shopifyUrl, pageTitle, buildListings } from "./lib/scrape-lib.mjs";
 
 let fails = 0;
@@ -264,6 +266,30 @@ const site = toSiteHistory(store);
 check("history: merge keeps old days, new reading replaces same day, sorted", JSON.stringify(site.r["Elite Trainer Box"].shop.map((p) => p[0])) === JSON.stringify(["2026-11-30", "2026-12-03", "2026-12-04"]) && site.r["Elite Trainer Box"].shop[1][1] === 95);
 const pr = pruneObservations([{ t: "2026-11-01T00:00:00Z" }, { t: "2026-12-03T00:00:00Z" }, {}], "2026-12-04");
 check("old observations pruned after 14 days", pr.length === 2 && pr[0].t.startsWith("2026-12"));
+
+// pictures, contents and product type
+const pc = parseContents("<ul><li>9 Pokémon TCG booster packs</li><li>1 full-art promo card</li><li>65 card sleeves</li><li>Official rules</li></ul>");
+check("contents from bullet list", pc.packs === 9 && pc.items.length === 3 && pc.items[1] === "1 full-art promo card", JSON.stringify(pc));
+const pc2 = parseContents("<p>This box includes: 36 booster packs and a collector pin + 1 coin.</p>");
+check("contents from an includes sentence", pc2.packs === 36 && pc2.items.includes("a collector pin") && pc2.items.includes("1 coin"), JSON.stringify(pc2));
+check("no contents when the text lists none", parseContents("<p>Fun for all ages</p>").items.length === 0 && parseContents(null).packs === null);
+check("product photo resized on the Shopify CDN, others untouched, junk ignored", imageOf({ images: [{ src: "https://cdn.shopify.com/s/x.jpg?v=1" }] }) === "https://cdn.shopify.com/s/x.jpg?v=1&width=480" && imageOf({ images: [{ src: "http://insecure/x.jpg" }] }) === null && imageOf({}) === null);
+const dobs2 = [
+  { source: "catalog-run", ok: true, shopId: "a", run: "1" }, { source: "catalog-run", ok: true, shopId: "b", run: "1" },
+  { source: "catalog", ok: true, shopId: "a", run: "1", releaseId: "r", kind: "Booster Box", image: "https://i/box.jpg", packs: 36, contents: ["36 booster packs"], status: "selling" },
+  { source: "catalog", ok: true, shopId: "b", run: "1", releaseId: "r", kind: "Booster Box", packs: 36, contents: ["36 booster packs"], status: "selling" },
+  { source: "catalog", ok: true, shopId: "a", run: "1", releaseId: "r", kind: "Elite Trainer Box", image: "https://i/etb.jpg", packs: 9, contents: ["9 booster packs", "65 sleeves"], status: "out_of_stock" },
+  { source: "catalog", ok: true, shopId: "a", run: "1", releaseId: "r", kind: "Tin", image: "https://i/tin.jpg", packs: 4, contents: ["4 packs"], status: "selling" },
+  { source: "catalog", ok: true, shopId: "a", run: "0", releaseId: "old", kind: "Booster Box", image: "https://i/old.jpg", status: "selling" },
+  { source: "catalog-candidate", ok: true, shopId: "a", run: "1", name: "Valentine’s Box", kind: "Collection", image: "https://i/vb.jpg", packs: 3, contents: ["3 booster packs", "1 coin"] },
+];
+const dt = buildDetails(dobs2);
+check("details: image prefers the Elite Trainer Box photo", dt.r.image === "https://i/etb.jpg");
+check("details: standard kinds with packs and contents, a set's tin dropped", dt.r.kinds["Booster Box"].packs === 36 && dt.r.kinds["Booster Box"].shops === 2 && dt.r.kinds["Elite Trainer Box"].contents[1] === "65 sleeves" && !dt.r.kinds.Tin, JSON.stringify(dt.r));
+check("details: old runs ignored", !dt.old);
+check("details: one-off product filed under its future id, keeps its own kind", dt["valentine-s-box"].kind === "Collection" && dt["valentine-s-box"].kinds.Collection.packs === 3 && dt["valentine-s-box"].image === "https://i/vb.jpg", JSON.stringify(dt["valentine-s-box"]));
+const rb = buildReleases([], [{ id: "r", name: "Set R", type: "main", date: "2027-01-01", confirmed: true }], {}, [{ id: "valentine-s-box", name: "Valentine’s Box", date: "2027-01-22", shops: 1, url: "https://x" }], [], dt);
+check("releases carry picture, product type and contents", rb[0].image === "https://i/etb.jpg" && rb[0].kind === "Expansion" && rb[0].contents["Booster Box"].packs === 36 && rb[1].kind === "Collection" && rb[1].image === "https://i/vb.jpg");
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

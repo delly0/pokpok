@@ -102,3 +102,18 @@ export function groupByMonth(items) {
 export function searchUrl(release, site) {
   return `https://www.google.com/search?q=${encodeURIComponent(`${release.name} site:${site}`)}`;
 }
+
+// Plain-language meaning of each product type, for tooltips and the "What's inside" section.
+export const KIND_HELP = {
+  Expansion: "A full set of new cards, sold as packs, boxes and bundles.",
+  "Booster Pack": "A single sealed pack of cards.",
+  "Booster Bundle": "Several booster packs sold together.",
+  "Booster Box": "A sealed box of booster packs (often 36).",
+  "Elite Trainer Box": "A box with booster packs plus extras like sleeves, dice and counters.",
+  "Ultra Premium Collection": "A big premium box with packs, special cards and collector items.",
+  "Battle Deck": "A ready-to-play deck.",
+  Tin: "A tin with some booster packs and a bonus card or item.",
+  "Mini Tin": "A small tin with a couple of packs.",
+  Collection: "A boxed set with booster packs plus bonus cards or items.",
+  Blister: "A small sealed pack bundle with a bonus card.",
+};

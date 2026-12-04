@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 function hash(s) {
   let h = 0;
@@ -32,8 +32,9 @@ function crimp(y0, y1, reverse) {
 // A generated, original foil-pack illustration. If release.image is set,
 // that picture is shown instead.
 export default function PackArt({ release, width = 120 }) {
-  if (release.image) {
-    return <img className="pack-img" src={release.image} alt={release.name} width={width} />;
+  const [broken, setBroken] = useState(false);
+  if (release.image && !broken) {
+    return <img className="pack-img" src={release.image} alt={release.name} width={width} loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} />;
   }
   const h = hash(release.id) % 360;
   const h2 = (h + 55) % 360;

@@ -1,14 +1,14 @@
 // The full release list: sets found automatically (src/sets.generated.js, written by scripts/sets.mjs)
 // plus the few hand-written entries in src/data.js. Pure JS so the site, the scripts and the API can all import it.
 import { releases as hand } from "./data.js";
-import { generatedSets, shopDates, generatedProducts, generatedJpSets } from "./sets.generated.js";
+import { generatedSets, shopDates, generatedProducts, generatedJpSets, details } from "./sets.generated.js";
 
 const SERIES_NAME = "mega evolution"; // the base set shares its name with the whole series
 
 const lower = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 // shop: { releaseId: { date: numberOfShops } } read from Australian shop descriptions.
-export function buildReleases(handList, generated, shop = {}, products = [], jpSets = []) {
+export function buildReleases(handList, generated, shop = {}, products = [], jpSets = [], detail = {}) {
   const used = new Set();
   const out = generated.map((g) => {
     const overlay = handList.find((h) => h.id === g.id) || {};
@@ -31,7 +31,9 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
       notes,
       products: overlay.products || [],
       links: overlay.links || [{ label: "English set list (Serebii)", url: "https://www.serebii.net/card/english.shtml" }],
-      image: overlay.image,
+      image: overlay.image || (detail[g.id] || {}).image,
+      kind: "Expansion", // a whole set of new cards, sold as boxes, packs and more
+      contents: (detail[g.id] || {}).kinds,
       listings: overlay.listings || [],
       ...(base === SERIES_NAME ? { weakKeywords: [base] } : { keywords: [base] }),
     };
@@ -69,7 +71,9 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
       notes: overlay.notes || "",
       products: overlay.products || [],
       links: overlay.links || [{ label: "Shop listing", url: p.url }],
-      image: overlay.image,
+      image: overlay.image || (detail[overlay.id || p.id] || detail[p.id] || {}).image,
+      kind: overlay.kind || (detail[overlay.id || p.id] || detail[p.id] || {}).kind,
+      contents: (detail[overlay.id || p.id] || detail[p.id] || {}).kinds,
       listings: overlay.listings || [],
       keywords: [...new Set([nm, ...(overlay.keywords || [])])],
     });
@@ -83,4 +87,4 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
   return out;
 }
 
-export const releases = buildReleases(hand, generatedSets, shopDates, generatedProducts, generatedJpSets);
+export const releases = buildReleases(hand, generatedSets, shopDates, generatedProducts, generatedJpSets, details);

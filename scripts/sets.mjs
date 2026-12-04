@@ -6,6 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { USER_AGENT, parseRobots, rulesFor, isAllowed } from "./lib/scrape-lib.mjs";
 import { parseExpansionRows, parseApiSets, mergeSets, mergeJpSets } from "./lib/dates-lib.mjs";
 import { diffReleases, mergeEvents, readEvents, eventsSource } from "./lib/events-lib.mjs";
+import { buildDetails } from "./lib/details-lib.mjs";
 import { shopDates, discoverProducts } from "./lib/catalog-lib.mjs";
 
 const OUT = new URL("../src/sets.generated.js", import.meta.url);
@@ -93,6 +94,7 @@ if (merged.length < 5) {
 
 let shop = {};
 let products = [];
+let details = {};
 try {
   const obs = (await readFile(OBS, "utf8")).split("\n").filter(Boolean).map((l) => {
     try {
@@ -103,6 +105,7 @@ try {
   }).filter(Boolean);
   shop = shopDates(obs);
   products = discoverProducts(obs, today);
+  details = buildDetails(obs);
 } catch {
   /* no observations yet */
 }
@@ -128,7 +131,8 @@ const file =
   `export const generatedSets = ${JSON.stringify(sets, null, 2)};\n` +
   `export const shopDates = ${JSON.stringify(shop, null, 2)};\n` +
   `export const generatedProducts = ${JSON.stringify(products, null, 2)};\n` +
-  `export const generatedJpSets = ${JSON.stringify(jpSets, null, 2)};\n`;
+  `export const generatedJpSets = ${JSON.stringify(jpSets, null, 2)};\n` +
+  `export const details = ${JSON.stringify(details)};\n`;
 await writeFile(OUT, file);
 await saveStatus({ wrote: true, merged: sets.length });
 console.log(`sets: wrote ${sets.length} sets, shop dates for ${Object.keys(shop).length} releases, ${products.length} one-off products, ${jpSets.length} Japanese sets, ${sets.filter((s) => s.conflict).length} conflicts`);

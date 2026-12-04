@@ -15,6 +15,7 @@ import {
   monthLabel,
   searchUrl,
   todayISO,
+  KIND_HELP,
 } from "./lib.js";
 import Logo from "./Logo.jsx";
 import PackArt from "./PackArt.jsx";
@@ -143,6 +144,37 @@ function Listings({ listings }) {
 const W = 320;
 const H = 150;
 const PAD = { l: 44, r: 10, t: 10, b: 24 };
+
+const KIND_ORDER = ["Elite Trainer Box", "Booster Box", "Booster Bundle", "Booster Pack", "Ultra Premium Collection", "Battle Deck", "Tin", "Mini Tin", "Collection", "Blister"];
+
+// Collapsed by default. Contents come from the shops' own descriptions.
+function Contents({ release }) {
+  const kinds = Object.entries(release.contents || {}).sort((a, b) => KIND_ORDER.indexOf(a[0]) - KIND_ORDER.indexOf(b[0]));
+  if (!kinds.length) return null;
+  return (
+    <details className="contents">
+      <summary>What's inside</summary>
+      {kinds.map(([kind, k]) => (
+        <div key={kind} className="contents-kind">
+          <h4 title={KIND_HELP[kind]}>
+            {kind}
+            {k.packs ? <span className="muted"> · {k.packs} {k.packs === 1 ? "pack" : "packs"}</span> : null}
+          </h4>
+          {k.contents.length ? (
+            <ul>
+              {k.contents.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted small">{KIND_HELP[kind]}</p>
+          )}
+        </div>
+      ))}
+      <p className="muted small">Taken from shop descriptions, so check the shop page before you buy.</p>
+    </details>
+  );
+}
 
 function PriceChart({ shop, ebay }) {
   const pts = shop.map(([d, low, any]) => ({ d, v: low ?? any, out: low == null })).filter((p) => p.v != null);
@@ -293,6 +325,11 @@ function Detail({ release, today, watch, toggle, onClose }) {
           <div>
             <div className="row-gap">
               <span className={`chip t-${release.type}`}>{release.type}</span>
+              {release.kind && (
+                <span className="chip kind" title={KIND_HELP[release.kind]}>
+                  {release.kind}
+                </span>
+              )}
               <span className="chip plain">{release.region}</span>
               <Badge status={statusOf(release, today)} />
             </div>
@@ -339,6 +376,7 @@ function Detail({ release, today, watch, toggle, onClose }) {
         </div>
 
         <h3>Retailers</h3>
+        <Contents release={release} />
         <Listings listings={release.listings} />
         <PriceHistory key={release.id} release={release} />
         <Marketplace ebay={release.ebay} release={release} />
@@ -445,7 +483,10 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
           <button className="tile-main" onClick={() => onPick(r)}>
             <PackArt release={r} width={84} />
             <span className="tile-body">
-              <span className={`chip t-${r.type}`}>{r.type}</span>
+              <span className="tile-chips">
+                <span className={`chip t-${r.type}`}>{r.type}</span>
+                {r.kind && <span className="chip kind">{r.kind}</span>}
+              </span>
               <span className="card-title">{r.name}</span>
               <span className="muted">
                 {formatDate(r.date, false)}
