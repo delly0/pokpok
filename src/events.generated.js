@@ -1012,5 +1012,17 @@ export const events = [
     "price": 35,
     "prev": 50,
     "day": "2026-12-04"
+  },
+  {
+    "id": "restock|Collectible Madness|ascended-heroes|Booster Bundle|2026-12-04",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "Collectible Madness",
+    "label": "Booster Bundle",
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-booster-bundle",
+    "language": null,
+    "price": 87,
+    "prev": 87,
+    "day": "2026-12-04"
   }
 ];

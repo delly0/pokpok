@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T11:44:09.023Z",
+  "updated": "2026-12-04T12:04:12.064Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -290,6 +290,14 @@
         "status": "selling",
         "checked": "2026-12-04",
         "url": "https://www.gdgames.com.au/products/pokemon-30th-celebration-elite-trainer-box-pokemon-tcg"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "30th Celebration Mini Tin - Pokemon TCG",
+        "price": 49.95,
+        "status": "selling",
+        "checked": "2026-12-04",
+        "url": "https://www.gdgames.com.au/products/pokemon-30th-celebration-mini-tin-pokemon-tcg"
       },
       {
         "retailer": "Collectible Madness",
@@ -1073,7 +1081,7 @@
         "retailer": "Collectible Madness",
         "label": "Booster Bundle",
         "price": 87,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-04",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-booster-bundle"
       },
