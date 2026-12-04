@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T03:30:34.461Z",
+  "updated": "2026-12-04T03:43:31.965Z",
   "byRelease": {
     "30th-celebration": [
       {
@@ -1997,7 +1997,7 @@
       {
         "retailer": "GD Games",
         "label": "Booster Box",
-        "price": 369.95,
+        "price": 359.95,
         "status": "selling",
         "checked": "2026-12-04",
         "url": "https://www.gdgames.com.au/products/pitch-black-booster-box-pokemon-tcg"
@@ -2881,7 +2881,7 @@
         "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs"
       }
     ],
-    "tcg-30th-celebration-ultra-premium-collection": [
+    "30th-celebration-ultra-premium-collection": [
       {
         "retailer": "Gameology",
         "label": "Ultra Premium Collection",
@@ -2897,6 +2897,14 @@
         "status": "out_of_stock",
         "checked": "2026-12-04",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-release-date-13-nov-2026"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "Ultra Premium Collection",
+        "price": 730,
+        "status": "out_of_stock",
+        "checked": "2026-12-04",
+        "url": "https://www.gdgames.com.au/products/30th-celebration-ultra-premium-collection-day-espeon-pokemon-tcg"
       },
       {
         "retailer": "Collectible Madness",
@@ -3055,7 +3063,7 @@
         "url": "https://www.gdgames.com.au/products/black-bolt-white-flare-unova-heavy-hitters-premium-collection-pokemon-tcg"
       }
     ],
-    "tcg-deck-crafter-s-collection": [
+    "deck-crafter-s-collection": [
       {
         "retailer": "Gameology",
         "label": "Deck Crafter’s Collection",
@@ -3177,16 +3185,6 @@
         "status": "out_of_stock",
         "checked": "2026-12-04",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-forces-tin"
-      }
-    ],
-    "30th-celebration-ultra-premium-collection": [
-      {
-        "retailer": "GD Games",
-        "label": "Ultra Premium Collection",
-        "price": 730,
-        "status": "out_of_stock",
-        "checked": "2026-12-04",
-        "url": "https://www.gdgames.com.au/products/30th-celebration-ultra-premium-collection-day-espeon-pokemon-tcg"
       }
     ],
     "30th-celebration-classic-collection": [
