@@ -26,6 +26,7 @@ cpSync(join(root, "src"), `${base}/src`, { recursive: true });
 // Fixed fixtures so the test does not depend on live data.
 writeFileSync(`${base}/src/allReleases.js`, `export const releases = ${JSON.stringify(FIX_RELEASES)};`);
 writeFileSync(`${base}/src/events.generated.js`, `export const events = ${JSON.stringify(FIX_EVENTS)};`);
+writeFileSync(`${base}/src/lowest.generated.js`, `export const lowest = ${JSON.stringify({ "flowing-fists|Elite Trainer Box": { price: 95, retailer: "Shop", url: "https://shop.example/etb" } })};`);
 writeFileSync(`${base}/package.json`, '{"type":"module"}');
 writeFileSync(`${base}/node_modules/web-push/package.json`, '{"name":"web-push","type":"module","main":"index.js"}');
 writeFileSync(
@@ -195,6 +196,48 @@ n0 = wp.sent.length;
 NOW = RealDate.parse("2027-02-03T21:00:00Z"); // 2027-02-04: every fixture event is older than 3 days
 r = await call(cron, null, "GET");
 check("old events are not sent", wp.sent.length === n0, JSON.stringify(r.body));
+
+// price targets, pause and quiet hours
+const quietOff = { on: false, from: "22:00", to: "07:00" };
+const reset = () => { sets.set("subs", new Set()); store.forEach((v, k) => { if (k.startsWith("sent:") || k.startsWith("sub:")) store.delete(k); }); };
+const stockOnly = { countdown: false, announced: false, preorder: false, stock: true, dateChange: false };
+NOW = RealDate.parse("2027-01-28T21:00:00Z"); // 07:00 Brisbane
+reset();
+await call(subscribe, { subscription: ep(5), prefs: { triggers: stockOnly, lead: lead0 }, watch: [], priceAlerts: [{ releaseId: "flowing-fists", kind: "Elite Trainer Box", max: 100 }, { releaseId: "x", kind: "Nonsense", max: 5 }] });
+n0 = wp.sent.length;
+r = await call(cron, null, "GET");
+got = wp.sent.slice(n0);
+check("price target alert fires when the cheapest price is at or under it", got.length === 1 && /Elite Trainer Box is A\\$95 at Shop \\(your target A\\$100\\)/.test(got[0].payload.body) && got[0].payload.url === "https://shop.example/etb", JSON.stringify(got.map((g) => g.payload)));
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("price target alert is not repeated", wp.sent.length === n0);
+reset();
+await call(subscribe, { subscription: ep(6), prefs: { triggers: stockOnly, lead: lead0 }, watch: [], priceAlerts: [{ releaseId: "flowing-fists", kind: "Elite Trainer Box", max: 90 }] });
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("no alert while the price is above the target", wp.sent.length === n0);
+reset();
+await call(subscribe, { subscription: ep(7), prefs: { triggers: { ...stockOnly, stock: false }, lead: lead0 }, watch: [], priceAlerts: [{ releaseId: "flowing-fists", kind: "Elite Trainer Box", max: 100 }] });
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("price targets respect the stock alert switch", wp.sent.length === n0);
+reset();
+await call(subscribe, { subscription: ep(8), prefs: { triggers: all, lead: lead0, paused: true }, watch: ["flowing-fists"], priceAlerts: [{ releaseId: "flowing-fists", kind: "Elite Trainer Box", max: 100 }] });
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("pause all sends nothing", wp.sent.length === n0);
+reset();
+await call(subscribe, { subscription: ep(9), prefs: { triggers: all, lead: lead0, quiet: { on: true, from: "22:00", to: "08:00" } }, watch: ["flowing-fists"] });
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("quiet hours (crossing midnight) hold alerts back", wp.sent.length === n0);
+await call(subscribe, { subscription: ep(9), prefs: { triggers: all, lead: lead0, quiet: quietOff }, watch: ["flowing-fists"] });
+await call(cron, null, "GET");
+check("alerts held by quiet hours arrive once they end", wp.sent.length > n0);
+const cronMod = await import("./api/cron.js");
+const au = { id: "firstAU|jp-set", type: "firstAU", releaseId: "jp-set", retailer: "Shop", label: "Booster Box", url: "https://shop.example/jp", language: "Japanese", price: 150, day: "2027-01-28" };
+check("first-AU alerts go to everyone with the switch on, watching or not", cronMod.eventsFor({ prefs: { triggers: { firstAU: true } }, watch: [] }, [au], "2027-01-29").length === 1 && cronMod.eventsFor({ prefs: { triggers: { firstAU: false } }, watch: [] }, [au], "2027-01-29").length === 0);
+check("first-AU message says language and shop", /First Australian listing of this Japanese set at Shop/.test(cronMod.eventMessage(au, null).body));
 
 // cron secret
 process.env.CRON_SECRET = "s3cret";

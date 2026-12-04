@@ -1,4 +1,4 @@
-import { dbReady, redis, subId, validSubscription, cleanPrefs, cleanWatch, notReady } from "./_lib.js";
+import { dbReady, redis, subId, validSubscription, cleanPrefs, cleanWatch, cleanPriceAlerts, notReady } from "./_lib.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
@@ -15,6 +15,7 @@ export default async function handler(req, res) {
       subscription: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } },
       prefs: cleanPrefs(body.prefs),
       watch: cleanWatch(body.watch),
+      priceAlerts: cleanPriceAlerts(body.priceAlerts),
       updated: new Date().toISOString(),
     };
     await redis("SET", `sub:${id}`, JSON.stringify(record));

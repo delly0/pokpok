@@ -19,7 +19,7 @@ function keyToBytes(b64) {
 
 // Only the alert choices leave the device. The phone-number field is never sent.
 function slim(prefs) {
-  return { triggers: prefs.triggers, lead: prefs.lead };
+  return { triggers: prefs.triggers, lead: prefs.lead, paused: prefs.paused, quiet: prefs.quiet };
 }
 
 async function post(path, body) {
@@ -49,7 +49,7 @@ export async function currentSubscription() {
 }
 
 // Must be called from a click: browsers only show the permission prompt after a user gesture.
-export async function enablePush(prefs, watch) {
+export async function enablePush(prefs, watch, priceAlerts = []) {
   if (!pushSupported()) throw new Error("This browser does not support push notifications.");
 
   const permission = await Notification.requestPermission();
@@ -69,7 +69,7 @@ export async function enablePush(prefs, watch) {
   if (!sub) {
     sub = await reg.pushManager.subscribe(options);
   }
-  await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch });
+  await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch, priceAlerts });
   return sub;
 }
 
@@ -91,12 +91,12 @@ export async function sendTest() {
 }
 
 // Keeps the server copy of your choices and watchlist current. Silent if alerts are off.
-export async function syncPush(prefs, watch) {
+export async function syncPush(prefs, watch, priceAlerts = []) {
   try {
     if (!pushSupported() || Notification.permission !== "granted") return;
     const sub = await currentSubscription();
     if (!sub) return;
-    await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch });
+    await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch, priceAlerts });
   } catch {
     /* try again on the next change */
   }

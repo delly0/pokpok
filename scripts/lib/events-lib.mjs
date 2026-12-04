@@ -13,20 +13,28 @@ function flatten(byRelease) {
 
 // prev and next are the byRelease maps from src/listings.json. A shop that had no rows yesterday
 // is treated as newly added: its rows set the baseline and raise no alerts.
-export function diffListings(prev, next, day) {
+export function diffListings(prev, next, day, { languageTracking = false } = {}) {
   const before = flatten(prev);
+  const hadRows = new Set(Object.keys(prev || {}).filter((id) => (prev[id] || []).length));
   const knownShops = new Set([...before.values()].map((r) => r.retailer));
   const events = [];
+  const firstSeen = new Set();
   for (const [key, row] of flatten(next)) {
     if (!knownShops.has(row.retailer)) continue;
     const p = before.get(key);
     let type = null;
-    if (!p) {
+    // First Australian listing of a release that is not in English (a Japanese set reaching an Australian shop).
+    if (languageTracking && row.language && row.language !== "English" && !hadRows.has(row.releaseId)) {
+      if (firstSeen.has(row.releaseId)) continue; // one alert per release, not one per shop row
+      firstSeen.add(row.releaseId);
+      type = "firstAU";
+    }
+    else if (!p) {
       if (row.status === "preorder") type = "preorder";
     } else if (row.status === "preorder" && p.status !== "preorder") type = "preorder";
     else if (GONE.has(p.status) && row.status === "selling") type = "restock";
     else if (available(row.status) && typeof row.price === "number" && typeof p.price === "number" && row.price <= p.price * 0.95 && p.price - row.price >= 2) type = "price_drop";
-    if (type) events.push({ id: `${type}|${key}|${day}`, type, releaseId: row.releaseId, retailer: row.retailer, label: row.label || null, url: row.url, price: row.price ?? null, prev: p ? p.price ?? null : null, day });
+    if (type) events.push({ id: type === "firstAU" ? `firstAU|${row.releaseId}` : `${type}|${key}|${day}`, type, releaseId: row.releaseId, retailer: row.retailer, label: row.label || null, url: row.url, language: row.language || null, price: row.price ?? null, prev: p ? p.price ?? null : null, day });
   }
   return events;
 }
@@ -60,3 +68,19 @@ export async function readEvents(fileUrl) {
 }
 
 export const eventsSource = (events) => `// Written by the daily job (scripts/scrape.mjs and scripts/sets.mjs). Do not edit by hand.\nexport const events = ${JSON.stringify(events, null, 2)};\n`;
+
+// { "release|kind": { price, retailer, url } }: the cheapest in-stock price for each standard product type.
+const STANDARD = new Set(["Elite Trainer Box", "Booster Bundle", "Booster Box", "Booster Pack", "Ultra Premium Collection"]);
+export function lowestPrices(byRelease) {
+  const out = {};
+  for (const [releaseId, rows] of Object.entries(byRelease || {})) {
+    for (const r of rows) {
+      if (!STANDARD.has(r.label) || !available(r.status) || typeof r.price !== "number") continue;
+      const k = `${releaseId}|${r.label}`;
+      if (!out[k] || r.price < out[k].price) out[k] = { price: r.price, retailer: r.retailer, url: r.url };
+    }
+  }
+  return out;
+}
+
+export const lowestSource = (lowest) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const lowest = ${JSON.stringify(lowest, null, 2)};\n`;

@@ -70,3 +70,32 @@ The daily job compares each run with the last one and writes `src/events.generat
 ### Price history
 
 `scripts/history.mjs` runs after each scrape. It keeps one reading per product type per day (cheapest in-stock Australian shop price, and cheapest listed price when sold out everywhere) in `data/history.json`, which is kept forever, and writes `src/history.generated.js` for the charts on each release card. Only like-for-like products (Elite Trainer Box, Booster Bundle, Booster Box, Booster Pack, Ultra Premium Collection) are charted. eBay median asking prices join as a dashed line once eBay is set up. `data/observations.jsonl` is trimmed to the last 14 days after each run; the history file is what lasts.
+
+## Language tags
+Every release carries a language (English from the English set list, Japanese for Japanese sets). The calendar can be filtered by language and each card shows a tag. Chinese, Korean, Thai and Indonesian boxes found in Australian shops are ignored on purpose. Japanese boxes are kept only when a shop title names a Japanese set (matched through `jpKeywords`), and then count as that set's Australian listings.
+
+## Deal score and buy / wait verdict
+- **Deal** (Preorders tab): how far a shop's price sits below the middle price for the same product type across shops. Needs 3 shops.
+- **Verdict** (release page, under Price history): Buy now, Wait, Likely to sell out or No strong signal. It stays on "Collecting data" until there are 56 days (about 8 weeks) of readings. Signals: price direction over 4 weeks and how many shops have sold out. Logic and thresholds are in `src/insights.js` and tested.
+
+## Alerts added
+- Pause all and quiet hours (Settings). The alert job runs once a day at 7am Brisbane, so quiet hours only matter if they cover that time; alerts wait up to 3 days.
+- Price targets per product (release page, "Price alert"). Checked against `src/lowest.generated.js`, written by the scraper.
+- First Australian listing of a Japanese set (needs the scraper to have run once with language tracking before it starts alerting).
+
+## Collection, calendar feed, install
+- Collection tab: boxes you preordered or own, quantity, price paid, arrival banner, total spent. Stored on the device only.
+- `/calendar.ics` is a live calendar feed (`?watch=id1,id2` for chosen releases). Subscribe from the Collection tab.
+- Install prompt in Settings, and home-screen shortcuts for Calendar, Preorders and Collection.
+
+## Roadmap
+Waiting on eBay approval:
+1. Sealed-product value check: compare a box's price with what the singles inside sell for (needs a singles price source).
+2. eBay sold prices (the Browse API only gives asking prices), for a better deal score and verdict.
+3. Reseller markup: eBay asking price against shop price per release.
+
+Later:
+- Landed cost (shop price plus postage) in the Preorders ranking, once shipping rules are read per shop.
+- Restock pattern hints from the observation log once there are a few weeks of history.
+- Shareable watchlist link.
+- Chinese and Korean sets, only if a reliable English-language set list for them is found.

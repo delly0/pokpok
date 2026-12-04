@@ -42,8 +42,25 @@ const shortTitle = (t) =>
     .trim()
     .slice(0, 60);
 
-export function classify(title, tags = [], productType = "") {
-  const hay = norm(`${title} ${[].concat(tags).join(" ")} ${productType}`);
+// Languages other than English that Australian shops mention in titles. Only Japanese product is kept (see extractProducts).
+const LANGUAGES = [
+  ["Japanese", /\bjapanese\b|\bjapan\b|\bjp\b/],
+  ["Chinese", /\bchinese\b|\bsimplified chinese\b|\btraditional chinese\b/],
+  ["Korean", /\bkorean\b/],
+  ["Thai", /\bthai\b/],
+  ["Indonesian", /\bindonesian\b/],
+];
+
+export function languageOf(title, tags = []) {
+  const hay = norm(`${title} ${[].concat(tags).join(" ")}`);
+  for (const [name, re] of LANGUAGES) if (re.test(hay)) return name;
+  return "English";
+}
+
+// foreign: ignore the words that only mean "not English" (japanese, import), so a Japanese box can still be recognised as a box.
+export function classify(title, tags = [], productType = "", foreign = false) {
+  let hay = norm(`${title} ${[].concat(tags).join(" ")} ${productType}`);
+  if (foreign) hay = hay.replace(/\b(japanese|japan|jp|chinese|korean|thai|indonesian|import|imported)\b/g, " ");
   if (NOT_SEALED.test(hay)) return null;
   const t = norm(title);
   for (const [kind, re] of KINDS) if (re.test(t)) return kind;
@@ -53,9 +70,9 @@ export function classify(title, tags = [], productType = "") {
 // A release matches when its keywords appear in the product title; the longest keyword wins,
 // so "30th celebration ultra premium collection" beats "30th celebration".
 // weakKeywords are only used when nothing else matches (the base "Mega Evolution" set is named like the whole series).
-export function matchRelease(title, releases) {
+export function matchRelease(title, releases, fields = ["keywords", "weakKeywords"]) {
   const t = ` ${norm(title)} `;
-  for (const field of ["keywords", "weakKeywords"]) {
+  for (const field of fields) {
     let best = null;
     for (const r of releases) {
       for (const k of r[field] || []) {
@@ -130,9 +147,12 @@ export function extractProducts(products, { shop, releases }) {
   for (const p of products) {
     if (!p || !p.handle || !p.title) continue;
     const tags = Array.isArray(p.tags) ? p.tags : String(p.tags || "").split(",");
-    const kind = classify(p.title, tags, p.product_type);
+    // Japanese product is kept, but only when it matches a Japanese set by name (jpKeywords); other languages are dropped.
+    const language = languageOf(p.title, tags);
+    if (language !== "English" && language !== "Japanese") continue;
+    const kind = classify(p.title, tags, p.product_type, language !== "English");
     if (!kind || kind === "Display" || kind === "Case") continue; // multi-unit lots are not comparable
-    const releaseId = matchRelease(p.title, releases);
+    const releaseId = language === "English" ? matchRelease(p.title, releases) : matchRelease(p.title, releases, ["jpKeywords"]);
     if (!releaseId) continue;
     const variants = (Array.isArray(p.variants) ? p.variants : [])
       .map((v) => ({ price: priceOf(v.price), available: v.available === true }))
@@ -153,6 +173,7 @@ export function extractProducts(products, { shop, releases }) {
       price,
       currency: shop.currency,
       releaseDate: parseReleaseDate(p.body_html),
+      ...(language !== "English" ? { language } : {}),
       ...detailFields(p),
       status: inStock.length ? (preorder ? "preorder" : "selling") : "out_of_stock",
     });
@@ -256,6 +277,7 @@ export function extractCandidates(products, { shop, releases, today, path = "" }
     if (/\/all$/.test(path) && !/pok[eé]mon/i.test(`${p.title} ${tags.join(" ")} ${p.vendor || ""}`)) continue;
     const kind = classify(p.title, tags, p.product_type);
     if (!kind || kind === "Display" || kind === "Case") continue;
+    if (languageOf(p.title, tags) !== "English") continue;
     // Products of a set stay with the set, except a set's Ultra Premium Collection, which is its own release.
     if (matchRelease(p.title, releases) && kind !== "Ultra Premium Collection") continue;
     const releaseDate = parseReleaseDate(`${p.title} ${p.body_html || ""}`); // some shops put the date in the title

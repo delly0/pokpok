@@ -1,6 +1,8 @@
 // Shared server helpers. The leading underscore keeps Vercel from exposing this file as a route.
 import { createHash } from "node:crypto";
 import webpush from "web-push";
+import { cleanQuiet } from "./_pure.js";
+export { cleanPriceAlerts, inQuietHours } from "./_pure.js";
 
 const DB_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const DB_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
@@ -71,8 +73,11 @@ export function cleanPrefs(p = {}) {
       preorder: bool(t.preorder, true),
       stock: bool(t.stock, true),
       dateChange: bool(t.dateChange, true),
+      firstAU: bool(t.firstAU, true),
     },
     lead: { 30: bool(l["30"], true), 7: bool(l["7"], true), 1: bool(l["1"], true) },
+    paused: bool(p.paused, false),
+    quiet: cleanQuiet(p.quiet),
   };
 }
 

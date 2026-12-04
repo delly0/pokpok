@@ -2,7 +2,11 @@
 import { classify, matchRelease, parseCatalog, extractProducts, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
-import { diffListings, diffReleases, mergeEvents } from "./lib/events-lib.mjs";
+import { diffListings, diffReleases, mergeEvents, lowestPrices } from "./lib/events-lib.mjs";
+import { languageOf } from "./lib/catalog-lib.mjs";
+import { dealFor, verdictFor } from "../src/insights.js";
+import { buildIcs, releaseEvents } from "../src/ics.js";
+import { cleanPriceAlerts, inQuietHours } from "../api/_pure.js";
 import { shopPoints, ebayPoints, mergeHistory, toSiteHistory, pruneObservations } from "./lib/history-lib.mjs";
 import { buildDetails } from "./lib/details-lib.mjs";
 import { parseContents, imageOf } from "./lib/catalog-lib.mjs";
@@ -295,6 +299,41 @@ const pn = parseContents("<ul><li>Over 290 cards</li><li>115+ cards in the expan
 check("set-level marketing lines are dropped from contents", pn.items.join("|") === "10 cards per pack|6 × Delta Reign Booster Packs", JSON.stringify(pn));
 check("sentence-style contents are tidied and capitalised", parseContents("<p>Includes: four foil promo cards featuring Zekrom ex, plus a jumbo promo of Kyurem ex and 12 booster packs.</p>").items.join("|") === "Four foil promo cards featuring Zekrom ex|A jumbo promo of Kyurem ex|12 booster packs");
 check("TCG prefix is cleaned from product names", cleanProductName("TCG 30th Celebration Ultra Premium Collection") === "30th Celebration Ultra Premium Collection" && cleanProductName("Pokemon TCG: Deck Crafter’s Collection") === "Deck Crafter’s Collection");
+
+// ---- language, Japanese sets, first AU listing, deals, verdicts, calendar, alert helpers ----
+check("language detected from title", languageOf("Pokemon TCG Japanese Mega Brave Booster Box") === "Japanese" && languageOf("Pokemon Chinese Simplified Booster") === "Chinese" && languageOf("Perfect Order Elite Trainer Box") === "English");
+const lshop = { id: "s", retailer: "Shop", origin: "https://shop.example", currency: "AUD" };
+const mkP = (title, handle) => ({ title, handle, tags: [], variants: [{ price: "150.00", available: true }] });
+const lrel = [{ id: "mega-brave", name: "Mega Brave", region: "JP", jpKeywords: ["mega brave"] }, { id: "perfect-order", name: "Perfect Order", keywords: ["perfect order"] }];
+const lrows = extractProducts([mkP("Pokemon TCG Japanese Mega Brave Booster Box", "jp1"), mkP("Pokemon Japanese Import Mega Brave Booster Pack", "jp2"), mkP("Pokemon TCG Chinese Mega Brave Booster Box", "cn"), mkP("Pokemon Japanese Perfect Order Booster Box", "jp3"), mkP("Pokemon TCG Perfect Order Elite Trainer Box", "en")], { shop: lshop, releases: lrel });
+check("Japanese box is matched to the Japanese set and tagged", lrows.some((x) => x.releaseId === "mega-brave" && x.language === "Japanese" && x.kind === "Booster Box"), JSON.stringify(lrows.map((x) => [x.releaseId, x.kind, x.language])));
+check("Japanese import pack is kept for Japanese sets", lrows.some((x) => x.id.endsWith("jp2") && x.kind === "Booster Pack"));
+check("Chinese product is dropped", !lrows.some((x) => x.id.endsWith("cn")));
+check("Japanese title never attaches to an English set", !lrows.some((x) => x.id.endsWith("jp3")));
+check("English product has no language field", lrows.find((x) => x.id.endsWith(":en")) && !lrows.find((x) => x.id.endsWith(":en")).language);
+const jpPrev = { "perfect-order": [{ retailer: "Shop", label: "Elite Trainer Box", price: 130, status: "selling", url: "u" }] };
+const jpNext = { "perfect-order": jpPrev["perfect-order"], "mega-brave": [{ retailer: "Shop", label: "Booster Box", price: 150, status: "selling", url: "j", language: "Japanese" }, { retailer: "Shop", label: "Booster Pack", price: 9, status: "selling", url: "k", language: "Japanese" }] };
+const fa = diffListings(jpPrev, jpNext, "2027-01-01", { languageTracking: true });
+check("first AU listing of a Japanese set gives exactly one event", fa.length === 1 && fa[0].type === "firstAU" && fa[0].id === "firstAU|mega-brave" && fa[0].language === "Japanese", JSON.stringify(fa));
+check("no first-AU event on the first tracked run", diffListings(jpPrev, jpNext, "2027-01-01", { languageTracking: false }).length === 0);
+check("no first-AU event when the set already had listings", diffListings(jpNext, jpNext, "2027-01-02", { languageTracking: true }).length === 0);
+const low = lowestPrices({ a: [{ label: "Elite Trainer Box", price: 130, status: "selling", retailer: "X", url: "x" }, { label: "Elite Trainer Box", price: 120, status: "out_of_stock", retailer: "Y", url: "y" }, { label: "Elite Trainer Box", price: 125, status: "preorder", retailer: "Z", url: "z" }, { label: "Some Tin", price: 5, status: "selling", retailer: "Z", url: "z" }] });
+check("lowest price ignores sold-out rows and non-standard products", low["a|Elite Trainer Box"].price === 125 && Object.keys(low).length === 1, JSON.stringify(low));
+const ls = [{ label: "Elite Trainer Box", price: 100, status: "preorder" }, { label: "Elite Trainer Box", price: 130, status: "preorder" }, { label: "Elite Trainer Box", price: 140, status: "preorder" }, { label: "Elite Trainer Box", price: 150, status: "out_of_stock" }];
+check("deal score compares with the middle price", dealFor(ls[0], ls).label === "Great price" && dealFor(ls[3], ls).pct < 0, JSON.stringify([dealFor(ls[0], ls), dealFor(ls[3], ls)]));
+check("deal score needs 3 shops", dealFor(ls[0], ls.slice(0, 2)) === null);
+const dayN = (n) => new Date(Date.parse("2027-01-01") + n * 864e5).toISOString().slice(0, 10);
+const hist = (n, f) => Array.from({ length: n }, (_, i) => [dayN(i), f(i), f(i)]);
+const vb = { listings: [{ label: "Elite Trainer Box", price: 100, status: "preorder" }, { label: "Elite Trainer Box", price: 105, status: "preorder" }], kind: "Elite Trainer Box", date: "2027-06-01", today: dayN(60) };
+check("verdict waits for about 8 weeks of data", verdictFor({ ...vb, shopHistory: hist(20, () => 100) }).state === "gathering" && verdictFor({ ...vb, shopHistory: hist(20, () => 100) }).need === 36);
+check("verdict: rising price means buy now", verdictFor({ ...vb, shopHistory: hist(60, (i) => (i < 40 ? 100 : 100 + (i - 39))) }).state === "buy");
+check("verdict: falling price means wait", verdictFor({ ...vb, shopHistory: hist(60, (i) => (i < 30 ? 120 : 120 - (i - 29))) }).state === "wait");
+check("verdict: most shops sold out means likely to sell out", verdictFor({ ...vb, listings: [{ label: "Elite Trainer Box", price: 100, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 105, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 110, status: "preorder" }], shopHistory: hist(60, () => 100) }).state === "sellout");
+check("verdict: flat prices close to release give no strong signal", verdictFor({ ...vb, date: dayN(70), shopHistory: hist(60, () => 100) }).state === "steady");
+const ics = buildIcs(releaseEvents([{ id: "a", name: "A, B", date: "2027-02-05", confirmed: false, language: "Japanese" }, { id: "b", name: "Bad", date: "nope" }]), "t", new Date("2027-01-01T00:00:00Z"));
+check("calendar feed has an all-day event with escaping and CRLF", /DTSTART;VALUE=DATE:20270205/.test(ics) && ics.includes("SUMMARY:A\\, B (Japanese)") && ics.includes("\r\n") && !ics.includes("Bad") && ics.startsWith("BEGIN:VCALENDAR"), ics);
+check("price targets are cleaned", cleanPriceAlerts([{ releaseId: "r", kind: "Elite Trainer Box", max: "99.999" }, { releaseId: "r", kind: "Bogus", max: 5 }, { releaseId: "r", kind: "Booster Box", max: -1 }]).length === 1);
+check("quiet hours handle ranges across midnight", inQuietHours({ on: true, from: "22:00", to: "07:00" }, new Date("2027-01-01T13:00:00Z")) && !inQuietHours({ on: true, from: "22:00", to: "07:00" }, new Date("2027-01-01T00:00:00Z")) && !inQuietHours({ on: false, from: "22:00", to: "07:00" }, new Date("2027-01-01T13:00:00Z")));
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

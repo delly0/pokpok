@@ -26,6 +26,7 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
       name: g.name,
       type: overlay.type || g.type,
       region: overlay.region || "GLOBAL",
+      language: overlay.language || "English", // the English set list
       date: g.date,
       confirmed: g.confirmed || corroborated,
       notes,
@@ -47,6 +48,8 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
       name: j.name,
       type: overlay.type || j.type,
       region: "JP",
+      language: "Japanese",
+      jpKeywords: [lower(j.name)], // used to recognise Japanese boxes in Australian shops
       date: j.date,
       confirmed: j.confirmed,
       notes: overlay.notes || "Japanese release; English and Australian dates come later.",
@@ -66,6 +69,7 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
       product: true, // found from shop listings; not a set
       type: overlay.type || "special",
       region: overlay.region || "AU",
+      language: overlay.language || "English",
       date: p.date,
       confirmed: p.shops >= 2,
       notes: overlay.notes || "",
@@ -82,7 +86,8 @@ export function buildReleases(handList, generated, shop = {}, products = [], jpS
     if (used.has(h.id)) continue;
     // One-off products have no set list, so the shops' own date (most shops agree, then earliest) replaces the hand date.
     const votes = Object.entries(shop[h.id] || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    out.push(votes.length ? { ...h, date: votes[0][0], confirmed: h.confirmed || votes[0][1] >= 2 } : h);
+    const base = votes.length ? { ...h, date: votes[0][0], confirmed: h.confirmed || votes[0][1] >= 2 } : h;
+    out.push({ language: "English", ...base });
   }
   return out;
 }

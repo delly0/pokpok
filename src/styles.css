@@ -211,3 +211,20 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
 .contents summary { cursor: pointer; font-weight: 800; padding: 10px 0; }
 .contents-kind h4 { margin: 10px 0 4px; }
 .contents-kind ul { margin: 0 0 8px; padding-left: 20px; }
+
+/* language tag, deal score, verdict, forms */
+.chip.lang { background: var(--bad); color: #fff; text-transform: none; letter-spacing: 0; }
+.chip.lang.en { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 700; }
+.deal { font-weight: 700; white-space: nowrap; }
+.deal.good { color: var(--ok); }
+.deal.bad { color: var(--bad); }
+.verdict { margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.verdict.gathering { border-style: dashed; }
+.v-buy, .v-sellout { border-color: var(--ok); }
+.v-sellout { border-color: var(--bad); }
+.form { display: grid; gap: 10px; margin-top: 8px; }
+.field { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.field select, .field .input { font: inherit; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); max-width: 280px; }
+.input.short { width: auto; max-width: 180px; }
+select.input { padding-right: 8px; }
+.addcol { display: inline-block; }

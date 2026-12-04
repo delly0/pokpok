@@ -15,7 +15,7 @@ import {
 } from "./lib/scrape-lib.mjs";
 import { parseCatalog, extractProducts, extractCandidates, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { releases } from "../src/allReleases.js";
-import { diffListings, mergeEvents, readEvents, eventsSource } from "./lib/events-lib.mjs";
+import { diffListings, mergeEvents, readEvents, eventsSource, lowestPrices, lowestSource } from "./lib/events-lib.mjs";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
 const OBS = new URL("../data/observations.jsonl", import.meta.url);
@@ -208,6 +208,7 @@ for (const o of buildCatalogListings(all)) {
     status: o.status,
     checked: brisbaneDate(o.t),
     url: o.url,
+    ...(o.language ? { language: o.language } : {}),
   });
 }
 // What changed since the last run becomes alert events (a shop's very first run is only a baseline).
@@ -219,10 +220,18 @@ try {
 }
 const EVENTS = new URL("../src/events.generated.js", import.meta.url);
 const day = brisbaneDate(new Date().toISOString());
-const changes = Object.keys(prevListings).length ? diffListings(prevListings, byRelease, day) : [];
+let prevTracked = false; // firstAU alerts only start once a run has already recorded languages (otherwise the first run would flag everything)
+try {
+  prevTracked = JSON.parse(await readFile(OUT, "utf8")).languageTracking === true;
+} catch {
+  /* first run */
+}
+const changes = Object.keys(prevListings).length ? diffListings(prevListings, byRelease, day, { languageTracking: prevTracked }) : [];
 await writeFile(EVENTS, eventsSource(mergeEvents(await readEvents(EVENTS), changes, day)));
 console.log(`${changes.length} changes since last run`);
-await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), byRelease }, null, 2) + "\n");
+await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), languageTracking: true, byRelease }, null, 2) + "\n");
+// The cheapest in-stock price per release and product type, as a small module the alert job can import (used for your price targets).
+await writeFile(new URL("../src/lowest.generated.js", import.meta.url), lowestSource(lowestPrices(byRelease)));
 
 const okCount = observations.filter((o) => o.ok).length;
 console.log(`${okCount} of ${observations.length} pages read`);

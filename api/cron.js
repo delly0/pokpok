@@ -2,11 +2,12 @@
 // (new releases, preorders opening, restocks, price drops, date changes) for what each device cares about.
 import { releases } from "../src/allReleases.js";
 import { events } from "../src/events.generated.js";
+import { lowest } from "../src/lowest.generated.js";
 import { daysUntil, todayISO, formatDate, countdownText } from "../src/lib.js";
-import { dbReady, redis, configurePush, sendTo, removeSub, notReady } from "./_lib.js";
+import { dbReady, redis, configurePush, sendTo, removeSub, notReady, inQuietHours } from "./_lib.js";
 
 const LEADS = [30, 7, 1];
-const TRIGGER_FOR = { announced: "announced", preorder: "preorder", restock: "stock", price_drop: "stock", dateChange: "dateChange" };
+const TRIGGER_FOR = { announced: "announced", preorder: "preorder", restock: "stock", price_drop: "stock", dateChange: "dateChange", firstAU: "firstAU" };
 const EVENT_WINDOW_DAYS = 3; // a missed day is picked up the next day; sent alerts are remembered so nothing repeats
 const MAX_SEPARATE = 3; // more than this many alerts at once are sent as one summary
 
@@ -24,6 +25,8 @@ export function eventMessage(e, release) {
       return { title: name, body: `Price drop at ${e.retailer}: ${e.label || "product"} ${money(e.prev)} to ${money(e.price)}`, url: e.url };
     case "announced":
       return { title: "New release", body: `${name} is now on the calendar${e.date ? ` (${formatDate(e.date)})` : ""}`, url: "/" };
+    case "firstAU":
+      return { title: name, body: `First Australian listing of this ${e.language || "non-English"} set at ${e.retailer}: ${what}`, url: e.url };
     case "dateChange":
       return { title: name, body: `Release date changed: ${formatDate(e.prev)} to ${formatDate(e.date)}`, url: "/" };
     default:
@@ -40,7 +43,7 @@ export function eventsFor(sub, list, today) {
     const trig = TRIGGER_FOR[e.type];
     if (!trig || (prefs.triggers && prefs.triggers[trig] === false)) return false;
     if (daysUntil(e.day, today) < -EVENT_WINDOW_DAYS) return false;
-    return e.type === "announced" || watch.includes(e.releaseId);
+    return e.type === "announced" || e.type === "firstAU" || watch.includes(e.releaseId);
   });
 }
 
@@ -68,6 +71,8 @@ export default async function handler(req, res) {
       const sub = JSON.parse(raw);
       const prefs = sub.prefs || {};
       let gone = false;
+      // Paused, or inside quiet hours: send nothing now. Nothing is claimed, so alerts still go out on a later run (events stay valid for 3 days).
+      if (prefs.paused || inQuietHours(prefs.quiet)) continue;
 
       // Claim an alert first so it can never be sent twice; returns the claim key, or null if already sent.
       const claim = async (key, days) => ((await redis("SET", key, "1", "NX", "EX", String(60 * 60 * 24 * days))) ? key : null);
@@ -90,6 +95,19 @@ export default async function handler(req, res) {
           const key = await claim(`sent:${id}:${r.id}:${n}`, 90);
           if (!key) continue;
           await deliver({ title: r.name, body: `${countdownText(r.date, today)}: ${formatDate(r.date)}${r.confirmed ? "" : " (unconfirmed)"}`, url: "/" }, [key]);
+        }
+      }
+
+      // Price targets: alert when the cheapest in-stock price for that product is at or under the target.
+      if (!(prefs.triggers && prefs.triggers.stock === false)) {
+        for (const pa of sub.priceAlerts || []) {
+          if (gone) break;
+          const hit = lowest[`${pa.releaseId}|${pa.kind}`];
+          if (!hit || hit.price > pa.max) continue;
+          const key = await claim(`sent:${id}:pa:${pa.releaseId}:${pa.kind}:${pa.max}`, 14);
+          if (!key) continue;
+          const rel = releases.find((r) => r.id === pa.releaseId);
+          await deliver({ title: rel ? rel.name : "Price target hit", body: `${pa.kind} is ${money(hit.price)} at ${hit.retailer} (your target ${money(pa.max)})`, url: hit.url }, [key]);
         }
       }
 

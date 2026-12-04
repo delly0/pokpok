@@ -19,20 +19,26 @@ import {
 } from "./lib.js";
 import Logo from "./Logo.jsx";
 import PackArt from "./PackArt.jsx";
+import CollectionView, { AddToCollection, PriceTarget } from "./Collection.jsx";
+import { InstallPanel, useInstall } from "./Install.jsx";
+import { dealFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
 import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, syncPush } from "./push.js";
 
 const TYPES = ["all", "main", "special", "premium", "promo"];
 const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
+const LANGUAGES = ["all", ...[...new Set(releases.map((r) => r.language || "English"))].sort((a, b) => (a === "English" ? -1 : b === "English" ? 1 : a.localeCompare(b)))];
 const WHEN = ["upcoming", "past", "all"];
 const VIEWS = [
   { id: "calendar", label: "Calendar" },
   { id: "preorders", label: "Preorders" },
-  { id: "watchlist", label: "Watchlist" },
+  { id: "collection", label: "Collection" },
   { id: "settings", label: "Settings" },
 ];
 const DEFAULT_PREFS = {
-  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true },
+  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true, firstAU: true },
   lead: { "30": true, "7": true, "1": true },
+  paused: false,
+  quiet: { on: false, from: "22:00", to: "07:00" },
 };
 // Third value: whether the alert works yet (false shows a "coming soon" note).
 const TRIGGER_LABELS = [
@@ -41,6 +47,7 @@ const TRIGGER_LABELS = [
   ["preorder", "Preorders open for items I watch", true],
   ["stock", "Back in stock or price drop for items I watch", true],
   ["dateChange", "Release date changed or delayed for items I watch", true],
+  ["firstAU", "A Japanese set gets its first Australian listing", true],
 ];
 
 function initialTheme(stored) {
@@ -71,6 +78,11 @@ function useStored(key, initial) {
     }
   }, [key, value]);
   return [value, setValue];
+}
+
+function LangChip({ language }) {
+  if (!language) return null;
+  return <span className={`chip lang${language === "English" ? " en" : ""}`} title={`Cards are in ${language}`}>{language}</span>;
 }
 
 function Badge({ status }) {
@@ -208,6 +220,26 @@ function PriceChart({ shop, ebay }) {
   );
 }
 
+const VERDICT_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "Booster Box", "Booster Pack", "Ultra Premium Collection"]);
+
+// Buy now / Wait / Likely to sell out, from about 8 weeks of price history. Until then it only shows progress.
+function VerdictLine({ release, kind, shop }) {
+  if (!VERDICT_KINDS.has(kind)) return null;
+  const v = verdictFor({ shopHistory: shop, listings: release.listings, kind, date: release.date, today: todayISO() });
+  if (v.state === "gathering") {
+    return (
+      <p className="verdict gathering muted small">
+        Buy / wait verdict: unlocks after about {Math.round(VERDICT_MIN_DAYS / 7)} weeks of prices ({v.days} of {VERDICT_MIN_DAYS} days collected).
+      </p>
+    );
+  }
+  return (
+    <p className={`verdict v-${v.state}`}>
+      <strong>{VERDICT_TEXT[v.state]}.</strong> {v.reason} <span className="muted small">A guess from past prices, not advice.</span>
+    </p>
+  );
+}
+
 function PriceHistory({ release }) {
   const h = history[release.id] || {};
   const kinds = Object.keys(h).filter((k) => h[k].shop.length || h[k].ebay.length);
@@ -230,6 +262,7 @@ function PriceHistory({ release }) {
           </button>
         ))}
       </div>
+      <VerdictLine release={release} kind={kind} shop={cur.shop} />
       {days >= 2 && priced.length ? (
         <>
           <PriceChart shop={cur.shop} ebay={cur.ebay} />
@@ -307,7 +340,7 @@ function Marketplace({ ebay, release }) {
   );
 }
 
-function Detail({ release, today, watch, toggle, onClose }) {
+function Detail({ release, today, watch, toggle, onClose, addItem, targets, setTargets }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -330,6 +363,7 @@ function Detail({ release, today, watch, toggle, onClose }) {
                   {release.kind}
                 </span>
               )}
+              <LangChip language={release.language} />
               <span className="chip plain">{release.region}</span>
               <Badge status={statusOf(release, today)} />
             </div>
@@ -338,7 +372,10 @@ function Detail({ release, today, watch, toggle, onClose }) {
               {formatDate(release.date)}
               {release.confirmed ? "" : " (unconfirmed)"} · {countdownText(release.date, today)}
             </p>
-            <WatchButton id={release.id} watch={watch} toggle={toggle} label />
+            <div className="row-gap">
+              <WatchButton id={release.id} watch={watch} toggle={toggle} label />
+              <AddToCollection release={release} add={addItem} />
+            </div>
           </div>
         </div>
 
@@ -379,18 +416,20 @@ function Detail({ release, today, watch, toggle, onClose }) {
         <Contents release={release} />
         <Listings listings={release.listings} />
         <PriceHistory key={release.id} release={release} />
+        <PriceTarget key={`pt-${release.id}`} release={release} targets={targets} setTargets={setTargets} />
         <Marketplace ebay={release.ebay} release={release} />
       </div>
     </div>
   );
 }
 
-function Filters({ type, setType, region, setRegion, when, setWhen, showWhen }) {
+function Filters({ type, setType, region, setRegion, language, setLanguage, when, setWhen, showWhen }) {
   return (
     <section className="filters">
       {showWhen && <Select label="Show" value={when} options={WHEN} onChange={setWhen} />}
       <Select label="Type" value={type} options={TYPES} onChange={setType} />
       <Select label="Region" value={region} options={REGIONS} onChange={setRegion} />
+      {LANGUAGES.length > 2 && <Select label="Language" value={language} options={LANGUAGES} onChange={setLanguage} />}
     </section>
   );
 }
@@ -486,6 +525,7 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
               <span className="tile-chips">
                 <span className={`chip t-${r.type}`}>{r.type}</span>
                 {r.kind && <span className="chip kind">{r.kind}</span>}
+                <LangChip language={r.language} />
               </span>
               <span className="card-title">{r.name}</span>
               <span className="muted">
@@ -511,15 +551,22 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
 }
 
 // Every release that has at least one shop with preorders open, cheapest first.
-function PreordersView({ today, open }) {
-  const items = releases
-    .map((r) => ({ r, rows: cheapestFirst(r.listings.filter((l) => l.status === "preorder")) }))
-    .filter((x) => x.rows.length && daysUntil(x.r.date, today) >= -14)
+function PreordersView({ today, open, items: visible }) {
+  const [sort, setSort] = useState("date");
+  const ids = new Set(visible.map((r) => r.id));
+  const items = visible
+    .map((r) => ({ r, rows: cheapestFirst(r.listings.filter((l) => l.status === "preorder")).map((l) => ({ ...l, deal: dealFor(l, r.listings) })) }))
+    .filter((x) => x.rows.length && daysUntil(x.r.date, today) >= -14 && ids.has(x.r.id))
     .sort((a, b) => a.r.date.localeCompare(b.r.date));
+  if (sort === "deal") {
+    const best = (x) => Math.max(...x.rows.map((l) => (l.deal ? l.deal.pct : -999)));
+    items.sort((a, b) => best(b) - best(a));
+  }
   return (
     <section>
       <h2>Where to preorder</h2>
       <p className="muted">Shops with preorders open right now, cheapest first. Read from shop catalogues once a day.</p>
+      <div className="row-gap"><Select label="Order releases by" value={sort} options={["date", "deal"]} onChange={setSort} /></div>
       {items.length === 0 ? (
         <p>No open preorders found yet. Shops usually list them a few weeks before release.</p>
       ) : (
@@ -538,6 +585,7 @@ function PreordersView({ today, open }) {
                     <th>Product</th>
                     <th>Shop</th>
                     <th>Price (AUD)</th>
+                    <th>Deal</th>
                     <th>Checked</th>
                   </tr>
                 </thead>
@@ -551,6 +599,16 @@ function PreordersView({ today, open }) {
                       </td>
                       <td>{l.retailer}</td>
                       <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
+                      <td>
+                        {l.deal ? (
+                          <span className={`deal ${l.deal.pct >= 7 ? "good" : l.deal.pct <= -7 ? "bad" : ""}`} title={`Middle price across ${l.deal.shops} shops: A$${l.deal.median}`}>
+                            {l.deal.label}
+                            <span className="muted small"> {l.deal.pct > 0 ? "−" : l.deal.pct < 0 ? "+" : ""}{Math.abs(l.deal.pct)}%</span>
+                          </span>
+                        ) : (
+                          <span className="muted small">n/a</span>
+                        )}
+                      </td>
                       <td>{l.checked}</td>
                     </tr>
                   ))}
@@ -564,35 +622,7 @@ function PreordersView({ today, open }) {
   );
 }
 
-function WatchlistView({ today, watch, toggle, open }) {
-  const items = releases.filter((r) => watch.includes(r.id)).sort((a, b) => a.date.localeCompare(b.date));
-  const soon = items.filter((r) => {
-    const d = daysUntil(r.date, today);
-    return d >= 0 && d <= 7;
-  });
-  return (
-    <section>
-      <h2>Your watchlist</h2>
-      <p className="muted">Saved in this browser only for now. Accounts and alerts come next (see Settings).</p>
-      {soon.length > 0 && (
-        <div className="banner">
-          {soon.map((r) => (
-            <div key={r.id}>
-              <strong>{r.name}</strong> is {countdownText(r.date, today).toLowerCase()}.
-            </div>
-          ))}
-        </div>
-      )}
-      {items.length === 0 ? (
-        <p>Nothing here yet. Tap the ☆ on any release to follow it.</p>
-      ) : (
-        <Tiles items={items} today={today} onPick={(r) => open(r.id)} watch={watch} toggle={toggle} />
-      )}
-    </section>
-  );
-}
-
-function SettingsView({ prefs, setPrefs, watch }) {
+function SettingsView({ prefs, setPrefs, watch, targets, install }) {
   const [device, setDevice] = useState("checking");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -627,7 +657,7 @@ function SettingsView({ prefs, setPrefs, watch }) {
   };
   const turnOn = () =>
     run(async () => {
-      await enablePush(prefs, watch);
+      await enablePush(prefs, watch, targets);
       setDevice("on");
     }, "Alerts are on for this device.");
   const turnOff = () =>
@@ -687,6 +717,35 @@ function SettingsView({ prefs, setPrefs, watch }) {
       </div>
 
       <div className="panel">
+        <h3>Pause and quiet hours</h3>
+        <label className="setting">
+          <span>
+            Pause all alerts
+            <small>Nothing is sent until you turn this off. Missed alerts are not saved up.</small>
+          </span>
+          <input type="checkbox" checked={!!prefs.paused} onChange={() => set({ paused: !prefs.paused })} />
+        </label>
+        <label className="setting">
+          <span>
+            Quiet hours
+            <small>No alerts between these times (Brisbane time).</small>
+          </span>
+          <input type="checkbox" checked={!!prefs.quiet.on} onChange={() => set({ quiet: { ...prefs.quiet, on: !prefs.quiet.on } })} />
+        </label>
+        {prefs.quiet.on && (
+          <div className="setting">
+            <span>From</span>
+            <input className="input short" type="time" value={prefs.quiet.from} onChange={(e) => e.target.value && set({ quiet: { ...prefs.quiet, from: e.target.value } })} />
+            <span>to</span>
+            <input className="input short" type="time" value={prefs.quiet.to} onChange={(e) => e.target.value && set({ quiet: { ...prefs.quiet, to: e.target.value } })} />
+          </div>
+        )}
+        <p className="muted small">Alerts are checked once a day at 7am Brisbane time. If quiet hours cover that time, alerts wait for the next day (they stay valid for 3 days).</p>
+      </div>
+
+      <InstallPanel install={install} />
+
+      <div className="panel">
         <h3>Text messages (SMS)</h3>
         <div className="setting">
           <span>
@@ -718,7 +777,7 @@ function SettingsView({ prefs, setPrefs, watch }) {
             <input type="checkbox" checked={!!prefs.lead[key]} onChange={() => setLead(key)} />
           </label>
         ))}
-        <p className="muted small">Reminders go out at 7am Brisbane time for releases you have starred on the Watchlist.</p>
+        <p className="muted small">Reminders go out at 7am Brisbane time for releases you have starred (they appear on the Collection page).</p>
       </div>
     </section>
   );
@@ -727,13 +786,19 @@ function SettingsView({ prefs, setPrefs, watch }) {
 export default function App() {
   const today = todayISO();
   const [viewRaw, setView] = useStored("rr-view", "calendar");
-  const view = VIEWS.some((v) => v.id === viewRaw) ? viewRaw : "calendar";
+  const view = VIEWS.some((v) => v.id === viewRaw) ? viewRaw : viewRaw === "watchlist" ? "collection" : "calendar";
   const [themeRaw, setTheme] = useStored("rr-theme", null);
   const theme = initialTheme(themeRaw);
-  const [prefs, setPrefs] = useStored("rr-prefs", DEFAULT_PREFS);
+  const [storedPrefs, setPrefs] = useStored("rr-prefs", DEFAULT_PREFS);
+  // Older saved settings may lack newer options, so fill them in from the defaults.
+  const prefs = useMemo(() => ({ ...DEFAULT_PREFS, ...storedPrefs, triggers: { ...DEFAULT_PREFS.triggers, ...(storedPrefs.triggers || {}) }, quiet: { ...DEFAULT_PREFS.quiet, ...(storedPrefs.quiet || {}) } }), [storedPrefs]);
   const [watch, setWatch] = useStored("rr-watch", []);
+  const [items, setItems] = useStored("rr-collection", []);
+  const [targets, setTargets] = useStored("rr-targets", []);
+  const install = useInstall();
   const [type, setType] = useState("all");
   const [region, setRegion] = useState("all");
+  const [language, setLanguage] = useState("all");
   const [when, setWhen] = useState("upcoming");
   const [selected, setSelected] = useState(null);
   const [cursor, setCursor] = useState(() => {
@@ -748,9 +813,19 @@ export default function App() {
 
   // Keep the server copy of your alert choices and watchlist current (does nothing if alerts are off).
   useEffect(() => {
-    const t = setTimeout(() => syncPush(prefs, watch), 800);
+    const t = setTimeout(() => syncPush(prefs, watch, targets), 800);
     return () => clearTimeout(t);
-  }, [prefs, watch]);
+  }, [prefs, watch, targets]);
+
+  // Quick links from the home screen icon (/?view=preorders).
+  useEffect(() => {
+    try {
+      const v = new URLSearchParams(window.location.search).get("view");
+      if (v && VIEWS.some((x) => x.id === v)) setView(v);
+    } catch {
+      /* no query */
+    }
+  }, []);
 
   // Card click: show that card's month in the calendar, highlight the date, scroll up to it.
   const jumpToDate = (r) => {
@@ -783,8 +858,9 @@ export default function App() {
       releases
         .filter((r) => (type === "all" ? true : r.type === type))
         .filter((r) => (region === "all" ? true : r.region === region))
+        .filter((r) => (language === "all" ? true : (r.language || "English") === language))
         .sort((a, b) => a.date.localeCompare(b.date)),
-    [type, region]
+    [type, region, language]
   );
 
   const listItems = useMemo(() => {
@@ -800,6 +876,7 @@ export default function App() {
     .sort((a, b) => a.date.localeCompare(b.date))[0];
 
   const current = releases.find((r) => r.id === selected);
+  const watchItems = releases.filter((r) => watch.includes(r.id)).sort((a, b) => a.date.localeCompare(b.date));
 
   return (
     <>
@@ -815,7 +892,7 @@ export default function App() {
             {VIEWS.map((v) => (
               <button key={v.id} role="tab" aria-selected={view === v.id} className={view === v.id ? "active" : ""} onClick={() => setView(v.id)}>
                 {v.label}
-                {v.id === "watchlist" && watch.length > 0 ? <em>{watch.length}</em> : null}
+                {v.id === "collection" && watch.length > 0 ? <em>{watch.length}</em> : null}
               </button>
             ))}
           </div>
@@ -851,8 +928,8 @@ export default function App() {
         </header>
         )}
 
-        {view !== "watchlist" && view !== "settings" && (
-          <Filters type={type} setType={setType} region={region} setRegion={setRegion} when={when} setWhen={setWhen} showWhen={view === "calendar"} />
+        {view !== "collection" && view !== "settings" && (
+          <Filters type={type} setType={setType} region={region} setRegion={setRegion} language={language} setLanguage={setLanguage} when={when} setWhen={setWhen} showWhen={view === "calendar"} />
         )}
 
         {view === "calendar" && (
@@ -872,14 +949,29 @@ export default function App() {
             </section>
           </>
         )}
-        {view === "preorders" && <PreordersView today={today} open={setSelected} />}
-        {view === "watchlist" && <WatchlistView today={today} watch={watch} toggle={toggle} open={setSelected} />}
-        {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} watch={watch} />}
+        {view === "preorders" && <PreordersView today={today} open={setSelected} items={filtered} />}
+        {view === "collection" && (
+          <CollectionView
+            today={today}
+            watch={watch}
+            items={items}
+            setItems={setItems}
+            open={setSelected}
+            watching={
+              watchItems.length === 0 ? (
+                <p>Nothing here yet. Tap the ☆ on any release to follow it.</p>
+              ) : (
+                <Tiles items={watchItems} today={today} onPick={(r) => setSelected(r.id)} watch={watch} toggle={toggle} />
+              )
+            }
+          />
+        )}
+        {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} watch={watch} targets={targets} install={install} />}
       </main>
 
       <footer className="foot muted">Unofficial fan project. Not affiliated with The Pokémon Company, Nintendo or any retailer.</footer>
 
-      {current && <Detail release={current} today={today} watch={watch} toggle={toggle} onClose={() => setSelected(null)} />}
+      {current && <Detail release={current} today={today} watch={watch} toggle={toggle} onClose={() => setSelected(null)} addItem={(i) => setItems((x) => [...x, i])} targets={targets} setTargets={setTargets} />}
     </>
   );
 }
