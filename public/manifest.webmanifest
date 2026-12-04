@@ -1,6 +1,6 @@
 {
-  "name": "Pokémon TCG Release Radar",
-  "short_name": "ReleaseRadar",
+  "name": "pokpok",
+  "short_name": "pokpok",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf5ff",

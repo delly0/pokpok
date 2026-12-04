@@ -1,4 +1,6 @@
-# Pokémon TCG Release Radar
+# pokpok
+
+Pokémon TCG release calendar, shop prices and alerts for Australia.
 
 React + Vite site: release calendar, timeline and list views, pack illustrations, links, watchlist, three themes.
 

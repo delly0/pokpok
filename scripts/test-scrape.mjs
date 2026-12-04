@@ -24,7 +24,7 @@ Disallow: /*?sort=
 Disallow: /private$
 Crawl-delay: 10
 
-User-agent: ReleaseRadarBot
+User-agent: pokpokBot
 Disallow: /blocked
 `;
 const g = parseRobots(robots);
@@ -34,7 +34,7 @@ check("longer Allow beats shorter Disallow", isAllowed(star.rules, "/cart/public
 check("wildcard rule blocks query", !isAllowed(star.rules, "/p?sort=price") && isAllowed(star.rules, "/p?colour=red"));
 check("$ anchors the end", !isAllowed(star.rules, "/private") && isAllowed(star.rules, "/private/page"));
 check("crawl-delay read", star.delay === 10);
-const mine = rulesFor(g, "releaseradarbot");
+const mine = rulesFor(g, "pokpokbot");
 check("bot-specific group wins over *", !isAllowed(mine.rules, "/blocked/x") && isAllowed(mine.rules, "/cart/x"));
 check("empty Disallow allows all", isAllowed(rulesFor(parseRobots("User-agent: *\nDisallow:\n")).rules, "/anything"));
 check("no robots rules allows all", isAllowed([], "/x"));

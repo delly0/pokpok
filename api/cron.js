@@ -100,7 +100,7 @@ export default async function handler(req, res) {
         if (key) fresh.push({ e, key });
       }
       if (fresh.length > MAX_SEPARATE) {
-        await deliver({ title: "Release Radar", body: `${fresh.length} updates on releases you follow. Open the app to see them.`, url: "/" }, fresh.map((f) => f.key));
+        await deliver({ title: "pokpok", body: `${fresh.length} updates on releases you follow. Open the app to see them.`, url: "/" }, fresh.map((f) => f.key));
       } else {
         for (const { e, key } of fresh) {
           if (gone) break;

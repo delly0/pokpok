@@ -167,7 +167,7 @@ await call(subscribe, { subscription: ep(1), prefs: { triggers: all, lead: lead0
 let n0 = wp.sent.length;
 r = await call(cron, null, "GET");
 let got = wp.sent.slice(n0);
-check("more than 3 alerts are sent as one summary", got.length === 1 && got[0].payload.title === "Release Radar" && /4 updates/.test(got[0].payload.body), JSON.stringify(got.map((g) => g.payload)));
+check("more than 3 alerts are sent as one summary", got.length === 1 && got[0].payload.title === "pokpok" && /4 updates/.test(got[0].payload.body), JSON.stringify(got.map((g) => g.payload)));
 n0 = wp.sent.length;
 r = await call(cron, null, "GET");
 check("change alerts are never sent twice", wp.sent.length === n0, JSON.stringify(r.body));

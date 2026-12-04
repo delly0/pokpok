@@ -1,7 +1,7 @@
 // Pure helpers for the scraper. No network here, so everything can be tested offline.
 
-export const USER_AGENT = "ReleaseRadarBot/0.1 (+https://pokpok-murex.vercel.app)";
-const BOT_TOKEN = "releaseradarbot";
+export const USER_AGENT = "pokpokBot/0.1 (+https://pokpok-murex.vercel.app)";
+const BOT_TOKEN = "pokpokbot";
 
 // ---------- robots.txt ----------
 

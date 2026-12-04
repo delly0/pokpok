@@ -808,7 +808,7 @@ export default function App() {
           <a className="brand" href="/" onClick={(e) => { e.preventDefault(); setView("calendar"); }}>
             <Logo />
             <span>
-              Release<b>Radar</b>
+              pok<b>pok</b>
             </span>
           </a>
           <div className="nav-links" role="tablist">

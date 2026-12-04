@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
     await configurePush();
     const result = await sendTo(JSON.parse(raw), {
-      title: "Release Radar",
+      title: "pokpok",
       body: "Test alert: this device is set up.",
       url: "/",
     });
