@@ -134,6 +134,13 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
   .cal-cell { min-height: 64px; padding: 4px; }
   .cal-chip { font-size: 0.62rem; padding: 1px 6px; }
   .nav-right .btn { display: none; }
+  /* phone nav: brand + mode toggle on the first row, tabs as one even row underneath */
+  .nav-in { gap: 8px 12px; padding: 8px 12px; }
+  .nav-right { margin-left: auto; }
+  .nav-links { order: 3; flex: 1 1 100%; flex-wrap: nowrap; gap: 2px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links button { flex: 1 1 0; white-space: nowrap; padding: 7px 6px; font-size: 0.92rem; text-align: center; }
+  .nav-links em { margin-left: 4px; }
 }
 
 /* mode toggle */
