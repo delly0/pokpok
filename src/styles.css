@@ -228,3 +228,9 @@ h3 { margin: 20px 0 8px; font-size: 1rem; }
 .input.short { width: auto; max-width: 180px; }
 select.input { padding-right: 8px; }
 .addcol { display: inline-block; }
+
+.released > summary { cursor: pointer; list-style: none; }
+.released > summary::-webkit-details-marker { display: none; }
+.released > summary::before { content: "▸ "; color: var(--accent-ink); }
+.released[open] > summary::before { content: "▾ "; }
+.released .table-wrap { margin-top: 8px; }

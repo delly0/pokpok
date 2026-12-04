@@ -30,7 +30,7 @@ const LANGUAGES = ["all", ...[...new Set(releases.map((r) => r.language || "Engl
 const WHEN = ["upcoming", "past", "all"];
 const VIEWS = [
   { id: "calendar", label: "Calendar" },
-  { id: "preorders", label: "Preorders" },
+  { id: "preorders", label: "Prices" },
   { id: "collection", label: "Collection" },
   { id: "settings", label: "Settings" },
 ];
@@ -550,73 +550,110 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
   );
 }
 
-// Every release that has at least one shop with preorders open, cheapest first.
+function PriceTable({ rows, showStatus }) {
+  return (
+    <div className="table-wrap">
+      <table className="listings">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Shop</th>
+            <th>Price (AUD)</th>
+            {showStatus && <th>Status</th>}
+            <th>Deal</th>
+            <th>Checked</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((l) => (
+            <tr key={l.url}>
+              <td>
+                <a href={l.url} target="_blank" rel="noreferrer">
+                  {l.label || "Product"}
+                </a>
+              </td>
+              <td>{l.retailer}</td>
+              <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
+              {showStatus && <td>{LISTING_LABELS[l.status]}</td>}
+              <td>
+                {l.deal ? (
+                  <span className={`deal ${l.deal.pct >= 7 ? "good" : l.deal.pct <= -7 ? "bad" : ""}`} title={`Middle price across ${l.deal.shops} shops: A$${l.deal.median}`}>
+                    {l.deal.label}
+                    <span className="muted small"> {l.deal.pct > 0 ? "−" : l.deal.pct < 0 ? "+" : ""}{Math.abs(l.deal.pct)}%</span>
+                  </span>
+                ) : (
+                  <span className="muted small">n/a</span>
+                )}
+              </td>
+              <td>{l.checked}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// Preorders first (cheapest first), then every released item that shops still list, so old sets can be price compared too.
 function PreordersView({ today, open, items: visible }) {
   const [sort, setSort] = useState("date");
-  const ids = new Set(visible.map((r) => r.id));
-  const items = visible
-    .map((r) => ({ r, rows: cheapestFirst(r.listings.filter((l) => l.status === "preorder")).map((l) => ({ ...l, deal: dealFor(l, r.listings) })) }))
-    .filter((x) => x.rows.length && daysUntil(x.r.date, today) >= -14 && ids.has(x.r.id))
+  const withDeals = (r, rows) => cheapestFirst(rows).map((l) => ({ ...l, deal: dealFor(l, r.listings) }));
+  const pre = visible
+    .filter((r) => daysUntil(r.date, today) >= 0)
+    .map((r) => ({ r, rows: withDeals(r, r.listings.filter((l) => l.status === "preorder")) }))
+    .filter((x) => x.rows.length)
     .sort((a, b) => a.r.date.localeCompare(b.r.date));
   if (sort === "deal") {
     const best = (x) => Math.max(...x.rows.map((l) => (l.deal ? l.deal.pct : -999)));
-    items.sort((a, b) => best(b) - best(a));
+    pre.sort((a, b) => best(b) - best(a));
   }
+  const preIds = new Set(pre.map((x) => x.r.id));
+  const out = visible
+    .filter((r) => !preIds.has(r.id) && r.listings.some((l) => l.price != null))
+    .map((r) => ({ r, rows: withDeals(r, r.listings.filter((l) => l.price != null)) }))
+    .sort((a, b) => b.r.date.localeCompare(a.r.date));
   return (
     <section>
-      <h2>Where to preorder</h2>
+      <h2>Preorders</h2>
       <p className="muted">Shops with preorders open right now, cheapest first. Read from shop catalogues once a day.</p>
-      <div className="row-gap"><Select label="Order releases by" value={sort} options={["date", "deal"]} onChange={setSort} /></div>
-      {items.length === 0 ? (
+      <div className="row-gap"><Select label="Order preorders by" value={sort} options={["date", "deal"]} onChange={setSort} /></div>
+      {pre.length === 0 ? (
         <p>No open preorders found yet. Shops usually list them a few weeks before release.</p>
       ) : (
-        items.map(({ r, rows }) => (
+        pre.map(({ r, rows }) => (
           <div className="panel" key={r.id}>
             <h3>
               <button className="link-btn" onClick={() => open(r.id)}>
                 {r.name}
               </button>{" "}
-              <span className="muted small">{formatDate(r.date)} · {countdownText(r.date, today)}</span>
+              <LangChip language={r.language} /> <span className="muted small">{formatDate(r.date)} · {countdownText(r.date, today)}</span>
             </h3>
-            <div className="table-wrap">
-              <table className="listings">
-                <thead>
-                  <tr>
-                    <th>Product</th>
-                    <th>Shop</th>
-                    <th>Price (AUD)</th>
-                    <th>Deal</th>
-                    <th>Checked</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((l) => (
-                    <tr key={l.url}>
-                      <td>
-                        <a href={l.url} target="_blank" rel="noreferrer">
-                          {l.label || "Product"}
-                        </a>
-                      </td>
-                      <td>{l.retailer}</td>
-                      <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
-                      <td>
-                        {l.deal ? (
-                          <span className={`deal ${l.deal.pct >= 7 ? "good" : l.deal.pct <= -7 ? "bad" : ""}`} title={`Middle price across ${l.deal.shops} shops: A$${l.deal.median}`}>
-                            {l.deal.label}
-                            <span className="muted small"> {l.deal.pct > 0 ? "−" : l.deal.pct < 0 ? "+" : ""}{Math.abs(l.deal.pct)}%</span>
-                          </span>
-                        ) : (
-                          <span className="muted small">n/a</span>
-                        )}
-                      </td>
-                      <td>{l.checked}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <PriceTable rows={rows} />
           </div>
         ))
+      )}
+
+      <h2>Already released: compare prices</h2>
+      <p className="muted">Every other release that shops still list, newest first. Open one to compare what each shop charges, including sold-out items (shown last).</p>
+      {out.length === 0 ? (
+        <p className="muted">Nothing matches these filters.</p>
+      ) : (
+        out.map(({ r, rows }) => {
+          const cheapest = rows.find((l) => l.status === "selling" || l.status === "preorder");
+          return (
+            <details className="panel released" key={r.id}>
+              <summary>
+                <strong>{r.name}</strong> <LangChip language={r.language} />{" "}
+                <span className="muted small">
+                  {formatDate(r.date, false)} · {rows.length} {rows.length === 1 ? "listing" : "listings"}
+                  {cheapest ? ` · from A$${cheapest.price}` : " · all sold out"}
+                </span>
+              </summary>
+              <PriceTable rows={rows} showStatus />
+              <button className="link-btn" onClick={() => open(r.id)}>Open release page →</button>
+            </details>
+          );
+        })
       )}
     </section>
   );
