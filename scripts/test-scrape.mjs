@@ -4,7 +4,7 @@ import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
 import { diffListings, diffReleases, mergeEvents, lowestPrices } from "./lib/events-lib.mjs";
 import { languageOf } from "./lib/catalog-lib.mjs";
-import { dealFor, verdictFor } from "../src/insights.js";
+import { dealFor, markupFor, verdictFor } from "../src/insights.js";
 import { buildIcs, releaseEvents } from "../src/ics.js";
 import { cleanPriceAlerts, inQuietHours } from "../api/_pure.js";
 import { shopPoints, ebayPoints, mergeHistory, toSiteHistory, pruneObservations } from "./lib/history-lib.mjs";
@@ -335,5 +335,7 @@ check("calendar feed has an all-day event with escaping and CRLF", /DTSTART;VALU
 check("price targets are cleaned", cleanPriceAlerts([{ releaseId: "r", kind: "Elite Trainer Box", max: "99.999" }, { releaseId: "r", kind: "Bogus", max: 5 }, { releaseId: "r", kind: "Booster Box", max: -1 }]).length === 1);
 check("quiet hours handle ranges across midnight", inQuietHours({ on: true, from: "22:00", to: "07:00" }, new Date("2027-01-01T13:00:00Z")) && !inQuietHours({ on: true, from: "22:00", to: "07:00" }, new Date("2027-01-01T00:00:00Z")) && !inQuietHours({ on: false, from: "22:00", to: "07:00" }, new Date("2027-01-01T13:00:00Z")));
 
+check("reseller markup compares eBay median with the cheapest in-stock shop", markupFor(vb.listings, "Elite Trainer Box", { median: 150, count: 5 }).pct === 50 && markupFor(vb.listings, "Booster Box", { median: 150, count: 5 }) === null && markupFor(vb.listings, "Elite Trainer Box", null) === null);
+check("verdict: big eBay premium close to release means buy now", verdictFor({ ...vb, date: dayN(70), shopHistory: hist(60, () => 100), ebay: { median: 150, count: 6 } }).state === "buy");
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

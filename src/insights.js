@@ -22,9 +22,18 @@ export function dealFor(listing, listings) {
   return { pct, label, median: Math.round(mid * 100) / 100, shops: peers.length };
 }
 
+// How much eBay sellers ask over the cheapest in-stock shop price for the same product type.
+// eBay prices are asking prices without postage, so this is a rough measure of hype, not a profit figure.
+export function markupFor(listings, kind, ebayKind) {
+  if (!ebayKind || typeof ebayKind.median !== "number") return null;
+  const shop = (listings || []).filter((l) => l.label === kind && AVAILABLE(l.status) && typeof l.price === "number").sort((a, b) => a.price - b.price)[0];
+  if (!shop) return null;
+  return { pct: Math.round(((ebayKind.median - shop.price) / shop.price) * 100), shop: shop.price, retailer: shop.retailer, ebay: ebayKind.median, listings: ebayKind.count };
+}
+
 // Verdicts need history: [[day, lowestInStock|null, lowestListed], ...] oldest first.
 // Signals: price direction over the last 4 weeks, and how many shops have sold out.
-export function verdictFor({ shopHistory, listings, kind, date, today }) {
+export function verdictFor({ shopHistory, listings, kind, date, today, ebay = null }) {
   const pts = (shopHistory || []).map(([d, low, any]) => ({ d, v: low ?? any })).filter((p) => p.v != null);
   if (!pts.length) return { state: "gathering", days: 0, need: VERDICT_MIN_DAYS };
   const span = Math.round((Date.parse(pts[pts.length - 1].d) - Date.parse(pts[0].d)) / 864e5) + 1;
@@ -42,6 +51,8 @@ export function verdictFor({ shopHistory, listings, kind, date, today }) {
 
   if (soldShare >= 0.5) return { state: "sellout", reason: `${rows.length - open} of ${rows.length} shops are already sold out.` };
   if (rows.length >= 2 && open <= 1 && left <= 21) return { state: "sellout", reason: "Only one shop still has it." };
+  const mk = markupFor(listings, kind, ebay);
+  if (mk && mk.pct >= 25 && mk.listings >= 3 && left <= 28) return { state: "buy", reason: `eBay sellers ask ${mk.pct}% over the cheapest shop price (A$${mk.shop} at ${mk.retailer}), which points to strong demand.` };
   if (change >= 5) return { state: "buy", reason: `The cheapest price is up ${Math.round(change)}% in 4 weeks.` };
   if (change <= -5 && left > 7) return { state: "wait", reason: `The cheapest price is down ${Math.round(-change)}% in 4 weeks and still falling.` };
   if (left > 28) return { state: "wait", reason: "Prices are steady and release is more than 4 weeks away, so there is no rush." };

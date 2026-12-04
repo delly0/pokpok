@@ -21,7 +21,7 @@ import Logo from "./Logo.jsx";
 import PackArt from "./PackArt.jsx";
 import CollectionView, { AddToCollection, PriceTarget } from "./Collection.jsx";
 import { InstallPanel, useInstall } from "./Install.jsx";
-import { dealFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
+import { dealFor, markupFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
 import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, syncPush } from "./push.js";
 
 const TYPES = ["all", "main", "special", "premium", "promo"];
@@ -225,7 +225,7 @@ const VERDICT_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "Booster B
 // Buy now / Wait / Likely to sell out, from about 8 weeks of price history. Until then it only shows progress.
 function VerdictLine({ release, kind, shop }) {
   if (!VERDICT_KINDS.has(kind)) return null;
-  const v = verdictFor({ shopHistory: shop, listings: release.listings, kind, date: release.date, today: todayISO() });
+  const v = verdictFor({ shopHistory: shop, listings: release.listings, kind, date: release.date, today: todayISO(), ebay: ((release.ebay || {}).kinds || {})[kind] });
   if (v.state === "gathering") {
     return (
       <p className="verdict gathering muted small">
@@ -293,6 +293,7 @@ function Marketplace({ ebay, release }) {
                 <th>Product</th>
                 <th>Cheapest</th>
                 <th>Median</th>
+                <th title="How far the eBay median sits above the cheapest in-stock shop price">vs shop</th>
                 <th>Listings</th>
               </tr>
             </thead>
@@ -310,6 +311,12 @@ function Marketplace({ ebay, release }) {
                   </td>
                   <td>A${k.min}</td>
                   <td>A${k.median}</td>
+                  <td>
+                    {(() => {
+                      const m = markupFor(release.listings, kind, k);
+                      return m ? <span className={m.pct >= 15 ? "deal bad" : m.pct <= -5 ? "deal good" : "deal"} title={`Cheapest in-stock shop: A$${m.shop} at ${m.retailer}`}>{m.pct > 0 ? "+" : ""}{m.pct}%</span> : <span className="muted small">n/a</span>;
+                    })()}
+                  </td>
                   <td>{k.count}</td>
                 </tr>
               ))}
@@ -320,7 +327,7 @@ function Marketplace({ ebay, release }) {
         <p className="muted">No eBay data yet.</p>
       )}
       <p className="muted small">
-        Brand new, Buy It Now, item price only (postage extra). Asking prices, not sold prices.
+        Brand new, Buy It Now, item price only (postage extra). Asking prices, not sold prices. “vs shop” is how far the eBay median sits above the cheapest in-stock shop price (red means resellers are asking a lot more).
         {ebay?.checked ? ` Checked ${ebay.checked.slice(0, 10)}.` : ""}{" "}
         <a href={link} target="_blank" rel="noreferrer">
           See on eBay ↗

@@ -99,3 +99,6 @@ Later:
 - Restock pattern hints from the observation log once there are a few weeks of history.
 - Shareable watchlist link.
 - Chinese and Korean sets, only if a reliable English-language set list for them is found.
+
+### eBay account deletion notice
+eBay asks for a notification endpoint before it enables production keys. `api/ebay-deletion.js` answers it (pokpok stores no eBay user data). In the eBay portal use endpoint `https://pokpok-murex.vercel.app/api/ebay-deletion` and verification token `pokpok-ebay-verification-token-2026-x7k2q9m4v8` (or set `EBAY_VERIFICATION_TOKEN` in Vercel and use that).
