@@ -271,7 +271,7 @@ check("old observations pruned after 14 days", pr.length === 2 && pr[0].t.starts
 const pc = parseContents("<ul><li>9 Pokémon TCG booster packs</li><li>1 full-art promo card</li><li>65 card sleeves</li><li>Official rules</li></ul>");
 check("contents from bullet list", pc.packs === 9 && pc.items.length === 3 && pc.items[1] === "1 full-art promo card", JSON.stringify(pc));
 const pc2 = parseContents("<p>This box includes: 36 booster packs and a collector pin + 1 coin.</p>");
-check("contents from an includes sentence", pc2.packs === 36 && pc2.items.includes("a collector pin") && pc2.items.includes("1 coin"), JSON.stringify(pc2));
+check("contents from an includes sentence", pc2.packs === 36 && pc2.items.includes("A collector pin") && pc2.items.includes("1 coin"), JSON.stringify(pc2));
 check("no contents when the text lists none", parseContents("<p>Fun for all ages</p>").items.length === 0 && parseContents(null).packs === null);
 check("product photo resized on the Shopify CDN, others untouched, junk ignored", imageOf({ images: [{ src: "https://cdn.shopify.com/s/x.jpg?v=1" }] }) === "https://cdn.shopify.com/s/x.jpg?v=1&width=480" && imageOf({ images: [{ src: "http://insecure/x.jpg" }] }) === null && imageOf({}) === null);
 const dobs2 = [
@@ -290,6 +290,11 @@ check("details: old runs ignored", !dt.old);
 check("details: one-off product filed under its future id, keeps its own kind", dt["valentine-s-box"].kind === "Collection" && dt["valentine-s-box"].kinds.Collection.packs === 3 && dt["valentine-s-box"].image === "https://i/vb.jpg", JSON.stringify(dt["valentine-s-box"]));
 const rb = buildReleases([], [{ id: "r", name: "Set R", type: "main", date: "2027-01-01", confirmed: true }], {}, [{ id: "valentine-s-box", name: "Valentine’s Box", date: "2027-01-22", shops: 1, url: "https://x" }], [], dt);
 check("releases carry picture, product type and contents", rb[0].image === "https://i/etb.jpg" && rb[0].kind === "Expansion" && rb[0].contents["Booster Box"].packs === 36 && rb[1].kind === "Collection" && rb[1].image === "https://i/vb.jpg");
+
+const pn = parseContents("<ul><li>Over 290 cards</li><li>115+ cards in the expansion</li><li>10 cards per pack</li><li>6 × Delta Reign Booster Packs</li></ul><p>giving you six chances at the set's headline card</p>");
+check("set-level marketing lines are dropped from contents", pn.items.join("|") === "10 cards per pack|6 × Delta Reign Booster Packs", JSON.stringify(pn));
+check("sentence-style contents are tidied and capitalised", parseContents("<p>Includes: four foil promo cards featuring Zekrom ex, plus a jumbo promo of Kyurem ex and 12 booster packs.</p>").items.join("|") === "Four foil promo cards featuring Zekrom ex|A jumbo promo of Kyurem ex|12 booster packs");
+check("TCG prefix is cleaned from product names", cleanProductName("TCG 30th Celebration Ultra Premium Collection") === "30th Celebration Ultra Premium Collection" && cleanProductName("Pokemon TCG: Deck Crafter’s Collection") === "Deck Crafter’s Collection");
 
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

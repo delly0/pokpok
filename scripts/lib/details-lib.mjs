@@ -35,7 +35,7 @@ export function buildDetails(observations) {
       if (!STANDARD_KINDS.has(kind) && kindsSeen.size > 1) continue; // a set's many collections are not one product
       const ofKind = rows.filter((r) => r.kind === kind);
       const contents = mostCommon(ofKind.filter((r) => r.contents && r.contents.length).map((r) => r.contents));
-      const packs = mostCommon(ofKind.filter((r) => r.packs).map((r) => r.packs));
+      const packs = kind === "Booster Pack" ? null : mostCommon(ofKind.filter((r) => r.packs).map((r) => r.packs)); // one pack is one pack
       if (contents || packs) kinds[kind] = { packs: packs || null, contents: contents || [], shops: new Set(ofKind.map((r) => r.shopId)).size };
     }
     let image = null;

@@ -37,6 +37,7 @@ export const STANDARD_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "B
 const shortTitle = (t) =>
   String(t)
     .replace(/^pok[eé]mon( tcg)?\s*[:\-–]?\s*/i, "")
+    .replace(/^tcg\s*[:\-–]?\s+/i, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 60);
@@ -178,6 +179,9 @@ export function imageOf(p) {
 const ENTITIES = { "&amp;": "&", "&nbsp;": " ", "&#39;": "'", "&quot;": '"', "&eacute;": "é", "&rsquo;": "’", "&lsquo;": "‘", "&ndash;": "–", "&times;": "×" };
 const ITEM_WORDS = /\b(booster packs?|packs?|promo|cards?|coins?|binder|sleeves?|dice|damage counters?|deck box|playmat|code card|tin|figure|pin|pins|badge|poster|stickers?|album|portfolio|marker|condition|plush|deck)\b/i;
 
+// Marketing about the whole set rather than what is in this box ("Over 290 cards", "115+ cards in the expansion").
+const NOISE = /^(over|more than|up to)\s+\d|^\d+\+\s|\b(you'?ll|you will|chances|so every|giving you)\b|\bcards? (across|in) the (full |base |main )?(set|expansion)|\bin the (main )?set\b/i;
+
 // Reads what a box contains from a shop description: { packs, items }.
 // Looks at list items first (most shops list contents as bullets), then at "includes ..." sentences.
 export function parseContents(html) {
@@ -192,9 +196,11 @@ export function parseContents(html) {
   const items = [];
   const seen = new Set();
   const push = (l) => {
-    const t = l.replace(/\s+/g, " ").replace(/[.;,]+$/, "").trim();
+    let t = l.replace(/\s+/g, " ").replace(/[.;,]+$/, "").trim().replace(/^(plus|and|also|with)\s+/i, "");
+    t = t.charAt(0).toUpperCase() + t.slice(1);
     const key = t.toLowerCase();
-    if (t.length < 3 || t.length > 90 || seen.has(key)) return;
+    if (t.length < 3 || t.length > 90 || seen.has(key) || NOISE.test(t)) return;
+    if (t.split(" ").length > 9 && /^[a-z]/.test(l.trim())) return; // a chopped-up marketing sentence
     seen.add(key);
     items.push(t);
   };
@@ -229,6 +235,7 @@ export function cleanProductName(title) {
     .replace(/\([^)]*\)/g, " ")
     .replace(/^pok[eé]mon( tcg)?\s*[:\-–]?\s*/i, "")
     .replace(/\bpok[eé]mon\s+tcg\b\s*[:\-–]?/gi, " ")
+    .replace(/^\s*tcg\s*[:\-–]?\s+/i, "")
     .replace(/\bpre-?orders?\b/gi, " ")
     .replace(/[-–]?\s*release date.*$/i, " ")
     .replace(/[-–]?\s*\b(day\s*night|day|night)\b\s*$/i, " ")
