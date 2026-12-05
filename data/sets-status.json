@@ -1,6 +1,8 @@
 {
-  "at": "2026-12-05T00:57:13.701Z",
-  "errors": [],
+  "at": "2026-12-05T01:04:07.579Z",
+  "errors": [
+    "pokemontcg.io: pokemontcg.io HTTP 500"
+  ],
   "jpRows": 164,
   "jpSample": [
     {
@@ -17,7 +19,7 @@
     }
   ],
   "serebiiRows": 126,
-  "apiRows": 15,
+  "apiRows": 0,
   "wrote": true,
   "merged": 10
 }
