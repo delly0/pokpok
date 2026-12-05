@@ -1,1 +1,64 @@
-{ "updated": null, "byRelease": {} }
+{
+  "updated": "2026-12-05T00:59:59.899Z",
+  "fx": 1.5225,
+  "fxSource": "frankfurter.app (ECB)",
+  "byRelease": {
+    "phantasmal-flames": {
+      "setId": "me2",
+      "cards": 130,
+      "priced": 130,
+      "top": [
+        {
+          "name": "Mega Charizard X ex",
+          "number": "125",
+          "rarity": "Special Illustration Rare",
+          "aud": 942.64
+        },
+        {
+          "name": "Mega Charizard X ex",
+          "number": "130",
+          "rarity": "Mega Hyper Rare",
+          "aud": 312.28
+        },
+        {
+          "name": "Mega Charizard X ex",
+          "number": "109",
+          "rarity": "Ultra Rare",
+          "aud": 31.87
+        },
+        {
+          "name": "Dawn",
+          "number": "129",
+          "rarity": "Special Illustration Rare",
+          "aud": 26.96
+        },
+        {
+          "name": "Mega Sharpedo ex",
+          "number": "127",
+          "rarity": "Special Illustration Rare",
+          "aud": 24.51
+        },
+        {
+          "name": "Meowth",
+          "number": "106",
+          "rarity": "Illustration Rare",
+          "aud": 21.03
+        },
+        {
+          "name": "Mega Lopunny ex",
+          "number": "128",
+          "rarity": "Special Illustration Rare",
+          "aud": 18.73
+        },
+        {
+          "name": "Rotom ex",
+          "number": "126",
+          "rarity": "Special Illustration Rare",
+          "aud": 18.24
+        }
+      ],
+      "top10": 1421,
+      "over10": 9
+    }
+  }
+}
