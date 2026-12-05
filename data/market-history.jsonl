@@ -248,3 +248,87 @@
 {"t":"2026-12-05T01:04:20.478Z","releaseId":"pokemon-day-2027-collection","kind":"Blister","count":6,"min":65,"median":77.55}
 {"t":"2026-12-05T01:04:20.478Z","releaseId":"mega-rayquaza-ex-premium-tournament-collection","kind":"Collection","count":19,"min":180,"median":220}
 {"t":"2026-12-05T01:04:20.478Z","releaseId":"mega-rayquaza-ex-premium-tournament-collection","kind":"Case","count":1,"min":2573.42,"median":2573.42}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Booster Box","count":15,"min":323.08,"median":545}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Booster Bundle","count":12,"min":128,"median":179.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Blister","count":13,"min":18.5,"median":89.98}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Ultra Premium Collection","count":4,"min":325,"median":344.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Booster Pack","count":19,"min":16.66,"median":75}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Elite Trainer Box","count":16,"min":230,"median":267.86}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"phantasmal-flames","kind":"Collection","count":2,"min":96.56,"median":495.2}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Collection","count":26,"min":95,"median":229.48}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Booster Pack","count":5,"min":18.99,"median":20}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Booster Bundle","count":19,"min":125,"median":145}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Tin","count":6,"min":80,"median":107.9}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Case","count":5,"min":129.99,"median":495.58}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Elite Trainer Box","count":18,"min":215,"median":255}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Blister","count":1,"min":64.75,"median":64.75}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"ascended-heroes","kind":"Display","count":1,"min":450,"median":450}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Booster Box","count":15,"min":260,"median":290}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Booster Pack","count":12,"min":7.5,"median":37.66}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Elite Trainer Box","count":17,"min":96.3,"median":139.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Booster Bundle","count":8,"min":60,"median":64.29}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Blister","count":9,"min":10.02,"median":34.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Case","count":2,"min":1280,"median":1529.35}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"perfect-order","kind":"Display","count":1,"min":319.99,"median":319.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Booster Box","count":14,"min":69.99,"median":308.1}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Elite Trainer Box","count":25,"min":4.99,"median":127.9}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Booster Bundle","count":13,"min":49.8,"median":71.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Booster Pack","count":12,"min":8.5,"median":31.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Blister","count":10,"min":14.99,"median":34.98}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Case","count":1,"min":1750,"median":1750}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"chaos-rising","kind":"Collection","count":2,"min":80,"median":88}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Elite Trainer Box","count":22,"min":118.15,"median":150.38}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Collection","count":2,"min":74.99,"median":187.01}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Booster Box","count":12,"min":275,"median":308.82}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Booster Bundle","count":6,"min":64.34,"median":77.58}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Blister","count":5,"min":27.49,"median":33.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Case","count":2,"min":184.94,"median":792.02}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Booster Pack","count":16,"min":8.99,"median":15.43}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Display","count":1,"min":765.77,"median":765.77}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pitch-black","kind":"Tin","count":1,"min":215.36,"median":215.36}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Booster Bundle","count":8,"min":66.4,"median":124.9}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Elite Trainer Box","count":8,"min":149.43,"median":225.5}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Tin","count":10,"min":74.9,"median":85.49}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Collection","count":8,"min":57.94,"median":128.65}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Ultra Premium Collection","count":4,"min":127.9,"median":617.45}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Booster Pack","count":2,"min":87.5,"median":160.7}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Mini Tin","count":2,"min":43.09,"median":233.89}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration","kind":"Booster Box","count":1,"min":115.89,"median":115.89}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration-classic-collection","kind":"Collection","count":41,"min":13.62,"median":129.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration-classic-collection","kind":"Booster Pack","count":14,"min":99.61,"median":139.81}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration-classic-collection","kind":"Ultra Premium Collection","count":3,"min":115.07,"median":133.17}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Elite Trainer Box","count":30,"min":59,"median":149.1}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Booster Box","count":21,"min":265.49,"median":329.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Booster Bundle","count":11,"min":65,"median":80}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Booster Pack","count":7,"min":9.5,"median":56.35}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Collection","count":4,"min":60,"median":80.77}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Display","count":4,"min":308.1,"median":329.65}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Blister","count":4,"min":49.95,"median":268.21}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"delta-reign","kind":"Battle Deck","count":1,"min":89,"median":89}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Elite Trainer Box","count":31,"min":149.42,"median":190}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Booster Box","count":18,"min":261.83,"median":412.5}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Case","count":7,"min":1181.11,"median":2099.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Booster Bundle","count":8,"min":74.9,"median":78.09}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Booster Pack","count":2,"min":10.47,"median":42.6}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Blister","count":9,"min":10.63,"median":74.7}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Collection","count":1,"min":186.3,"median":186.3}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"flowing-fists","kind":"Display","count":1,"min":1162.1,"median":1162.1}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"30th-celebration-ultra-premium-collection","kind":"Ultra Premium Collection","count":62,"min":34.95,"median":629.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"deck-crafter-s-collection","kind":"Collection","count":71,"min":8.23,"median":21.57}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"deck-crafter-s-collection","kind":"Elite Trainer Box","count":1,"min":218,"median":218}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"deck-crafter-s-collection","kind":"Booster Pack","count":6,"min":20.95,"median":23.79}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"deck-crafter-s-collection","kind":"Case","count":14,"min":122.85,"median":155.2}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"black-bolt-white-flare-unova-heavy-hitters-premium-collection","kind":"Collection","count":34,"min":189.99,"median":244.9}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-forces-tin","kind":"Case","count":8,"min":232.44,"median":307.91}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-forces-tin","kind":"Tin","count":70,"min":48.97,"median":66.4}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-forces-tin","kind":"Booster Box","count":1,"min":247.07,"median":247.07}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-greninja-ex-league-battle-deck","kind":"Battle Deck","count":1,"min":66.4,"median":66.4}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-greninja-ex-league-battle-deck","kind":"Case","count":1,"min":564.51,"median":564.51}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"valentine-s-box","kind":"Collection","count":5,"min":84.99,"median":94.95}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"valentine-s-box","kind":"Booster Pack","count":5,"min":99.61,"median":100.87}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pokemon-day-2027-collection","kind":"Case","count":2,"min":286.9,"median":293.45}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pokemon-day-2027-collection","kind":"Booster Pack","count":1,"min":71.99,"median":71.99}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pokemon-day-2027-collection","kind":"Collection","count":10,"min":46.55,"median":80.22}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"pokemon-day-2027-collection","kind":"Blister","count":6,"min":65,"median":77.55}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-rayquaza-ex-premium-tournament-collection","kind":"Collection","count":19,"min":180,"median":220}
+{"t":"2026-12-05T01:11:29.821Z","releaseId":"mega-rayquaza-ex-premium-tournament-collection","kind":"Case","count":1,"min":2573.42,"median":2573.42}

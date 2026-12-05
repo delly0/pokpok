@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T01:07:26.318Z",
+  "updated": "2026-12-05T01:20:37.825Z",
   "fx": 1.5225,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
@@ -59,6 +59,64 @@
       ],
       "top10": 1421,
       "over10": 9,
+      "at": "2026-12-05"
+    },
+    "mega-evolution": {
+      "setId": "me1",
+      "cards": 188,
+      "priced": 188,
+      "top": [
+        {
+          "name": "Mega Lucario ex",
+          "number": "188",
+          "rarity": "Mega Hyper Rare",
+          "aud": 343.38
+        },
+        {
+          "name": "Mega Gardevoir ex",
+          "number": "178",
+          "rarity": "Special Illustration Rare",
+          "aud": 260.42
+        },
+        {
+          "name": "Mega Lucario ex",
+          "number": "179",
+          "rarity": "Special Illustration Rare",
+          "aud": 256.15
+        },
+        {
+          "name": "Mega Gardevoir ex",
+          "number": "187",
+          "rarity": "Mega Hyper Rare",
+          "aud": 254.93
+        },
+        {
+          "name": "Mega Venusaur ex",
+          "number": "177",
+          "rarity": "Special Illustration Rare",
+          "aud": 206.91
+        },
+        {
+          "name": "Mega Latias ex",
+          "number": "181",
+          "rarity": "Special Illustration Rare",
+          "aud": 107.91
+        },
+        {
+          "name": "Mega Kangaskhan ex",
+          "number": "182",
+          "rarity": "Special Illustration Rare",
+          "aud": 79.4
+        },
+        {
+          "name": "Lillie's Determination",
+          "number": "184",
+          "rarity": "Special Illustration Rare",
+          "aud": 78.1
+        }
+      ],
+      "top10": 1702.83,
+      "over10": 20,
       "at": "2026-12-05"
     }
   }
