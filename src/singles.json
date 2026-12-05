@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T02:47:24.540Z",
+  "updated": "2026-12-05T06:11:40.718Z",
   "fx": 1.5225,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
@@ -6448,6 +6448,863 @@
         ]
       ],
       "cards": 30,
+      "priced": 0,
+      "top": [],
+      "top10": 0,
+      "over10": 0,
+      "at": "2026-12-05"
+    },
+    "delta-reign": {
+      "setId": "me6",
+      "list": [
+        [
+          "Heracross",
+          "1",
+          "Common",
+          null
+        ],
+        [
+          "Surskit",
+          "2",
+          "Common",
+          null
+        ],
+        [
+          "Masquerain",
+          "3",
+          "Common",
+          null
+        ],
+        [
+          "Cacnea",
+          "4",
+          "Common",
+          null
+        ],
+        [
+          "Cacturne",
+          "5",
+          "Rare",
+          null
+        ],
+        [
+          "Combee",
+          "6",
+          "Common",
+          null
+        ],
+        [
+          "Vespiquen",
+          "7",
+          "Common",
+          null
+        ],
+        [
+          "Shaymin",
+          "8",
+          "Uncommon",
+          null
+        ],
+        [
+          "Virizion",
+          "9",
+          "Uncommon",
+          null
+        ],
+        [
+          "Wimpod",
+          "10",
+          "Common",
+          null
+        ],
+        [
+          "Mega Golisopod ex",
+          "11",
+          "Double Rare",
+          null
+        ],
+        [
+          "Sprigatito",
+          "12",
+          "Common",
+          null
+        ],
+        [
+          "Floragato",
+          "13",
+          "Uncommon",
+          null
+        ],
+        [
+          "Meowscarada ex",
+          "14",
+          "Double Rare",
+          null
+        ],
+        [
+          "Smoliv",
+          "15",
+          "Common",
+          null
+        ],
+        [
+          "Dolliv",
+          "16",
+          "Common",
+          null
+        ],
+        [
+          "Arboliva",
+          "17",
+          "Uncommon",
+          null
+        ],
+        [
+          "Growlithe",
+          "18",
+          "Common",
+          null
+        ],
+        [
+          "Arcanine",
+          "19",
+          "Rare",
+          null
+        ],
+        [
+          "Magmar",
+          "20",
+          "Uncommon",
+          null
+        ],
+        [
+          "Magmortar",
+          "21",
+          "Rare",
+          null
+        ],
+        [
+          "Torkoal",
+          "22",
+          "Common",
+          null
+        ],
+        [
+          "Heat Rotom ex",
+          "23",
+          "Double Rare",
+          null
+        ],
+        [
+          "Heatmor",
+          "24",
+          "Common",
+          null
+        ],
+        [
+          "Mantine",
+          "25",
+          "Common",
+          null
+        ],
+        [
+          "Kyogre",
+          "26",
+          "Rare",
+          null
+        ],
+        [
+          "Frillish",
+          "27",
+          "Common",
+          null
+        ],
+        [
+          "Jellicent",
+          "28",
+          "Uncommon",
+          null
+        ],
+        [
+          "Wishiwashi ex",
+          "29",
+          "Double Rare",
+          null
+        ],
+        [
+          "Electabuzz",
+          "30",
+          "Common",
+          null
+        ],
+        [
+          "Electivire",
+          "31",
+          "Uncommon",
+          null
+        ],
+        [
+          "Jolteon",
+          "32",
+          "Uncommon",
+          null
+        ],
+        [
+          "Raikou ex",
+          "33",
+          "Double Rare",
+          null
+        ],
+        [
+          "Rotom",
+          "34",
+          "Common",
+          null
+        ],
+        [
+          "Thundurus",
+          "35",
+          "Uncommon",
+          null
+        ],
+        [
+          "Pincurchin",
+          "36",
+          "Common",
+          null
+        ],
+        [
+          "Pawmi",
+          "37",
+          "Common",
+          null
+        ],
+        [
+          "Pawmo",
+          "38",
+          "Common",
+          null
+        ],
+        [
+          "Pawmot",
+          "39",
+          "Uncommon",
+          null
+        ],
+        [
+          "Wattrel",
+          "40",
+          "Common",
+          null
+        ],
+        [
+          "Kilowattrel",
+          "41",
+          "Uncommon",
+          null
+        ],
+        [
+          "Miraidon",
+          "42",
+          "Uncommon",
+          null
+        ],
+        [
+          "Drowzee",
+          "43",
+          "Common",
+          null
+        ],
+        [
+          "Hypno",
+          "44",
+          "Common",
+          null
+        ],
+        [
+          "Giratina",
+          "45",
+          "Rare",
+          null
+        ],
+        [
+          "Golett",
+          "46",
+          "Common",
+          null
+        ],
+        [
+          "Mega Golurk ex",
+          "47",
+          "Double Rare",
+          null
+        ],
+        [
+          "Enamorus",
+          "48",
+          "Uncommon",
+          null
+        ],
+        [
+          "Sandshrew",
+          "49",
+          "Common",
+          null
+        ],
+        [
+          "Sandslash",
+          "50",
+          "Common",
+          null
+        ],
+        [
+          "Onix",
+          "51",
+          "Common",
+          null
+        ],
+        [
+          "Steelix",
+          "52",
+          "Rare",
+          null
+        ],
+        [
+          "Groudon",
+          "53",
+          "Rare",
+          null
+        ],
+        [
+          "Landorus",
+          "54",
+          "Uncommon",
+          null
+        ],
+        [
+          "Nidoran♀",
+          "55",
+          "Common",
+          null
+        ],
+        [
+          "Nidorina",
+          "56",
+          "Common",
+          null
+        ],
+        [
+          "Nidoqueen",
+          "57",
+          "Rare",
+          null
+        ],
+        [
+          "Spinarak",
+          "58",
+          "Common",
+          null
+        ],
+        [
+          "Ariados",
+          "59",
+          "Common",
+          null
+        ],
+        [
+          "Sableye",
+          "60",
+          "Common",
+          null
+        ],
+        [
+          "Carvanha",
+          "61",
+          "Common",
+          null
+        ],
+        [
+          "Sharpedo",
+          "62",
+          "Common",
+          null
+        ],
+        [
+          "Darkrai",
+          "63",
+          "Uncommon",
+          null
+        ],
+        [
+          "Purrloin",
+          "64",
+          "Common",
+          null
+        ],
+        [
+          "Liepard",
+          "65",
+          "Common",
+          null
+        ],
+        [
+          "Zorua",
+          "66",
+          "Common",
+          null
+        ],
+        [
+          "Zoroark ex",
+          "67",
+          "Double Rare",
+          null
+        ],
+        [
+          "Inkay",
+          "68",
+          "Common",
+          null
+        ],
+        [
+          "Mega Malamar ex",
+          "69",
+          "Double Rare",
+          null
+        ],
+        [
+          "Morpeko",
+          "70",
+          "Uncommon",
+          null
+        ],
+        [
+          "Zarude",
+          "71",
+          "Uncommon",
+          null
+        ],
+        [
+          "Druddigon",
+          "72",
+          "Uncommon",
+          null
+        ],
+        [
+          "Jangmo-o",
+          "73",
+          "Common",
+          null
+        ],
+        [
+          "Hakamo-o",
+          "74",
+          "Common",
+          null
+        ],
+        [
+          "Kommo-o",
+          "75",
+          "Rare",
+          null
+        ],
+        [
+          "Cyclizar",
+          "76",
+          "Common",
+          null
+        ],
+        [
+          "Tauros",
+          "77",
+          "Common",
+          null
+        ],
+        [
+          "Eevee",
+          "78",
+          "Common",
+          null
+        ],
+        [
+          "Delibird",
+          "79",
+          "Uncommon",
+          null
+        ],
+        [
+          "Azurill",
+          "80",
+          "Common",
+          null
+        ],
+        [
+          "Swablu",
+          "81",
+          "Common",
+          null
+        ],
+        [
+          "Altaria",
+          "82",
+          "Rare",
+          null
+        ],
+        [
+          "Kecleon",
+          "83",
+          "Common",
+          null
+        ],
+        [
+          "Mega Rayquaza ex",
+          "84",
+          "Double Rare",
+          null
+        ],
+        [
+          "Tornadus",
+          "85",
+          "Uncommon",
+          null
+        ],
+        [
+          "Fletchling",
+          "86",
+          "Common",
+          null
+        ],
+        [
+          "Fletchinder",
+          "87",
+          "Common",
+          null
+        ],
+        [
+          "Talonflame ex",
+          "88",
+          "Double Rare",
+          null
+        ],
+        [
+          "Aarune",
+          "89",
+          "Uncommon",
+          null
+        ],
+        [
+          "Adventure Lantern",
+          "90",
+          "Uncommon",
+          null
+        ],
+        [
+          "Custom Vest",
+          "91",
+          "Uncommon",
+          null
+        ],
+        [
+          "Emcee's Hype",
+          "92",
+          "Common",
+          null
+        ],
+        [
+          "Grisham",
+          "93",
+          "Uncommon",
+          null
+        ],
+        [
+          "Legendary Pyroduct",
+          "94",
+          "Uncommon",
+          null
+        ],
+        [
+          "Legendary Pyroduct",
+          "95",
+          "Uncommon",
+          null
+        ],
+        [
+          "Legendary Summit",
+          "96",
+          "Uncommon",
+          null
+        ],
+        [
+          "Legendary Summit",
+          "97",
+          "Uncommon",
+          null
+        ],
+        [
+          "Legendary Trench",
+          "98",
+          "Uncommon",
+          null
+        ],
+        [
+          "Legendary Trench",
+          "99",
+          "Uncommon",
+          null
+        ],
+        [
+          "Mega Rayquaza Cap",
+          "100",
+          "Uncommon",
+          null
+        ],
+        [
+          "Tasty Rice Ball",
+          "101",
+          "Common",
+          null
+        ],
+        [
+          "Tate & Liza's Training",
+          "102",
+          "Uncommon",
+          null
+        ],
+        [
+          "Zinnia's Trust",
+          "103",
+          "Uncommon",
+          null
+        ],
+        [
+          "Masquerain",
+          "104",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Sprigatito",
+          "105",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Growlithe",
+          "106",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Magmortar",
+          "107",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Electivire",
+          "108",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Pincurchin",
+          "109",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Enamorus",
+          "110",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Groudon",
+          "111",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Zorua",
+          "112",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Inkay",
+          "113",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Eevee",
+          "114",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Azurill",
+          "115",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Altaria",
+          "116",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Kecleon",
+          "117",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Mega Golisopod ex",
+          "118",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Heat Rotom ex",
+          "119",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Wishiwashi ex",
+          "120",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Raikou ex",
+          "121",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Golurk ex",
+          "122",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Malamar ex",
+          "123",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Talonflame ex",
+          "124",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Aarune",
+          "125",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Adventure Lantern",
+          "126",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Custom Vest",
+          "127",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Emcee's Hype",
+          "128",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Pokémon Catcher",
+          "129",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Tate & Liza's Training",
+          "130",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Zinnia's Trust",
+          "131",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Bubbly Water Energy",
+          "132",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Growing Grass Energy",
+          "133",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Nitro Fire Energy",
+          "134",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Golisopod ex",
+          "135",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Raikou ex",
+          "136",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Golurk ex",
+          "137",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Rayquaza ex",
+          "138",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Aarune",
+          "139",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Zinnia's Trust",
+          "140",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Rayquaza ex",
+          "141",
+          "Mega Hyper Rare",
+          null
+        ]
+      ],
+      "cards": 141,
       "priced": 0,
       "top": [],
       "top10": 0,

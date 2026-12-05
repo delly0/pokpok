@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T02:39:01.315Z",
+  "updated": "2026-12-05T06:01:01.855Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -183,7 +183,7 @@
         "retailer": "The Games Corner",
         "label": "Elite Trainer Box",
         "price": 120,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026"
       },
@@ -374,7 +374,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Elite Trainer Box",
-        "price": 137,
+        "price": 138,
         "status": "selling",
         "checked": "2026-12-05",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -641,7 +641,7 @@
         "retailer": "Pokébox",
         "label": "Booster Pack",
         "price": 24.99,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-pack"
       },
@@ -2474,7 +2474,7 @@
       {
         "retailer": "Gameology",
         "label": "Elite Trainer Box",
-        "price": 421,
+        "price": 422,
         "status": "selling",
         "checked": "2026-12-05",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-pair"
@@ -2522,7 +2522,7 @@
       {
         "retailer": "The Games Corner",
         "label": "Mega Evolution Build & Battle Box (Release Date 24 Oct 2025)",
-        "price": 58,
+        "price": 59,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-build-battle-box-release-date-24-oct-2025"
@@ -2610,7 +2610,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Booster Box",
-        "price": 315,
+        "price": 316,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box"
@@ -2941,7 +2941,7 @@
       {
         "retailer": "Gameology",
         "label": "Ultra Premium Collection",
-        "price": 407,
+        "price": 408,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"

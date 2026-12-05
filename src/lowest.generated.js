@@ -6,9 +6,9 @@ export const lowest = {
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-booster-bundle-release-date-2-oct-2026"
   },
   "30th-celebration|Elite Trainer Box": {
-    "price": 120,
-    "retailer": "The Games Corner",
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026"
+    "price": 138,
+    "retailer": "Collectible Madness",
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
   },
   "30th-celebration|Ultra Premium Collection": {
     "price": 650,
@@ -20,11 +20,6 @@ export const lowest = {
     "retailer": "Dropstore",
     "url": "https://dropstore.com.au/products/30th-celebration-booster-pack-pokemon-tcg"
   },
-  "ascended-heroes|Booster Pack": {
-    "price": 24.99,
-    "retailer": "Pokébox",
-    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-pack"
-  },
   "ascended-heroes|Booster Bundle": {
     "price": 87,
     "retailer": "Collectible Madness",
@@ -34,6 +29,11 @@ export const lowest = {
     "price": 188,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-elite-trainer-box"
+  },
+  "ascended-heroes|Booster Pack": {
+    "price": 25,
+    "retailer": "Dropstore",
+    "url": "https://dropstore.com.au/products/ascended-heroes-booster-pack-pokemon-tcg"
   },
   "perfect-order|Elite Trainer Box": {
     "price": 134,
@@ -116,7 +116,7 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-booster-bundle"
   },
   "mega-evolution|Elite Trainer Box": {
-    "price": 421,
+    "price": 422,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-pair"
   },
