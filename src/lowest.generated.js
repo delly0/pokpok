@@ -6,7 +6,7 @@ export const lowest = {
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-booster-bundle-release-date-2-oct-2026"
   },
   "30th-celebration|Elite Trainer Box": {
-    "price": 138,
+    "price": 137,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
   },
@@ -116,7 +116,7 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-booster-bundle"
   },
   "mega-evolution|Elite Trainer Box": {
-    "price": 422,
+    "price": 421,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-pair"
   },
@@ -124,6 +124,11 @@ export const lowest = {
     "price": 336,
     "retailer": "The Games Corner",
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-release-date-26-sep-2025"
+  },
+  "jp-aura-seeker|Booster Box": {
+    "price": 94,
+    "retailer": "Collectible Madness",
+    "url": "https://collectiblemadness.com.au/products/pokemon-japanese-tcg-aura-seeker-m7-booster-box"
   },
   "delta-reign|Elite Trainer Box": {
     "price": 113,
@@ -144,11 +149,6 @@ export const lowest = {
     "price": 238,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-box"
-  },
-  "jp-aura-seeker|Booster Box": {
-    "price": 94,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-japanese-tcg-aura-seeker-m7-booster-box"
   },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
     "price": 948.99,

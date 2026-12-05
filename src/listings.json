@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:01:01.855Z",
+  "updated": "2026-12-05T13:41:22.700Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -374,7 +374,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Elite Trainer Box",
-        "price": 138,
+        "price": 137,
         "status": "selling",
         "checked": "2026-12-05",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -2474,7 +2474,7 @@
       {
         "retailer": "Gameology",
         "label": "Elite Trainer Box",
-        "price": 422,
+        "price": 421,
         "status": "selling",
         "checked": "2026-12-05",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-pair"
@@ -2522,7 +2522,7 @@
       {
         "retailer": "The Games Corner",
         "label": "Mega Evolution Build & Battle Box (Release Date 24 Oct 2025)",
-        "price": 59,
+        "price": 58,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-build-battle-box-release-date-24-oct-2025"
@@ -2562,7 +2562,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Mega Evolution Build & Battle Box",
-        "price": 48,
+        "price": 47,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-evolution-build-battle-box"
@@ -2610,7 +2610,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Booster Box",
-        "price": 316,
+        "price": 315,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box"
@@ -2662,6 +2662,62 @@
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://clickandcollectables.com.au/products/me01-mega-evolution-booster-bundle"
+      }
+    ],
+    "jp-aura-seeker": [
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Box",
+        "price": 109.99,
+        "status": "preorder",
+        "checked": "2026-12-05",
+        "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-box-japanese-pokemon-tcg",
+        "language": "Japanese"
+      },
+      {
+        "retailer": "Pokébox",
+        "label": "Booster Pack",
+        "price": 5.99,
+        "status": "out_of_stock",
+        "checked": "2026-12-05",
+        "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-pack-japanese-pokemon-tcg",
+        "language": "Japanese"
+      },
+      {
+        "retailer": "Gameology",
+        "label": "Booster Box",
+        "price": 102,
+        "status": "selling",
+        "checked": "2026-12-05",
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-aura-seeker-hadou-seeker-booster-box-m7-japanese",
+        "language": "Japanese"
+      },
+      {
+        "retailer": "One Stop Poke Shop",
+        "label": "Booster Box",
+        "price": 100,
+        "status": "selling",
+        "checked": "2026-12-05",
+        "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-mega-m7-aura-seeker-booster-box-japanese-pokemon-tcg",
+        "language": "Japanese"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "Booster Box",
+        "price": 99.95,
+        "status": "selling",
+        "checked": "2026-12-05",
+        "url": "https://www.gdgames.com.au/products/aura-seeker-booster-box-japanese-pokemon-tcg",
+        "language": "Japanese"
+      },
+      {
+        "retailer": "Collectible Madness",
+        "label": "Booster Box",
+        "price": 94,
+        "status": "preorder",
+        "checked": "2026-12-05",
+        "url": "https://collectiblemadness.com.au/products/pokemon-japanese-tcg-aura-seeker-m7-booster-box",
+        "language": "Japanese"
       }
     ],
     "delta-reign": [
@@ -2890,58 +2946,11 @@
         "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs"
       }
     ],
-    "jp-aura-seeker": [
-      {
-        "retailer": "Pokébox",
-        "label": "Booster Box",
-        "price": 109.99,
-        "status": "preorder",
-        "checked": "2026-12-05",
-        "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-box-japanese-pokemon-tcg",
-        "language": "Japanese"
-      },
-      {
-        "retailer": "Pokébox",
-        "label": "Booster Pack",
-        "price": 5.99,
-        "status": "out_of_stock",
-        "checked": "2026-12-05",
-        "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-pack-japanese-pokemon-tcg",
-        "language": "Japanese"
-      },
-      {
-        "retailer": "Gameology",
-        "label": "Booster Box",
-        "price": 102,
-        "status": "selling",
-        "checked": "2026-12-05",
-        "url": "https://www.gameology.com.au/products/pokemon-tcg-aura-seeker-hadou-seeker-booster-box-m7-japanese",
-        "language": "Japanese"
-      },
-      {
-        "retailer": "GD Games",
-        "label": "Booster Box",
-        "price": 99.95,
-        "status": "selling",
-        "checked": "2026-12-05",
-        "url": "https://www.gdgames.com.au/products/aura-seeker-booster-box-japanese-pokemon-tcg",
-        "language": "Japanese"
-      },
-      {
-        "retailer": "Collectible Madness",
-        "label": "Booster Box",
-        "price": 94,
-        "status": "preorder",
-        "checked": "2026-12-05",
-        "url": "https://collectiblemadness.com.au/products/pokemon-japanese-tcg-aura-seeker-m7-booster-box",
-        "language": "Japanese"
-      }
-    ],
     "30th-celebration-ultra-premium-collection": [
       {
         "retailer": "Gameology",
         "label": "Ultra Premium Collection",
-        "price": 408,
+        "price": 407,
         "status": "out_of_stock",
         "checked": "2026-12-05",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
