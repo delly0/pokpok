@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { retailerSearches } from "./data.js";
 import { generatedAt } from "./sets.generated.js";
 import { history } from "./history.generated.js";
@@ -21,10 +21,15 @@ import Logo from "./Logo.jsx";
 import PackArt from "./PackArt.jsx";
 import CollectionView, { AddToCollection, PriceTarget } from "./Collection.jsx";
 import { InstallPanel, useInstall } from "./Install.jsx";
+import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildSuggestions, suggest } from "./fav.js";
+import { cleanBackup } from "./backup.js";
+import { pokemonNames } from "./pokemon.generated.js";
 import { dealFor, markupFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
 import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, syncPush } from "./push.js";
 
 const TYPES = ["all", "main", "special", "premium", "promo"];
+const FavContext = createContext([]);
+const SUGGESTIONS = buildSuggestions(pokemonNames, releases.map((r) => (r.singles && r.singles.list ? r.singles.list.map((c) => c[0]) : [])));
 const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
 const LANGUAGES = ["all", ...[...new Set(releases.map((r) => r.language || "English"))].sort((a, b) => (a === "English" ? -1 : b === "English" ? 1 : a.localeCompare(b)))];
 const WHEN = ["upcoming", "past", "all"];
@@ -35,7 +40,7 @@ const VIEWS = [
   { id: "settings", label: "Settings" },
 ];
 const DEFAULT_PREFS = {
-  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true, firstAU: true },
+  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true, firstAU: true, favourites: true },
   lead: { "30": true, "7": true, "1": true },
   paused: false,
   quiet: { on: false, from: "22:00", to: "07:00" },
@@ -48,6 +53,7 @@ const TRIGGER_LABELS = [
   ["stock", "Back in stock or price drop for items I watch", true],
   ["dateChange", "Release date changed or delayed for items I watch", true],
   ["firstAU", "A Japanese set gets its first Australian listing", true],
+  ["favourites", "A set has cards of my favourite Pokémon", true],
 ];
 
 function initialTheme(stored) {
@@ -462,18 +468,20 @@ function Detail({ release, today, watch, toggle, onClose, addItem, targets, setT
         <PriceTarget key={`pt-${release.id}`} release={release} targets={targets} setTargets={setTargets} />
         <Marketplace ebay={release.ebay} release={release} />
         <SinglesValue release={release} />
+        <FavouritesInSet release={release} />
       </div>
     </div>
   );
 }
 
-function Filters({ type, setType, region, setRegion, language, setLanguage, when, setWhen, showWhen }) {
+function Filters({ type, setType, region, setRegion, language, setLanguage, favOnly, setFavOnly, hasFavs, when, setWhen, showWhen }) {
   return (
     <section className="filters">
       {showWhen && <Select label="Show" value={when} options={WHEN} onChange={setWhen} />}
       <Select label="Type" value={type} options={TYPES} onChange={setType} />
       <Select label="Region" value={region} options={REGIONS} onChange={setRegion} />
       {LANGUAGES.length > 2 && <Select label="Language" value={language} options={LANGUAGES} onChange={setLanguage} />}
+      {hasFavs && <Select label="Favourites" value={favOnly} options={["all", "only my favourites"]} onChange={setFavOnly} />}
     </section>
   );
 }
@@ -557,7 +565,10 @@ function CalendarView({ items, today, cursor, setCursor, pickedDate, onDate }) {
   );
 }
 
+const releaseFavs = (r, favs) => (r.singles && r.singles.list ? matchNames(r.singles.list.map((c) => c[0]), favs) : []);
+
 function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, empty = "Nothing matches these filters." }) {
+  const favs = useContext(FavContext);
   if (!items.length) return <p className="muted">{empty}</p>;
   return (
     <ul className="grid">
@@ -570,6 +581,10 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
                 <span className={`chip t-${r.type}`}>{r.type}</span>
                 {r.kind && <span className="chip kind">{r.kind}</span>}
                 <LangChip language={r.language} />
+                {(() => {
+                  const f = releaseFavs(r, favs);
+                  return f.length ? <span className="chip fav" title={`Has cards of: ${f.join(", ")}`}>♥ {f.length}</span> : null;
+                })()}
               </span>
               <span className="card-title">{r.name}</span>
               <span className="muted">
@@ -703,7 +718,183 @@ function PreordersView({ today, open, items: visible }) {
   );
 }
 
-function SettingsView({ prefs, setPrefs, watch, targets, install }) {
+// Pick your favourite Pokémon by searching, then see their cards across every set we have a card list for.
+function FavouritesPanel({ favs, setFavs }) {
+  const [text, setText] = useState("");
+  const options = suggest(text, SUGGESTIONS, favs);
+  const add = (name) => {
+    setFavs(cleanFavourites([...favs, name]));
+    setText("");
+  };
+  return (
+    <div className="panel">
+      <p className="muted small">Search for a Pokémon and tap it. pokpok then marks sets that contain it (♥ on the calendar), lists its cards below, and can alert you when a set with it is coming. Your picks are saved on this device only.</p>
+      <form className="row-gap" onSubmit={(e) => { e.preventDefault(); if (text.trim()) add((options[0] || text).trim()); }}>
+        <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search for a Pokémon" aria-label="Search for a Pokémon" autoCapitalize="words" autoCorrect="off" />
+        <button className="btn" type="submit" disabled={!text.trim()}>Add</button>
+      </form>
+      {options.length > 0 && (
+        <div className="chips">
+          {options.map((n) => (
+            <button key={n} className="chip plain" onClick={() => add(n)}>＋ {n}</button>
+          ))}
+        </div>
+      )}
+      {text.trim().length >= 2 && options.length === 0 && <p className="muted small">No suggestions. Press Add to use “{text.trim()}” as typed.</p>}
+      {favs.length > 0 && (
+        <>
+          <div className="chips">
+            {favs.map((f) => (
+              <button key={f} className="chip fav" onClick={() => setFavs(favs.filter((x) => x !== f))} title="Remove">{f} ✕</button>
+            ))}
+          </div>
+          <button className="link-btn" onClick={() => setFavs([])}>Clear all</button>
+        </>
+      )}
+    </div>
+  );
+}
+
+function FavouriteCards({ favs, setFavs, open }) {
+  const rows = [];
+  for (const r of releases) for (const c of favouriteCards(r.singles && r.singles.list, favs)) rows.push({ r, c });
+  rows.sort((a, b) => (b.c[3] ?? -1) - (a.c[3] ?? -1));
+  const shown = rows.slice(0, 30);
+  return (
+    <>
+      <FavouritesPanel favs={favs} setFavs={setFavs} />
+      {favs.length > 0 && rows.length === 0 && <p className="muted">No cards of these Pokémon found in the sets we have card lists for yet. Card lists fill in over the next daily runs.</p>}
+      {rows.length > 0 && (
+        <div className="panel">
+          <div className="table-wrap">
+            <table className="listings">
+              <thead><tr><th>Card</th><th>Set</th><th>Rarity</th><th>Worth (AUD)</th></tr></thead>
+              <tbody>
+                {shown.map(({ r, c }) => (
+                  <tr key={r.id + c[1] + c[0]}>
+                    <td>{c[0]} <span className="muted small">#{c[1]}</span></td>
+                    <td><button className="link-btn" onClick={() => open(r.id)}>{r.name}</button></td>
+                    <td>{c[2] || "n/a"}</td>
+                    <td>{c[3] != null ? `A$${c[3]}` : <span className="muted small">no price yet</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small">{rows.length > shown.length ? `Showing the 30 priciest of ${rows.length} cards. ` : ""}Prices are US market prices converted to AUD.</p>
+        </div>
+      )}
+    </>
+  );
+}
+
+function FavouritesInSet({ release }) {
+  const favs = useContext(FavContext);
+  const cards = favouriteCards(release.singles && release.singles.list, favs);
+  if (!cards.length) return null;
+  cards.sort((a, b) => (b[3] ?? -1) - (a[3] ?? -1));
+  return (
+    <>
+      <h3>♥ Your favourites in this set</h3>
+      <ul>
+        {cards.slice(0, 12).map((c) => (
+          <li key={c[1] + c[0]}>
+            {c[0]} <span className="muted small">#{c[1]}{c[2] ? ` · ${c[2]}` : ""}{c[3] != null ? ` · A$${c[3]}` : ""}</span>
+          </li>
+        ))}
+      </ul>
+      {cards.length > 12 && <p className="muted small">and {cards.length - 12} more.</p>}
+    </>
+  );
+}
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Your watchlist, collection, price targets and settings live on this device. This saves them to a file or a sync code.
+function BackupPanel({ getBackup, applyBackup }) {
+  const [code, setCode] = useStored("rr-sync-code", "");
+  const [entered, setEntered] = useState("");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const api = async (method, body, query = "") => {
+    const res = await fetch(`/api/backup${query}`, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+    return data;
+  };
+  const run = async (fn) => {
+    setBusy(true);
+    setMsg("");
+    try {
+      setMsg(await fn());
+    } catch (e) {
+      setMsg(e.message || "That did not work.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const create = () => run(async () => { const { code: c } = await api("POST", { data: getBackup() }); setCode(c); return "Backup saved. Keep the code somewhere safe."; });
+  const update = () => run(async () => { await api("POST", { code, data: getBackup() }); return "Backup updated."; });
+  const restore = () =>
+    run(async () => {
+      const c = entered.trim().toLowerCase();
+      const { data } = await api("GET", null, `?code=${encodeURIComponent(c)}`);
+      if (!window.confirm("Replace what is on this device with the backup?")) return "Cancelled.";
+      if (!applyBackup(data)) throw new Error("That backup could not be read.");
+      setCode(c);
+      setEntered("");
+      return "Restored.";
+    });
+  const importFile = (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        if (!window.confirm("Replace what is on this device with this file?")) return setMsg("Cancelled.");
+        setMsg(applyBackup(JSON.parse(String(reader.result))) ? "Restored from file." : "That file could not be read.");
+      } catch {
+        setMsg("That file could not be read.");
+      }
+    };
+    reader.readAsText(file);
+  };
+  return (
+    <div className="panel">
+      <h3>Backup and sync</h3>
+      <p className="muted small">Your watchlist, collection, price alerts, favourites and settings are stored on this device only. Save them so a new phone or a cleared browser does not lose them.</p>
+      <div className="row-gap">
+        <button className="btn ghost" onClick={() => download("pokpok-backup.json", JSON.stringify(getBackup(), null, 2), "application/json")}>Save to file</button>
+        <label className="btn ghost">Restore from file<input type="file" accept="application/json,.json" onChange={importFile} hidden /></label>
+      </div>
+      <h4>Sync code</h4>
+      {code ? (
+        <>
+          <p>Your code: <strong className="mono">{code}</strong></p>
+          <p className="muted small">Anyone with this code can read the backup, so keep it private. Backups expire after 180 days without use.</p>
+          <div className="row-gap"><button className="btn" disabled={busy} onClick={update}>Update backup</button></div>
+        </>
+      ) : (
+        <div className="row-gap"><button className="btn" disabled={busy} onClick={create}>Create sync code</button></div>
+      )}
+      <form className="row-gap" onSubmit={(e) => { e.preventDefault(); restore(); }}>
+        <input className="input short" value={entered} onChange={(e) => setEntered(e.target.value)} placeholder="xxxx-xxxx-xxxx-xxxx" aria-label="Sync code" autoCapitalize="none" autoCorrect="off" />
+        <button className="btn ghost" type="submit" disabled={busy || !entered.trim()}>Restore from code</button>
+      </form>
+      {msg && <p className="small" role="status">{msg}</p>}
+    </div>
+  );
+}
+
+function SettingsView({ prefs, setPrefs, watch, targets, install, favs, getBackup, applyBackup }) {
   const [device, setDevice] = useState("checking");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -738,7 +929,7 @@ function SettingsView({ prefs, setPrefs, watch, targets, install }) {
   };
   const turnOn = () =>
     run(async () => {
-      await enablePush(prefs, watch, targets);
+      await enablePush(prefs, watch, targets, favs);
       setDevice("on");
     }, "Alerts are on for this device.");
   const turnOff = () =>
@@ -824,6 +1015,7 @@ function SettingsView({ prefs, setPrefs, watch, targets, install }) {
         <p className="muted small">Alerts are checked once a day at 7am Brisbane time. If quiet hours cover that time, alerts wait for the next day (they stay valid for 3 days).</p>
       </div>
 
+      <BackupPanel getBackup={getBackup} applyBackup={applyBackup} />
       <InstallPanel install={install} />
 
       <div className="panel">
@@ -876,10 +1068,13 @@ export default function App() {
   const [watch, setWatch] = useStored("rr-watch", []);
   const [items, setItems] = useStored("rr-collection", []);
   const [targets, setTargets] = useStored("rr-targets", []);
+  const [favsRaw, setFavs] = useStored("rr-favs", DEFAULT_FAVOURITES);
+  const favs = useMemo(() => cleanFavourites(favsRaw), [favsRaw]);
   const install = useInstall();
   const [type, setType] = useState("all");
   const [region, setRegion] = useState("all");
   const [language, setLanguage] = useState("all");
+  const [favOnly, setFavOnly] = useState("all");
   const [when, setWhen] = useState("upcoming");
   const [selected, setSelected] = useState(null);
   const [cursor, setCursor] = useState(() => {
@@ -894,9 +1089,9 @@ export default function App() {
 
   // Keep the server copy of your alert choices and watchlist current (does nothing if alerts are off).
   useEffect(() => {
-    const t = setTimeout(() => syncPush(prefs, watch, targets), 800);
+    const t = setTimeout(() => syncPush(prefs, watch, targets, favs), 800);
     return () => clearTimeout(t);
-  }, [prefs, watch, targets]);
+  }, [prefs, watch, targets, favs]);
 
   // Quick links from the home screen icon (/?view=preorders).
   useEffect(() => {
@@ -940,8 +1135,9 @@ export default function App() {
         .filter((r) => (type === "all" ? true : r.type === type))
         .filter((r) => (region === "all" ? true : r.region === region))
         .filter((r) => (language === "all" ? true : (r.language || "English") === language))
+        .filter((r) => (favOnly === "all" || !favs.length ? true : releaseFavs(r, favs).length > 0))
         .sort((a, b) => a.date.localeCompare(b.date)),
-    [type, region, language]
+    [type, region, language, favOnly, favs]
   );
 
   const listItems = useMemo(() => {
@@ -960,7 +1156,7 @@ export default function App() {
   const watchItems = releases.filter((r) => watch.includes(r.id)).sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <>
+    <FavContext.Provider value={favs}>
       <nav className="nav">
         <div className="nav-in">
           <a className="brand" href="/" onClick={(e) => { e.preventDefault(); setView("calendar"); }}>
@@ -1010,7 +1206,7 @@ export default function App() {
         )}
 
         {view !== "collection" && view !== "settings" && (
-          <Filters type={type} setType={setType} region={region} setRegion={setRegion} language={language} setLanguage={setLanguage} when={when} setWhen={setWhen} showWhen={view === "calendar"} />
+          <Filters type={type} setType={setType} region={region} setRegion={setRegion} language={language} setLanguage={setLanguage} favOnly={favOnly} setFavOnly={setFavOnly} hasFavs={favs.length > 0} when={when} setWhen={setWhen} showWhen={view === "calendar"} />
         )}
 
         {view === "calendar" && (
@@ -1038,6 +1234,7 @@ export default function App() {
             items={items}
             setItems={setItems}
             open={setSelected}
+            favourites={<FavouriteCards favs={favs} setFavs={setFavs} open={setSelected} />}
             watching={
               watchItems.length === 0 ? (
                 <p>Nothing here yet. Tap the ☆ on any release to follow it.</p>
@@ -1047,12 +1244,30 @@ export default function App() {
             }
           />
         )}
-        {view === "settings" && <SettingsView prefs={prefs} setPrefs={setPrefs} watch={watch} targets={targets} install={install} />}
+        {view === "settings" && <SettingsView
+            prefs={prefs}
+            setPrefs={setPrefs}
+            watch={watch}
+            targets={targets}
+            install={install}
+            favs={favs}
+            getBackup={() => ({ v: 1, watch, collection: items, targets, prefs: { triggers: prefs.triggers, lead: prefs.lead, paused: prefs.paused, quiet: prefs.quiet }, favs })}
+            applyBackup={(d) => {
+              const c = cleanBackup(d);
+              if (!c) return false;
+              setWatch(c.watch);
+              setItems(c.collection);
+              setTargets(c.targets);
+              if (c.prefs) setPrefs({ ...prefs, ...c.prefs, triggers: { ...prefs.triggers, ...c.prefs.triggers }, lead: { ...prefs.lead, ...c.prefs.lead } });
+              if (c.favs) setFavs(c.favs);
+              return true;
+            }}
+          />}
       </main>
 
       <footer className="foot muted">Unofficial fan project. Not affiliated with The Pokémon Company, Nintendo or any retailer.</footer>
 
       {current && <Detail release={current} today={today} watch={watch} toggle={toggle} onClose={() => setSelected(null)} addItem={(i) => setItems((x) => [...x, i])} targets={targets} setTargets={setTargets} />}
-    </>
+    </FavContext.Provider>
   );
 }
