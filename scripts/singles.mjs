@@ -9,7 +9,7 @@ const OUT = new URL("../src/singles.json", import.meta.url);
 const today = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function getJson(url, tries = 3) {
+async function getJson(url, tries = 5) {
   for (let i = 1; i <= tries; i++) {
     try {
       const ctl = new AbortController();
@@ -20,7 +20,7 @@ async function getJson(url, tries = 3) {
       return await res.json();
     } catch (e) {
       console.log(`singles: ${url.slice(0, 70)} attempt ${i} failed: ${e.message}`);
-      if (i < tries) await sleep(6000);
+      if (i < tries) await sleep(5000 * i);
     }
   }
   return null;
@@ -49,8 +49,16 @@ if (!sets || !Array.isArray(sets.data)) {
 
 const byRelease = { ...(prev.byRelease || {}) };
 let done = 0;
-for (const r of releases) {
-  if (r.region === "JP" || r.date > today) continue; // unreleased sets have no singles prices yet
+const started = Date.now();
+// Sets with no data yet go first, then the stalest, so a flaky API still fills everything in over a few runs.
+const queue = releases
+  .filter((r) => r.region !== "JP" && r.date <= today) // unreleased sets have no singles prices yet
+  .sort((a, b) => (byRelease[a.id] ? 1 : 0) - (byRelease[b.id] ? 1 : 0) || a.date.localeCompare(b.date));
+for (const r of queue) {
+  if (Date.now() - started > 12 * 60 * 1000) {
+    console.log("singles: time budget reached, remaining sets next run");
+    break;
+  }
   const setId = matchSet(r.name, sets.data);
   if (!setId) continue;
   const data = await getJson(`https://api.pokemontcg.io/v2/cards?q=${encodeURIComponent("set.id:" + setId)}&pageSize=250&select=name,number,rarity,tcgplayer`);
@@ -58,7 +66,7 @@ for (const r of releases) {
   if (!data || !Array.isArray(data.data) || !data.data.length) continue;
   const s = summariseCards(data.data, fx);
   if (!s.priced) continue;
-  byRelease[r.id] = { setId, ...s };
+  byRelease[r.id] = { setId, ...s, at: new Date().toISOString().slice(0, 10) };
   done++;
   console.log(`singles ${r.id}: ${s.priced}/${s.cards} cards priced, top 10 worth A$${s.top10}`);
 }
