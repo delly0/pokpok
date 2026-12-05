@@ -89,19 +89,37 @@ Every release carries a language (English from the English set list, Japanese fo
 - Install prompt in Settings, and home-screen shortcuts for Calendar, Preorders and Collection.
 
 ## Roadmap
-Waiting on eBay approval:
-1. Sealed-product value check: a first version is live as "What the cards are worth" (see below). A real expected-value figure needs pull rates per set.
-2. eBay sold prices (the Browse API only gives asking prices), for a better deal score and verdict.
-3. Reseller markup: eBay asking price against shop price per release.
+Status key: done, in progress, planned. Everything here is free to run.
 
-Later:
-- Landed cost (shop price plus postage) in the Preorders ranking, once shipping rules are read per shop.
-- Restock pattern hints from the observation log once there are a few weeks of history.
+| # | Idea | Status |
+|---|------|--------|
+| 1 | Faster checks and alerts: shops read every 4 hours, alerts sent minutes after a change | done (see "Faster checks") |
+| 2 | Favourite Pokémon: marks, card list, alerts | done, needs card lists to fill in (see "Favourite Pokémon") |
+| 3 | Backup and sync: file and sync code | done |
+| 4 | More shops: WooCommerce product feeds (public, like Shopify's), and fix Hobbykitz which reads but matches nothing | planned |
+| 5 | Collection value: what your sealed boxes are worth now (eBay median) against what you paid | planned |
+| 6 | Budget planner: "A$500 over 3 months" picks from upcoming releases at the cheapest in-stock prices | planned |
+| 7 | Typical preorder timing: "preorders usually open about N weeks before release", from our event history | planned (needs a few weeks of data) |
+| 8 | Data health panel: which shops and sources worked on the last run, and an alert if the scraper breaks | planned |
+| 9 | Offline mode: open with the last data when there is no signal | planned |
+
+Also planned, once there is enough history:
+- Buy / wait verdict is live but waits for 8 weeks of prices.
+- Restock pattern hints from the observation log.
+- Landed cost (price plus postage) in the Prices ranking.
 - Shareable watchlist link.
-- Chinese and Korean sets, only if a reliable English-language set list for them is found.
+- Chinese and Korean sets, only if a reliable English-language set list is found.
 
-### eBay account deletion notice
-eBay asks for a notification endpoint before it enables production keys. `api/ebay-deletion.js` answers it (pokpok stores no eBay user data). In the eBay portal use endpoint `https://pokpok-murex.vercel.app/api/ebay-deletion` and verification token `pokpok-ebay-verification-token-2026-x7k2q9m4v8` (or set `EBAY_VERIFICATION_TOKEN` in Vercel and use that).
+Decided against: scraping Facebook Marketplace or Gumtree directly (against their terms, paid services needed). The search links stay.
 
 ## Singles value ("What the cards are worth")
 `scripts/singles.mjs` reads card prices from pokemontcg.io (US TCGplayer market prices), converts them to AUD with the ECB rate from frankfurter.app, and writes `src/singles.json`. The release page shows the priciest cards, how many are worth A$10 or more, and the total of the top 10, next to the cheapest Elite Trainer Box and Booster Box. It is a guide to how big the prizes are, not an expected-value calculation, because pull rates are not published per set.
+
+## Faster checks
+`.github/workflows/scrape.yml` now runs shop prices and stock every 4 hours (00:30, 04:30, 08:30, 12:30, 16:30 UTC). The 20:30 UTC run also does release dates, eBay and singles, which change slowly and are rate limited. The final step waits three minutes for Vercel to rebuild, then calls `/api/cron` so alerts go out straight away. The endpoint is open (no `CRON_SECRET` is set in Vercel); sent alerts are remembered, so extra calls never repeat an alert. If you add `CRON_SECRET` in Vercel, add the same value to the workflow call.
+
+## Favourite Pokémon
+Settings has an editable list (it starts with your 16). `scripts/singles.mjs` stores every card name of each released set and of sets due within 45 days (`src/singles.json` for the site, `src/cards.generated.js` for the alert job). Matching is by whole word, so "Snom" does not match "Snorlax". The calendar shows ♥ N on sets that contain favourites, the release page lists them with prices, the Collection tab lists favourite cards across sets, and an alert is sent once per set that is within 60 days of release or released in the last 14 days. Card lists come from pokemontcg.io, which is sometimes down; missing sets fill in on later runs.
+
+## Backup and sync
+Settings, "Backup and sync": save to a file, restore from a file, or create a sync code (stored in your Redis, 180 days, renewed on use). The code is the only key, so keep it private. What is saved: watchlist, collection, price targets, favourites, alert settings (not your device's push registration).

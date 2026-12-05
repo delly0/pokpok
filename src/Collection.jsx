@@ -138,7 +138,7 @@ export function CalendarFeed({ watch }) {
   );
 }
 
-export default function CollectionView({ today, watch, items, setItems, open, watching }) {
+export default function CollectionView({ today, watch, items, setItems, open, watching, favourites }) {
   const rel = (id) => releases.find((r) => r.id === id);
   const rows = items.map((i) => ({ ...i, r: rel(i.releaseId) })).filter((i) => i.r);
   const update = (id, patch) => setItems(items.map((i) => (i.id === id ? { ...i, ...patch } : i)));
@@ -198,6 +198,9 @@ export default function CollectionView({ today, watch, items, setItems, open, wa
       )}
 
       <CalendarFeed watch={[...new Set([...watch, ...waiting.map((i) => i.releaseId)])]} />
+
+      <h2>Favourite cards</h2>
+      {favourites}
 
       <h2>Watching</h2>
       {watching}

@@ -5,6 +5,7 @@ import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
 import { diffListings, diffReleases, mergeEvents, lowestPrices } from "./lib/events-lib.mjs";
 import { languageOf } from "./lib/catalog-lib.mjs";
 import { matchSet, cardUsd, summariseCards } from "./lib/singles-lib.mjs";
+import { matchNames, cleanFavourites, favouriteCards, DEFAULT_FAVOURITES } from "../src/fav.js";
 import { dealFor, markupFor, verdictFor } from "../src/insights.js";
 import { buildIcs, releaseEvents } from "../src/ics.js";
 import { cleanPriceAlerts, inQuietHours } from "../api/_pure.js";
@@ -344,5 +345,8 @@ check("set matching: single containing name matches, ambiguous or short does not
 check("card value is the highest market price across finishes", cardUsd({ tcgplayer: { prices: { normal: { market: 1.5 }, holofoil: { market: 12 }, reverseHolofoil: { market: null } } } }) === 12 && cardUsd({}) === null);
 const sm = summariseCards([{ name: "A", number: "1", rarity: "Rare", tcgplayer: { prices: { holofoil: { market: 100 } } } }, { name: "B", number: "2", tcgplayer: { prices: { normal: { market: 2 } } } }, { name: "C", number: "3" }], 1.5);
 check("singles summary converts to AUD and ignores unpriced cards", sm.cards === 3 && sm.priced === 2 && sm.top[0].aud === 150 && sm.top10 === 153 && sm.over10 === 1, JSON.stringify(sm));
+check("favourites match whole words in card names", matchNames(["Team Rocket's Meowth ex", "Mega Sableye ex", "Snorlax", "Mr. Mime"], ["Meowth", "Sableye", "Snom", "Mr. Mime"]).join() === "Meowth,Sableye,Mr. Mime");
+check("favourite list is cleaned and de-duplicated", cleanFavourites([" Aron ", "aron", "", "x".repeat(50), 5]).length === 3 && cleanFavourites("no").length === 0 && DEFAULT_FAVOURITES.length === 16);
+check("favourite cards come from the full card list", favouriteCards([["Shuppet", "1", "Common", 0.5], ["Pikachu", "2", null, null]], ["Shuppet"]).length === 1);
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

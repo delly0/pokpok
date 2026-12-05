@@ -282,7 +282,7 @@ function PriceHistory({ release }) {
 // What the cards of a set are worth, to judge whether a sealed product is worth its price. US TCGplayer prices converted to AUD.
 function SinglesValue({ release }) {
   const sv = release.singles;
-  if (!sv) return null;
+  if (!sv || !sv.priced) return null;
   const cheapest = (kind) => cheapestFirst(release.listings.filter((l) => l.label === kind && (l.status === "selling" || l.status === "preorder") && typeof l.price === "number"))[0];
   const etb = cheapest("Elite Trainer Box");
   const box = cheapest("Booster Box");

@@ -234,3 +234,9 @@ select.input { padding-right: 8px; }
 .released > summary::before { content: "▸ "; color: var(--accent-ink); }
 .released[open] > summary::before { content: "▾ "; }
 .released .table-wrap { margin-top: 8px; }
+
+.chip.fav { background: var(--accent2); color: #4a1d3a; text-transform: none; letter-spacing: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips .chip { cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 0.85rem; padding: 4px 10px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
+label.btn { cursor: pointer; display: inline-flex; align-items: center; }

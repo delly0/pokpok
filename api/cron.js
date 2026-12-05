@@ -3,6 +3,8 @@
 import { releases } from "../src/allReleases.js";
 import { events } from "../src/events.generated.js";
 import { lowest } from "../src/lowest.generated.js";
+import { cardNames } from "../src/cards.generated.js";
+import { matchNames } from "../src/fav.js";
 import { daysUntil, todayISO, formatDate, countdownText } from "../src/lib.js";
 import { dbReady, redis, configurePush, sendTo, removeSub, notReady, inQuietHours } from "./_lib.js";
 
@@ -108,6 +110,27 @@ export default async function handler(req, res) {
           if (!key) continue;
           const rel = releases.find((r) => r.id === pa.releaseId);
           await deliver({ title: rel ? rel.name : "Price target hit", body: `${pa.kind} is ${money(hit.price)} at ${hit.retailer} (your target ${money(pa.max)})`, url: hit.url }, [key]);
+        }
+      }
+
+      // Favourite Pokémon: a set coming out soon (or out in the last 2 weeks) has cards of them.
+      if (!gone && !(prefs.triggers && prefs.triggers.favourites === false) && (sub.favourites || []).length) {
+        const hits = [];
+        for (const r of releases) {
+          const d = daysUntil(r.date, today);
+          if (d < -14 || d > 60 || !cardNames[r.id]) continue;
+          const found = matchNames(cardNames[r.id], sub.favourites);
+          if (!found.length) continue;
+          const key = await claim(`sent:${id}:fav:${r.id}`, 90);
+          if (key) hits.push({ r, found, key });
+        }
+        if (hits.length > MAX_SEPARATE) {
+          await deliver({ title: "pokpok", body: `${hits.length} sets have cards of your favourite Pokémon. Open the app to see them.`, url: "/" }, hits.map((h) => h.key));
+        } else {
+          for (const h of hits) {
+            if (gone) break;
+            await deliver({ title: h.r.name, body: `Has cards of your favourites: ${h.found.slice(0, 5).join(", ")}${h.found.length > 5 ? " and more" : ""}`, url: "/" }, [h.key]);
+          }
         }
       }
 

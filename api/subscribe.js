@@ -1,3 +1,4 @@
+import { cleanFavourites } from "../src/fav.js";
 import { dbReady, redis, subId, validSubscription, cleanPrefs, cleanWatch, cleanPriceAlerts, notReady } from "./_lib.js";
 
 export default async function handler(req, res) {
@@ -16,6 +17,7 @@ export default async function handler(req, res) {
       prefs: cleanPrefs(body.prefs),
       watch: cleanWatch(body.watch),
       priceAlerts: cleanPriceAlerts(body.priceAlerts),
+      favourites: cleanFavourites(body.favourites),
       updated: new Date().toISOString(),
     };
     await redis("SET", `sub:${id}`, JSON.stringify(record));

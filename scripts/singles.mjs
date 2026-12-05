@@ -7,6 +7,7 @@ import { releases } from "../src/allReleases.js";
 
 const OUT = new URL("../src/singles.json", import.meta.url);
 const today = new Date(Date.now() + 10 * 3600e3).toISOString().slice(0, 10);
+const soon = new Date(Date.now() + (10 * 24 + 45 * 24) * 3600e3).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getJson(url, tries = 5) {
@@ -52,10 +53,10 @@ let done = 0;
 const started = Date.now();
 // Sets with no data yet go first, then the stalest, so a flaky API still fills everything in over a few runs.
 const queue = releases
-  .filter((r) => r.region !== "JP" && r.date <= today) // unreleased sets have no singles prices yet
+  .filter((r) => r.region !== "JP" && r.date <= soon) // sets about to come out are included for their card lists (no prices yet)
   .sort((a, b) => (byRelease[a.id] ? 1 : 0) - (byRelease[b.id] ? 1 : 0) || a.date.localeCompare(b.date));
 for (const r of queue) {
-  if (Date.now() - started > 12 * 60 * 1000) {
+  if (Date.now() - started > 8 * 60 * 1000) {
     console.log("singles: time budget reached, remaining sets next run");
     break;
   }
@@ -73,11 +74,14 @@ for (const r of queue) {
   }
   if (!ok || !cards.length) continue;
   const s = summariseCards(cards, fx);
-  if (!s.priced) continue;
+  if (!s.cards) continue;
   byRelease[r.id] = { setId, ...s, at: new Date().toISOString().slice(0, 10) };
   done++;
   console.log(`singles ${r.id}: ${s.priced}/${s.cards} cards priced, top 10 worth A$${s.top10}`);
 }
 
 await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), fx, fxSource: fxData ? "frankfurter.app (ECB)" : "previous rate", byRelease }, null, 2) + "\n");
+// Card names per set as a small module, so the alert job can match favourite Pokémon without reading JSON.
+const names = Object.fromEntries(Object.entries(byRelease).filter(([, v]) => v.list).map(([id, v]) => [id, [...new Set(v.list.map((c) => c[0]))]]));
+await writeFile(new URL("../src/cards.generated.js", import.meta.url), `// Written by scripts/singles.mjs. Do not edit by hand.\nexport const cardNames = ${JSON.stringify(names)};\n`);
 console.log(`singles: ${done} sets updated, USD to AUD ${fx}`);

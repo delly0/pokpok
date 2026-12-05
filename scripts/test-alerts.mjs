@@ -27,6 +27,7 @@ cpSync(join(root, "src"), `${base}/src`, { recursive: true });
 writeFileSync(`${base}/src/allReleases.js`, `export const releases = ${JSON.stringify(FIX_RELEASES)};`);
 writeFileSync(`${base}/src/events.generated.js`, `export const events = ${JSON.stringify(FIX_EVENTS)};`);
 writeFileSync(`${base}/src/lowest.generated.js`, `export const lowest = ${JSON.stringify({ "flowing-fists|Elite Trainer Box": { price: 95, retailer: "Shop", url: "https://shop.example/etb" } })};`);
+writeFileSync(`${base}/src/cards.generated.js`, `export const cardNames = ${JSON.stringify({ "flowing-fists": ["Shuppet", "Mega Sableye ex", "Pikachu", "Snorlax"] })};`);
 writeFileSync(`${base}/package.json`, '{"type":"module"}');
 writeFileSync(`${base}/node_modules/web-push/package.json`, '{"name":"web-push","type":"module","main":"index.js"}');
 writeFileSync(
@@ -58,6 +59,8 @@ globalThis.fetch = async (url, init) => {
   switch (cmd) {
     case "GET": result = store.has(a[0]) ? store.get(a[0]) : null; break;
     case "SET": { const nx = a.includes("NX"); if (nx && store.has(a[0])) { result = null; } else { store.set(a[0], a[1]); result = "OK"; } break; }
+    case "EXISTS": result = store.has(a[0]) ? 1 : 0; break;
+    case "EXPIRE": result = 1; break;
     case "DEL": result = store.delete(a[0]) ? 1 : 0; break;
     case "SADD": { const s = sets.get(a[0]) || new Set(); s.add(a[1]); sets.set(a[0], s); result = 1; break; }
     case "SREM": { (sets.get(a[0]) || new Set()).delete(a[1]); result = 1; break; }
@@ -76,6 +79,7 @@ const subscribe = (await import("./api/subscribe.js")).default;
 const test = (await import("./api/test.js")).default;
 const cron = (await import("./api/cron.js")).default;
 const unsub = (await import("./api/unsubscribe.js")).default;
+const backup = (await import("./api/backup.js")).default;
 const vapid = (await import("./api/vapid.js")).default;
 
 const mkRes = () => { const r = { code: 200, body: null, headers: {} }; r.status = (c) => { r.code = c; return r; }; r.json = (b) => { r.body = b; return r; }; r.setHeader = (k, v) => { r.headers[k] = v; }; return r; };
@@ -238,6 +242,41 @@ const cronMod = await import("./api/cron.js");
 const au = { id: "firstAU|jp-set", type: "firstAU", releaseId: "jp-set", retailer: "Shop", label: "Booster Box", url: "https://shop.example/jp", language: "Japanese", price: 150, day: "2027-01-28" };
 check("first-AU alerts go to everyone with the switch on, watching or not", cronMod.eventsFor({ prefs: { triggers: { firstAU: true } }, watch: [] }, [au], "2027-01-29").length === 1 && cronMod.eventsFor({ prefs: { triggers: { firstAU: false } }, watch: [] }, [au], "2027-01-29").length === 0);
 check("first-AU message says language and shop", /First Australian listing of this Japanese set at Shop/.test(cronMod.eventMessage(au, null).body));
+
+// favourite Pokémon
+reset();
+await call(subscribe, { subscription: ep(10), prefs: { triggers: { countdown: false, announced: false, preorder: false, stock: false, dateChange: false, favourites: true }, lead: lead0 }, watch: [], favourites: ["Sableye", "Snom", "Shuppet"] });
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+got = wp.sent.slice(n0);
+check("favourite alert lists matching favourites only", got.length === 1 && got[0].payload.title === "Flowing Fists" && got[0].payload.body === "Has cards of your favourites: Sableye, Shuppet", JSON.stringify(got.map((g) => g.payload)));
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("favourite alert is not repeated", wp.sent.length === n0);
+reset();
+await call(subscribe, { subscription: ep(11), prefs: { triggers: { countdown: false, announced: false, preorder: false, stock: false, dateChange: false, favourites: false }, lead: lead0 }, watch: [], favourites: ["Sableye"] });
+n0 = wp.sent.length;
+await call(cron, null, "GET");
+check("favourite alerts respect their switch", wp.sent.length === n0);
+
+// backup by code
+const bk = { v: 1, watch: ["flowing-fists", 5, "x".repeat(200)], collection: [{ releaseId: "flowing-fists", kind: "Elite Trainer Box", qty: 500, paid: "89.5", shop: "Shop", status: "owned" }, { releaseId: "x", kind: "Bogus" }], targets: [{ releaseId: "flowing-fists", kind: "Elite Trainer Box", max: 100 }], prefs: { triggers: { stock: false, "bad key!": true }, lead: { "7": true }, paused: true, quiet: { on: true, from: "99:99", to: "07:00" } }, favs: ["Snom", "snom", " Aron "] };
+r = await call(backup, { data: bk });
+const bcode = r.body && r.body.code;
+check("backup creates a code in the expected format", r.code === 200 && /^[a-z2-9]{4}(-[a-z2-9]{4}){3}$/.test(bcode), JSON.stringify(r.body));
+r = await call(backup, null, "GET");
+check("backup needs a valid code", r.code === 400);
+r = { ...(await call(backup, { code: "aaaa-aaaa-aaaa-aaaa", data: bk })) };
+check("updating an unknown code is refused", r.code === 404);
+const mk = (q) => { const res = mkRes(); backup({ method: "GET", query: q }, res); return res; };
+const got1 = await (async () => { const res = mkRes(); await backup({ method: "GET", query: { code: bcode } }, res); return res; })();
+const d = got1.body && got1.body.data;
+check("restore returns cleaned data", got1.code === 200 && d.watch.length === 1 && d.collection.length === 1 && d.collection[0].qty === 99 && d.collection[0].paid === 89.5 && d.targets.length === 1 && d.prefs.paused === true && d.prefs.quiet.from === "22:00" && !("bad key!" in d.prefs.triggers) && d.favs.join() === "Snom,Aron", JSON.stringify(d));
+r = await call(backup, { code: bcode, data: { ...bk, watch: ["pokemon-day"] } });
+const got2 = await (async () => { const res = mkRes(); await backup({ method: "GET", query: { code: bcode } }, res); return res; })();
+check("update replaces the stored backup", r.code === 200 && got2.body.data.watch[0] === "pokemon-day");
+const got3 = await (async () => { const res = mkRes(); await backup({ method: "GET", query: { code: "bbbb-bbbb-bbbb-bbbb" } }, res); return res; })();
+check("unknown code gives 404", got3.code === 404);
 
 // cron secret
 process.env.CRON_SECRET = "s3cret";

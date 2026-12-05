@@ -32,7 +32,13 @@ export function summariseCards(cards, fx) {
     .map((c) => ({ ...c, aud: Math.round(c.usd * fx * 100) / 100 }))
     .sort((a, b) => b.aud - a.aud);
   const top = priced.slice(0, 10);
+  // Every card, compact: [name, number, rarity, aud or null]. Used for favourite Pokémon, so unpriced cards stay in.
+  const list = (cards || []).map((c) => {
+    const usd = cardUsd(c);
+    return [c.name, c.number, c.rarity || null, usd == null ? null : Math.round(usd * fx * 100) / 100];
+  });
   return {
+    list,
     cards: (cards || []).length,
     priced: priced.length,
     top: priced.slice(0, 8).map(({ name, number, rarity, aud }) => ({ name, number, rarity, aud })),

@@ -49,7 +49,7 @@ export async function currentSubscription() {
 }
 
 // Must be called from a click: browsers only show the permission prompt after a user gesture.
-export async function enablePush(prefs, watch, priceAlerts = []) {
+export async function enablePush(prefs, watch, priceAlerts = [], favourites = []) {
   if (!pushSupported()) throw new Error("This browser does not support push notifications.");
 
   const permission = await Notification.requestPermission();
@@ -69,7 +69,7 @@ export async function enablePush(prefs, watch, priceAlerts = []) {
   if (!sub) {
     sub = await reg.pushManager.subscribe(options);
   }
-  await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch, priceAlerts });
+  await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch, priceAlerts, favourites });
   return sub;
 }
 
@@ -91,12 +91,12 @@ export async function sendTest() {
 }
 
 // Keeps the server copy of your choices and watchlist current. Silent if alerts are off.
-export async function syncPush(prefs, watch, priceAlerts = []) {
+export async function syncPush(prefs, watch, priceAlerts = [], favourites = []) {
   try {
     if (!pushSupported() || Notification.permission !== "granted") return;
     const sub = await currentSubscription();
     if (!sub) return;
-    await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch, priceAlerts });
+    await post("subscribe", { subscription: sub.toJSON(), prefs: slim(prefs), watch, priceAlerts, favourites });
   } catch {
     /* try again on the next change */
   }
