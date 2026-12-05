@@ -61,10 +61,18 @@ for (const r of queue) {
   }
   const setId = matchSet(r.name, sets.data);
   if (!setId) continue;
-  const data = await getJson(`https://api.pokemontcg.io/v2/cards?q=${encodeURIComponent("set.id:" + setId)}&pageSize=250&select=name,number,rarity,tcgplayer`);
-  await sleep(3000);
-  if (!data || !Array.isArray(data.data) || !data.data.length) continue;
-  const s = summariseCards(data.data, fx);
+  // Smaller pages are far more likely to get through while the API is struggling.
+  const cards = [];
+  let ok = true;
+  for (let page = 1; page <= 6; page++) {
+    const data = await getJson(`https://api.pokemontcg.io/v2/cards?q=${encodeURIComponent("set.id:" + setId)}&page=${page}&pageSize=60&select=name,number,rarity,tcgplayer`);
+    await sleep(2000);
+    if (!data || !Array.isArray(data.data)) { ok = false; break; }
+    cards.push(...data.data);
+    if (data.data.length < 60 || (data.totalCount && cards.length >= data.totalCount)) break;
+  }
+  if (!ok || !cards.length) continue;
+  const s = summariseCards(cards, fx);
   if (!s.priced) continue;
   byRelease[r.id] = { setId, ...s, at: new Date().toISOString().slice(0, 10) };
   done++;
