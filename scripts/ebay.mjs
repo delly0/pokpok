@@ -32,7 +32,6 @@ try {
     if (/SBX/i.test(id)) hints.push("the Client ID contains SBX, which is a Sandbox key (use the Production keyset)");
     if (!/PRD/i.test(id)) hints.push("the Client ID has no PRD in it, so it may not be a Production key");
     if (id !== id.trim() || secret !== secret.trim()) hints.push("a key has spaces or a line break around it");
-    if (/^PRD-/i.test(secret) || /^[A-Za-z0-9]+-[A-Za-z0-9]+-PRD-/.test(secret) === false && /-PRD-/.test(secret)) hints.push("the secret looks like it contains PRD- like an ID, so the two may be swapped");
     throw new Error(`token request failed (${tr.status})${why ? ` - eBay says: ${why}` : ""}${hints.length ? ` - check: ${hints.join("; ")}` : ""}`);
   }
   const { access_token: token } = await tr.json();
