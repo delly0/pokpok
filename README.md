@@ -90,7 +90,7 @@ Every release carries a language (English from the English set list, Japanese fo
 
 ## Roadmap
 Waiting on eBay approval:
-1. Sealed-product value check: compare a box's price with what the singles inside sell for (needs a singles price source).
+1. Sealed-product value check: a first version is live as "What the cards are worth" (see below). A real expected-value figure needs pull rates per set.
 2. eBay sold prices (the Browse API only gives asking prices), for a better deal score and verdict.
 3. Reseller markup: eBay asking price against shop price per release.
 
@@ -102,3 +102,6 @@ Later:
 
 ### eBay account deletion notice
 eBay asks for a notification endpoint before it enables production keys. `api/ebay-deletion.js` answers it (pokpok stores no eBay user data). In the eBay portal use endpoint `https://pokpok-murex.vercel.app/api/ebay-deletion` and verification token `pokpok-ebay-verification-token-2026-x7k2q9m4v8` (or set `EBAY_VERIFICATION_TOKEN` in Vercel and use that).
+
+## Singles value ("What the cards are worth")
+`scripts/singles.mjs` reads card prices from pokemontcg.io (US TCGplayer market prices), converts them to AUD with the ECB rate from frankfurter.app, and writes `src/singles.json`. The release page shows the priciest cards, how many are worth A$10 or more, and the total of the top 10, next to the cheapest Elite Trainer Box and Booster Box. It is a guide to how big the prizes are, not an expected-value calculation, because pull rates are not published per set.

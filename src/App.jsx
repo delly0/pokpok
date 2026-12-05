@@ -279,6 +279,42 @@ function PriceHistory({ release }) {
   );
 }
 
+// What the cards of a set are worth, to judge whether a sealed product is worth its price. US TCGplayer prices converted to AUD.
+function SinglesValue({ release }) {
+  const sv = release.singles;
+  if (!sv) return null;
+  const cheapest = (kind) => cheapestFirst(release.listings.filter((l) => l.label === kind && (l.status === "selling" || l.status === "preorder") && typeof l.price === "number"))[0];
+  const etb = cheapest("Elite Trainer Box");
+  const box = cheapest("Booster Box");
+  return (
+    <details className="contents">
+      <summary>What the cards are worth</summary>
+      <p className="muted small">
+        The 10 priciest cards in this set add up to <strong>A${Math.round(sv.top10)}</strong>, and {sv.over10} cards are worth A$10 or more ({sv.priced} of {sv.cards} cards have a price).
+      </p>
+      <div className="table-wrap">
+        <table className="listings">
+          <thead><tr><th>Card</th><th>Rarity</th><th>Worth (AUD)</th></tr></thead>
+          <tbody>
+            {sv.top.slice(0, 5).map((c) => (
+              <tr key={c.number + c.name}><td>{c.name} <span className="muted small">#{c.number}</span></td><td>{c.rarity || "n/a"}</td><td>A${c.aud}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {(etb || box) && (
+        <p className="small">
+          For scale:{" "}
+          {etb && <>an Elite Trainer Box costs A${etb.price} at {etb.retailer}. </>}
+          {box && <>A Booster Box costs A${box.price} at {box.retailer}. </>}
+          The chase cards are rare pulls, so sealed product is rarely worth more than its price in cards. Treat this as a guide to how big the prizes are, not a promise of what you'll open.
+        </p>
+      )}
+      <p className="muted small">Prices are US market prices (TCGplayer, via pokemontcg.io) converted to Australian dollars. Australian singles usually cost a bit more.</p>
+    </details>
+  );
+}
+
 function Marketplace({ ebay, release }) {
   const kinds = ebay ? Object.entries(ebay.kinds || {}) : [];
   const link = `https://www.ebay.com.au/sch/i.html?_nkw=${encodeURIComponent("pokemon " + release.name)}&LH_BIN=1&LH_ItemCondition=1000&_sop=15`;
@@ -425,6 +461,7 @@ function Detail({ release, today, watch, toggle, onClose, addItem, targets, setT
         <PriceHistory key={release.id} release={release} />
         <PriceTarget key={`pt-${release.id}`} release={release} targets={targets} setTargets={setTargets} />
         <Marketplace ebay={release.ebay} release={release} />
+        <SinglesValue release={release} />
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { tokenRequest, searchUrl, summariseListings } from "./lib/ebay-lib.mjs";
 import { toISO, parseExpansionRows, compareDates } from "./lib/dates-lib.mjs";
 import { diffListings, diffReleases, mergeEvents, lowestPrices } from "./lib/events-lib.mjs";
 import { languageOf } from "./lib/catalog-lib.mjs";
+import { matchSet, cardUsd, summariseCards } from "./lib/singles-lib.mjs";
 import { dealFor, markupFor, verdictFor } from "../src/insights.js";
 import { buildIcs, releaseEvents } from "../src/ics.js";
 import { cleanPriceAlerts, inQuietHours } from "../api/_pure.js";
@@ -337,5 +338,11 @@ check("quiet hours handle ranges across midnight", inQuietHours({ on: true, from
 
 check("reseller markup compares eBay median with the cheapest in-stock shop", markupFor(vb.listings, "Elite Trainer Box", { median: 150, count: 5 }).pct === 50 && markupFor(vb.listings, "Booster Box", { median: 150, count: 5 }) === null && markupFor(vb.listings, "Elite Trainer Box", null) === null);
 check("verdict: big eBay premium close to release means buy now", verdictFor({ ...vb, date: dayN(70), shopHistory: hist(60, () => 100), ebay: { median: 150, count: 6 } }).state === "buy");
+const apiSets = [{ id: "me3", name: "Perfect Order" }, { id: "me1", name: "Mega Evolution" }, { id: "me2", name: "Mega Evolution Phantasmal Flames" }, { id: "x", name: "Mega Evolution Black Star Promos" }, { id: "sv8", name: "Surging Sparks" }];
+check("set matching: exact name wins", matchSet("Perfect Order", apiSets) === "me3" && matchSet("Mega Evolution", apiSets) === "me1");
+check("set matching: single containing name matches, ambiguous or short does not", matchSet("Surging", apiSets) === null && matchSet("Phantasmal Flames", apiSets) === "me2" && matchSet("Unknown Set", apiSets) === null);
+check("card value is the highest market price across finishes", cardUsd({ tcgplayer: { prices: { normal: { market: 1.5 }, holofoil: { market: 12 }, reverseHolofoil: { market: null } } } }) === 12 && cardUsd({}) === null);
+const sm = summariseCards([{ name: "A", number: "1", rarity: "Rare", tcgplayer: { prices: { holofoil: { market: 100 } } } }, { name: "B", number: "2", tcgplayer: { prices: { normal: { market: 2 } } } }, { name: "C", number: "3" }], 1.5);
+check("singles summary converts to AUD and ignores unpriced cards", sm.cards === 3 && sm.priced === 2 && sm.top[0].aud === 150 && sm.top10 === 153 && sm.over10 === 1, JSON.stringify(sm));
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);
