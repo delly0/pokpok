@@ -19,7 +19,22 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 try {
   const t = tokenRequest(id, secret);
   const tr = await fetch(t.url, { ...t.init, headers: { ...t.init.headers, "User-Agent": USER_AGENT } });
-  if (!tr.ok) throw new Error(`token request failed (${tr.status})`);
+  if (!tr.ok) {
+    let why = "";
+    try {
+      const j = await tr.json();
+      why = [j.error, j.error_description].filter(Boolean).join(": ");
+    } catch {
+      /* no body */
+    }
+    // Hints use only the shape of the keys, never their values.
+    const hints = [];
+    if (/SBX/i.test(id)) hints.push("the Client ID contains SBX, which is a Sandbox key (use the Production keyset)");
+    if (!/PRD/i.test(id)) hints.push("the Client ID has no PRD in it, so it may not be a Production key");
+    if (id !== id.trim() || secret !== secret.trim()) hints.push("a key has spaces or a line break around it");
+    if (/^PRD-/i.test(secret) || /^[A-Za-z0-9]+-[A-Za-z0-9]+-PRD-/.test(secret) === false && /-PRD-/.test(secret)) hints.push("the secret looks like it contains PRD- like an ID, so the two may be swapped");
+    throw new Error(`token request failed (${tr.status})${why ? ` - eBay says: ${why}` : ""}${hints.length ? ` - check: ${hints.join("; ")}` : ""}`);
+  }
   const { access_token: token } = await tr.json();
 
   let prev = { byRelease: {} };
