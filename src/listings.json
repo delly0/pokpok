@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T22:48:21.274Z",
+  "updated": "2026-12-06T00:22:54.670Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -2031,7 +2031,7 @@
         "retailer": "Collectible Madness",
         "label": "Booster Bundle",
         "price": 44,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-06",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-pitch-black-booster-bundle"
       },

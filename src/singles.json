@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:11:40.718Z",
+  "updated": "2026-12-06T00:31:15.304Z",
   "fx": 1.5225,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
@@ -841,7 +841,7 @@
       ],
       "top10": 1421,
       "over10": 9,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "mega-evolution": {
       "setId": "me1",
@@ -2029,7 +2029,7 @@
       ],
       "top10": 1702.83,
       "over10": 20,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "ascended-heroes": {
       "setId": "me2pt5",
@@ -3810,7 +3810,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "chaos-rising": {
       "setId": "me4",
@@ -4553,7 +4553,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "pitch-black": {
       "setId": "me5",
@@ -5284,7 +5284,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "30th-celebration": {
       "setId": "me55",
@@ -6261,7 +6261,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "30th-celebration-classic-collection": {
       "setId": "me55c",
@@ -7310,6 +7310,761 @@
       "top10": 0,
       "over10": 0,
       "at": "2026-12-05"
+    },
+    "perfect-order": {
+      "setId": "me3",
+      "list": [
+        [
+          "Spinarak",
+          "1",
+          "Common",
+          null
+        ],
+        [
+          "Scatterbug",
+          "7",
+          "Common",
+          null
+        ],
+        [
+          "Spewpa",
+          "8",
+          "Common",
+          null
+        ],
+        [
+          "Salandit",
+          "15",
+          "Common",
+          null
+        ],
+        [
+          "Salazzle ex",
+          "16",
+          "Double Rare",
+          null
+        ],
+        [
+          "Turtonator",
+          "17",
+          "Uncommon",
+          null
+        ],
+        [
+          "Staryu",
+          "20",
+          "Common",
+          null
+        ],
+        [
+          "Mega Starmie ex",
+          "21",
+          "Double Rare",
+          null
+        ],
+        [
+          "Luxio",
+          "27",
+          "Uncommon",
+          null
+        ],
+        [
+          "Luxray",
+          "28",
+          "Rare",
+          null
+        ],
+        [
+          "Mawile",
+          "32",
+          "Common",
+          null
+        ],
+        [
+          "Espurr",
+          "33",
+          "Common",
+          null
+        ],
+        [
+          "Meowstic",
+          "34",
+          "Uncommon",
+          null
+        ],
+        [
+          "Aromatisse",
+          "36",
+          "Uncommon",
+          null
+        ],
+        [
+          "Nosepass",
+          "37",
+          "Common",
+          null
+        ],
+        [
+          "Shaymin",
+          "3",
+          "Uncommon",
+          null
+        ],
+        [
+          "Servine",
+          "5",
+          "Common",
+          null
+        ],
+        [
+          "Rowlet",
+          "10",
+          "Common",
+          null
+        ],
+        [
+          "Fletchinder",
+          "13",
+          "Common",
+          null
+        ],
+        [
+          "Talonflame",
+          "14",
+          "Uncommon",
+          null
+        ],
+        [
+          "Seel",
+          "18",
+          "Common",
+          null
+        ],
+        [
+          "Shinx",
+          "26",
+          "Common",
+          null
+        ],
+        [
+          "Spritzee",
+          "35",
+          "Common",
+          null
+        ],
+        [
+          "Vivillon",
+          "9",
+          "Uncommon",
+          null
+        ],
+        [
+          "Dewgong",
+          "19",
+          "Rare",
+          null
+        ],
+        [
+          "Lapras ex",
+          "22",
+          "Double Rare",
+          null
+        ],
+        [
+          "Aurorus",
+          "24",
+          "Rare",
+          null
+        ],
+        [
+          "Volcanion",
+          "25",
+          "Uncommon",
+          null
+        ],
+        [
+          "Dedenne",
+          "29",
+          "Common",
+          null
+        ],
+        [
+          "Clefairy",
+          "30",
+          "Common",
+          null
+        ],
+        [
+          "Ariados",
+          "2",
+          "Common",
+          null
+        ],
+        [
+          "Snivy",
+          "4",
+          "Common",
+          null
+        ],
+        [
+          "Serperior",
+          "6",
+          "Rare",
+          null
+        ],
+        [
+          "Dartrix",
+          "11",
+          "Common",
+          null
+        ],
+        [
+          "Decidueye ex",
+          "12",
+          "Double Rare",
+          null
+        ],
+        [
+          "Amaura",
+          "23",
+          "Common",
+          null
+        ],
+        [
+          "Mega Clefable ex",
+          "31",
+          "Double Rare",
+          null
+        ],
+        [
+          "Probopass",
+          "38",
+          "Common",
+          null
+        ],
+        [
+          "Hippopotas",
+          "39",
+          "Common",
+          null
+        ],
+        [
+          "Hippowdon",
+          "40",
+          "Uncommon",
+          null
+        ],
+        [
+          "Landorus",
+          "41",
+          "Rare",
+          null
+        ],
+        [
+          "Binacle",
+          "42",
+          "Common",
+          null
+        ],
+        [
+          "Barbaracle",
+          "43",
+          "Uncommon",
+          null
+        ],
+        [
+          "Tyrunt",
+          "44",
+          "Common",
+          null
+        ],
+        [
+          "Tyrantrum",
+          "45",
+          "Rare",
+          null
+        ],
+        [
+          "Hawlucha",
+          "46",
+          "Common",
+          null
+        ],
+        [
+          "Mega Zygarde ex",
+          "47",
+          "Double Rare",
+          null
+        ],
+        [
+          "Skorupi",
+          "51",
+          "Common",
+          null
+        ],
+        [
+          "Yveltal ex",
+          "53",
+          "Double Rare",
+          null
+        ],
+        [
+          "Mega Skarmory ex",
+          "55",
+          "Double Rare",
+          null
+        ],
+        [
+          "Honedge",
+          "56",
+          "Common",
+          null
+        ],
+        [
+          "Doublade",
+          "57",
+          "Common",
+          null
+        ],
+        [
+          "Gastly",
+          "48",
+          "Common",
+          null
+        ],
+        [
+          "Haunter",
+          "49",
+          "Common",
+          null
+        ],
+        [
+          "Drapion",
+          "52",
+          "Uncommon",
+          null
+        ],
+        [
+          "Aegislash",
+          "58",
+          "Uncommon",
+          null
+        ],
+        [
+          "Klefki",
+          "59",
+          "Common",
+          null
+        ],
+        [
+          "Gengar",
+          "50",
+          "Rare",
+          null
+        ],
+        [
+          "Chien-Pao",
+          "54",
+          "Rare",
+          null
+        ],
+        [
+          "Rattata",
+          "60",
+          "Common",
+          null
+        ],
+        [
+          "Meowth ex",
+          "62",
+          "Double Rare",
+          null
+        ],
+        [
+          "Raticate",
+          "61",
+          "Uncommon",
+          null
+        ],
+        [
+          "Snorlax",
+          "63",
+          "Common",
+          null
+        ],
+        [
+          "Bunnelby",
+          "64",
+          "Common",
+          null
+        ],
+        [
+          "Diggersby",
+          "65",
+          "Uncommon",
+          null
+        ],
+        [
+          "Fletchling",
+          "66",
+          "Common",
+          null
+        ],
+        [
+          "Furfrou",
+          "67",
+          "Common",
+          null
+        ],
+        [
+          "Antique Jaw Fossil",
+          "68",
+          "Common",
+          null
+        ],
+        [
+          "Antique Sail Fossil",
+          "69",
+          "Common",
+          null
+        ],
+        [
+          "Core Memory",
+          "70",
+          "Uncommon",
+          null
+        ],
+        [
+          "Crushing Hammer",
+          "71",
+          "Common",
+          null
+        ],
+        [
+          "Energy Search",
+          "72",
+          "Common",
+          null
+        ],
+        [
+          "Energy Swatter",
+          "73",
+          "Uncommon",
+          null
+        ],
+        [
+          "Hole-Digging Shovel",
+          "74",
+          "Common",
+          null
+        ],
+        [
+          "Jacinthe",
+          "75",
+          "Uncommon",
+          null
+        ],
+        [
+          "Judge",
+          "76",
+          "Uncommon",
+          null
+        ],
+        [
+          "Lumiose City",
+          "77",
+          "Uncommon",
+          null
+        ],
+        [
+          "Naveen",
+          "79",
+          "Uncommon",
+          null
+        ],
+        [
+          "Lumiose Galette",
+          "78",
+          "Uncommon",
+          null
+        ],
+        [
+          "Poké Ball",
+          "80",
+          "Common",
+          null
+        ],
+        [
+          "Poké Pad",
+          "81",
+          "Uncommon",
+          null
+        ],
+        [
+          "Pokémon Catcher",
+          "82",
+          "Common",
+          null
+        ],
+        [
+          "Potion",
+          "83",
+          "Common",
+          null
+        ],
+        [
+          "Rosa's Encouragement",
+          "84",
+          "Uncommon",
+          null
+        ],
+        [
+          "Tarragon",
+          "85",
+          "Uncommon",
+          null
+        ],
+        [
+          "Growing Grass Energy",
+          "86",
+          "Rare",
+          null
+        ],
+        [
+          "Rocky Fighting Energy",
+          "87",
+          "Rare",
+          null
+        ],
+        [
+          "Telepathic Psychic Energy",
+          "88",
+          "Rare",
+          null
+        ],
+        [
+          "Spewpa",
+          "89",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Rowlet",
+          "90",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Talonflame",
+          "91",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Aurorus",
+          "92",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Dedenne",
+          "93",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Clefairy",
+          "94",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Espurr",
+          "95",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Probopass",
+          "96",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Drapion",
+          "97",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Doublade",
+          "98",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Raticate",
+          "99",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Decidueye ex",
+          "100",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Salazzle ex",
+          "101",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Starmie ex",
+          "102",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Clefable ex",
+          "103",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Zygarde ex",
+          "104",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Yveltal ex",
+          "105",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Skarmory ex",
+          "106",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Meowth ex",
+          "107",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Energy Recycler",
+          "108",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Forest of Vitality",
+          "109",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Jacinthe",
+          "110",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Lumiose City",
+          "111",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Naveen",
+          "112",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Poké Pad",
+          "113",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Rosa's Encouragement",
+          "114",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Sacred Ash",
+          "115",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Tarragon",
+          "116",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Wondrous Patch",
+          "117",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Starmie ex",
+          "118",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Clefable ex",
+          "119",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Zygarde ex",
+          "120",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Meowth ex",
+          "121",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Jacinthe",
+          "122",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Rosa's Encouragement",
+          "123",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Zygarde ex",
+          "124",
+          "Mega Hyper Rare",
+          null
+        ]
+      ],
+      "cards": 124,
+      "priced": 0,
+      "top": [],
+      "top10": 0,
+      "over10": 0,
+      "at": "2026-12-06"
     }
   }
 }

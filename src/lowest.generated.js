@@ -81,9 +81,9 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-pitch-black-elite-trainer-box"
   },
   "pitch-black|Booster Bundle": {
-    "price": 44,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-pitch-black-booster-bundle"
+    "price": 54.99,
+    "retailer": "Aus Sealed",
+    "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-pitch-black-booster-bundle-6-packs"
   },
   "pitch-black|Booster Pack": {
     "price": 7,

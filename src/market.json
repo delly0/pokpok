@@ -1,81 +1,20 @@
 {
-  "updated": "2026-12-05T06:01:15.495Z",
+  "updated": "2026-12-06T00:23:10.487Z",
   "byRelease": {
     "phantasmal-flames": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon phantasmal flames",
       "kinds": {
-        "Booster Box": {
-          "count": 15,
-          "min": 510,
-          "median": 556.7,
-          "cheapest": [
-            {
-              "title": "Pokémon Phantasmal Flames Sealed Booster Box 36 Packs",
-              "price": 510,
-              "url": "https://www.ebay.com.au/itm/920220411041?_skw=pokemon+phantasmal+flames&hash=itemd6416924a1:g:XvMAAeSwpiZrE6Rc"
-            },
-            {
-              "title": "Pokémon TCG Mega Evolution Phantasmal Flames English Booster Box 2018 1 Box",
-              "price": 530.7,
-              "url": "https://www.ebay.com.au/itm/880158339857?_skw=pokemon+phantasmal+flames&hash=itemcced867311:g:VDgAAeSwkeRrCj26"
-            },
-            {
-              "title": "Pokémon TCG Mega Evolution Phantasmal Flames Booster Box English 2016 Beedrill",
-              "price": 532.88,
-              "url": "https://www.ebay.com.au/itm/198823957610?_skw=pokemon+phantasmal+flames&hash=item2e4ad4d46a:g:lkcAAeSwGxxrBtkR&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7kc66sN4GW552DfsSwdMl2TTf2NYVI5o%2BOEcinWyI%2FB4%2BkZ7B61gYUrH797y86VEHg0dDPXPxOT6Y0AfZ%2F4reAc8b1aYWKeoBjNrb5Hz5WW1%2B0vbdifOPzmYM%2FFUD9jLo8H4P3HxJ9y%2B231NQGyAVvxgjnro7fUvpS2cgQrbvovsE17lNvH6YlAIMs7gpF8pg3BMJ7p8L9nDeGK8wpm8TeU2UK44vLPBZ%2FsYc7mfnzAd5eEtbdtg%2BEcufJtlwIDds9Grllwc6V5AdFZwt3N6P2x1fQrdaBgwT2ta1SeVCB2tLVfjaklluWjPwkhEbZHs5Y%3D"
-            }
-          ]
-        },
-        "Booster Bundle": {
-          "count": 14,
-          "min": 122.68,
-          "median": 162.68,
-          "cheapest": [
-            {
-              "title": "Pokémon TCG Mega Evolution: Phantasmal Flames Booster Bundle Box (6 Packs)🚚",
-              "price": 122.68,
-              "url": "https://www.ebay.com.au/itm/407410913763?_skw=pokemon+phantasmal+flames&hash=item5edb9531e3:g:tdsAAeSwz1drEtI~"
-            },
-            {
-              "title": "Pokémon TCG Mega Evolution—Phantasmal Flames Booster Bundle Sealed",
-              "price": 128,
-              "url": "https://www.ebay.com.au/itm/840191615976?_skw=pokemon+phantasmal+flames&hash=itemc39f52a3e8:g:CHsAAeSwqlJrEr1j"
-            },
-            {
-              "title": "Pokémon Mega Evolution Phantasmal Flames Sealed Booster Bundle",
-              "price": 138,
-              "url": "https://www.ebay.com.au/itm/147671645929?_skw=pokemon+phantasmal+flames&hash=item2261ea7ee9:g:1YwAAeSwsqtq8C3P"
-            }
-          ]
-        },
-        "Blister": {
-          "count": 11,
-          "min": 18.5,
-          "median": 89.98,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG: Phantasmal Flames Blister Pack Random Artwork - 1 Pack",
-              "price": 18.5,
-              "url": "https://www.ebay.com.au/itm/168887208384?_skw=pokemon+phantasmal+flames&hash=item27527649c0:g:gzIAAeSwHtNrB4Od"
-            },
-            {
-              "title": "Pokemon TCG: Phantasmal Flames Whimsicott Promo Blister Pack (Sealed)",
-              "price": 37.8,
-              "url": "https://www.ebay.com.au/itm/128154739696?_skw=pokemon+phantasmal+flames&hash=item1dd69e23f0:g:dHYAAeSw-CVq3VSs"
-            },
-            {
-              "title": "Pokemon Mega Evolution & Phantasmal Flames 2 Pack Blister Oddish Gloom Vileplume",
-              "price": 39.95,
-              "url": "https://www.ebay.com.au/itm/277855909118?_skw=pokemon+phantasmal+flames&hash=item40b180b4fe:g:inAAAeSwamJp4WUN"
-            }
-          ]
-        },
         "Elite Trainer Box": {
-          "count": 16,
-          "min": 230,
+          "count": 18,
+          "min": 223.3,
           "median": 265.35,
           "cheapest": [
+            {
+              "title": "Pokémon TCG Elite Trainer Box Mega Evolution Phantasmal Flames $223.30 Per Box",
+              "price": 223.3,
+              "url": "https://www.ebay.com.au/itm/820400630754?_skw=pokemon+phantasmal+flames&hash=itembf03b02be2:g:2gAAAeSwiBFrB~k-"
+            },
             {
               "title": "Pokemon TCG - Phantasmal Flames - Elite Trainer Box - ETB ✅ NEW & SEALED ✅",
               "price": 230,
@@ -85,18 +24,79 @@
               "title": "Pokemon TCG Phantasmal Flames ETB Elite Trainer Box BRAND NEW SEALED w/tear",
               "price": 235,
               "url": "https://www.ebay.com.au/itm/287768391904?_skw=pokemon+phantasmal+flames&hash=item43005530e0:g:XesAAeSwE9lrDLrj"
+            }
+          ]
+        },
+        "Blister": {
+          "count": 16,
+          "min": 18.5,
+          "median": 84.22,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG: Phantasmal Flames Blister Pack Random Artwork - 1 Pack",
+              "price": 18.5,
+              "url": "https://www.ebay.com.au/itm/168887208384?_skw=pokemon+phantasmal+flames&hash=item27527649c0:g:gzIAAeSwHtNrB4Od"
             },
             {
-              "title": "Pokémon Elite Trainer Box Mega Evolution Phantasmal Flames ETB - Factory Sealed",
-              "price": 238.47,
-              "url": "https://www.ebay.com.au/itm/880175887801?_skw=pokemon+phantasmal+flames&hash=itemccee9235b9:g:lPoAAeSwNfJrEfK3"
+              "title": "Pokémon Mega Evolution Phantasmal Flames Blister Pack X1",
+              "price": 25,
+              "url": "https://www.ebay.com.au/itm/307320344088?_skw=pokemon+phantasmal+flames&hash=item478db84e18:g:DqcAAeSwICtrAOG~"
+            },
+            {
+              "title": "Pokemon TCG: Phantasmal Flames Whimsicott Promo Blister Pack (Sealed)",
+              "price": 37.8,
+              "url": "https://www.ebay.com.au/itm/128154739696?_skw=pokemon+phantasmal+flames&hash=item1dd69e23f0:g:dHYAAeSw-CVq3VSs"
+            }
+          ]
+        },
+        "Booster Bundle": {
+          "count": 11,
+          "min": 128,
+          "median": 184.9,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG Mega Evolution—Phantasmal Flames Booster Bundle Sealed",
+              "price": 128,
+              "url": "https://www.ebay.com.au/itm/840191615976?_skw=pokemon+phantasmal+flames&hash=itemc39f52a3e8:g:CHsAAeSwqlJrEr1j"
+            },
+            {
+              "title": "Pokémon Mega Evolution Phantasmal Flames Sealed Booster Bundle",
+              "price": 138,
+              "url": "https://www.ebay.com.au/itm/147671645929?_skw=pokemon+phantasmal+flames&hash=item2261ea7ee9:g:1YwAAeSwsqtq8C3P"
+            },
+            {
+              "title": "Pokémon TCG Phantasmal Flames Booster Bundle",
+              "price": 138.95,
+              "url": "https://www.ebay.com.au/itm/287746350205?_skw=pokemon+phantasmal+flames&hash=item42ff04dc7d:g:kzsAAeSwDS9qzjot"
+            }
+          ]
+        },
+        "Booster Box": {
+          "count": 16,
+          "min": 529,
+          "median": 542.5,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG Mega Evolution - Phantasmal Flames Booster Box Sealed",
+              "price": 529,
+              "url": "https://www.ebay.com.au/itm/267755647469?_skw=pokemon+phantasmal+flames&hash=item3e577af1ed:g:DQsAAeSwjgRqfUBZ"
+            },
+            {
+              "title": "Pokémon TCG Mega Evolution Phantasmal Flames English Booster Box 2018 1 Box",
+              "price": 530.7,
+              "url": "https://www.ebay.com.au/itm/880158339857?_skw=pokemon+phantasmal+flames&hash=itemcced867311:g:VDgAAeSwkeRrCj26"
+            },
+            {
+              "title": "Pokémon TCG Mega Evolution: Phantasmal Flames English Booster Box",
+              "price": 530.7,
+              "url": "https://www.ebay.com.au/itm/860084315437?_skw=pokemon+phantasmal+flames&hash=itemc84105252d:g:BL4AAeSw9WZq3tw7"
             }
           ]
         },
         "Booster Pack": {
-          "count": 19,
+          "count": 18,
           "min": 16.66,
-          "median": 66,
+          "median": 70.5,
           "cheapest": [
             {
               "title": "Pokemon TCG Mega Evolution Phantasmal Flames booster pack",
@@ -104,31 +104,26 @@
               "url": "https://www.ebay.com.au/itm/900092047623?_skw=pokemon+phantasmal+flames&hash=itemd191aab107:g:oOMAAeSwmWxq-P50"
             },
             {
-              "title": "Pokémon TCG: Mega Evolution ME02 - Phantasmal Flames Booster Pack (Assorted)",
-              "price": 19.98,
-              "url": "https://www.ebay.com.au/itm/257702925384?_skw=pokemon+phantasmal+flames&hash=item3c004a9448:g:CJUAAeSwJFFqjkqz"
-            },
-            {
               "title": "Pokemon Mega Evolution Phantasmal Flames Booster Pack",
               "price": 19.99,
               "url": "https://www.ebay.com.au/itm/318761798691?_skw=pokemon+phantasmal+flames&hash=item4a37af0c23:g:s88AAeSwLrNqh8Og"
+            },
+            {
+              "title": "1 x Phantasmal Flames Mega Evolution Pokemon TCG Sealed Booster Pack Random Art",
+              "price": 20,
+              "url": "https://www.ebay.com.au/itm/306857198774?_skw=pokemon+phantasmal+flames&hash=item47721d44b6:g:rUsAAeSw0vBpzotL"
             }
           ]
         },
         "Ultra Premium Collection": {
-          "count": 3,
+          "count": 2,
           "min": 325,
-          "median": 350,
+          "median": 348.35,
           "cheapest": [
             {
               "title": "Pokemon Phantasmal Flames Mega Charizard Ex UPC",
               "price": 325,
               "url": "https://www.ebay.com.au/itm/307257827226?_skw=pokemon+phantasmal+flames&hash=item4789fe5f9a:g:dBMAAeSwuXlq5TfR"
-            },
-            {
-              "title": "Phantasmal Flames Ultra Premium Collection UPC Sealed Pokemon",
-              "price": 350,
-              "url": "https://www.ebay.com.au/itm/237191848331?_skw=pokemon+phantasmal+flames&hash=item3739bc618b:g:~tIAAeSwLaNq~o-F"
             },
             {
               "title": "Phantasmal flames UPC *completely sealed*",
@@ -138,15 +133,10 @@
           ]
         },
         "Collection": {
-          "count": 2,
-          "min": 91.69,
-          "median": 94.13,
+          "count": 1,
+          "min": 96.56,
+          "median": 96.56,
           "cheapest": [
-            {
-              "title": "Pokemon Phantasmal Flames Build & Battle Box",
-              "price": 91.69,
-              "url": "https://www.ebay.com.au/itm/287704773377?_skw=pokemon+phantasmal+flames&hash=item42fc8a7301:g:DFEAAeSwXElq6iP1"
-            },
             {
               "title": "Pokemon Phantasmal Flames Build & Battle Box Factory Sealed",
               "price": 96.56,
@@ -157,14 +147,41 @@
       }
     },
     "ascended-heroes": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon ascended heroes",
       "kinds": {
-        "Booster Pack": {
-          "count": 4,
-          "min": 18.99,
-          "median": 19.75,
+        "Collection": {
+          "count": 24,
+          "min": 91.14,
+          "median": 221.5,
           "cheapest": [
+            {
+              "title": "Pokémon TCG Ascended Heroes Mega Feraligatr ex Box - Brand New & Sealed",
+              "price": 91.14,
+              "url": "https://www.ebay.com.au/itm/168907353062?_skw=pokemon+ascended+heroes&hash=item2753a9abe6:g:bZYAAeSwIvVrFEeU"
+            },
+            {
+              "title": "Pokémon TCG Mega Evolution Ascended Heroes Mega Emboar EX Box SEALED",
+              "price": 95,
+              "url": "https://www.ebay.com.au/itm/267863106142?_skw=pokemon+ascended+heroes&hash=item3e5de2a25e:g:vyAAAeSwnKNrEm3~"
+            },
+            {
+              "title": "Pokémon TCG Mega Evolution Ascended Heroes Mega Feraligatr EX Box SEALED",
+              "price": 99,
+              "url": "https://www.ebay.com.au/itm/377564291547?_skw=pokemon+ascended+heroes&hash=item57e895e1db:g:9rYAAeSwRy1qzLst"
+            }
+          ]
+        },
+        "Booster Pack": {
+          "count": 7,
+          "min": 18.36,
+          "median": 20,
+          "cheapest": [
+            {
+              "title": "Pokémon Mega Evolution Ascended Heroes Booster Pack",
+              "price": 18.36,
+              "url": "https://www.ebay.com.au/itm/801008172464?_skw=pokemon+ascended+heroes&hash=itemba7fcebdb0:g:hFIAAeSwZSRrFKko"
+            },
             {
               "title": "Pokemon TCG Ascended Heroes Booster Pack",
               "price": 18.99,
@@ -174,16 +191,28 @@
               "title": "Pokémon Ascended Heroes Sealed Booster Pack",
               "price": 19.5,
               "url": "https://www.ebay.com.au/itm/800972622868?_skw=pokemon+ascended+heroes&hash=itemba7db04c14:g:gOMAAeSwEZNrCTrP"
+            }
+          ]
+        },
+        "Blister": {
+          "count": 2,
+          "min": 64.75,
+          "median": 65.06,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG Ascended Heroes Tech Sticker Collection Promo 3 Pack SEALED🔥",
+              "price": 64.75,
+              "url": "https://www.ebay.com.au/itm/168880865432?_skw=pokemon+ascended+heroes&hash=item2752158098:g:4yEAAeSwTpFrA6n-&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7l%2BxLI6TXcRTDKEuD4D2f1S4DpzXHCtTxEl42xnnEd4sDoMCqUTGeB%2BqJP3p%2FwnDFhGGvsSPC360QcWxlsQua8Cl4oq%2B8fsLeOdPqC5igy5b7p%2Fh1AW91oOQuM01bALDK%2FaoO8xtYl0fvlfY%2FdDYXRFVhw2ta1a6tH1Z5RGYtAmnM7iibQl3sEuiCBTC5jNVp0INlvLHmuF1WtZuXkmxRG%2FcbCMLKI%2FFB9w321TS54WpkSwbta39BTY5zoI1J6TAWLr%2F2S5dqyuCaEaOFN7r5%2FRACicoNRPEfinQloLpFnvqo6f99Otja%2BwhH7CTo3Thjk%3D"
             },
             {
-              "title": "MEGA EVOLUTION ASCENDED HEROES POKEMON BOOSTER PACK 10 CARDS EN",
-              "price": 20,
-              "url": "https://www.ebay.com.au/itm/940142175347?_skw=pokemon+ascended+heroes&hash=itemdae4d72473:g:nU4AAeSwjDxrEXY2"
+              "title": "Pokemon TCG - ASCENDED HEROES 2-Pack Blister Larry",
+              "price": 65.36,
+              "url": "https://www.ebay.com.au/itm/920220465564?_skw=pokemon+ascended+heroes&hash=itemd64169f99c:g:yA8AAeSwBlBrE6vd"
             }
           ]
         },
         "Booster Bundle": {
-          "count": 22,
+          "count": 21,
           "min": 125,
           "median": 145,
           "cheapest": [
@@ -193,43 +222,43 @@
               "url": "https://www.ebay.com.au/itm/267688250449?_skw=pokemon+ascended+heroes&hash=item3e53768c51:g:eRwAAeSwYctqH8Qf"
             },
             {
-              "title": "Pokémon TCG Mega Evolution—Ascended Heroes Booster Bundle EN 60 Cards Age 6+",
-              "price": 127.9,
-              "url": "https://www.ebay.com.au/itm/287778413674?_skw=pokemon+ascended+heroes&hash=item4300ee1c6a:g:HdgAAeSwvPVrEj2D"
-            },
-            {
               "title": "Pokemon Ascended Heroes Booster Bundle - New - Factory Sealed",
               "price": 129,
               "url": "https://www.ebay.com.au/itm/377695160509?_skw=pokemon+ascended+heroes&hash=item57f062c8bd:g:PP4AAeSw0m5rD8hb"
+            },
+            {
+              "title": "Pokémon Ascended Heroes Booster Bundle",
+              "price": 131,
+              "url": "https://www.ebay.com.au/itm/407377900210?_skw=pokemon+ascended+heroes&hash=item5ed99d72b2:g:t1sAAeSwg1xrAMYt"
             }
           ]
         },
-        "Collection": {
-          "count": 29,
-          "min": 99,
-          "median": 229,
+        "Elite Trainer Box": {
+          "count": 19,
+          "min": 198.82,
+          "median": 245,
           "cheapest": [
             {
-              "title": "Pokémon TCG Mega Evolution Ascended Heroes Mega Feraligatr EX Box SEALED",
-              "price": 99,
-              "url": "https://www.ebay.com.au/itm/377564291547?_skw=pokemon+ascended+heroes&hash=item57e895e1db:g:9rYAAeSwRy1qzLst"
+              "title": "Pokemon Mega Evolution Ascended Heroes Elite Trainer Box ETB 🔥Sealed🔥",
+              "price": 198.82,
+              "url": "https://www.ebay.com.au/itm/840195251274?_skw=pokemon+ascended+heroes&hash=itemc39f8a1c4a:g:4Z4AAeSwrExrFHU8"
             },
             {
-              "title": "Pokémon TCG Mega Evolution Ascended Heroes Mega Emboar EX Box SEALED",
-              "price": 101.4,
-              "url": "https://www.ebay.com.au/itm/366856340805?_skw=pokemon+ascended+heroes&hash=item556a578545:g:GNAAAeSw5qVrES~q"
+              "title": "Pokémon TCG Elite Trainer Box Ascended Heroes ETB Sealed",
+              "price": 210,
+              "url": "https://www.ebay.com.au/itm/860205950342?_skw=pokemon+ascended+heroes&hash=itemc848452586:g:OO8AAeSwiydrE-OG"
             },
             {
-              "title": "Pokémon TCG Mega Evolution Ascended Heroes Mega Meganium ex Box",
-              "price": 104,
-              "url": "https://www.ebay.com.au/itm/366856345698?_skw=pokemon+ascended+heroes&hash=item556a579862:g:NcAAAeSw-ONrETBh"
+              "title": "Pokémon TCG Elite Trainer Box Ascended Heroes ETB Sealed",
+              "price": 225,
+              "url": "https://www.ebay.com.au/itm/267863271972?_skw=pokemon+ascended+heroes&hash=item3e5de52a24:g:9voAAeSwpctrEqzL"
             }
           ]
         },
         "Case": {
-          "count": 4,
+          "count": 3,
           "min": 129.99,
-          "median": 469.64,
+          "median": 1880,
           "cheapest": [
             {
               "title": "Acrylic Case Ascended Heroes Focused Fighters Premium Collection Pokemon",
@@ -237,21 +266,21 @@
               "url": "https://www.ebay.com.au/itm/267862267318?_skw=pokemon+ascended+heroes&hash=item3e5dd5d5b6:g:-XkAAeSwU2VrEOmX"
             },
             {
-              "title": "10 x Ascended Heroes Mega Evolution Pokemon TCG Mini Tin in Sealed Display Case",
-              "price": 440,
-              "url": "https://www.ebay.com.au/itm/128232476245?_skw=pokemon+ascended+heroes&hash=item1ddb404e55:g:DWgAAeSww4NrElT5"
+              "title": "Pokémon TCG Ascended Heroes Booster Bundle Display with Acrylic Case - MINT",
+              "price": 1880,
+              "url": "https://www.ebay.com.au/itm/940146351225?_skw=pokemon+ascended+heroes&hash=itemdae516dc79:g:xKwAAeSwreBrE6eg"
             },
             {
-              "title": "Pokemon Ascended Heroes Pokemon Center Elite Trainer Box (ETB)  +  Acrylic Case",
-              "price": 499.28,
-              "url": "https://www.ebay.com.au/itm/840174012123?_skw=pokemon+ascended+heroes&hash=itemc39e4606db:g:QqMAAeSw78xrC0i8"
+              "title": "Pokémon Ascended Heroes Elite Trainer Box CASE OF 10 ETB SEALED",
+              "price": 2402.7,
+              "url": "https://www.ebay.com.au/itm/860188397379?_skw=pokemon+ascended+heroes&hash=itemc847394f43:g:J3AAAeSw7rRq9C1O"
             }
           ]
         },
         "Tin": {
           "count": 6,
           "min": 80,
-          "median": 182.5,
+          "median": 90.8,
           "cheapest": [
             {
               "title": "Pokémon TCG Ascended Heroes ex 4 Pack Tin Sealed ✅",
@@ -264,31 +293,9 @@
               "url": "https://www.ebay.com.au/itm/920210622425?_skw=pokemon+ascended+heroes&hash=itemd640d3c7d9:g:xx8AAeSwniBrEGY8"
             },
             {
-              "title": "1 x Ascended Heroes  Pokemon TCG Tin 4 Packs - Random Art",
-              "price": 125,
-              "url": "https://www.ebay.com.au/itm/298661939039?_skw=pokemon+ascended+heroes&hash=item4589a3875f:g:b94AAeSwealqosOA"
-            }
-          ]
-        },
-        "Elite Trainer Box": {
-          "count": 15,
-          "min": 208.84,
-          "median": 250,
-          "cheapest": [
-            {
-              "title": "Pokemon Mega Evolution Ascended Heroes Elite Trainer Box. Sealed New In Box",
-              "price": 208.84,
-              "url": "https://www.ebay.com.au/itm/366860537465?_skw=pokemon+ascended+heroes&hash=item556a978e79:g:mrsAAeSwQ8prE4Vs&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7nkGbnbOuCDoW78mwsEwH%2BhiEmIvJ9wHFONp%2Be2nsDTAvyMTkDb60fBio%2BCzc%2FHlu6QIrN3r5plgHsjgm19%2FG45B%2B8AHumAP8Ulvl7DLLjpo6y2SEv3E%2FaSNS1dzq2JIkVctzDHNB%2B7jfF1EcAugWl7i%2BpkzfK29TwND3DH7AnXn33uE%2Fjka%2BqVPY9Ika9H6d3iqkagOnet%2FlAIQX0iq9pCjs6HIGTH9UpcT%2FoblRlf4aEywsMUMf5tuChZIsvAjML%2BMWKuI6mAnkoZ0Da%2BPW8aIqi29wWbVjKe6fdBj%2BfOaj%2F7lWCjyqOmJIh3%2FVqVZwk%3D"
-            },
-            {
-              "title": "Pokémon TCG Elite Trainer Box Ascended Heroes ETB Sealed",
-              "price": 225,
-              "url": "https://www.ebay.com.au/itm/267863271972?_skw=pokemon+ascended+heroes&hash=item3e5de52a24:g:9voAAeSwpctrEqzL"
-            },
-            {
-              "title": "Pokémon TCG Mega Evolution Ascended Heroes Elite Trainer Box ETB English ✅ ",
-              "price": 228.6,
-              "url": "https://www.ebay.com.au/itm/377697560367?_skw=pokemon+ascended+heroes&hash=item57f087672f:g:LTIAAeSwfjFq5dOX"
+              "title": "Pokémon TCG Mega Evolution—Ascended Heroes Tin Box Mega Feraligatr ex EN 2025",
+              "price": 90.8,
+              "url": "https://www.ebay.com.au/itm/840184013450?_skw=pokemon+ascended+heroes&hash=itemc39edea28a:g:CsEAAeSwzOprD456"
             }
           ]
         },
@@ -300,54 +307,42 @@
             {
               "title": "Pokemon TCG Ascended Heroes Mini Tin Sealed Display *FREE TRACKED SHIPPING *",
               "price": 450,
-              "url": "https://www.ebay.com.au/itm/800880098826?_skw=pokemon+ascended+heroes&hash=itemba782c7e0a:g:AccAAeSwFlRq7Eyh&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7nbCXUEpHMraasM81L2iX26VnwozdzLDtF9siNCd2Iay5FsH8zOboGxlwh600iOT%2BhO7ibNvsumSLSt2T6h1WmRxGA8vTcYxC%2BFhdpOtWv%2BnRn8ZB6pvexh4E%2Bnjb%2BO47%2BdM8X3Z%2B4vGC3Qmp8xsPhL3q7sD0rEJxLu%2BI9D1B8d6T6aryNY3IJcsqMlsqN%2BfaCi4Gig%2BZLCTTo%2FEU%2FGRIaS79DMgXq8yFwPhZ2cKHY1SOxfWMwbO7lCDntvNvBmCl5Zi%2BCclv7dsSzqRH08kg4Jc669CRG7afZuTLcoXWzBqb4GldQaF0GQbccU%2BH0BJ1s%3D"
-            }
-          ]
-        },
-        "Blister": {
-          "count": 1,
-          "min": 64.75,
-          "median": 64.75,
-          "cheapest": [
-            {
-              "title": "Pokémon TCG Ascended Heroes Tech Sticker Collection Promo 3 Pack SEALED🔥",
-              "price": 64.75,
-              "url": "https://www.ebay.com.au/itm/168880865432?_skw=pokemon+ascended+heroes&hash=item2752158098:g:4yEAAeSwTpFrA6n-&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7l%2BxLI6TXcRTDKEuD4D2f1S4DpzXHCtTxEl42xnnEd4sDoMCqUTGeB%2BqJP3p%2FwnDFhGGvsSPC360QcWxlsQua8Cl4oq%2B8fsLeOdPqC5igy5b7p%2Fh1AW91oOQuM01bALDK%2Bel8vZhWI%2FqUokLmdeuZG21EyJuxEES85tLicfjv6KEsWC7Amw2ZiE4n5G%2BSUvsgRCmvhVgHqIrlN7n43WgBxGCUa0XtkF6R1EWcWf253XT2TPfCmiLW8dt5gIPr6tJ6JVUwGq8rn%2Fy4eP%2BFXs1%2BThmMYkoq0%2Fkl611o7m%2FB5VN7fbhq3iX0awferKEHKDMTY%3D"
+              "url": "https://www.ebay.com.au/itm/800880098826?_skw=pokemon+ascended+heroes&hash=itemba782c7e0a:g:AccAAeSwFlRq7Eyh&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7nbCXUEpHMraasM81L2iX26VnwozdzLDtF9siNCd2Iay5FsH8zOboGxlwh600iOT%2BhO7ibNvsumSLSt2T6h1WmRxGA8vTcYxC%2BFhdpOtWv%2BnRn8ZB6pvexh4E%2Bnjb%2BO478RA%2F68IQkx9ea%2F3DpWw0XNsdlSpUzgg27qlskwWqtPiZUbVhTFrHutCcfLhKSCIgXNAUnccJrcsSxQnedqU%2Bm2XNZ%2Fub9g4b%2FQmL0ybQuHWnpkzoCOVQJNsbNTB%2FbjU%2Fxp%2BW3%2FXgaWE%2BqqPywp5zC%2FBnC3RVWZTJJwayiqyonfZ7yAbrhTAFkVdooEnQ4%2B1YY%3D"
             }
           ]
         },
         "Mini Tin": {
           "count": 1,
-          "min": 55,
-          "median": 55,
+          "min": 275.67,
+          "median": 275.67,
           "cheapest": [
             {
-              "title": "Pokemon TCG Mega Evolution - Ascended Heroes Mini Tin Assorted ",
-              "price": 55,
-              "url": "https://www.ebay.com.au/itm/820436832853?_skw=pokemon+ascended+heroes&hash=itembf05d89255:g:VlYAAeSwwv9rETbw"
+              "title": "Set of 2 Pokemon TCG Ascended Heroes Mini Tin 5-Pack Costco Box SEALED - 10 Tins",
+              "price": 275.67,
+              "url": "https://www.ebay.com.au/itm/860207586074?_skw=pokemon+ascended+heroes&hash=itemc8485e1b1a:g:WmMAAeSwtoxrFKdg"
             }
           ]
         }
       }
     },
     "perfect-order": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon perfect order",
       "kinds": {
         "Booster Box": {
           "count": 15,
-          "min": 260,
+          "min": 250,
           "median": 290,
           "cheapest": [
+            {
+              "title": "Pokemon TCG Perfect Order Booster Box - Factory sealed 36 Packs Box",
+              "price": 250,
+              "url": "https://www.ebay.com.au/itm/840168883216?_skw=pokemon+perfect+order&hash=itemc39df7c410:g:~kMAAeSwleRrCN6G"
+            },
             {
               "title": "Pokémon TCG Mega Evolution Perfect Order Sealed Booster Box",
               "price": 260,
               "url": "https://www.ebay.com.au/itm/128224402240?_skw=pokemon+perfect+order&hash=item1ddac51b40:g:MBQAAeSwRORrDNGW"
-            },
-            {
-              "title": "Pokemon TCG Perfect Order Booster Box - Factory sealed 36 Packs Box",
-              "price": 260,
-              "url": "https://www.ebay.com.au/itm/840168883216?_skw=pokemon+perfect+order&hash=itemc39df7c410:g:~kMAAeSwleRrCN6G"
             },
             {
               "title": "Pokémon TCG Mega Evolution Perfect Order English Booster Box 100 Cards",
@@ -356,11 +351,38 @@
             }
           ]
         },
+        "Booster Pack": {
+          "count": 11,
+          "min": 7.5,
+          "median": 42.95,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG Perfect Order English Booster Pack",
+              "price": 7.5,
+              "url": "https://www.ebay.com.au/itm/128147111966?_skw=pokemon+perfect+order&hash=item1dd629c01e:g:x0YAAeSwZvtq-iUC"
+            },
+            {
+              "title": "Pokemon Perfect Order Sleeved Booster - Random Art New Sealed",
+              "price": 10,
+              "url": "https://www.ebay.com.au/itm/800941037239?_skw=pokemon+perfect+order&hash=itemba7bce56b7:g:6cwAAeSwFFJq~pP-"
+            },
+            {
+              "title": "Pokémon TCG Mega Evolution Perfect Order Booster Pack 10 Cards English 6+",
+              "price": 10,
+              "url": "https://www.ebay.com.au/itm/840191675242?_skw=pokemon+perfect+order&hash=itemc39f538b6a:g:WkQAAeSwqANrEsK-"
+            }
+          ]
+        },
         "Elite Trainer Box": {
           "count": 18,
-          "min": 107.49,
-          "median": 146.64,
+          "min": 105.18,
+          "median": 139.97,
           "cheapest": [
+            {
+              "title": "Pokemon TCG Mega Evolution Perfect Order Elite Trainer Box English 2024",
+              "price": 105.18,
+              "url": "https://www.ebay.com.au/itm/880180912699?_skw=pokemon+perfect+order&hash=itemcceedee23b:g:hU8AAeSwwTFrFDbC"
+            },
             {
               "title": "Perfect Order Elite Trainer Box - Mega Evolution - Pokemon TCG - Sealed",
               "price": 107.49,
@@ -370,40 +392,13 @@
               "title": "Pokémon TCG Mega Evolution: Perfect Order Elite Trainer Box English",
               "price": 117.3,
               "url": "https://www.ebay.com.au/itm/820429524073?_skw=pokemon+perfect+order&hash=itembf05690c69:g:lKIAAeSwXg1rER3B"
-            },
-            {
-              "title": "Pokemon - Perfect Order Elite Trainer Box (ETB) ✅ IN HAND ✅",
-              "price": 129,
-              "url": "https://www.ebay.com.au/itm/178556260217?_skw=pokemon+perfect+order&hash=item2992c84f79:g:6YEAAeSwTP1pw2mC"
-            }
-          ]
-        },
-        "Booster Pack": {
-          "count": 13,
-          "min": 7.5,
-          "median": 32.36,
-          "cheapest": [
-            {
-              "title": "Pokémon TCG Perfect Order English Booster Pack",
-              "price": 7.5,
-              "url": "https://www.ebay.com.au/itm/128147111966?_skw=pokemon+perfect+order&hash=item1dd629c01e:g:x0YAAeSwZvtq-iUC"
-            },
-            {
-              "title": "Pokemon TCG Mega Evolution Perfect Order - Booster Pack",
-              "price": 8.95,
-              "url": "https://www.ebay.com.au/itm/318184001578?_skw=pokemon+perfect+order&hash=item4a153e902a:g:SMkAAeSwAxtp5-4O"
-            },
-            {
-              "title": "Pokémon TCG Perfect Order Sleeved Booster Pack",
-              "price": 9.99,
-              "url": "https://www.ebay.com.au/itm/147706524436?_skw=pokemon+perfect+order&hash=item2263feb314:g:McsAAeSwGdJrDpMb"
             }
           ]
         },
         "Booster Bundle": {
-          "count": 8,
+          "count": 10,
           "min": 60,
-          "median": 64.63,
+          "median": 64.49,
           "cheapest": [
             {
               "title": "Pokémon TCG Mega Evolution Perfect Order Booster Bundle",
@@ -411,21 +406,21 @@
               "url": "https://www.ebay.com.au/itm/377097157998?_skw=pokemon+perfect+order&hash=item57ccbdfd6e:g:OXcAAeSwBXRp1jHM"
             },
             {
+              "title": "Pokemon TCG Mega Evolution Perfect Order Booster Bundle",
+              "price": 60,
+              "url": "https://www.ebay.com.au/itm/366851474179?_skw=pokemon+perfect+order&hash=item556a0d4303:g:W7EAAeSwc-Fp4KqJ"
+            },
+            {
               "title": "Pokemon Perfect Order Booster Bundle Factory Sealed",
               "price": 61.39,
               "url": "https://www.ebay.com.au/itm/820391486380?_skw=pokemon+perfect+order&hash=itembf0324a3ac:g:lxMAAeSw~oZrBSKa"
-            },
-            {
-              "title": "Perfect Order Booster Bundle - Mega Evolution - Pokemon TCG - Sealed",
-              "price": 62.49,
-              "url": "https://www.ebay.com.au/itm/820085242357?_skw=pokemon+perfect+order&hash=itembef0e3b9f5:g:roMAAeSwweRqmjnz"
             }
           ]
         },
         "Blister": {
-          "count": 8,
+          "count": 9,
           "min": 10.02,
-          "median": 33.73,
+          "median": 34.95,
           "cheapest": [
             {
               "title": "Pokemon TCG: Mega Evolution—Perfect Order Blister - Assorted - x1",
@@ -464,13 +459,13 @@
       }
     },
     "chaos-rising": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon chaos rising",
       "kinds": {
         "Booster Box": {
-          "count": 16,
+          "count": 12,
           "min": 69.99,
-          "median": 308.1,
+          "median": 309.11,
           "cheapest": [
             {
               "title": "2026  Cards Chaos Rising Booster Box 36 Packs 360 Cards English TCG For Kids",
@@ -483,16 +478,16 @@
               "url": "https://www.ebay.com.au/itm/960266331364?_skw=pokemon+chaos+rising&hash=itemdf945564e4:g:vPgAAeSwrJZrEJa4"
             },
             {
-              "title": "Pokémon TCG: Chaos Rising Booster Box Bundle (2 Boxes)",
-              "price": 133.2,
-              "url": "https://www.ebay.com.au/itm/198838673915?_skw=pokemon+chaos+rising&hash=item2e4bb561fb:g:UKYAAeSwUD9rD2IG"
+              "title": "Pokémon TCG Mega Evolution Chaos Rising Booster Box ✅Sealed ✅No Tears",
+              "price": 286.99,
+              "url": "https://www.ebay.com.au/itm/298716803895?_skw=pokemon+chaos+rising&hash=item458ce8b337:g:W3QAAeSwQ6Jqu7KT&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7n46XPHUxC1OHA3GfvTROxbYGUvS%2Fc0c4zYTVq4y8B1kdFcVNpLuv1wmdF2AmpZpXZPT3yvwRjyIc950t%2BKTseNcKANY7lQ9gBT8xG0K%2BXESkk3Xo7nhg1LTU3yRC1IhoTn0vdBOg9UwNchO09Hzzw7jHbze9fdEG8vHDzDCBTfYi2OE2KIT%2BOEnQgujpGr6nGtZjwDt%2FmwrTTdjqN6Xc297FBobhl98zBYh1rG9CGEQG8acOjx9Duh39OtHJM05B6SU1QD9WXK3crFvURkh8NXtmDJtwJl%2FUQeS8OEuSl5hQ%3D%3D"
             }
           ]
         },
         "Elite Trainer Box": {
-          "count": 23,
+          "count": 30,
           "min": 4.99,
-          "median": 126.84,
+          "median": 127.9,
           "cheapest": [
             {
               "title": "Fennekin - MEP 080 - Black Star Promo - Chaos Rising ETB - Pokemon Card - SEALED",
@@ -500,43 +495,43 @@
               "url": "https://www.ebay.com.au/itm/168896875167?_skw=pokemon+chaos+rising&hash=item275309ca9f:g:7AwAAeSweihq~o4R"
             },
             {
-              "title": "Chaos Rising Elite Trainer Box Sealed Pokemon",
-              "price": 110,
-              "url": "https://www.ebay.com.au/itm/237191848325?_skw=pokemon+chaos+rising&hash=item3739bc6185:g:9HAAAeSwrwNq~o-2"
+              "title": "Pokémon Chaos Rising Elite Trainer Box",
+              "price": 100,
+              "url": "https://www.ebay.com.au/itm/801006927672?_skw=pokemon+chaos+rising&hash=itemba7fbbbf38:g:0LcAAeSwTh1rBkJS"
             },
             {
-              "title": "Pokémon TCG Mega Evolution Chaos Rising ETB",
-              "price": 112,
-              "url": "https://www.ebay.com.au/itm/227646161655?_skw=pokemon+chaos+rising&hash=item3500c4c2f7:g:EdgAAeSwhR5rEpQl"
+              "title": "Pokémon TCG Mega Evolution Chaos Rising Elite Trainer Box 9 Packs English 2024",
+              "price": 110,
+              "url": "https://www.ebay.com.au/itm/128235088651?_skw=pokemon+chaos+rising&hash=item1ddb682b0b:g:5b8AAeSwRdFrDDQG"
             }
           ]
         },
         "Booster Bundle": {
-          "count": 14,
-          "min": 50.11,
-          "median": 70.99,
+          "count": 10,
+          "min": 64.3,
+          "median": 72.47,
           "cheapest": [
-            {
-              "title": "Pokemon Chaos Rising Booster Bundle - 6x Booster Packs - Sealed",
-              "price": 50.11,
-              "url": "https://www.ebay.com.au/itm/327491460030?_skw=pokemon+chaos+rising&hash=item4c40031bbe:g:aycAAeSwAANrEgzj"
-            },
             {
               "title": "Pokemon Chaos Rising Booster Bundle Sealed/ New",
               "price": 64.3,
               "url": "https://www.ebay.com.au/itm/336928240896?_skw=pokemon+chaos+rising&hash=item4e727cf500:g:YEIAAeSwko9q~qJV"
             },
             {
-              "title": "Pokemon TCG Mega Evolution Chaos Rising Booster Bundle SEALED",
-              "price": 64.3,
-              "url": "https://www.ebay.com.au/itm/407400641282?_skw=pokemon+chaos+rising&hash=item5edaf87302:g:LMAAAeSw78xrDg40"
+              "title": "Mega Evolution—Chaos Rising Booster Bundle",
+              "price": 67.47,
+              "url": "https://www.ebay.com.au/itm/128230908983?_skw=pokemon+chaos+rising&hash=item1ddb286437:g:~XEAAeSwXTxrES3E"
+            },
+            {
+              "title": "Pokémon TCG Mega Evolution—Chaos Rising Booster Bundle - 6 Packs English",
+              "price": 69.42,
+              "url": "https://www.ebay.com.au/itm/960277151392?_skw=pokemon+chaos+rising&hash=itemdf94fa7ea0:g:EVIAAeSwhk9rFDRi"
             }
           ]
         },
         "Booster Pack": {
           "count": 11,
           "min": 8.5,
-          "median": 16.69,
+          "median": 14.88,
           "cheapest": [
             {
               "title": "Chaos Rising Pokémon TCG 1x Booster Pack – Sealed",
@@ -544,19 +539,31 @@
               "url": "https://www.ebay.com.au/itm/407041944013?_skw=pokemon+chaos+rising&hash=item5ec59729cd:g:bJ4AAeSwPX1q0lhw"
             },
             {
-              "title": "Pokemon TCG: Mega Evolution—Chaos Rising Sleeved Booster - Assorted pack",
-              "price": 10.5,
-              "url": "https://www.ebay.com.au/itm/800951102617?_skw=pokemon+chaos+rising&hash=itemba7c67ec99:g:KVYAAeSw1OVrAtRF"
-            },
-            {
               "title": "Pokemon Chaos Rising Sleeved Booster Pack ",
               "price": 10.5,
               "url": "https://www.ebay.com.au/itm/206343654743?_skw=pokemon+chaos+rising&hash=item300b0a4d57:g:tOcAAeSwHk1qLSON"
+            },
+            {
+              "title": "POKEMON CHAOS RISING BOOSTER PACK HOOPA POKEMON TCG 10 CARDS EN",
+              "price": 11,
+              "url": "https://www.ebay.com.au/itm/940142185885?_skw=pokemon+chaos+rising&hash=itemdae4d74d9d:g:jNYAAeSwKGBrEXeQ"
+            }
+          ]
+        },
+        "Case": {
+          "count": 1,
+          "min": 1750,
+          "median": 1750,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG Chaos Rising Booster Box Case of 6",
+              "price": 1750,
+              "url": "https://www.ebay.com.au/itm/920196952384?_skw=pokemon+chaos+rising&hash=itemd640033140:g:7aMAAeSwbDlrC7Kn"
             }
           ]
         },
         "Blister": {
-          "count": 11,
+          "count": 9,
           "min": 14.99,
           "median": 35,
           "cheapest": [
@@ -571,33 +578,16 @@
               "url": "https://www.ebay.com.au/itm/287742803572?_skw=pokemon+chaos+rising&hash=item42fecebe74:g:gWAAAeSwmnJq~oP1"
             },
             {
-              "title": "Pitch Black & Chaos Rising Blister w/Gengar-Mimikyu-Marshadow SAME DAY DISPATCH",
-              "price": 28.21,
-              "url": "https://www.ebay.com.au/itm/377699962054?_skw=pokemon+chaos+rising&hash=item57f0ac0cc6:g:kVEAAeSwv1FrEKz6"
-            }
-          ]
-        },
-        "Case": {
-          "count": 2,
-          "min": 161.27,
-          "median": 955.64,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG Chaos Rising Elite Trainer Box (ETB) – Inc Acrylic Case",
-              "price": 161.27,
-              "url": "https://www.ebay.com.au/itm/840174025230?_skw=pokemon+chaos+rising&hash=itemc39e463a0e:g:Z3IAAeSwHtlrC0x~"
-            },
-            {
-              "title": "Pokemon TCG Chaos Rising Booster Box Case of 6",
-              "price": 1750,
-              "url": "https://www.ebay.com.au/itm/920196952384?_skw=pokemon+chaos+rising&hash=itemd640033140:g:7aMAAeSwbDlrC7Kn"
+              "title": "Pokemon TCG Zarude 2-Pack Blister Chaos Rising Pitch Black Sealed",
+              "price": 28.99,
+              "url": "https://www.ebay.com.au/itm/960206853823?_skw=pokemon+chaos+rising&hash=itemdf90c9d6bf:g:q6QAAeSwba9rEgOp"
             }
           ]
         },
         "Collection": {
           "count": 2,
           "min": 80,
-          "median": 88,
+          "median": 84.5,
           "cheapest": [
             {
               "title": "Pokémon TCG: Mega Evolution Chaos Rising Build & Battle Box ENGLISH SEALED",
@@ -605,27 +595,27 @@
               "url": "https://www.ebay.com.au/itm/920178299402?_skw=pokemon+chaos+rising&hash=itemd63ee6920a:g:~f8AAeSwcPprBTxj"
             },
             {
-              "title": "Pokémon TCG Mega Greninja-EX Premium Collection Box - Chaos Rising",
-              "price": 95.99,
-              "url": "https://www.ebay.com.au/itm/407394683548?_skw=pokemon+chaos+rising&hash=item5eda9d8a9c:g:OsAAAeSw2NhrCnox"
+              "title": "Mega Greninja ex Premium Collection Box Sealed Pokémon TCG Chaos Rising Pokemon",
+              "price": 89,
+              "url": "https://www.ebay.com.au/itm/257679422855?_skw=pokemon+chaos+rising&hash=item3bfee3f587:g:ccwAAeSwB7tqfqzH"
             }
           ]
         }
       }
     },
     "pitch-black": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon pitch black",
       "kinds": {
         "Elite Trainer Box": {
-          "count": 23,
+          "count": 29,
           "min": 118.15,
-          "median": 151.89,
+          "median": 159.99,
           "cheapest": [
             {
               "title": "Pokémon TCG Mega Evolution Pitch Black Elite Trainer Box",
               "price": 118.15,
-              "url": "https://www.ebay.com.au/itm/960173310070?_skw=pokemon+pitch+black&hash=itemdf8eca0076:g:bR8AAeSwY39q8Wyj&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m5YQf8iNC5G46OAzjHGSDpRZuS8p1HZKU%2BCrV%2BE8Sr4fUD0Mp6NhEF%2FJwiEEFFPnARq%2BUNAhKlyPCDcXFYIJ5jfZ59jVObRim1ioOyb0Nouo6ueBFWFeftfKIQ7lF%2B62fFLy9LQIilFBWGHtP7oD68det%2F8XRDaQDVo3QE2ggSLk8Z2SkE1A2SQZSMs8U24wymBhkiQDkEDEqAZuIYOp81Yy8S1DgWac109adWPifIKxYy6c3teceuqnTmC54lQ5EOwWN7RcX7%2BnPD%2BczDl8c6is6i390RqsYdsdqEZ%2FxUsg%3D%3D"
+              "url": "https://www.ebay.com.au/itm/960173310070?_skw=pokemon+pitch+black&hash=itemdf8eca0076:g:bR8AAeSwY39q8Wyj&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7m5YQf8iNC5G46OAzjHGSDpRZuS8p1HZKU%2BCrV%2BE8Sr4fUD0Mp6NhEF%2FJwiEEFFPnARq%2BUNAhKlyPCDcXFYIJ5jfZ59jVObRim1ioOyb0Nouo6ueBFWFeftfKIQ7lF%2B62c9byuOiRwS0EnV4d0AOmxeDERDTi%2FYHKY13RoKYJ0WTwsMx1b%2FlV0UT8i91z3A6yH18X7FlE67di4kB8mIr4bOsL76xX8xhzYI3eKVIblPw6EQLKiMpbk9EriDinT0v3aJg%2BOs3KFh1I8H9AidfjpFhYK6vPolPacsvqUVkOBdzw%3D%3D"
             },
             {
               "title": "Pokemon Pitch Black Elite Trainer Box (ETB) ✅IN HAND✅",
@@ -657,10 +647,15 @@
           ]
         },
         "Booster Box": {
-          "count": 10,
-          "min": 275,
+          "count": 12,
+          "min": 273,
           "median": 328.79,
           "cheapest": [
+            {
+              "title": "Pokemon TCG Mega Evolution Pitch Black Booster Box 36 Packs Factory Sealed NEW",
+              "price": 273,
+              "url": "https://www.ebay.com.au/itm/860205606249?_skw=pokemon+pitch+black&hash=itemc8483fe569:g:xgwAAeSw9uxrE7ZL"
+            },
             {
               "title": "Pokemon TCG Mega Evolution Pitch Black Booster Box 36 Packs Sealed English",
               "price": 275,
@@ -670,28 +665,23 @@
               "title": "Pokémon Pitch Black Booster Box Sealed",
               "price": 280,
               "url": "https://www.ebay.com.au/itm/940132709166?_skw=pokemon+pitch+black&hash=itemdae446b32e:g:MNoAAeSwxOFrDL~F"
-            },
-            {
-              "title": "Pokemon TCG Pitch Black Booster Box *Damaged*",
-              "price": 294.99,
-              "url": "https://www.ebay.com.au/itm/377663527939?_skw=pokemon+pitch+black&hash=item57ee801c03:g:h-YAAeSwVsBrAP7I"
             }
           ]
         },
         "Booster Bundle": {
-          "count": 6,
-          "min": 64.34,
-          "median": 77.58,
+          "count": 5,
+          "min": 70.08,
+          "median": 74.95,
           "cheapest": [
-            {
-              "title": "Pokemon TCG Mega Evolution Pitch Black Booster Bundle Sealed 6 Booster Packs",
-              "price": 64.34,
-              "url": "https://www.ebay.com.au/itm/287773397782?_skw=pokemon+pitch+black&hash=item4300a19316:g:CSQAAeSwEZNrB-Ph"
-            },
             {
               "title": "Pokémon TCG Mega Evolution Pitch Black Booster Bundle 6 Packs 36 Cards",
               "price": 70.08,
               "url": "https://www.ebay.com.au/itm/820424635419?_skw=pokemon+pitch+black&hash=itembf051e741b:g:rGkAAeSwGl5rD5rA"
+            },
+            {
+              "title": "Pokemon TCG Mega Evolutions Pitch Black Booster Bundle Factory Sealed",
+              "price": 71.59,
+              "url": "https://www.ebay.com.au/itm/960277122673?_skw=pokemon+pitch+black&hash=itemdf94fa0e71:g:D2MAAeSwg5FrFDDM"
             },
             {
               "title": "Pokémon TCG Pitch Black Booster Bundle New Sealed ✅️in stock",
@@ -722,23 +712,6 @@
             }
           ]
         },
-        "Case": {
-          "count": 2,
-          "min": 186.32,
-          "median": 792.71,
-          "cheapest": [
-            {
-              "title": "Pokemon Pitch Black Pokemon Center Elite Trainer Box (ETB) – Inc Acrylic Case",
-              "price": 186.32,
-              "url": "https://www.ebay.com.au/itm/840173994359?_skw=pokemon+pitch+black&hash=itemc39e45c177:g:G70AAeSwX59rC0cQ"
-            },
-            {
-              "title": "🔥Pokemon Pitch Black Elite Trainer Box ETB CASE OF 10 SEALED🔥NO LABEL",
-              "price": 1399.1,
-              "url": "https://www.ebay.com.au/itm/407392064055?_skw=pokemon+pitch+black&hash=item5eda759237:g:BjkAAeSwBPVrCQL2"
-            }
-          ]
-        },
         "Booster Pack": {
           "count": 15,
           "min": 8.99,
@@ -758,6 +731,23 @@
               "title": "Pokemon - Pitch Black ME05 Mega Evolution Booster Pack",
               "price": 9.95,
               "url": "https://www.ebay.com.au/itm/287615652128?_skw=pokemon+pitch+black&hash=item42f73a9120:g:UhoAAeSwgblqWYzz"
+            }
+          ]
+        },
+        "Case": {
+          "count": 2,
+          "min": 1399.1,
+          "median": 1492.3,
+          "cheapest": [
+            {
+              "title": "🔥Pokemon Pitch Black Elite Trainer Box ETB CASE OF 10 SEALED🔥NO LABEL",
+              "price": 1399.1,
+              "url": "https://www.ebay.com.au/itm/407392064055?_skw=pokemon+pitch+black&hash=item5eda759237:g:BjkAAeSwBPVrCQL2"
+            },
+            {
+              "title": "Pokemon Pitch Black Booster Box Case of 6 Factory Sealed 216 Packs English",
+              "price": 1585.51,
+              "url": "https://www.ebay.com.au/itm/307320225263?_skw=pokemon+pitch+black&hash=item478db67def:g:9V4AAeSwasRrFGEl"
             }
           ]
         },
@@ -788,63 +778,102 @@
       }
     },
     "30th-celebration": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon 30th celebration",
       "kinds": {
-        "Booster Pack": {
-          "count": 5,
-          "min": 53.7,
-          "median": 87.5,
-          "cheapest": [
-            {
-              "title": "Pokémon TCG 30th Celebration English Booster Pack 1 Pack (10 Cards)",
-              "price": 53.7,
-              "url": "https://www.ebay.com.au/itm/407411886255?_skw=pokemon+30th+celebration&hash=item5edba408af:g:o-YAAeSw0XhrE2pg"
-            },
-            {
-              "title": "Pokémon TCG 30th Celebration English Booster Packs Lot - 4 Packs",
-              "price": 85.5,
-              "url": "https://www.ebay.com.au/itm/407411894202?_skw=pokemon+30th+celebration&hash=item5edba427ba:g:gKsAAeSw9uxrE2wb"
-            },
-            {
-              "title": "Pokemon 30th Celebration Anniversary Booster Packs x5 English",
-              "price": 87.5,
-              "url": "https://www.ebay.com.au/itm/860117892300?_skw=pokemon+30th+celebration&hash=itemc843057ccc:g:Ct4AAeSwW~pq9umk"
-            }
-          ]
-        },
         "Ultra Premium Collection": {
-          "count": 6,
-          "min": 110,
-          "median": 457.45,
+          "count": 5,
+          "min": 150,
+          "median": 175.88,
           "cheapest": [
-            {
-              "title": "Pokemon 30th Celebration Night UPC Umbreon MEP 110 Black Star Promo SEALED",
-              "price": 110,
-              "url": "https://www.ebay.com.au/itm/287779966286?_skw=pokemon+30th+celebration&hash=item430105cd4e:g:HA8AAeSwEqxrEx0P"
-            },
             {
               "title": "Pokemon 30th Celebration UPC NIGHT Pikachu Umbreon SEALED PROMOS",
-              "price": 135,
+              "price": 150,
               "url": "https://www.ebay.com.au/itm/327493048159?_skw=pokemon+30th+celebration&hash=item4c401b575f:g:o9MAAeSwRXJrE2U5"
             },
             {
-              "title": "Pokemon 30th celebration booster pack x 20 from UPC",
-              "price": 305,
-              "url": "https://www.ebay.com.au/itm/287780232450?_skw=pokemon+30th+celebration&hash=item430109dd02:g:cPEAAeSweXtrE0XL"
+              "title": "Pokemon 30th celebration booster pack x 10 from UPC",
+              "price": 159.7,
+              "url": "https://www.ebay.com.au/itm/287782363241?_skw=pokemon+30th+celebration&hash=item43012a6069:g:cPEAAeSweXtrE0XL"
+            },
+            {
+              "title": "Pokemon 30th Celebration 10 x packs English from night UPC",
+              "price": 175.88,
+              "url": "https://www.ebay.com.au/itm/327494050149?_skw=pokemon+30th+celebration&hash=item4c402aa165:g:HCsAAeSw76JrFE2S"
+            }
+          ]
+        },
+        "Booster Bundle": {
+          "count": 4,
+          "min": 113.99,
+          "median": 128.75,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG: 30th Celebration Booster Bundle BOBU ENGLISH",
+              "price": 113.99,
+              "url": "https://www.ebay.com.au/itm/267853789910?_skw=pokemon+30th+celebration&hash=item3e5d547ad6:g:GOUAAeSwKgprBgxM&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7noYugwMyTRdN4qJkmLF5MOw%2FyQYRj%2BgkLLWwuAffdJx33EOBkp7a5RsD1ABqz6fth%2B893kpDR0t2DupcKv%2FJFoSh3%2F6M87Ds6OLI7XzDvLPhfsLJYuiHkakCk2ZQ5a0fYHpZ5uwq0nvK597Jmf1jLi%2B8QW9%2Fipinzi4ZqaFDWlZDRGmzjLR6D%2B1kKMq5IvyA3S1ECRGx1xPtQIDWjbevKKxfxEDFGesGDz03xcSduyleD6C%2FDODpZJVen1PEyZzrdSZDd%2BOMADsI94qDQOCksbBXczzqj%2FcLEtfTzqA3WYLNZqDkYv5EKXmtL2Ool0cwU%3D"
+            },
+            {
+              "title": "Pokemon 30th Celebration Booster Bundle Box (Sealed)",
+              "price": 119,
+              "url": "https://www.ebay.com.au/itm/227643970790?_skw=pokemon+30th+celebration&hash=item3500a354e6:g:sJYAAeSwAUBq39jJ"
+            },
+            {
+              "title": "Pokémon Pokémon TCG 30th Celebration Booster Bundle (6 Packs)",
+              "price": 138.49,
+              "url": "https://www.ebay.com.au/itm/407407545865?_skw=pokemon+30th+celebration&hash=item5edb61ce09:g:bIkAAeSw5qVrETii"
+            }
+          ]
+        },
+        "Collection": {
+          "count": 9,
+          "min": 57.94,
+          "median": 104.61,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG 30th Celebration Knock Out Collection",
+              "price": 57.94,
+              "url": "https://www.ebay.com.au/itm/880177818175?_skw=pokemon+30th+celebration&hash=itemcceeafaa3f:g:s~gAAeSwNhtrEs74"
+            },
+            {
+              "title": "Pokémon TCG 30th Celebration Sylveon ex Collection Box Promo Oversized Booster",
+              "price": 90,
+              "url": "https://www.ebay.com.au/itm/128235082996?_skw=pokemon+30th+celebration&hash=item1ddb6814f4:g:YZIAAeSwgG5rFCfD"
+            },
+            {
+              "title": "Pokemon TCG 30th Celebration ex Box - Greninja/Sylveon ASSORTED- NEW - MINT",
+              "price": 90.8,
+              "url": "https://www.ebay.com.au/itm/960266316681?_skw=pokemon+30th+celebration&hash=itemdf94552b89:g:47kAAeSwxp9rEJS7"
+            }
+          ]
+        },
+        "Elite Trainer Box": {
+          "count": 9,
+          "min": 167.06,
+          "median": 224,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG 30th Celebration Elite Trainer Box ETB BF Doorbuster 5",
+              "price": 167.06,
+              "url": "https://www.ebay.com.au/itm/206636275728?_skw=pokemon+30th+celebration&hash=item301c7b5810:g:n6MAAeSwbc1rCHXC&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7lDunkirp7r4VZEIQA7xRPeX3QQ08IwUcm2upjv0dWrgni09XggEFsKjVHRDi7HI48yyjYucy1HaGxbDlzhZGkolPBiZp0R8RtJUhlA3mmHyKV7oOK%2BAOgghXxDgJDk8WAW3ElkuKkon%2BjTVKE5N3dvN44mFDf4yqujp1LSGg5ZygGiiOVkQhJxVAFdmBAwjAuQamnLHAi2N5Nolv4W0V0NXkI1QFX2BWb2NRz8PXOzy9WyS4y7%2BIwss1O%2FbbETbF82QBpw3lVmtUyKDL10dx5ccYC9a54mkIxc58GUTe%2FJBf3DEzMkKMEq1Htx76X4cFU%3D"
+            },
+            {
+              "title": "Pokémon TCG 30th Celebration Elite Trainer Box ETB Brand New SEALED",
+              "price": 210,
+              "url": "https://www.ebay.com.au/itm/860203384791?_skw=pokemon+30th+celebration&hash=itemc8481dffd7:g:MWkAAeSws7trErRM"
+            },
+            {
+              "title": "Pokemon 30th Celebration Elite Trainer Box ETB Sealed English",
+              "price": 215,
+              "url": "https://www.ebay.com.au/itm/327493409739?_skw=pokemon+30th+celebration&hash=item4c4020dbcb:g:xWoAAeSw-CprE8Gh"
             }
           ]
         },
         "Tin": {
-          "count": 8,
+          "count": 7,
           "min": 74.9,
-          "median": 81.24,
+          "median": 85.49,
           "cheapest": [
-            {
-              "title": "Pokémon TCG 30th Celebration Tin Box Sylveon Promo Booster 2026 - 4 Packs Sealed",
-              "price": 74.9,
-              "url": "https://www.ebay.com.au/itm/860199231227?_skw=pokemon+30th+celebration&hash=itemc847de9efb:g:teIAAeSwZc5rEQQD"
-            },
             {
               "title": "Pokémon 30th Celebration Greninja ex Tin Sealed (4 Booster Packs cards inside)",
               "price": 74.9,
@@ -854,84 +883,11 @@
               "title": "✅ FREE SHIPPING Pokemon TCG 30th Celebration 4 Booster Tin – Assorted Designs",
               "price": 76.95,
               "url": "https://www.ebay.com.au/itm/336887951006?_skw=pokemon+30th+celebration&hash=item4e70162e9e:g:LaIAAeSwdpBq84g8"
-            }
-          ]
-        },
-        "Booster Bundle": {
-          "count": 7,
-          "min": 66.81,
-          "median": 123.53,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG 30th Celebration Booster Bundle English Sealed BF Doorbuster 6",
-              "price": 66.81,
-              "url": "https://www.ebay.com.au/itm/206636275727?_skw=pokemon+30th+celebration&hash=item301c7b580f:g:KcYAAeSwBfJrCHW8&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7nr5YwX87DzZ96Pw6XedROXOJDqb0ONlPtiMS9ISt8hyKfRmYS8qhyj%2B7DtEfC3DbjCVg%2BEN86PnA24emL5R5KZtATdDZ0ilrIoRvo3oZvEoZhMoz%2BaiwKP3kfqJX4lVvBJXtaMpUJNmzlSipqMfL3V%2BK1BnA7mMYEOcB8AkkCla4%2F12hIM0ye89j7cwkX0QuQJinXluEY%2FxtUh1euk2%2Bvlm9I%2BtjFrwaR5TOpRo2eDFL09kB1rE%2Fi0r8qrhPKKqSfBticcDLawpPed9wdoiY%2BuEJKOtvAs8%2FBglqBqN%2BKw9V1lfGEKSkVQwiZ820qghK0%3D"
             },
             {
-              "title": "Pokémon TCG: 30th Celebration Booster Bundle BOBU ENGLISH",
-              "price": 113.99,
-              "url": "https://www.ebay.com.au/itm/267853789910?_skw=pokemon+30th+celebration&hash=item3e5d547ad6:g:GOUAAeSwKgprBgxM&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7noYugwMyTRdN4qJkmLF5MOw%2FyQYRj%2BgkLLWwuAffdJx33EOBkp7a5RsD1ABqz6fth%2B893kpDR0t2DupcKv%2FJFoSh3%2F6M87Ds6OLI7XzDvLPhfsLJYuiHkakCk2ZQ5a0faMcSoxdF7L9fd30KbHyXwrPS9F2TgliIh8dScGIZeczwXZcuYef%2BNSVpCCcPaVKrNChTdpSXu55FyqqEaZLmF%2B5YSEtLDJT%2Br%2BzJaiYIwLoXHJdSWtS0vPf%2ByjuHV3FlKBAOxfGEO8XVGNBAVhoq03QEsTdh1IrbfrKEPw63YVnFc3FSUCE5Dip3iiiOac4KQ%3D"
-            },
-            {
-              "title": "Pokemon 30th Celebration Booster Bundle Box (Sealed)",
-              "price": 119,
-              "url": "https://www.ebay.com.au/itm/227643970790?_skw=pokemon+30th+celebration&hash=item3500a354e6:g:sJYAAeSwAUBq39jJ"
-            }
-          ]
-        },
-        "Elite Trainer Box": {
-          "count": 8,
-          "min": 167.06,
-          "median": 233.57,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG 30th Celebration Elite Trainer Box ETB BF Doorbuster 5",
-              "price": 167.06,
-              "url": "https://www.ebay.com.au/itm/206636275728?_skw=pokemon+30th+celebration&hash=item301c7b5810:g:n6MAAeSwbc1rCHXC&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7lDunkirp7r4VZEIQA7xRPeX3QQ08IwUcm2upjv0dWrgni09XggEFsKjVHRDi7HI48yyjYucy1HaGxbDlzhZGkolPBiZp0R8RtJUhlA3mmHyKV7oOK%2BAOgghXxDgJDk8WD6njczUlX4f8JrE%2Frd1SYIh0tcu7g9U%2FJmtd6eNkQEjYJ2MvOQycL2Xy8v80uck3HBN%2FtEEcsj%2Bjqmj9x39fDhCzMGk8C1OL5OGRcgK95g9iGpaDUz5HHVNUJvdEtXuta8D0uubaRXDTfu8Kga97O7fPN%2BuoXsp8hoglPm43Y0DKKriroh7Np4JsIuxbKuRbQ%3D"
-            },
-            {
-              "title": "Pokémon TCG 30th Celebration Elite Trainer Box ETB Brand New SEALED",
-              "price": 210,
-              "url": "https://www.ebay.com.au/itm/860203384791?_skw=pokemon+30th+celebration&hash=itemc8481dffd7:g:MWkAAeSws7trErRM"
-            },
-            {
-              "title": "Pokemon 30th Celebration Elite Trainer Box  ETB (Sealed)",
-              "price": 222,
-              "url": "https://www.ebay.com.au/itm/327476271853?_skw=pokemon+30th+celebration&hash=item4c3f1b5aed:g:r-8AAeSwD2Fq39B6"
-            }
-          ]
-        },
-        "Collection": {
-          "count": 9,
-          "min": 57.94,
-          "median": 117.3,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG 30th Celebration Knock Out Collection",
-              "price": 57.94,
-              "url": "https://www.ebay.com.au/itm/880177818175?_skw=pokemon+30th+celebration&hash=itemcceeafaa3f:g:s~gAAeSwNhtrEs74"
-            },
-            {
-              "title": "Pokemon 30th Celebration ex Box Assorted Sealed English",
-              "price": 85,
-              "url": "https://www.ebay.com.au/itm/377393138776?_skw=pokemon+30th+celebration&hash=item57de624c58:g:NFYAAeSwS0BqcZuv"
-            },
-            {
-              "title": "Pokémon TCG 30th Celebration Mew Figurine Collection Box- Sealed",
-              "price": 91.59,
-              "url": "https://www.ebay.com.au/itm/820438684247?_skw=pokemon+30th+celebration&hash=itembf05f4d257:g:~3cAAeSwrZ5rE4OC"
-            }
-          ]
-        },
-        "Booster Box": {
-          "count": 1,
-          "min": 115.89,
-          "median": 115.89,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG 30th Celebration Anniversary M6A Booster Box 120 Cards Sealed 2026",
-              "price": 115.89,
-              "url": "https://www.ebay.com.au/itm/860147482105?_skw=pokemon+30th+celebration&hash=itemc844c8fdf9:g:XxwAAeSw8KJq-m3j&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7m68AbW4AzrKZ%2BZWjqYFTCaDSQHHVEkS34ofM7Hta3S1BNUIlmR3lXIGmxKP%2B%2BNbKz7KmRXVQBj%2F27zeR1NQknZn6NjYAPrpex7tM5yy1CgCepaKbpLvRJZnWqsMQkYU1wUCg6FFG%2FaXV0%2FZGLEL23qwFe4dYsh1%2BVkBxfa1MrLiU2k%2Bjmy1Tr1sXyOW%2FMeskJvbs7ybYHO3eaA26%2BBA9HzmgAaga85n6SaQMq4OZxsi4HjYFBUvXsLky0ItoOA9BPIibLfjJXn8kGPysQLeEvPZ9IfY8xbPqcfPA3GKzGPnqnNDr9MNGHPSH0KP7yYcFM%3D"
+              "title": "Pokemon TCG 30th Celebration 4 Booster Tin – Assorted Designs Free Shipping",
+              "price": 76.99,
+              "url": "https://www.ebay.com.au/itm/168853107985?_skw=pokemon+30th+celebration&hash=item27506df511:g:2lEAAeSwOIRq84jG"
             }
           ]
         },
@@ -951,22 +907,56 @@
               "url": "https://www.ebay.com.au/itm/407407729045?_skw=pokemon+30th+celebration&hash=item5edb649995:g:0qUAAeSw6HxrEVDd"
             }
           ]
+        },
+        "Booster Pack": {
+          "count": 4,
+          "min": 53.7,
+          "median": 127.64,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG 30th Celebration English Booster Pack 1 Pack (10 Cards)",
+              "price": 53.7,
+              "url": "https://www.ebay.com.au/itm/407411886255?_skw=pokemon+30th+celebration&hash=item5edba408af:g:o-YAAeSw0XhrE2pg"
+            },
+            {
+              "title": "Pokemon TCG 30th Celebration ex Box 4 Booster Packs + Promo Sealed English",
+              "price": 84.99,
+              "url": "https://www.ebay.com.au/itm/801007105028?_skw=pokemon+30th+celebration&hash=itemba7fbe7404:g:LNsAAeSwGkprFEN2"
+            },
+            {
+              "title": "Pokémon TCG 30th Celebration Booster Pack Lot 12 Packs Pikachu",
+              "price": 170.29,
+              "url": "https://www.ebay.com.au/itm/407411891844?_skw=pokemon+30th+celebration&hash=item5edba41e84:g:lM4AAeSw~6FrE2tD"
+            }
+          ]
+        },
+        "Booster Box": {
+          "count": 1,
+          "min": 115.89,
+          "median": 115.89,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG 30th Celebration Anniversary M6A Booster Box 120 Cards Sealed 2026",
+              "price": 115.89,
+              "url": "https://www.ebay.com.au/itm/860147482105?_skw=pokemon+30th+celebration&hash=itemc844c8fdf9:g:XxwAAeSw8KJq-m3j&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7m68AbW4AzrKZ%2BZWjqYFTCaDSQHHVEkS34ofM7Hta3S1BNUIlmR3lXIGmxKP%2B%2BNbKz7KmRXVQBj%2F27zeR1NQknZn6NjYAPrpex7tM5yy1CgCepaKbpLvRJZnWqsMQkYU1ypw1DwrqPaDC3fJmDgfOBG8oHfX%2B9MD0nW%2Fsf7LS7YGW8AVe9NV%2B%2B%2F0i3RwnMLXXmTEM33kx3Y5m7VmpTH5rePH5EcZN0c05y1i2QsXG29%2F201UjHpuvaGgaqzlaLeAaNsPI175qfOnQ3HBgdMMngs%2BJegnW9Znm%2FAyqPCcqeG7SphG7yhBeH%2FjGN0av0L2qc%3D"
+            }
+          ]
         }
       }
     },
     "30th-celebration-classic-collection": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon 30th celebration classic collection",
       "kinds": {
         "Collection": {
           "count": 42,
           "min": 13.73,
-          "median": 130.47,
+          "median": 130,
           "cheapest": [
             {
               "title": "Misty - 18/132 - ME: 30th Celebration Classic Collection - NM - Pokemon",
               "price": 13.73,
-              "url": "https://www.ebay.com.au/itm/257877830060?_skw=pokemon+30th+celebration+classic+collection&hash=item3c0ab769ac:g:CMgAAeSw8wZqzamw&amdata=enc%3AAQALAAABEOf5zIIojhOf%2BkQK%2Bxzjn7mri7eoYUg1J%2FdorqAugerJ7DGIcB1aNWCdnBAqsRAzGRfVTGExH4lf3Ar741tOCI8%2F7cjUruwndREcXNVX8XkAlp%2F3qGI0eZ7QnAuhKW3Ky47w6njp%2FyZ6lz4E6dCUmjJtMyewY36TQ7M%2Fi0%2FxvhRMqew2Pz2Nu0umBiFIaCpEZPqAlfzcpyMK6h8L0WvCGOwXk8fvBsiwX6smpcTX45LJY936j0OR0a9EeUoBYwErAxcDqsuR93C0xc%2BwMjUBRUv9nmhy0zwFwL7yNIpadPW67R8TVsfd38IbQoZmSzEOgPBvQwvFjUEA7tPzqi26qDS8PQgjIaEiSV8AWjXIeitB"
+              "url": "https://www.ebay.com.au/itm/257877830060?_skw=pokemon+30th+celebration+classic+collection&hash=item3c0ab769ac:g:CMgAAeSw8wZqzamw"
             },
             {
               "title": "MISTY 18/132 - POKEMON 30TH CELEBRATION CLASSIC COLLECTION HOLO - NM/M 🌴",
@@ -981,9 +971,9 @@
           ]
         },
         "Booster Pack": {
-          "count": 13,
+          "count": 14,
           "min": 113.59,
-          "median": 140.86,
+          "median": 140.43,
           "cheapest": [
             {
               "title": "Pokémon TCG 30th Celebration Classic Collection Booster Pack",
@@ -1013,9 +1003,9 @@
               "url": "https://www.ebay.com.au/itm/206729915468?_skw=pokemon+30th+celebration+classic+collection&hash=item3022102c4c:g:ue0AAeSwT6hq9~ln"
             },
             {
-              "title": "Pokemon TCG 30th Celebration Classic Collection Pack | Sealed | Day UPC ✅ ",
+              "title": "Pokémon TCG 30th Celebration Classic Collection Pack | Sealed | Day UPC",
               "price": 134.16,
-              "url": "https://www.ebay.com.au/itm/287779165453?_skw=pokemon+30th+celebration+classic+collection&hash=item4300f9950d:g:R5QAAeSwJ~FrErNp"
+              "url": "https://www.ebay.com.au/itm/336930717767?_skw=pokemon+30th+celebration+classic+collection&hash=item4e72a2c047:g:NhYAAeSwXFBrFKSz"
             },
             {
               "title": "Pokemon 30th Celebration - Classic Collection Pack from Night UPC | Sealed ✅ ",
@@ -1027,13 +1017,13 @@
       }
     },
     "delta-reign": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon delta reign",
       "kinds": {
         "Booster Pack": {
-          "count": 13,
+          "count": 11,
           "min": 9.5,
-          "median": 83.52,
+          "median": 75.12,
           "cheapest": [
             {
               "title": "Pokemon Delta Reign Booster Packs - 4 in an artset",
@@ -1041,19 +1031,41 @@
               "url": "https://www.ebay.com.au/itm/860117573790?_skw=pokemon+delta+reign&hash=itemc84300a09e:g:nO0AAeSwCvVq7T~L"
             },
             {
+              "title": "Pokemon TCG Delta Reign Booster Pack",
+              "price": 10.5,
+              "url": "https://www.ebay.com.au/itm/168881823595?_skw=pokemon+delta+reign&hash=item2752241f6b:g:g6YAAeSw1FBrA~-T"
+            },
+            {
               "title": "Pokemon TCG Delta Reign Sleeved Booster Pack",
               "price": 12,
               "url": "https://www.ebay.com.au/itm/168842242678?_skw=pokemon+delta+reign&hash=item274fc82a76:g:ZBEAAeSwQopq8kch"
+            }
+          ]
+        },
+        "Booster Box": {
+          "count": 20,
+          "min": 267.15,
+          "median": 320,
+          "cheapest": [
+            {
+              "title": "Pokemon TCG - Mega Evolution Delta Reign Booster Box SEALED",
+              "price": 267.15,
+              "url": "https://www.ebay.com.au/itm/237223034146?_skw=pokemon+delta+reign&hash=item373b983d22:g:XpQAAeSwhsdrEGVt"
             },
             {
-              "title": "New Sealed Pokemon TCG DELTA REIGN - 4X Sleeved Booster Packs - Full Art Set!",
-              "price": 39.99,
-              "url": "https://www.ebay.com.au/itm/336925867474?_skw=pokemon+delta+reign&hash=item4e7258bdd2:g:YpoAAeSwBQtq~Sa8"
+              "title": "Pokemon TCG Mega Evolution Delta Reign Booster Box",
+              "price": 294.81,
+              "url": "https://www.ebay.com.au/itm/920220469269?_skw=pokemon+delta+reign&hash=itemd6416a0815:g:HKcAAeSwzLZrE3mO"
+            },
+            {
+              "title": "Pokemon TCG Mega Evolution Delta Reign Booster Box 36 Packs Sealed English",
+              "price": 295,
+              "url": "https://www.ebay.com.au/itm/377691849627?_skw=pokemon+delta+reign&hash=item57f030439b:g:6YsAAeSwnpRrDmXB"
             }
           ]
         },
         "Elite Trainer Box": {
-          "count": 29,
+          "count": 27,
           "min": 59,
           "median": 149.1,
           "cheapest": [
@@ -1074,32 +1086,10 @@
             }
           ]
         },
-        "Booster Box": {
-          "count": 18,
-          "min": 267.15,
-          "median": 329.97,
-          "cheapest": [
-            {
-              "title": "Pokemon TCG - Mega Evolution Delta Reign Booster Box SEALED",
-              "price": 267.15,
-              "url": "https://www.ebay.com.au/itm/237223034146?_skw=pokemon+delta+reign&hash=item373b983d22:g:XpQAAeSwhsdrEGVt"
-            },
-            {
-              "title": "Pokemon TCG Mega Evolution Delta Reign Booster Box 36 Packs Sealed English",
-              "price": 295,
-              "url": "https://www.ebay.com.au/itm/377691849627?_skw=pokemon+delta+reign&hash=item57f030439b:g:6YsAAeSwnpRrDmXB"
-            },
-            {
-              "title": "Pokemon TCG Mega Evolution Delta Reign Booster Box 36 Packs Sealed English",
-              "price": 295,
-              "url": "https://www.ebay.com.au/itm/377691845339?_skw=pokemon+delta+reign&hash=item57f03032db:g:8-EAAeSw5ahrDmVF"
-            }
-          ]
-        },
         "Booster Bundle": {
-          "count": 12,
+          "count": 13,
           "min": 65,
-          "median": 80,
+          "median": 79.95,
           "cheapest": [
             {
               "title": "Pokemon TCG: Mega Evolution Delta Reign Booster Bundle - Brand New & Sealed",
@@ -1112,21 +1102,21 @@
               "url": "https://www.ebay.com.au/itm/840177099316?_skw=pokemon+delta+reign&hash=itemc39e752234:g:xNEAAeSwJ1ZrDLWw"
             },
             {
-              "title": "Pokémon TCG Mega Evolution Delta Reign Booster Bundle IN HAND | SEALED",
-              "price": 70,
-              "url": "https://www.ebay.com.au/itm/407397221226?_skw=pokemon+delta+reign&hash=item5edac4436a:g:2eoAAeSwIIJrC3X~"
+              "title": "Pokemon TCG: Mega Evolution Delta Reign Booster Bundle",
+              "price": 69.99,
+              "url": "https://www.ebay.com.au/itm/168844386668?_skw=pokemon+delta+reign&hash=item274fe8e16c:g:w5AAAeSw87Bq7mw9"
             }
           ]
         },
         "Display": {
           "count": 4,
           "min": 308.1,
-          "median": 323.82,
+          "median": 318.17,
           "cheapest": [
             {
               "title": "Pokémon TCG Delta Reign Booster Box Sealed Display Rayquaza 6+",
               "price": 308.1,
-              "url": "https://www.ebay.com.au/itm/137917221854?_skw=pokemon+delta+reign&hash=item201c81cbde:g:yBMAAeSwpm5q8le3&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mlzeYCx9B%2F5wn1yxkPK7gsgAIiFTkVVWxs6V678KJ1bny83ptlnngBGySwPlSngxIIkaTUGvyKkVV%2FLJbyi3BdZzxMtHl8iLP9pEpxf9oZ4PKb%2FSCOV54Qry0G9nzKaqFRyYuyktQBWznPHhJgQ3q%2B9gAmoanJZ5DTf3S1fLihTIaKE57BOTovD64NCAXmLJmI1%2FsI%2BnirUQN9Ywha9bBm%2FFAOHnlMSLPqY%2FxgnGuOE4ru%2FVYIgZtGUQ%2B2UXOcMN3uw40h%2FE7sL93tpBXoFZrnv4Qla%2Bkv6oFYfVJmVN9Zbg%3D%3D"
+              "url": "https://www.ebay.com.au/itm/137917221854?_skw=pokemon+delta+reign&hash=item201c81cbde:g:yBMAAeSwpm5q8le3&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7mlzeYCx9B%2F5wn1yxkPK7gsgAIiFTkVVWxs6V678KJ1bny83ptlnngBGySwPlSngxIIkaTUGvyKkVV%2FLJbyi3BdZzxMtHl8iLP9pEpxf9oZ4PKb%2FSCOV54Qry0G9nzKaqFQotgkpjMSdQ3UZiRjp5Wr4uk4VsPe2alRaxpoExPMsTwhWejUPc%2FIMb4mlQ2vZWn3mnRkXLPkWEw%2BXcyUHAFnoXsptBsQEROm7C2LSUmpb0SXpUSerBTOMbPT19kCv3ZvVNjijDBmrcG%2FDSI1ojdrJAniTMHccRz56cPKb8Jmew%3D%3D"
             },
             {
               "title": "Pokémon TCG Mega Evolution Delta Reign Booster Box Display ✅IN HAND✅",
@@ -1134,16 +1124,38 @@
               "url": "https://www.ebay.com.au/itm/168899550008?_skw=pokemon+delta+reign&hash=item2753329b38:g:FjEAAeSwPz5rD64V"
             },
             {
-              "title": "✅ FREE SHIP Pokemon TCG Mega Evolution Delta Reign Booster Box Display",
-              "price": 330,
-              "url": "https://www.ebay.com.au/itm/237213084546?_skw=pokemon+delta+reign&hash=item373b006b82:g:jcgAAeSwSexrCoi-"
+              "title": "Pokemon - TCG - Mega Evolution—Delta Reign Booster Box Display English (SEALED) ",
+              "price": 318.7,
+              "url": "https://www.ebay.com.au/itm/860195532036?_skw=pokemon+delta+reign&hash=itemc847a62d04:g:-pgAAeSwQkJrD4XL"
+            }
+          ]
+        },
+        "Blister": {
+          "count": 8,
+          "min": 25,
+          "median": 48.73,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG Mega Evolution Delta Reign Three-Booster Blister",
+              "price": 25,
+              "url": "https://www.ebay.com.au/itm/206688885782?_skw=pokemon+delta+reign&hash=item301f9e1c16:g:Q9QAAeSwladrFEfc"
+            },
+            {
+              "title": "Pokémon TCG: Mega Evolution 6 Delta Reign 3-Booster Blister",
+              "price": 32.99,
+              "url": "https://www.ebay.com.au/itm/880167220483?_skw=pokemon+delta+reign&hash=itemccee0df503:g:fqYAAeSwnnNrDk0n"
+            },
+            {
+              "title": "Pokemon TCG Delta Reign 1-Pack Blister Xerneas Deoxys Target Exclusive Sealed",
+              "price": 41.77,
+              "url": "https://www.ebay.com.au/itm/880178845630?_skw=pokemon+delta+reign&hash=itemcceebf57be:g:t4UAAeSwEPprEz7e"
             }
           ]
         },
         "Collection": {
           "count": 4,
           "min": 60,
-          "median": 80.77,
+          "median": 72.77,
           "cheapest": [
             {
               "title": "Pokémon TCG: Mega Evolution—Delta Reign Build & Battle Box",
@@ -1152,48 +1164,26 @@
             },
             {
               "title": "Delta Reign Build & Battle Box",
+              "price": 69,
+              "url": "https://www.ebay.com.au/itm/198846355440?_skw=pokemon+delta+reign&hash=item2e4c2a97f0:g:iMUAAeSwTqhrE8XM"
+            },
+            {
+              "title": "Delta Reign Build & Battle Box",
               "price": 76.54,
               "url": "https://www.ebay.com.au/itm/860172517543?_skw=pokemon+delta+reign&hash=itemc8464700a7:g:krgAAeSwByxrBStP"
-            },
-            {
-              "title": "Pokémon TCG Delta Reign Build and Battle Box - Avaliable Now",
-              "price": 85,
-              "url": "https://www.ebay.com.au/itm/257841602275?_skw=pokemon+delta+reign&hash=item3c088e9ee3:g:a28AAeSwvIxq8Bf~"
-            }
-          ]
-        },
-        "Blister": {
-          "count": 4,
-          "min": 49.95,
-          "median": 268.41,
-          "cheapest": [
-            {
-              "title": "Mega Evolution Delta Reign Pokemon TCG Sealed Blister Booster Art Set - 4 Packs",
-              "price": 49.95,
-              "url": "https://www.ebay.com.au/itm/307274534077?_skw=pokemon+delta+reign&hash=item478afd4cbd:g:bQUAAeSwQ1xq8eeD"
-            },
-            {
-              "title": "Pokemon Delta Reign Blister Pack ERROR, Upside Down  Booster Pack",
-              "price": 66.83,
-              "url": "https://www.ebay.com.au/itm/840180567333?_skw=pokemon+delta+reign&hash=itemc39eaa0d25:g:jEgAAeSwyv9rDiej"
-            },
-            {
-              "title": "✅x50✅Pokemon TCG Delta Reign Assorted Sleeved Blister Packs Sealed Booster Packs",
-              "price": 469.99,
-              "url": "https://www.ebay.com.au/itm/800902407271?_skw=pokemon+delta+reign&hash=itemba7980e467:g:m1UAAeSwSulq8~vR"
             }
           ]
         }
       }
     },
     "flowing-fists": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon flowing fists",
       "kinds": {
         "Elite Trainer Box": {
           "count": 32,
           "min": 150.35,
-          "median": 187.61,
+          "median": 189.13,
           "cheapest": [
             {
               "title": "Pokemon Mega Evolution Flowing Fists Elite Trainer Box ETB Sealed Pre-Sale",
@@ -1201,43 +1191,21 @@
               "url": "https://www.ebay.com.au/itm/168901017797?_skw=pokemon+flowing+fists&hash=item27534900c5:g:7JMAAeSwSbxrEHm9"
             },
             {
-              "title": "✅PRESALE✅ Pokemon TCG Flowing Fists ETB Elite Trainer Box CONFIRMED not 30th",
-              "price": 155.55,
-              "url": "https://www.ebay.com.au/itm/137980671563?_skw=pokemon+flowing+fists&hash=item202049f64b:g:h5UAAeSwsRlrD9A8"
-            },
-            {
               "title": "✅ PRESALE ✅Flowing Fists Elite Trainer Box ETB English Sealed  Pokemon TCG F",
               "price": 160,
-              "url": "https://www.ebay.com.au/itm/128211740615?_skw=pokemon+flowing+fists&hash=item1dda03e7c7:g:bX8AAeSw~6tq~4Ms"
-            }
-          ]
-        },
-        "Booster Box": {
-          "count": 19,
-          "min": 264.13,
-          "median": 400,
-          "cheapest": [
-            {
-              "title": "POKEMON ME07 FLOWING FISTS BOOSTER BOX Feb 6 Pre-Order",
-              "price": 264.13,
-              "url": "https://www.ebay.com.au/itm/257884287732?_skw=pokemon+flowing+fists&hash=item3c0b19f2f4:g:s6MAAeSwbW5rDLGk"
+              "url": "https://www.ebay.com.au/itm/128234779714?_skw=pokemon+flowing+fists&hash=item1ddb637442:g:bX8AAeSw~6tq~4Ms"
             },
             {
-              "title": "Pokémon Mega Evolution: Flowing Fists Booster Box (Presell) English Factory Seal",
-              "price": 275.82,
-              "url": "https://www.ebay.com.au/itm/327465547330?_skw=pokemon+flowing+fists&hash=item4c3e77b642:g:ZH8AAeSw6CJrEd85"
-            },
-            {
-              "title": "✅ PRESALE ✅ Pokemon TCG Flowing Fists Booster Box English Sealed",
-              "price": 319.99,
-              "url": "https://www.ebay.com.au/itm/920216310083?_skw=pokemon+flowing+fists&hash=itemd6412a9143:g:gr0AAeSwMMprEjzH"
+              "title": "Pokemon Mega Evolution Flowing Fists Elite Trainer Box  ETB SEALED Presale",
+              "price": 160.31,
+              "url": "https://www.ebay.com.au/itm/128232955526?_skw=pokemon+flowing+fists&hash=item1ddb479e86:g:vDcAAeSw-zBrEqUq"
             }
           ]
         },
         "Case": {
-          "count": 9,
+          "count": 10,
           "min": 1191.47,
-          "median": 2099.99,
+          "median": 2175,
           "cheapest": [
             {
               "title": "Pokémon Mega Evolution: Flowing Fists Elite Trainer Box Case (10x Units) (Presel",
@@ -1256,10 +1224,32 @@
             }
           ]
         },
+        "Booster Box": {
+          "count": 17,
+          "min": 319.99,
+          "median": 417.68,
+          "cheapest": [
+            {
+              "title": "✅ PRESALE ✅ Pokemon TCG Flowing Fists Booster Box English Sealed",
+              "price": 319.99,
+              "url": "https://www.ebay.com.au/itm/920216310083?_skw=pokemon+flowing+fists&hash=itemd6412a9143:g:gr0AAeSwMMprEjzH"
+            },
+            {
+              "title": "POKEMON TCG: MEGA EVOLUTION FLOWING FISTS (ME07) BOOSTER BOX (36CT) Pre-Sale",
+              "price": 334.13,
+              "url": "https://www.ebay.com.au/itm/168901021507?_skw=pokemon+flowing+fists&hash=item2753490f43:g:Yv4AAeSwI7trEHr9"
+            },
+            {
+              "title": "Pokemon TCG: Flowing Fists Booster Box ✅️CONFIRMED PRESALE✅️ Factory Sealed",
+              "price": 336.99,
+              "url": "https://www.ebay.com.au/itm/127610606648?_skw=pokemon+flowing+fists&hash=item1db62f5438:g:m10AAeSwxAVrEmi2&amdata=enc%3AAQALAAAA8Of5zIIojhOf%2BkQK%2Bxzjn7lW1pwLSYxnrgloJw0ST6E8C1ly1hWrfIiuPJLdl3FQ8RqQNfoYxX9LujM%2Faa9TazZeYFnm3jp9NXyptQcteDUPHPiQ6tE7UsMjaPWY%2FV5D0C40rFtj50Hw9z%2BvuQMDFlxvE9o5wHeWogIwU%2Bc9aGq44p89NCEqfPLcQpgFWYt7APc8aLkWjleJ%2B5KWmtNBmjK34N2uRGXmsPu0ptsIKAaYPrUTgCsqkxMQQaBFp%2FqxHWGaBjrW4wyw49Kyg%2FdP%2BdsgiBvoBT2A3sujKMdCOT7NbZA1ujiMe97IclzpRBZzJg%3D%3D"
+            }
+          ]
+        },
         "Booster Bundle": {
-          "count": 7,
+          "count": 8,
           "min": 74.9,
-          "median": 80.18,
+          "median": 82.59,
           "cheapest": [
             {
               "title": "✅Presale✅ Flowing Fists Booster Bundle ",
@@ -1311,9 +1301,9 @@
               "url": "https://www.ebay.com.au/itm/267859277965?_skw=pokemon+flowing+fists&hash=item3e5da8388d:g:nkEAAeSwGdJrDK7j"
             },
             {
-              "title": "Pokémon Mega Evolution Flowing Fists Blister Pack Tynamo Promo Card & Coin ",
-              "price": 73.51,
-              "url": "https://www.ebay.com.au/itm/227646008249?_skw=pokemon+flowing+fists&hash=item3500c26bb9:g:9roAAeSwIXZrEnHt"
+              "title": "POKEMON ME07 FLOWING FISTS 3PK BLISTER Feb 6 Pre-Order",
+              "price": 41.09,
+              "url": "https://www.ebay.com.au/itm/257879619516?_skw=pokemon+flowing+fists&hash=item3c0ad2b7bc:g:ZncAAeSw3aJrDK4w"
             }
           ]
         },
@@ -1344,23 +1334,23 @@
       }
     },
     "30th-celebration-ultra-premium-collection": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon 30th celebration ultra premium collection",
       "kinds": {
         "Ultra Premium Collection": {
-          "count": 56,
+          "count": 61,
           "min": 34.95,
-          "median": 629.73,
+          "median": 629.99,
           "cheapest": [
-            {
-              "title": "✅Pokemon 30th Celebration Ultra Premium Collection UPC Day Accessories NEW✅",
-              "price": 34.95,
-              "url": "https://www.ebay.com.au/itm/860202278597?_skw=pokemon+30th+celebration+ultra+premium+collection&hash=itemc8480d1ec5:g:TcsAAeSw6CNrElNd"
-            },
             {
               "title": "Pokemon 30th Celebration Ultra Premium Collection UPC Day Accessories NEW✅",
               "price": 34.95,
               "url": "https://www.ebay.com.au/itm/860202278008?_skw=pokemon+30th+celebration+ultra+premium+collection&hash=itemc8480d1c78:g:TcsAAeSw6CNrElNd"
+            },
+            {
+              "title": "✅Pokemon 30th Celebration Ultra Premium Collection UPC Day Accessories NEW✅",
+              "price": 34.95,
+              "url": "https://www.ebay.com.au/itm/860202278597?_skw=pokemon+30th+celebration+ultra+premium+collection&hash=itemc8480d1ec5:g:TcsAAeSw6CNrElNd"
             },
             {
               "title": "Pokemon 30th Celebration Ultra Premium Collection UPC Night Accessories NEW✅",
@@ -1372,13 +1362,25 @@
       }
     },
     "deck-crafter-s-collection": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon deck crafter s collection",
       "kinds": {
+        "Elite Trainer Box": {
+          "count": 1,
+          "min": 218,
+          "median": 218,
+          "cheapest": [
+            {
+              "title": "Pokémon TCG 30th Celebration Elite Trainer Box + Deck Crafter’s Collection (2)",
+              "price": 218,
+              "url": "https://www.ebay.com.au/itm/800988350140?_skw=pokemon+deck+crafter+s+collection&hash=itemba7ea046bc:g:nDIAAeSwxptrDoL8"
+            }
+          ]
+        },
         "Collection": {
-          "count": 69,
+          "count": 71,
           "min": 8.28,
-          "median": 21.7,
+          "median": 22.25,
           "cheapest": [
             {
               "title": "Pokémon TCG Deck Crafter's Collection Sealed Pack Of 40 Cards | Meowth Ex",
@@ -1397,28 +1399,11 @@
             }
           ]
         },
-        "Elite Trainer Box": {
-          "count": 1,
-          "min": 218,
-          "median": 218,
-          "cheapest": [
-            {
-              "title": "Pokémon TCG 30th Celebration Elite Trainer Box + Deck Crafter’s Collection (2)",
-              "price": 218,
-              "url": "https://www.ebay.com.au/itm/800988350140?_skw=pokemon+deck+crafter+s+collection&hash=itemba7ea046bc:g:nDIAAeSwxptrDoL8"
-            }
-          ]
-        },
         "Booster Pack": {
-          "count": 8,
-          "min": 20.05,
-          "median": 23.86,
+          "count": 7,
+          "min": 20.95,
+          "median": 26,
           "cheapest": [
-            {
-              "title": "Pokémon TCG Deck Crafter’s Collection Meowth ex 40 Cards + Booster Pack EN 2026",
-              "price": 20.05,
-              "url": "https://www.ebay.com.au/itm/800916815411?_skw=pokemon+deck+crafter+s+collection&hash=itemba7a5cbe33:g:bCkAAeSwLcRq-Jtp"
-            },
             {
               "title": "Pokemon TCG 2026 Deck Crafter's Collection Meowth ex 40 Cards + Booster Pack",
               "price": 20.95,
@@ -1427,20 +1412,20 @@
             {
               "title": "Pokémon TCG | Deck Crafter's Collection 2026 (1 Booster Pack + 40 Cards) - New",
               "price": 21.7,
-              "url": "https://www.ebay.com.au/itm/366829392546?_skw=pokemon+deck+crafter+s+collection&hash=item5568bc52a2:g:oB0AAeSwi0BrAoaG&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7lKMJKB9QpTH0QJePrleG44ncSM7n%2BQxk%2BmFYzO3hDkJOfmemrIxJdTyD1McbhpXXgyKzQIq35OMYKlZWkLK6C7CH841wi0Q%2FrPOvj%2F6gwwFekwiS3ZYZRpcdg3HU6gZS5G0OTDB0j5gDfn3pm%2FsIi%2Bcm6lxCVoDYOGDlJ0CsGptO%2FzJbVZ68BVP%2FBnSNs3hD7PzsIgtJr3lthlddm4JkLNi%2Bt8gLduhL1Zha7sBS0JqqpQRzlc64wicWfdzlfDolvhp7jQUwLAI9qehLx0hXmJe9tLfgJhZgaKzI9RJli7taKZLcI34%2Fk8aPEN1YJ7DCI%3D"
+              "url": "https://www.ebay.com.au/itm/366829392546?_skw=pokemon+deck+crafter+s+collection&hash=item5568bc52a2:g:oB0AAeSwi0BrAoaG&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7lKMJKB9QpTH0QJePrleG447oQHF6S3wUgJb9tjSuuqTThCqFiYoPg%2BEzUGbOmHIH995HgzjGtc3Hmob6F6Wr652M1wGmsUXBxbuFvoDjiYHZjKF2taSF%2B0TKBqhF37iIFX%2B8e26ypP5rdI%2BoDp0T%2BCgwxuBdTfCiB%2BS8HB7%2BM9VmELY13sImw6nI6N%2BaUGH%2BfGFk0RFO7kVC1jy5rhO6dpd2RlwZw6wa04Wg8Ce7fLsAaXdvx6TjgLoRdS33%2F1W5vMWj7U1An9vwZdB%2FlN%2F2nwg7h6rDpN6k4McL%2F3mu07sFXvh3kY9B%2FE5W47hUqbgNU%3D"
+            },
+            {
+              "title": "Pokémon TCG Deck Crafter's Collection Meowth ex Booster Pack 1 Pack 40 Cards",
+              "price": 21.72,
+              "url": "https://www.ebay.com.au/itm/407328401740?_skw=pokemon+deck+crafter+s+collection&hash=item5ed6aa294c:g:QmIAAeSwsZJq5WqX"
             }
           ]
         },
         "Case": {
-          "count": 14,
-          "min": 123.62,
-          "median": 156.17,
+          "count": 13,
+          "min": 125.23,
+          "median": 160.31,
           "cheapest": [
-            {
-              "title": "Pokemon Deck Crafter's Collection Box 12 Box Case Factory Sealed English",
-              "price": 123.62,
-              "url": "https://www.ebay.com.au/itm/147714305859?_skw=pokemon+deck+crafter+s+collection&hash=item2264756f43:g:1JgAAeSwXg1rEyoN"
-            },
             {
               "title": "Pokemon Deck Crafter's Collection Box - 12 Box Case Factory Sealed",
               "price": 125.23,
@@ -1449,54 +1434,54 @@
             {
               "title": "Pokemon Deck Crafter's Collection Box Case Factory Sealed",
               "price": 148.5,
-              "url": "https://www.ebay.com.au/itm/287753327229?_skw=pokemon+deck+crafter+s+collection&hash=item42ff6f527d:g:4YIAAeSwwvJq36x8&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7mQw2ByVgZXOCmkuuRCcEkKRbb3VqFsi96%2BvzlY8t75v5%2BqcxLs6d1jC2%2F9tcaYfdGcRLIDis7BSOltJCuhO%2FAk1FsDWQ8GYVFBi8k%2FXbgLvMV1eZNuqZ6hBBtRAsidpgmHIrOiD13RlIlQt0%2B6qJMJQJjhYRo5RD%2FefKLV%2BpZQMILPNGQ7084D3U2d%2Bg2gcmM9G6B7oSVMoIfQK%2F6xyXRnYklRsVnAivovM1pDuC66810an9m6R15ZBQFfedwdUGjEjMhLAc4kAM5voUkZhOVK6t0Km5XL6CBs9wfErpPzkfBPkh7lJgQx89hryemYyxQ%3D"
+              "url": "https://www.ebay.com.au/itm/287753327229?_skw=pokemon+deck+crafter+s+collection&hash=item42ff6f527d:g:4YIAAeSwwvJq36x8&amdata=enc%3AAQALAAABAOf5zIIojhOf%2BkQK%2Bxzjn7mQw2ByVgZXOCmkuuRCcEkKRbb3VqFsi96%2BvzlY8t75v5%2BqcxLs6d1jC2%2F9tcaYfdGcRLIDis7BSOltJCuhO%2FAk1FsDWQ8GYVFBi8k%2FXbgLvMV1eZNuqZ6hBBtRAsidpgm1tRuJErA1jacdBfvJzNtlOO5050fhDK7bVV%2B5sS1HBJd52STWn%2FKh%2FS5qCpyDwq6mbcny63n%2FNH5BjWW6osf4Y1tlyrTrm%2FL8aKRTlyUcvJlue%2FL%2FqmJS3iZbtVNSRx1hV8W5ovPYS%2F6k7rDQhHnCV0ntiPsxgM0168sBRuIxuwe%2FgFO5yEjzIFjqP0Ev8Uk%3D"
+            },
+            {
+              "title": "Pokemon TCG Deck Crafter's Collection 2026 Meowth EX Sealed 12 Box CASE",
+              "price": 150.35,
+              "url": "https://www.ebay.com.au/itm/147677792308?_skw=pokemon+deck+crafter+s+collection&hash=item2262484834:g:ajEAAeSwYkpq9fY9"
             }
           ]
         }
       }
     },
     "black-bolt-white-flare-unova-heavy-hitters-premium-collection": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon black bolt white flare unova heavy hitters premium collection",
       "kinds": {
         "Collection": {
           "count": 32,
-          "min": 189.99,
-          "median": 250,
+          "min": 175,
+          "median": 236.13,
           "cheapest": [
             {
-              "title": "Pokemon Black Bolt & White Flare Unova Heavy Hitters Premium Collection Sealed!",
-              "price": 189.99,
-              "url": "https://www.ebay.com.au/itm/307317065509?_skw=pokemon+black+bolt+white+flare+unova+heavy+hitters+premium+collection&hash=item478d864725:g:WzsAAeSwIbdrEd5r"
+              "title": "Pokemon Black Bolt & White Flare Unova Heavy Hitters Premium Collection",
+              "price": 175,
+              "url": "https://www.ebay.com.au/itm/820436763697?_skw=pokemon+black+bolt+white+flare+unova+heavy+hitters+premium+collection&hash=itembf05d78431:g:T5cAAeSwIChrFKdj"
+            },
+            {
+              "title": "Pokémon TCG Black Bolt & White Flare Unova Heavy Hitters Premium Collection Box",
+              "price": 183.78,
+              "url": "https://www.ebay.com.au/itm/128234389214?_skw=pokemon+black+bolt+white+flare+unova+heavy+hitters+premium+collection&hash=item1ddb5d7ede:g:hIYAAeSwPVFrE6go"
             },
             {
               "title": "✅Pokemon Black Bolt & White Flare Unova Heavy Hitters Premium Collection Presale",
               "price": 190,
               "url": "https://www.ebay.com.au/itm/920194202441?_skw=pokemon+black+bolt+white+flare+unova+heavy+hitters+premium+collection&hash=itemd63fd93b49:g:i50AAeSw4S9rACpk"
-            },
-            {
-              "title": "✅Pokemon Black Bolt & White Flare Unova Heavy Hitters Premium Collection Presale",
-              "price": 190,
-              "url": "https://www.ebay.com.au/itm/820436763697?_skw=pokemon+black+bolt+white+flare+unova+heavy+hitters+premium+collection&hash=itembf05d78431:g:11gAAeSwLmdrExeb"
             }
           ]
         }
       }
     },
     "mega-forces-tin": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon mega forces tin",
       "kinds": {
         "Case": {
           "count": 7,
-          "min": 233.89,
+          "min": 248.92,
           "median": 275.59,
           "cheapest": [
-            {
-              "title": "Pokemon TCG Mega Forces Tin Case 6x - Factory Sealed",
-              "price": 233.89,
-              "url": "https://www.ebay.com.au/itm/137986361920?_skw=pokemon+mega+forces+tin&hash=item2020a0ca40:g:JYQAAeSwBj9rEwNt"
-            },
             {
               "title": "Pokemon TCG Mega Forces Tin Case 6x - Factory Sealed",
               "price": 248.92,
@@ -1506,14 +1491,24 @@
               "title": "Pokemon Mega Forces Tin CASE (6 Tins) Brand New Factory Sealed",
               "price": 250.59,
               "url": "https://www.ebay.com.au/itm/327486057853?_skw=pokemon+mega+forces+tin&hash=item4c3fb0ad7d:g:Us4AAeSwGmVrDivL"
+            },
+            {
+              "title": "Pokemon Mega Forces Tin Sealed Case (6 Tins)",
+              "price": 265.64,
+              "url": "https://www.ebay.com.au/itm/840189970422?_skw=pokemon+mega+forces+tin&hash=itemc39f3987f6:g:tUgAAeSw1~hrEgin"
             }
           ]
         },
         "Tin": {
-          "count": 71,
-          "min": 51.78,
-          "median": 70.15,
+          "count": 62,
+          "min": 41.75,
+          "median": 74.34,
           "cheapest": [
+            {
+              "title": "Pokémon TCG Mega Forces Tin – Mega Zeraora ex",
+              "price": 41.75,
+              "url": "https://www.ebay.com.au/itm/237227532282?_skw=pokemon+mega+forces+tin&hash=item373bdcdffa:g:1jAAAeSwZLVrFFQ0"
+            },
             {
               "title": "Pokemon TCG Mega Forces Tin Darkrai EX- SEALED",
               "price": 51.78,
@@ -1523,30 +1518,13 @@
               "title": "Pokémon Pokémon TCG Mega Forces Tin Mega Darkrai EX Sealed 2026",
               "price": 51.79,
               "url": "https://www.ebay.com.au/itm/287779839703?_skw=pokemon+mega+forces+tin&hash=item430103ded7:g:OE0AAeSwv9JrEwOp"
-            },
-            {
-              "title": "Pokémon TCG Darkrai EX Mega Forces Tin New & Sealed ",
-              "price": 54.25,
-              "url": "https://www.ebay.com.au/itm/860202905073?_skw=pokemon+mega+forces+tin&hash=itemc84816adf1:g:9ooAAeSwxAVrEpDj"
-            }
-          ]
-        },
-        "Booster Box": {
-          "count": 1,
-          "min": 248.91,
-          "median": 248.91,
-          "cheapest": [
-            {
-              "title": "Pokémon TCG Mega Forces Tin Mega Zeraora-EX Booster Box English Metal MPN SEALED",
-              "price": 248.91,
-              "url": "https://www.ebay.com.au/itm/198843063957?_skw=pokemon+mega+forces+tin&hash=item2e4bf85e95:g:5J4AAeSwKBBrEdQ1"
             }
           ]
         }
       }
     },
     "mega-greninja-ex-league-battle-deck": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon mega greninja ex league battle deck",
       "kinds": {
         "Battle Deck": {
@@ -1576,7 +1554,7 @@
       }
     },
     "valentine-s-box": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon valentine s box",
       "kinds": {
         "Collection": {
@@ -1604,7 +1582,7 @@
         "Booster Pack": {
           "count": 6,
           "min": 100,
-          "median": 101.14,
+          "median": 103.52,
           "cheapest": [
             {
               "title": "Pokémon TCG Valentine’s Box Collect & Share Booster Packs 20 Packs 1 Pre-sale",
@@ -1612,23 +1590,45 @@
               "url": "https://www.ebay.com.au/itm/800924928711?_skw=pokemon+valentine+s+box&hash=itemba7ad88ac7:g:9ecAAeSw~cNq-vYz"
             },
             {
-              "title": "🔥Pokemon Valentine's Box w/ 20 Booster Packs English (Pre Sale,Ship Jan 15th)🔥",
-              "price": 100.23,
-              "url": "https://www.ebay.com.au/itm/185823972785?_skw=pokemon+valentine+s+box&hash=item2b43f8cdb1:g:gaMAAeSw7yprEcE0"
-            },
-            {
               "title": "Pokemon TCG Valentine's Box 2027 Collect & Share 20 Booster Packs *PRESALE*",
               "price": 100.87,
               "url": "https://www.ebay.com.au/itm/336896788777?_skw=pokemon+valentine+s+box&hash=item4e709d0929:g:S~YAAeSwJuhq9~MK"
+            },
+            {
+              "title": "Pokémon TCG Valentine's Box 20 Collect & Share Booster Packs English Presale",
+              "price": 101.4,
+              "url": "https://www.ebay.com.au/itm/920170126068?_skw=pokemon+valentine+s+box&hash=itemd63e69daf4:g:J6kAAeSwyMNrAkhV"
             }
           ]
         }
       }
     },
     "pokemon-day-2027-collection": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon pokemon day 2027 collection",
       "kinds": {
+        "Collection": {
+          "count": 10,
+          "min": 46.96,
+          "median": 80.22,
+          "cheapest": [
+            {
+              "title": "POKEMON DAY 2027 COLLECTION Jan 29 Pre-Order",
+              "price": 46.96,
+              "url": "https://www.ebay.com.au/itm/257879559118?_skw=pokemon+pokemon+day+2027+collection&hash=item3c0ad1cbce:g:XCkAAeSweZ9rDLM~"
+            },
+            {
+              "title": "✅PRESALE ✅ Pokemon Day 2027 Collection 30th Anniversary Pikachu Promo 3 Packs",
+              "price": 70,
+              "url": "https://www.ebay.com.au/itm/117546789880?_skw=pokemon+pokemon+day+2027+collection&hash=item1b5e55abf8:g:0rAAAeSweIZrCm5W"
+            },
+            {
+              "title": "PRESALE - Pokemon Day 2027 Collection Pikachu Promo Jan 2027",
+              "price": 71.75,
+              "url": "https://www.ebay.com.au/itm/327493150873?_skw=pokemon+pokemon+day+2027+collection&hash=item4c401ce899:g:Q3sAAeSw0ZFrAPrP"
+            }
+          ]
+        },
         "Case": {
           "count": 2,
           "min": 286.9,
@@ -1658,28 +1658,6 @@
             }
           ]
         },
-        "Collection": {
-          "count": 10,
-          "min": 46.96,
-          "median": 80.22,
-          "cheapest": [
-            {
-              "title": "POKEMON DAY 2027 COLLECTION Jan 29 Pre-Order",
-              "price": 46.96,
-              "url": "https://www.ebay.com.au/itm/257879559118?_skw=pokemon+pokemon+day+2027+collection&hash=item3c0ad1cbce:g:XCkAAeSweZ9rDLM~"
-            },
-            {
-              "title": "✅PRESALE ✅ Pokemon Day 2027 Collection 30th Anniversary Pikachu Promo 3 Packs",
-              "price": 70,
-              "url": "https://www.ebay.com.au/itm/117546789880?_skw=pokemon+pokemon+day+2027+collection&hash=item1b5e55abf8:g:0rAAAeSweIZrCm5W"
-            },
-            {
-              "title": "PRESALE - Pokemon Day 2027 Collection Pikachu Promo Jan 2027",
-              "price": 71.75,
-              "url": "https://www.ebay.com.au/itm/327493150873?_skw=pokemon+pokemon+day+2027+collection&hash=item4c401ce899:g:Q3sAAeSw0ZFrAPrP"
-            }
-          ]
-        },
         "Blister": {
           "count": 6,
           "min": 65,
@@ -1705,13 +1683,13 @@
       }
     },
     "mega-rayquaza-ex-premium-tournament-collection": {
-      "checked": "2026-12-05T06:01:15.495Z",
+      "checked": "2026-12-06T00:23:10.487Z",
       "query": "pokemon mega rayquaza ex premium tournament collection",
       "kinds": {
         "Collection": {
-          "count": 20,
+          "count": 21,
           "min": 180,
-          "median": 220.59,
+          "median": 220,
           "cheapest": [
             {
               "title": "Pokémon TCG Mega Rayquaza ex Premium Tournament Collection (presale) Sealed 2027",
