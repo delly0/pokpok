@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T00:31:15.304Z",
+  "updated": "2026-12-06T01:04:49.757Z",
   "fx": 1.5225,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
@@ -6452,7 +6452,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-05"
+      "at": "2026-12-06"
     },
     "delta-reign": {
       "setId": "me6",
