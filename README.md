@@ -57,7 +57,7 @@ npm run scrape        # needs network access to the shop
 
 ### Shop catalogues
 
-`data/shops.json` lists Shopify shops. For each one the scraper reads `<shop>/collections/<name>/products.json` (first path that works), keeps sealed Pokémon products whose title matches a release's `keywords` in `src/data.js`, and shows the cheapest in-stock row per shop, release and product type. Same politeness rules as above. Each run records which path worked and how many products matched (`source: "catalog-run"` lines in `data/observations.jsonl`). Add a shop: append to `data/shops.json`, then `npm run validate`. Add `keywords` (lowercase) to a new release so products can find it.
+`data/shops.json` lists Shopify shops. For each one the scraper reads `<shop>/collections/<name>/products.json` (first path that works), keeps sealed Pokémon products whose title matches a release's `keywords` in `src/data.js`, and shows the cheapest in-stock row per shop, release and product type. Same politeness rules as above. Each run records which path worked and how many products matched (`source: "catalog-run"` lines in `data/observations.jsonl`). Add a shop: run the "Probe shops" workflow (Actions tab) with the domain to see if it can be read, append it to `data/shops.json`, then `npm run validate`. Add `keywords` (lowercase) to a new release so products can find it.
 
 ### eBay Australia
 
@@ -96,7 +96,7 @@ Status key: done, in progress, planned. Everything here is free to run.
 | 1 | Faster checks and alerts: shops read every 4 hours, alerts sent minutes after a change | done (see "Faster checks") |
 | 2 | Favourite Pokémon: marks, card list, alerts | done, needs card lists to fill in (see "Favourite Pokémon") |
 | 3 | Backup and sync: file and sync code | done |
-| 4 | More shops: WooCommerce product feeds (public, like Shopify's), and fix Hobbykitz which reads but matches nothing | planned |
+| 4 | More shops: 15 Shopify shops now (added Good Games, Kollecter, Pushas, Ozzie Collectables, Cardbot; Hobbykitz dropped, it only sells model kits). WooCommerce not needed yet: no AU card shop checked uses it | done |
 | 5 | Collection value: what your sealed boxes are worth now (eBay median) against what you paid | planned |
 | 6 | Budget planner: "A$500 over 3 months" picks from upcoming releases at the cheapest in-stock prices | planned |
 | 7 | Typical preorder timing: "preorders usually open about N weeks before release", from our event history | planned (needs a few weeks of data) |

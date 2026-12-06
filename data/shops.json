@@ -1,13 +1,157 @@
 [
-  {"id": "pokebox", "retailer": "Pokébox", "origin": "https://pokebox.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg", "/collections/pokemon"]},
-  {"id": "gameology", "retailer": "Gameology", "origin": "https://www.gameology.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-trading-card-game"]},
-  {"id": "gamescorner", "retailer": "The Games Corner", "origin": "https://www.thegamescorner.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-cards"]},
-  {"id": "hobbyco", "retailer": "HobbyCo", "origin": "https://www.hobbyco.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-cards"]},
-  {"id": "hobbykitz", "retailer": "Hobbykitz", "origin": "https://www.hobbykitz.com.au", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/pokemon-cards"]},
-  {"id": "onestoppokeshop", "retailer": "One Stop Poke Shop", "origin": "https://onestoppokeshop.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg", "/collections/pokemon", "/collections/all"]},
-  {"id": "gdgames", "retailer": "GD Games", "origin": "https://www.gdgames.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg-australia", "/collections/pokemon-tcg", "/collections/pokemon"]},
-  {"id": "collectiblemadness", "retailer": "Collectible Madness", "origin": "https://collectiblemadness.com.au", "currency": "AUD", "paths": ["/collections/pokemon-trading-card-game", "/collections/pokemon-tcg", "/collections/pokemon"]},
-  {"id": "dropstore", "retailer": "Dropstore", "origin": "https://dropstore.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg", "/collections/pokemon"]},
-  {"id": "clickandcollectables", "retailer": "Click and Collectables", "origin": "https://clickandcollectables.com.au", "currency": "AUD", "paths": ["/collections/pokemon-tcg-cards-sealed-products-australia", "/collections/pokemon-tcg", "/collections/pokemon"]},
-  {"id": "aussealed", "retailer": "Aus Sealed", "origin": "https://aussealed.com", "currency": "AUD", "paths": ["/collections/pokemon", "/collections/pokemon-tcg", "/collections/all"]}
+  {
+    "id": "pokebox",
+    "retailer": "Pok\u00e9box",
+    "origin": "https://pokebox.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon-tcg",
+      "/collections/pokemon"
+    ]
+  },
+  {
+    "id": "gameology",
+    "retailer": "Gameology",
+    "origin": "https://www.gameology.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon",
+      "/collections/pokemon-tcg",
+      "/collections/pokemon-trading-card-game"
+    ]
+  },
+  {
+    "id": "gamescorner",
+    "retailer": "The Games Corner",
+    "origin": "https://www.thegamescorner.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon",
+      "/collections/pokemon-tcg",
+      "/collections/pokemon-cards"
+    ]
+  },
+  {
+    "id": "hobbyco",
+    "retailer": "HobbyCo",
+    "origin": "https://www.hobbyco.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon",
+      "/collections/pokemon-tcg",
+      "/collections/pokemon-cards"
+    ]
+  },
+  {
+    "id": "onestoppokeshop",
+    "retailer": "One Stop Poke Shop",
+    "origin": "https://onestoppokeshop.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon-tcg",
+      "/collections/pokemon",
+      "/collections/all"
+    ]
+  },
+  {
+    "id": "gdgames",
+    "retailer": "GD Games",
+    "origin": "https://www.gdgames.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon-tcg-australia",
+      "/collections/pokemon-tcg",
+      "/collections/pokemon"
+    ]
+  },
+  {
+    "id": "collectiblemadness",
+    "retailer": "Collectible Madness",
+    "origin": "https://collectiblemadness.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon-trading-card-game",
+      "/collections/pokemon-tcg",
+      "/collections/pokemon"
+    ]
+  },
+  {
+    "id": "dropstore",
+    "retailer": "Dropstore",
+    "origin": "https://dropstore.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon-tcg",
+      "/collections/pokemon"
+    ]
+  },
+  {
+    "id": "clickandcollectables",
+    "retailer": "Click and Collectables",
+    "origin": "https://clickandcollectables.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon-tcg-cards-sealed-products-australia",
+      "/collections/pokemon-tcg",
+      "/collections/pokemon"
+    ]
+  },
+  {
+    "id": "aussealed",
+    "retailer": "Aus Sealed",
+    "origin": "https://aussealed.com",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon",
+      "/collections/pokemon-tcg",
+      "/collections/all"
+    ]
+  },
+  {
+    "id": "goodgames",
+    "retailer": "Good Games",
+    "origin": "https://goodgames.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon"
+    ],
+    "maxPages": 6
+  },
+  {
+    "id": "kollecter",
+    "retailer": "Kollecter",
+    "origin": "https://kollecter.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon"
+    ]
+  },
+  {
+    "id": "pushas",
+    "retailer": "Pushas",
+    "origin": "https://pushas.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/trading-cards"
+    ]
+  },
+  {
+    "id": "ozziecollectables",
+    "retailer": "Ozzie Collectables",
+    "origin": "https://ozziecollectables.com",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon"
+    ],
+    "maxPages": 6
+  },
+  {
+    "id": "cardbot",
+    "retailer": "Cardbot",
+    "origin": "https://cardbot.com.au",
+    "currency": "AUD",
+    "paths": [
+      "/collections/pokemon"
+    ]
+  }
 ]
