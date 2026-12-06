@@ -36,7 +36,7 @@ export const lowest = {
     "url": "https://ozziecollectables.com/products/ascended-heroes-pokemon-tcg-mega-evolution-me2-5-booster-pack"
   },
   "perfect-order|Elite Trainer Box": {
-    "price": 134,
+    "price": 127,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-elite-trainer-box"
   },

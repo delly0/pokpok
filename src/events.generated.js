@@ -1024,5 +1024,17 @@ export const events = [
     "price": 87,
     "prev": 87,
     "day": "2026-12-04"
+  },
+  {
+    "id": "price_drop|Gameology|perfect-order|Elite Trainer Box|2026-12-07",
+    "type": "price_drop",
+    "releaseId": "perfect-order",
+    "retailer": "Gameology",
+    "label": "Elite Trainer Box",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-elite-trainer-box",
+    "language": null,
+    "price": 127,
+    "prev": 134,
+    "day": "2026-12-07"
   }
 ];
