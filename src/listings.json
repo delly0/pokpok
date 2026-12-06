@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T01:28:51.384Z",
+  "updated": "2026-12-06T01:55:25.313Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -2514,6 +2514,14 @@
         "status": "selling",
         "checked": "2026-12-06",
         "url": "https://www.gdgames.com.au/products/pitch-black-booster-box-pokemon-tcg"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "Booster Bundle",
+        "price": 84.95,
+        "status": "selling",
+        "checked": "2026-12-06",
+        "url": "https://www.gdgames.com.au/products/pitch-black-booster-bundle-pokemon-tcg"
       },
       {
         "retailer": "GD Games",
