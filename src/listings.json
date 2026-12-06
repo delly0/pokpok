@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T01:55:25.313Z",
+  "updated": "2026-12-06T08:03:24.973Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -1145,7 +1145,7 @@
         "retailer": "Collectible Madness",
         "label": "Ascended Heroes Focused Fighters Premium Collection",
         "price": 168,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-06",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-focused-fighters-premium-collection"
       },
@@ -1480,7 +1480,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Bundle",
-        "price": 142,
+        "price": 141,
         "status": "selling",
         "checked": "2026-12-06",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle"
@@ -1718,14 +1718,6 @@
         "status": "selling",
         "checked": "2026-12-06",
         "url": "https://www.gdgames.com.au/products/mega-evolution-perfect-order-booster-box-pokemon-tcg"
-      },
-      {
-        "retailer": "GD Games",
-        "label": "Booster Bundle",
-        "price": 79.95,
-        "status": "selling",
-        "checked": "2026-12-06",
-        "url": "https://www.gdgames.com.au/products/mega-evolution-perfect-order-booster-bundle-pokemon-tcg"
       },
       {
         "retailer": "GD Games",
@@ -3642,14 +3634,6 @@
         "status": "selling",
         "checked": "2026-12-06",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-three-booster-blister-release-date-6-nov-2026"
-      },
-      {
-        "retailer": "GD Games",
-        "label": "Booster Box",
-        "price": 359.95,
-        "status": "selling",
-        "checked": "2026-12-06",
-        "url": "https://www.gdgames.com.au/products/delta-reign-booster-box-pokemon-tcg"
       },
       {
         "retailer": "GD Games",

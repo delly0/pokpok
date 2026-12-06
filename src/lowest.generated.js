@@ -41,9 +41,9 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-elite-trainer-box"
   },
   "perfect-order|Booster Bundle": {
-    "price": 79.95,
-    "retailer": "GD Games",
-    "url": "https://www.gdgames.com.au/products/mega-evolution-perfect-order-booster-bundle-pokemon-tcg"
+    "price": 85,
+    "retailer": "Gameology",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-bundle"
   },
   "perfect-order|Booster Box": {
     "price": 183,
