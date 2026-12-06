@@ -75,6 +75,7 @@ export function cleanPrefs(p = {}) {
       dateChange: bool(t.dateChange, true),
       firstAU: bool(t.firstAU, true),
       favourites: bool(t.favourites, true),
+      health: bool(t.health, false),
     },
     lead: { 30: bool(l["30"], true), 7: bool(l["7"], true), 1: bool(l["1"], true) },
     paused: bool(p.paused, false),

@@ -100,7 +100,7 @@ Status key: done, in progress, planned. Everything here is free to run.
 | 5 | Collection value: what your sealed boxes are worth now (eBay median) against what you paid | planned |
 | 6 | Budget planner: "A$500 over 3 months" picks from upcoming releases at the cheapest in-stock prices | planned |
 | 7 | Typical preorder timing: "preorders usually open about N weeks before release", from our event history | planned (needs a few weeks of data) |
-| 8 | Data health panel: which shops and sources worked on the last run, and an alert if the scraper breaks | planned |
+| 8 | Data health panel: which shops and sources worked on the last run, and an alert if the scraper breaks | done (see "Data health") |
 | 9 | Offline mode: open with the last data when there is no signal | planned |
 
 Also planned, once there is enough history:
@@ -123,3 +123,7 @@ Settings has an editable list (it starts with your 16). `scripts/singles.mjs` st
 
 ## Backup and sync
 Settings, "Backup and sync": save to a file, restore from a file, or create a sync code (stored in your Redis, 180 days, renewed on use). The code is the only key, so keep it private. What is saved: watchlist, collection, price targets, favourites, alert settings (not your device's push registration).
+
+## Data health
+
+Settings has a "Data health" panel: every shop with whether it read fine on the last run, how many sealed products it matched, and when it last worked, plus the age of the release date, eBay and card price data. `scripts/health.mjs` writes it (`src/health.generated.js`) at the end of every run. If prices have not updated for 30 hours, or half the shops fail, the panel turns red, and anyone who ticked "The prices stop updating" in alerts gets one push a day until it is fixed (off by default; logic in `src/health.js`, tested).

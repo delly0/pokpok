@@ -352,5 +352,16 @@ check("card names reduce to the Pokémon name", baseName("Mega Sableye ex") === 
 const sg = buildSuggestions(["Snom", "Spinda", "Shuppet"], [["Mega Sableye ex", "Spinda", "Basic Water Energy 1"]]);
 check("suggestions merge the Pokémon list with card names, without duplicates or junk", sg.join() === "Mega Sableye ex".replace("Mega Sableye ex", "Sableye") + ",Shuppet,Snom,Spinda" && !sg.some((n) => /\d/.test(n)), sg.join());
 check("search suggests prefix matches first and hides chosen ones", suggest("sn", sg, []).join() === "Snom" && suggest("s", sg, []).length === 0 && suggest("sp", sg, ["Spinda"]).length === 0 && suggest("ud", ["Spinda", "Audino"], []).join() === "Audino");
+import { summariseHealth, problemWith } from "../src/health.js";
+const T = (h) => new Date(Date.now() - h * 3.6e6).toISOString();
+const run = (shopId, ok, h, extra = {}) => ({ source: "catalog-run", shopId, retailer: shopId.toUpperCase(), ok, t: T(h), products: ok ? 100 : 0, matched: ok ? 10 : 0, error: ok ? undefined : "HTTP 403", ...extra });
+const hs = summariseHealth([run("a", true, 9), run("a", false, 1), run("b", true, 1), run("c", true, 1), run("d", true, 1)], {});
+check("health: newest read decides, last good time kept, broken shops listed first", hs.shops[0].id === "a" && !hs.shops[0].ok && hs.shops[0].lastOkAt && hs.shops[0].error === "HTTP 403" && hs.shops.length === 4, JSON.stringify(hs.shops[0]));
+check("health: one broken shop of four is not a problem", problemWith(hs) === null);
+const bad = summariseHealth(["a", "b", "c", "d"].map((i, n) => run(i, n > 1, 1)), {});
+check("health: half the shops failing is a problem", /2 of 4 shops/.test(problemWith(bad) || ""), problemWith(bad));
+const old = summariseHealth(["a", "b", "c", "d"].map((i) => run(i, true, 40)), {});
+check("health: no new readings for over a day is a problem", /40 hours/.test(problemWith(old) || ""), problemWith(old));
+check("health: no data yet is not a problem", problemWith({ at: null, shops: [] }) === null);
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

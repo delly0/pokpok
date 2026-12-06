@@ -55,12 +55,16 @@ jobs:
       - name: Build price history
         if: always()
         run: node scripts/history.mjs
+      - name: Write data health
+        if: always()
+        continue-on-error: true
+        run: node scripts/health.mjs
       - name: Save results
         if: always()
         run: |
           git config user.name "release-radar-bot"
           git config user.email "release-radar-bot@users.noreply.github.com"
-          git add data src/listings.json src/market.json src/singles.json src/cards.generated.js src/pokemon.generated.js src/sets.generated.js src/events.generated.js src/history.generated.js src/lowest.generated.js
+          git add data src/listings.json src/market.json src/singles.json src/cards.generated.js src/pokemon.generated.js src/sets.generated.js src/events.generated.js src/history.generated.js src/lowest.generated.js src/health.generated.js
           if git diff --cached --quiet; then
             echo "No changes to save"
           else

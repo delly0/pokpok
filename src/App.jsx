@@ -23,6 +23,8 @@ import CollectionView, { AddToCollection, PriceTarget } from "./Collection.jsx";
 import { InstallPanel, useInstall } from "./Install.jsx";
 import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildSuggestions, suggest } from "./fav.js";
 import { cleanBackup } from "./backup.js";
+import { problemWith } from "./health.js";
+import { health } from "./health.generated.js";
 import { pokemonNames } from "./pokemon.generated.js";
 import { dealFor, markupFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
 import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, syncPush } from "./push.js";
@@ -40,7 +42,7 @@ const VIEWS = [
   { id: "settings", label: "Settings" },
 ];
 const DEFAULT_PREFS = {
-  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true, firstAU: true, favourites: true },
+  triggers: { announced: true, countdown: true, preorder: true, stock: true, dateChange: true, firstAU: true, favourites: true, health: false },
   lead: { "30": true, "7": true, "1": true },
   paused: false,
   quiet: { on: false, from: "22:00", to: "07:00" },
@@ -54,6 +56,7 @@ const TRIGGER_LABELS = [
   ["dateChange", "Release date changed or delayed for items I watch", true],
   ["firstAU", "A Japanese set gets its first Australian listing", true],
   ["favourites", "A set has cards of my favourite Pokémon", true],
+  ["health", "The prices stop updating (for whoever looks after the app)", true],
 ];
 
 function initialTheme(stored) {
@@ -894,6 +897,47 @@ function BackupPanel({ getBackup, applyBackup }) {
   );
 }
 
+function ago(iso) {
+  if (!iso) return "never";
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (m < 60) return `${m} min ago`;
+  if (m < 2880) return `${Math.round(m / 60)} hours ago`;
+  return `${Math.round(m / 1440)} days ago`;
+}
+
+function HealthPanel() {
+  const problem = problemWith(health);
+  const shops = health.shops || [];
+  const okCount = shops.filter((s) => s.ok).length;
+  const src = health.sources || {};
+  return (
+    <div className="panel">
+      <h3>Data health</h3>
+      <p className={problem ? "notice warn" : "muted small"}>
+        {problem || `All good: ${okCount} of ${shops.length} shops read fine. Last shop check ${ago(health.at)}.`}
+      </p>
+      <details>
+        <summary>Shops ({okCount}/{shops.length})</summary>
+        <ul className="health-list">
+          {shops.map((s) => (
+            <li key={s.id}>
+              <span className={s.ok ? "dot ok" : "dot bad"} aria-hidden="true" />
+              <strong>{s.retailer}</strong>{" "}
+              <span className="muted small">
+                {s.ok ? `${s.matched} sealed products found, ${ago(s.at)}` : `${s.error || "not readable"} (last worked ${ago(s.lastOkAt)})`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <p className="muted small">
+        Release dates {ago(src.sets && src.sets.at)} · eBay {ago(src.ebayAt)} · card prices {ago(src.singlesAt)}
+        {src.sets && src.sets.errors && src.sets.errors.length ? ` · release date source had ${src.sets.errors.length} problem(s)` : ""}
+      </p>
+    </div>
+  );
+}
+
 function SettingsView({ prefs, setPrefs, watch, targets, install, favs, getBackup, applyBackup }) {
   const [device, setDevice] = useState("checking");
   const [busy, setBusy] = useState(false);
@@ -1015,6 +1059,7 @@ function SettingsView({ prefs, setPrefs, watch, targets, install, favs, getBacku
         <p className="muted small">Alerts are checked once a day at 7am Brisbane time. If quiet hours cover that time, alerts wait for the next day (they stay valid for 3 days).</p>
       </div>
 
+      <HealthPanel />
       <BackupPanel getBackup={getBackup} applyBackup={applyBackup} />
       <InstallPanel install={install} />
 

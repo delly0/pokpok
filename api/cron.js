@@ -5,6 +5,8 @@ import { events } from "../src/events.generated.js";
 import { lowest } from "../src/lowest.generated.js";
 import { cardNames } from "../src/cards.generated.js";
 import { matchNames } from "../src/fav.js";
+import { health } from "../src/health.generated.js";
+import { problemWith } from "../src/health.js";
 import { daysUntil, todayISO, formatDate, countdownText } from "../src/lib.js";
 import { dbReady, redis, configurePush, sendTo, removeSub, notReady, inQuietHours } from "./_lib.js";
 
@@ -131,6 +133,15 @@ export default async function handler(req, res) {
             if (gone) break;
             await deliver({ title: h.r.name, body: `Has cards of your favourites: ${h.found.slice(0, 5).join(", ")}${h.found.length > 5 ? " and more" : ""}`, url: "/" }, [h.key]);
           }
+        }
+      }
+
+      // Opt-in: tell whoever looks after the app when prices stopped updating. Once a day at most.
+      if (!gone && prefs.triggers && prefs.triggers.health === true) {
+        const problem = problemWith(health);
+        if (problem) {
+          const key = await claim(`sent:${id}:health:${today}`, 2);
+          if (key) await deliver({ title: "pokpok needs a look", body: problem, url: "/" }, [key]);
         }
       }
 
