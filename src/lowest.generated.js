@@ -106,7 +106,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
   },
   "phantasmal-flames|Booster Box": {
-    "price": 579,
+    "price": 578,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-display-36-boosters"
   },
@@ -151,12 +151,12 @@ export const lowest = {
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-pack-early-release-date-2-nov-2026"
   },
   "delta-reign|Booster Box": {
-    "price": 238,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-box"
+    "price": 296,
+    "retailer": "Pushas",
+    "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs-2026"
   },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
-    "price": 533,
+    "price": 532,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-2026"
   },
