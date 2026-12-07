@@ -1036,5 +1036,89 @@ export const events = [
     "price": 127,
     "prev": 134,
     "day": "2026-12-07"
+  },
+  {
+    "id": "restock|Collectible Madness|ascended-heroes|Ascended Heroes Focused Fighters Premium Collection|2026-12-07",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "Collectible Madness",
+    "label": "Ascended Heroes Focused Fighters Premium Collection",
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-focused-fighters-premium-collection",
+    "language": null,
+    "price": 168,
+    "prev": 168,
+    "day": "2026-12-07"
+  },
+  {
+    "id": "price_drop|Dropstore|ascended-heroes|Ascended Heroes Focused Fighters Premium Collection | Pokemo|2026-12-07",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Dropstore",
+    "label": "Ascended Heroes Focused Fighters Premium Collection | Pokemo",
+    "url": "https://dropstore.com.au/products/ascended-heroes-focused-fighters-premium-collection-pokemon-tcg",
+    "language": null,
+    "price": 249.95,
+    "prev": 349.95,
+    "day": "2026-12-07"
+  },
+  {
+    "id": "price_drop|Good Games|ascended-heroes|Mega Evolution - Ascended Heroes Focused Fighters Premium Co|2026-12-07",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Good Games",
+    "label": "Mega Evolution - Ascended Heroes Focused Fighters Premium Co",
+    "url": "https://goodgames.com.au/products/pokmon-tcg-mega-evolution-ascended-heroes-focused-fighters-premium-collection",
+    "language": null,
+    "price": 259,
+    "prev": 280,
+    "day": "2026-12-07"
+  },
+  {
+    "id": "restock|Collectible Madness|delta-reign|Booster Box|2026-12-07",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Collectible Madness",
+    "label": "Booster Box",
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-box",
+    "language": null,
+    "price": 218,
+    "prev": 218,
+    "day": "2026-12-07"
+  },
+  {
+    "id": "price_drop|Good Games|delta-reign|Booster Box|2026-12-07",
+    "type": "price_drop",
+    "releaseId": "delta-reign",
+    "retailer": "Good Games",
+    "label": "Booster Box",
+    "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-box",
+    "language": null,
+    "price": 319,
+    "prev": 349,
+    "day": "2026-12-07"
+  },
+  {
+    "id": "restock|Good Games|mega-forces-tin|Mega Forces Tin - Mega Darkrai ex|2026-12-07",
+    "type": "restock",
+    "releaseId": "mega-forces-tin",
+    "retailer": "Good Games",
+    "label": "Mega Forces Tin - Mega Darkrai ex",
+    "url": "https://goodgames.com.au/products/pokmon-tcg-mega-forces-tin-mega-darkrai-ex",
+    "language": null,
+    "price": 50,
+    "prev": 50,
+    "day": "2026-12-07"
+  },
+  {
+    "id": "restock|Good Games|mega-forces-tin|Mega Forces Tin - Mega Zeraora ex|2026-12-07",
+    "type": "restock",
+    "releaseId": "mega-forces-tin",
+    "retailer": "Good Games",
+    "label": "Mega Forces Tin - Mega Zeraora ex",
+    "url": "https://goodgames.com.au/products/pokmon-tcg-mega-forces-tin-mega-zeraora-ex",
+    "language": null,
+    "price": 50,
+    "prev": 50,
+    "day": "2026-12-07"
   }
 ];
