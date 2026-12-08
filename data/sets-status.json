@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-08T06:56:07.488Z",
+  "at": "2026-12-08T15:52:11.352Z",
   "errors": [
-    "pokemontcg.io: pokemontcg.io HTTP 502"
+    "pokemontcg.io: pokemontcg.io HTTP 500"
   ],
   "jpRows": 164,
   "jpSample": [

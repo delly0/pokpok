@@ -101,7 +101,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-bundle-6-packs"
   },
   "phantasmal-flames|Elite Trainer Box": {
-    "price": 131,
+    "price": 243,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
   },
@@ -158,7 +158,7 @@ export const lowest = {
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
     "price": 532,
     "retailer": "Pushas",
-    "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-2026"
+    "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day"
   },
   "flowing-fists|Booster Box": {
     "price": 211,
@@ -166,7 +166,7 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
   },
   "flowing-fists|Booster Bundle": {
-    "price": 50,
+    "price": 49,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-bundle"
   }

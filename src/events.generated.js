@@ -1192,5 +1192,41 @@ export const events = [
     "price": 215,
     "prev": 236,
     "day": "2026-12-08"
+  },
+  {
+    "id": "price_drop|Gameology|phantasmal-flames|Mega Evolution Phantasmal Flames Three Booster Blisters (Pai|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "phantasmal-flames",
+    "retailer": "Gameology",
+    "label": "Mega Evolution Phantasmal Flames Three Booster Blisters (Pai",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-three-booster-blisters-pair",
+    "language": null,
+    "price": 155,
+    "prev": 169,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Gameology|phantasmal-flames|Mega Evolution Phantasmal Flames Checklane Blisters (Pair)|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "phantasmal-flames",
+    "retailer": "Gameology",
+    "label": "Mega Evolution Phantasmal Flames Checklane Blisters (Pair)",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-checklane-blisters-pair",
+    "language": null,
+    "price": 42,
+    "prev": 46,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Gameology|mega-evolution|Mega Evolution Build & Battle Box|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "mega-evolution",
+    "retailer": "Gameology",
+    "label": "Mega Evolution Build & Battle Box",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-build-battle-box",
+    "language": null,
+    "price": 92,
+    "prev": 99,
+    "day": "2026-12-09"
   }
 ];
