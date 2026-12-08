@@ -1168,5 +1168,29 @@ export const events = [
     "price": 730,
     "prev": 730,
     "day": "2026-12-08"
+  },
+  {
+    "id": "price_drop|Pushas|ascended-heroes|Elite Trainer Box|2026-12-08",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Pushas",
+    "label": "Elite Trainer Box",
+    "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box",
+    "language": null,
+    "price": 215,
+    "prev": 236,
+    "day": "2026-12-08"
+  },
+  {
+    "id": "price_drop|Pushas|black-bolt-white-flare-unova-heavy-hitters-premium-collection|Scarlet & Violet Black Bolt & White Flare Unova Heavy Hitter|2026-12-08",
+    "type": "price_drop",
+    "releaseId": "black-bolt-white-flare-unova-heavy-hitters-premium-collection",
+    "retailer": "Pushas",
+    "label": "Scarlet & Violet Black Bolt & White Flare Unova Heavy Hitter",
+    "url": "https://pushas.com.au/products/pokemon-tcg-scarlet-violet-black-bolt-white-flare-unova-heavy-hitters-premium-collection-costco-exclusive-2025",
+    "language": null,
+    "price": 215,
+    "prev": 236,
+    "day": "2026-12-08"
   }
 ];
