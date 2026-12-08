@@ -1120,5 +1120,53 @@ export const events = [
     "price": 50,
     "prev": 50,
     "day": "2026-12-07"
+  },
+  {
+    "id": "restock|The Games Corner|30th-celebration|Elite Trainer Box|2026-12-08",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "The Games Corner",
+    "label": "Elite Trainer Box",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026",
+    "language": null,
+    "price": 119,
+    "prev": 120,
+    "day": "2026-12-08"
+  },
+  {
+    "id": "restock|Cardbot|chaos-rising|Elite Trainer Box|2026-12-08",
+    "type": "restock",
+    "releaseId": "chaos-rising",
+    "retailer": "Cardbot",
+    "label": "Elite Trainer Box",
+    "url": "https://cardbot.com.au/products/pokemon-tcg-chaos-rising-elite-trainer-box",
+    "language": null,
+    "price": 129,
+    "prev": 129,
+    "day": "2026-12-08"
+  },
+  {
+    "id": "restock|Cardbot|delta-reign|Elite Trainer Box|2026-12-08",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Cardbot",
+    "label": "Elite Trainer Box",
+    "url": "https://cardbot.com.au/products/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box",
+    "language": null,
+    "price": 129,
+    "prev": 129,
+    "day": "2026-12-08"
+  },
+  {
+    "id": "restock|GD Games|30th-celebration-ultra-premium-collection|Ultra Premium Collection|2026-12-08",
+    "type": "restock",
+    "releaseId": "30th-celebration-ultra-premium-collection",
+    "retailer": "GD Games",
+    "label": "Ultra Premium Collection",
+    "url": "https://www.gdgames.com.au/products/30th-celebration-ultra-premium-collection-day-espeon-pokemon-tcg",
+    "language": null,
+    "price": 730,
+    "prev": 730,
+    "day": "2026-12-08"
   }
 ];

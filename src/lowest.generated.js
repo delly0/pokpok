@@ -6,9 +6,9 @@ export const lowest = {
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-booster-bundle-release-date-2-oct-2026"
   },
   "30th-celebration|Elite Trainer Box": {
-    "price": 138,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+    "price": 119,
+    "retailer": "The Games Corner",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026"
   },
   "30th-celebration|Ultra Premium Collection": {
     "price": 650,
@@ -21,12 +21,12 @@ export const lowest = {
     "url": "https://dropstore.com.au/products/30th-celebration-booster-pack-pokemon-tcg"
   },
   "ascended-heroes|Booster Bundle": {
-    "price": 87,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-booster-bundle"
+    "price": 92,
+    "retailer": "The Games Corner",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle-release-date-24-april-2026"
   },
   "ascended-heroes|Elite Trainer Box": {
-    "price": 237,
+    "price": 236,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
   },
@@ -36,7 +36,7 @@ export const lowest = {
     "url": "https://ozziecollectables.com/products/ascended-heroes-pokemon-tcg-mega-evolution-me2-5-booster-pack"
   },
   "perfect-order|Elite Trainer Box": {
-    "price": 127,
+    "price": 126,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-elite-trainer-box"
   },
@@ -96,7 +96,7 @@ export const lowest = {
     "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-pitch-black-booster-box-36-packs"
   },
   "phantasmal-flames|Booster Bundle": {
-    "price": 149,
+    "price": 148,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-bundle-6-packs"
   },
@@ -106,22 +106,22 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
   },
   "phantasmal-flames|Booster Box": {
-    "price": 579,
+    "price": 577,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-display-36-boosters"
   },
   "mega-evolution|Booster Bundle": {
-    "price": 127,
+    "price": 126,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-booster-bundle"
   },
   "mega-evolution|Elite Trainer Box": {
-    "price": 212,
+    "price": 211,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-mega-lucario"
   },
   "mega-evolution|Booster Box": {
-    "price": 337,
+    "price": 335,
     "retailer": "The Games Corner",
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-release-date-26-sep-2025"
   },
@@ -136,37 +136,37 @@ export const lowest = {
     "url": "https://cardbot.com.au/products/pokemon-tcg-aura-seeker-m7-booster-pack-japanese"
   },
   "delta-reign|Elite Trainer Box": {
-    "price": 113,
+    "price": 112,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box"
   },
   "delta-reign|Booster Bundle": {
-    "price": 78,
+    "price": 77,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-bundle"
   },
   "delta-reign|Booster Pack": {
-    "price": 7,
-    "retailer": "The Games Corner",
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-pack-early-release-date-2-nov-2026"
+    "price": 6,
+    "retailer": "Collectible Madness",
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-pack"
   },
   "delta-reign|Booster Box": {
-    "price": 218,
+    "price": 217,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-box"
   },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
-    "price": 533,
+    "price": 531,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-2026"
   },
   "flowing-fists|Booster Box": {
-    "price": 211,
+    "price": 210,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
   },
   "flowing-fists|Booster Bundle": {
-    "price": 50,
+    "price": 49,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-bundle"
   }
