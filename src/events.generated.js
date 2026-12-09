@@ -1357,5 +1357,17 @@ export const events = [
     "price": 9.99,
     "prev": 9.99,
     "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Gameology|jp-aura-seeker|Booster Box|2026-12-10",
+    "type": "price_drop",
+    "releaseId": "jp-aura-seeker",
+    "retailer": "Gameology",
+    "label": "Booster Box",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-aura-seeker-hadou-seeker-booster-box-m7-japanese",
+    "language": "Japanese",
+    "price": 88,
+    "prev": 102,
+    "day": "2026-12-10"
   }
 ];
