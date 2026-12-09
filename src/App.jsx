@@ -651,6 +651,7 @@ function PriceTable({ rows, showStatus }) {
               </td>
               <td>{l.checked}</td>
             </tr>
+            </Fragment>
           ))}
         </tbody>
       </table>
