@@ -1312,5 +1312,14 @@ export const events = [
     "price": 119.95,
     "prev": 129.95,
     "day": "2026-12-09"
+  },
+  {
+    "id": "dateChange|mega-greninja-ex-league-battle-deck|2027-01-22",
+    "type": "dateChange",
+    "releaseId": "mega-greninja-ex-league-battle-deck",
+    "name": "Mega Greninja ex League Battle Deck",
+    "prev": "2026-12-11",
+    "date": "2027-01-22",
+    "day": "2026-12-09"
   }
 ];

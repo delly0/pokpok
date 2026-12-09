@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T02:04:29.031Z",
+  "updated": "2026-12-09T03:29:15.446Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -398,7 +398,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Elite Trainer Box",
-        "price": 137,
+        "price": 138,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -670,7 +670,7 @@
       {
         "retailer": "Pushas",
         "label": "Elite Trainer Box",
-        "price": 180,
+        "price": 181,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -710,7 +710,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Knock Out Collection",
-        "price": 67,
+        "price": 68,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-knock-out-collection"
@@ -726,7 +726,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Tin (Assorted)",
-        "price": 120,
+        "price": 121,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-tin-assorted"
@@ -734,7 +734,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Battle Deck Umbreon ex",
-        "price": 120,
+        "price": 121,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-battle-deck-umbreon-ex"
@@ -742,7 +742,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Battle Deck Espeon ex",
-        "price": 120,
+        "price": 121,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-battle-deck-espeon-ex"
@@ -758,7 +758,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Ex Box (6 Ex Boxes)",
-        "price": 596,
+        "price": 597,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ex-box-6-ex-boxes"
@@ -766,7 +766,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Knock Out Collection (24 Knock Out Boxes)",
-        "price": 1505,
+        "price": 1508,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-knock-out-collection-24-knock-out-boxes"
@@ -782,7 +782,7 @@
       {
         "retailer": "Ozzie Collectables",
         "label": "Elite Trainer Box",
-        "price": 168,
+        "price": 169,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://ozziecollectables.com/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -791,7 +791,7 @@
         "retailer": "Cardbot",
         "label": "Elite Trainer Box",
         "price": 209,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://cardbot.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
       }
@@ -928,7 +928,7 @@
       {
         "retailer": "Gameology",
         "label": "Mega Evolution Ascended Heroes Mini Tin (Set of 5)",
-        "price": 281,
+        "price": 282,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mini-tin-set-of-5"
@@ -944,7 +944,7 @@
       {
         "retailer": "Gameology",
         "label": "Mega Evolution Ascended Heroes Mega Meganium / Mega Emboar /",
-        "price": 323,
+        "price": 324,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mega-meganium-mega-emboar-mega-feraligatr-ex-box-set-of-3"
@@ -1124,6 +1124,14 @@
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gdgames.com.au/products/ascended-heroes-booster-pack-pokemon-tcg"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "Ascended Heroes Focused Fighters Premium Collection Box - Po",
+        "price": 269.95,
+        "status": "selling",
+        "checked": "2026-12-09",
+        "url": "https://www.gdgames.com.au/products/ascended-heroes-focused-fighters-premium-collection-box-pokemon-tcg"
       },
       {
         "retailer": "GD Games",
@@ -1480,7 +1488,7 @@
       {
         "retailer": "Pushas",
         "label": "Elite Trainer Box",
-        "price": 215,
+        "price": 216,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
@@ -1496,7 +1504,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Bundle",
-        "price": 141,
+        "price": 142,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle"
@@ -1504,7 +1512,7 @@
       {
         "retailer": "Pushas",
         "label": "Mega Evolution Ascended Heroes Focused Fighters Premium Coll",
-        "price": 187,
+        "price": 188,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-focused-fighters-premium-collection"
@@ -1794,7 +1802,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Booster Bundle",
-        "price": 43,
+        "price": 44,
         "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-perfect-order-booster-bundle"
@@ -1922,7 +1930,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 289,
+        "price": 290,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-display-36-booster-packs"
@@ -2131,6 +2139,14 @@
       },
       {
         "retailer": "GD Games",
+        "label": "Mega Evolution Chaos Rising 3 Booster Blister Charmeleon - P",
+        "price": 44.95,
+        "status": "selling",
+        "checked": "2026-12-09",
+        "url": "https://www.gdgames.com.au/products/mega-evolution-chaos-rising-3-booster-blister-charmeleon-pokemon-tcg"
+      },
+      {
+        "retailer": "GD Games",
         "label": "Booster Bundle",
         "price": 79.95,
         "status": "selling",
@@ -2308,7 +2324,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 275,
+        "price": 276,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-booster-box-36-packs"
@@ -2316,7 +2332,7 @@
       {
         "retailer": "Pushas",
         "label": "Elite Trainer Box",
-        "price": 117,
+        "price": 113,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-elite-trainer-box"
@@ -2686,7 +2702,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 300,
+        "price": 301,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-pitch-black-booster-box-36-packs"
@@ -3112,7 +3128,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 578,
+        "price": 579,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-display-36-boosters"
@@ -3120,7 +3136,7 @@
       {
         "retailer": "Pushas",
         "label": "Mega Evolution Phantasmal Flames Build & Battle Box",
-        "price": 208,
+        "price": 209,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-build-battle-box"
@@ -3194,7 +3210,7 @@
       {
         "retailer": "Gameology",
         "label": "Elite Trainer Box",
-        "price": 421,
+        "price": 422,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-pair"
@@ -3274,7 +3290,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Mega Evolution Build & Battle Box",
-        "price": 47,
+        "price": 48,
         "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-evolution-build-battle-box"
@@ -3322,7 +3338,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Booster Box",
-        "price": 315,
+        "price": 316,
         "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box"
@@ -3442,7 +3458,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Bundle",
-        "price": 127,
+        "price": 128,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-booster-bundle-6-packs"
@@ -3458,7 +3474,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 416,
+        "price": 417,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-assorted-36-packs"
@@ -3854,7 +3870,7 @@
       {
         "retailer": "Pushas",
         "label": "Elite Trainer Box",
-        "price": 134,
+        "price": 135,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box-2026"
@@ -3862,7 +3878,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 293,
+        "price": 294,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs-2026"
@@ -3880,7 +3896,7 @@
       {
         "retailer": "Gameology",
         "label": "Ultra Premium Collection",
-        "price": 407,
+        "price": 408,
         "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
@@ -3928,7 +3944,7 @@
       {
         "retailer": "Pushas",
         "label": "Ultra Premium Collection",
-        "price": 533,
+        "price": 534,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day"
@@ -4068,7 +4084,7 @@
       {
         "retailer": "Pushas",
         "label": "Scarlet & Violet Black Bolt & White Flare Unova Heavy Hitter",
-        "price": 215,
+        "price": 216,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-scarlet-violet-black-bolt-white-flare-unova-heavy-hitters-premium-collection-costco-exclusive-2025"
@@ -4257,7 +4273,7 @@
         "retailer": "Good Games",
         "label": "Mega Forces Tin - Mega Zeraora ex",
         "price": 50,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://goodgames.com.au/products/pokmon-tcg-mega-forces-tin-mega-zeraora-ex"
       }

@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-09T02:04:42.434Z";
+export const generatedAt = "2026-12-09T03:29:30.447Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -139,7 +139,7 @@ export const shopDates = {
     "2027-02-12": 1
   },
   "mega-greninja-ex-league-battle-deck": {
-    "2026-12-11": 1
+    "2027-01-22": 1
   },
   "mega-forces-tin": {
     "2026-12-11": 1
@@ -184,7 +184,7 @@ export const generatedProducts = [
   {
     "id": "mega-greninja-ex-league-battle-deck",
     "name": "Mega Greninja ex League Battle Deck",
-    "date": "2026-12-11",
+    "date": "2027-01-22",
     "shops": 1,
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck"
   },
