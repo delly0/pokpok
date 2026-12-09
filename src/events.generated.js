@@ -1228,5 +1228,89 @@ export const events = [
     "price": 92,
     "prev": 99,
     "day": "2026-12-09"
+  },
+  {
+    "id": "restock|Cardbot|30th-celebration|Elite Trainer Box|2026-12-09",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "Cardbot",
+    "label": "Elite Trainer Box",
+    "url": "https://cardbot.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box",
+    "language": null,
+    "price": 209,
+    "prev": 209,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "restock|Pokébox|ascended-heroes|Booster Pack|2026-12-09",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-pack",
+    "language": null,
+    "price": 24.99,
+    "prev": 24.99,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Gameology|ascended-heroes|Elite Trainer Box|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Gameology",
+    "label": "Elite Trainer Box",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box",
+    "language": null,
+    "price": 197,
+    "prev": 267,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Gameology|ascended-heroes|Mega Evolution Ascended Heroes Focused Fighters Premium Coll|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Gameology",
+    "label": "Mega Evolution Ascended Heroes Focused Fighters Premium Coll",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-focused-fighters-premium-collection",
+    "language": null,
+    "price": 169,
+    "prev": 183,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "restock|Good Games|delta-reign|Elite Trainer Box|2026-12-09",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Good Games",
+    "label": "Elite Trainer Box",
+    "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-elite-trainer-box",
+    "language": null,
+    "price": 149,
+    "prev": 149,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "preorder|Gameology|flowing-fists|Elite Trainer Box|2026-12-09",
+    "type": "preorder",
+    "releaseId": "flowing-fists",
+    "retailer": "Gameology",
+    "label": "Elite Trainer Box",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-elite-trainer-box",
+    "language": null,
+    "price": 92,
+    "prev": 85,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Dropstore|valentine-s-box|Valentine's Box | Pokemon TCG|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "valentine-s-box",
+    "retailer": "Dropstore",
+    "label": "Valentine's Box | Pokemon TCG",
+    "url": "https://dropstore.com.au/products/valentines-box-pokemon-tcg",
+    "language": null,
+    "price": 119.95,
+    "prev": 129.95,
+    "day": "2026-12-09"
   }
 ];
