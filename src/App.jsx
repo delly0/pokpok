@@ -151,7 +151,6 @@ function Listings({ listings }) {
               <td>{LISTING_LABELS[l.status]}</td>
               <td>{l.checked}</td>
             </tr>
-            </Fragment>
           ))}
         </tbody>
       </table>
