@@ -658,6 +658,67 @@ function PriceTable({ rows, showStatus }) {
   );
 }
 
+// Every item in stock or on preorder, best deal (furthest under the middle price for the same product) first.
+function BestDeals({ visible, open }) {
+  const [all, setAll] = useState(false);
+  const rows = [];
+  for (const r of visible) {
+    for (const l of r.listings) {
+      if (l.status !== "selling" && l.status !== "preorder") continue;
+      const deal = dealFor(l, r.listings);
+      if (deal) rows.push({ r, l, deal });
+    }
+  }
+  rows.sort((a, b) => b.deal.pct - a.deal.pct || a.l.price - b.l.price);
+  const shown = all ? rows : rows.slice(0, 30);
+  return (
+    <section>
+      <p className="muted">Best deals first: how far each price is under the middle price shops charge for the same product (an ETB is only compared with other ETBs of the same set). Needs 3 shops selling it. Only items you can buy now.</p>
+      {rows.length === 0 ? (
+        <p>No deals to rank yet.</p>
+      ) : (
+        <div className="table-wrap">
+          <table className="listings">
+            <thead>
+              <tr>
+                <th>Deal</th>
+                <th>Product</th>
+                <th>Shop</th>
+                <th>Price (AUD)</th>
+                <th>Middle price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map(({ r, l, deal }) => (
+                <tr key={`${r.id}|${l.url}`}>
+                  <td>
+                    <span className={`deal ${deal.pct >= 7 ? "good" : deal.pct <= -7 ? "bad" : ""}`}>
+                      {deal.pct > 0 ? `${deal.pct}% under` : deal.pct < 0 ? `${-deal.pct}% over` : "On the middle"}
+                    </span>
+                  </td>
+                  <td>
+                    <a href={l.url} target="_blank" rel="noreferrer">{l.label}</a>
+                    <div className="muted small">
+                      <button className="link-btn" onClick={() => open(r.id)}>{r.name}</button>{" "}
+                      {l.status === "preorder" ? "· preorder" : ""}
+                    </div>
+                  </td>
+                  <td>{l.retailer}</td>
+                  <td>A${l.price}</td>
+                  <td className="muted">A${deal.median} <span className="small">({deal.shops} shops)</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {rows.length > 30 && (
+        <button className="link-btn" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</button>
+      )}
+    </section>
+  );
+}
+
 // Preorders first (cheapest first), then every released item that shops still list, so old sets can be price compared too.
 function PreordersView({ today, open, items: visible }) {
   const [sort, setSort] = useState("date");
@@ -667,10 +728,6 @@ function PreordersView({ today, open, items: visible }) {
     .map((r) => ({ r, rows: withDeals(r, r.listings.filter((l) => l.status === "preorder")) }))
     .filter((x) => x.rows.length)
     .sort((a, b) => a.r.date.localeCompare(b.r.date));
-  if (sort === "deal") {
-    const best = (x) => Math.max(...x.rows.map((l) => (l.deal ? l.deal.pct : -999)));
-    pre.sort((a, b) => best(b) - best(a));
-  }
   const preIds = new Set(pre.map((x) => x.r.id));
   const out = visible
     .filter((r) => !preIds.has(r.id) && r.listings.some((l) => l.price != null))
@@ -680,8 +737,10 @@ function PreordersView({ today, open, items: visible }) {
     <section>
       <h2>Preorders</h2>
       <p className="muted">Shops with preorders open right now, cheapest first. Read from shop catalogues once a day.</p>
-      <div className="row-gap"><Select label="Order preorders by" value={sort} options={["date", "deal"]} onChange={setSort} /></div>
-      {pre.length === 0 ? (
+      <div className="row-gap"><Select label="Order by" value={sort} options={["date", "deal"]} onChange={setSort} /></div>
+      {sort === "deal" ? (
+        <BestDeals visible={visible} open={open} />
+      ) : pre.length === 0 ? (
         <p>No open preorders found yet. Shops usually list them a few weeks before release.</p>
       ) : (
         pre.map(({ r, rows }) => (
@@ -697,6 +756,8 @@ function PreordersView({ today, open, items: visible }) {
         ))
       )}
 
+      {sort !== "deal" && (
+        <>
       <h2>Already released: compare prices</h2>
       <p className="muted">Every other release that shops still list, newest first. Open one to compare what each shop charges, including sold-out items (shown last).</p>
       {out.length === 0 ? (
@@ -719,6 +780,8 @@ function PreordersView({ today, open, items: visible }) {
             </details>
           );
         })
+      )}
+        </>
       )}
     </section>
   );
