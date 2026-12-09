@@ -1321,5 +1321,41 @@ export const events = [
     "prev": "2026-12-11",
     "date": "2027-01-22",
     "day": "2026-12-09"
+  },
+  {
+    "id": "price_drop|Dropstore|ascended-heroes|Ascended Heroes Focused Fighters Premium Collection | Pokemo|2026-12-09",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Dropstore",
+    "label": "Ascended Heroes Focused Fighters Premium Collection | Pokemo",
+    "url": "https://dropstore.com.au/products/ascended-heroes-focused-fighters-premium-collection-pokemon-tcg",
+    "language": null,
+    "price": 229.95,
+    "prev": 249.95,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "restock|Pokébox|delta-reign|Booster Box|2026-12-09",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Pokébox",
+    "label": "Booster Box",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-box",
+    "language": null,
+    "price": 324.99,
+    "prev": 349.99,
+    "day": "2026-12-09"
+  },
+  {
+    "id": "restock|Pokébox|delta-reign|Booster Pack|2026-12-09",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-pack",
+    "language": null,
+    "price": 9.99,
+    "prev": 9.99,
+    "day": "2026-12-09"
   }
 ];

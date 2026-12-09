@@ -6,7 +6,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-booster-bundle"
   },
   "30th-celebration|Elite Trainer Box": {
-    "price": 138,
+    "price": 158,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
   },
@@ -135,6 +135,16 @@ export const lowest = {
     "retailer": "Cardbot",
     "url": "https://cardbot.com.au/products/pokemon-tcg-aura-seeker-m7-booster-pack-japanese"
   },
+  "delta-reign|Booster Box": {
+    "price": 293,
+    "retailer": "Pushas",
+    "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs-2026"
+  },
+  "delta-reign|Booster Pack": {
+    "price": 7,
+    "retailer": "Collectible Madness",
+    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-sleeved-booster-pack-assorted"
+  },
   "delta-reign|Elite Trainer Box": {
     "price": 113,
     "retailer": "Gameology",
@@ -145,18 +155,8 @@ export const lowest = {
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-bundle"
   },
-  "delta-reign|Booster Pack": {
-    "price": 7,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-sleeved-booster-pack-assorted"
-  },
-  "delta-reign|Booster Box": {
-    "price": 218,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-box"
-  },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
-    "price": 534,
+    "price": 533,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day"
   },

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T03:29:15.446Z",
+  "updated": "2026-12-09T05:02:50.578Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -398,7 +398,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Elite Trainer Box",
-        "price": 138,
+        "price": 158,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -670,7 +670,7 @@
       {
         "retailer": "Pushas",
         "label": "Elite Trainer Box",
-        "price": 181,
+        "price": 180,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
@@ -726,7 +726,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Tin (Assorted)",
-        "price": 121,
+        "price": 120,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-tin-assorted"
@@ -734,7 +734,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Battle Deck Umbreon ex",
-        "price": 121,
+        "price": 120,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-battle-deck-umbreon-ex"
@@ -742,7 +742,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Battle Deck Espeon ex",
-        "price": 121,
+        "price": 120,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-battle-deck-espeon-ex"
@@ -928,7 +928,7 @@
       {
         "retailer": "Gameology",
         "label": "Mega Evolution Ascended Heroes Mini Tin (Set of 5)",
-        "price": 282,
+        "price": 281,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mini-tin-set-of-5"
@@ -1288,7 +1288,7 @@
       {
         "retailer": "Dropstore",
         "label": "Ascended Heroes Focused Fighters Premium Collection | Pokemo",
-        "price": 249.95,
+        "price": 229.95,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://dropstore.com.au/products/ascended-heroes-focused-fighters-premium-collection-pokemon-tcg"
@@ -1738,7 +1738,7 @@
       {
         "retailer": "GD Games",
         "label": "Booster Pack",
-        "price": 9.95,
+        "price": 19.95,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gdgames.com.au/products/1x-perfect-order-booster-pack-pokemon-tcg"
@@ -2116,7 +2116,7 @@
       {
         "retailer": "GD Games",
         "label": "Booster Pack",
-        "price": 9.95,
+        "price": 19.95,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://www.gdgames.com.au/products/chaos-rising-booster-pack-pokemon-tcg"
@@ -2373,7 +2373,7 @@
         "retailer": "Cardbot",
         "label": "Elite Trainer Box",
         "price": 129,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://cardbot.com.au/products/pokemon-tcg-chaos-rising-elite-trainer-box"
       }
@@ -3574,8 +3574,8 @@
       {
         "retailer": "Pokébox",
         "label": "Booster Box",
-        "price": 349.99,
-        "status": "out_of_stock",
+        "price": 324.99,
+        "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-box"
       },
@@ -3583,7 +3583,7 @@
         "retailer": "Pokébox",
         "label": "Booster Pack",
         "price": 9.99,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-pack"
       },
@@ -3743,7 +3743,7 @@
         "retailer": "Collectible Madness",
         "label": "Booster Box",
         "price": 218,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-09",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-booster-box"
       },
@@ -3878,7 +3878,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 294,
+        "price": 293,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs-2026"
@@ -3944,7 +3944,7 @@
       {
         "retailer": "Pushas",
         "label": "Ultra Premium Collection",
-        "price": 534,
+        "price": 533,
         "status": "selling",
         "checked": "2026-12-09",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day"
