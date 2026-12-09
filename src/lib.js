@@ -37,6 +37,17 @@ export function statusOf(release, today = todayISO()) {
   return "released";
 }
 
+// Product types in the order people think of them. Different types are different products, so they are never ranked against each other.
+export const KIND_ORDER = ["Elite Trainer Box", "Booster Bundle", "Booster Box", "Booster Pack", "Ultra Premium Collection"];
+const kindRank = (l) => {
+  const i = KIND_ORDER.indexOf(l.label);
+  return i === -1 ? KIND_ORDER.length : i;
+};
+// Same product type together (ETB, then bundle, box...), cheapest first inside each type.
+export function groupedByKind(listings) {
+  return cheapestFirst(listings).sort((a, b) => kindRank(a) - kindRank(b) || String(a.label || "").localeCompare(String(b.label || "")));
+}
+
 export function cheapestFirst(listings) {
   const gone = (l) => (l.status === "out_of_stock" || l.status === "sold_out_final" ? 1 : 0);
   return [...listings].sort((a, b) => {

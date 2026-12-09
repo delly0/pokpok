@@ -327,7 +327,9 @@ check("deal score needs 3 shops", dealFor(ls[0], ls.slice(0, 2)) === null);
 const dayN = (n) => new Date(Date.parse("2027-01-01") + n * 864e5).toISOString().slice(0, 10);
 const hist = (n, f) => Array.from({ length: n }, (_, i) => [dayN(i), f(i), f(i)]);
 const vb = { listings: [{ label: "Elite Trainer Box", price: 100, status: "preorder" }, { label: "Elite Trainer Box", price: 105, status: "preorder" }], kind: "Elite Trainer Box", date: "2027-06-01", today: dayN(60) };
-check("verdict waits for about 8 weeks of data", verdictFor({ ...vb, shopHistory: hist(20, () => 100) }).state === "gathering" && verdictFor({ ...vb, shopHistory: hist(20, () => 100) }).need === 36);
+check("verdict: a short history is an early read, not blank", (() => { const v = verdictFor({ ...vb, shopHistory: hist(20, () => 100) }); return v.early === true && v.state !== "gathering"; })());
+check("verdict: under two weeks never claims a trend", !/up \d+%|down \d+%/.test(verdictFor({ ...vb, shopHistory: hist(5, (i) => 100 + i * 10) }).reason));
+check("verdict: sell-out signal works with almost no history", verdictFor({ ...vb, listings: [{ label: "Elite Trainer Box", price: 100, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 105, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 110, status: "preorder" }], shopHistory: hist(3, () => 100) }).state === "sellout");
 check("verdict: rising price means buy now", verdictFor({ ...vb, shopHistory: hist(60, (i) => (i < 40 ? 100 : 100 + (i - 39))) }).state === "buy");
 check("verdict: falling price means wait", verdictFor({ ...vb, shopHistory: hist(60, (i) => (i < 30 ? 120 : 120 - (i - 29))) }).state === "wait");
 check("verdict: most shops sold out means likely to sell out", verdictFor({ ...vb, listings: [{ label: "Elite Trainer Box", price: 100, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 105, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 110, status: "preorder" }], shopHistory: hist(60, () => 100) }).state === "sellout");
@@ -352,6 +354,7 @@ check("card names reduce to the Pokémon name", baseName("Mega Sableye ex") === 
 const sg = buildSuggestions(["Snom", "Spinda", "Shuppet"], [["Mega Sableye ex", "Spinda", "Basic Water Energy 1"]]);
 check("suggestions merge the Pokémon list with card names, without duplicates or junk", sg.join() === "Mega Sableye ex".replace("Mega Sableye ex", "Sableye") + ",Shuppet,Snom,Spinda" && !sg.some((n) => /\d/.test(n)), sg.join());
 check("search suggests prefix matches first and hides chosen ones", suggest("sn", sg, []).join() === "Snom" && suggest("s", sg, []).length === 0 && suggest("sp", sg, ["Spinda"]).length === 0 && suggest("ud", ["Spinda", "Audino"], []).join() === "Audino");
+import { groupedByKind } from "../src/lib.js";
 import { summariseHealth, problemWith } from "../src/health.js";
 const T = (h) => new Date(Date.now() - h * 3.6e6).toISOString();
 const run = (shopId, ok, h, extra = {}) => ({ source: "catalog-run", shopId, retailer: shopId.toUpperCase(), ok, t: T(h), products: ok ? 100 : 0, matched: ok ? 10 : 0, error: ok ? undefined : "HTTP 403", ...extra });
@@ -363,5 +366,7 @@ check("health: half the shops failing is a problem", /2 of 4 shops/.test(problem
 const old = summariseHealth(["a", "b", "c", "d"].map((i) => run(i, true, 40)), {});
 check("health: no new readings for over a day is a problem", /40 hours/.test(problemWith(old) || ""), problemWith(old));
 check("health: no data yet is not a problem", problemWith({ at: null, shops: [] }) === null);
+const mixed = groupedByKind([{ label: "Booster Pack", price: 7, status: "selling" }, { label: "Booster Box", price: 200, status: "selling" }, { label: "Elite Trainer Box", price: 90, status: "selling" }, { label: "Elite Trainer Box", price: 80, status: "preorder" }, { label: "Booster Bundle", price: 40, status: "selling" }]);
+check("tables group by product type, cheapest first inside each", mixed.map((l) => l.label + l.price).join() === "Elite Trainer Box80,Elite Trainer Box90,Booster Bundle40,Booster Box200,Booster Pack7", mixed.map((l) => l.label + l.price).join());
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

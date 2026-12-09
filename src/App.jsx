@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { Fragment, createContext, useContext, useEffect, useMemo, useState } from "react";
 import { retailerSearches } from "./data.js";
 import { generatedAt } from "./sets.generated.js";
 import { history } from "./history.generated.js";
@@ -9,6 +9,7 @@ import {
   statusOf,
   daysUntil,
   cheapestFirst,
+  groupedByKind,
   formatDate,
   countdownText,
   monthGrid,
@@ -136,7 +137,7 @@ function Listings({ listings }) {
           </tr>
         </thead>
         <tbody>
-          {cheapestFirst(listings)
+          {groupedByKind(listings)
             .slice(0, all ? undefined : LISTING_ROWS)
             .map((l) => (
             <tr key={`${l.retailer}-${l.url}`}>
@@ -150,6 +151,7 @@ function Listings({ listings }) {
               <td>{LISTING_LABELS[l.status]}</td>
               <td>{l.checked}</td>
             </tr>
+            </Fragment>
           ))}
         </tbody>
       </table>
@@ -235,16 +237,10 @@ const VERDICT_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "Booster B
 function VerdictLine({ release, kind, shop }) {
   if (!VERDICT_KINDS.has(kind)) return null;
   const v = verdictFor({ shopHistory: shop, listings: release.listings, kind, date: release.date, today: todayISO(), ebay: ((release.ebay || {}).kinds || {})[kind] });
-  if (v.state === "gathering") {
-    return (
-      <p className="verdict gathering muted small">
-        Buy / wait verdict: unlocks after about {Math.round(VERDICT_MIN_DAYS / 7)} weeks of prices ({v.days} of {VERDICT_MIN_DAYS} days collected).
-      </p>
-    );
-  }
+  if (v.state === "gathering") return null;
   return (
     <p className={`verdict v-${v.state}`}>
-      <strong>{VERDICT_TEXT[v.state]}.</strong> {v.reason} <span className="muted small">A guess from past prices, not advice.</span>
+      <strong>{VERDICT_TEXT[v.state]}.</strong> {v.reason} <span className="muted small">{v.early ? `Early read (${v.days} of ${VERDICT_MIN_DAYS} days of history), a guess not advice.` : "A guess from past prices, not advice."}</span>
     </p>
   );
 }
@@ -627,8 +623,14 @@ function PriceTable({ rows, showStatus }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((l) => (
-            <tr key={l.url}>
+          {rows.map((l, i) => (
+            <Fragment key={l.url}>
+              {(i === 0 || rows[i - 1].label !== l.label) && (
+                <tr className="kind-row">
+                  <th colSpan={showStatus ? 6 : 5}>{l.label || "Other products"}</th>
+                </tr>
+              )}
+            <tr>
               <td>
                 <a href={l.url} target="_blank" rel="noreferrer">
                   {l.label || "Product"}
@@ -659,7 +661,7 @@ function PriceTable({ rows, showStatus }) {
 // Preorders first (cheapest first), then every released item that shops still list, so old sets can be price compared too.
 function PreordersView({ today, open, items: visible }) {
   const [sort, setSort] = useState("date");
-  const withDeals = (r, rows) => cheapestFirst(rows).map((l) => ({ ...l, deal: dealFor(l, r.listings) }));
+  const withDeals = (r, rows) => groupedByKind(rows).map((l) => ({ ...l, deal: dealFor(l, r.listings) }));
   const pre = visible
     .filter((r) => daysUntil(r.date, today) >= 0)
     .map((r) => ({ r, rows: withDeals(r, r.listings.filter((l) => l.status === "preorder")) }))
@@ -701,14 +703,15 @@ function PreordersView({ today, open, items: visible }) {
         <p className="muted">Nothing matches these filters.</p>
       ) : (
         out.map(({ r, rows }) => {
-          const cheapest = rows.find((l) => l.status === "selling" || l.status === "preorder");
+          const etb = rows.find((l) => l.label === "Elite Trainer Box" && (l.status === "selling" || l.status === "preorder"));
+          const anyOpen = rows.some((l) => l.status === "selling" || l.status === "preorder");
           return (
             <details className="panel released" key={r.id}>
               <summary>
                 <strong>{r.name}</strong> <LangChip language={r.language} />{" "}
                 <span className="muted small">
                   {formatDate(r.date, false)} · {rows.length} {rows.length === 1 ? "listing" : "listings"}
-                  {cheapest ? ` · from A$${cheapest.price}` : " · all sold out"}
+                  {etb ? ` · ETB from A$${etb.price}` : anyOpen ? "" : " · all sold out"}
                 </span>
               </summary>
               <PriceTable rows={rows} showStatus />

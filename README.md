@@ -76,7 +76,7 @@ Every release carries a language (English from the English set list, Japanese fo
 
 ## Deal score and buy / wait verdict
 - **Deal** (Preorders tab): how far a shop's price sits below the middle price for the same product type across shops. Needs 3 shops.
-- **Verdict** (release page, under Price history): Buy now, Wait, Likely to sell out or No strong signal. It stays on "Collecting data" until there are 56 days (about 8 weeks) of readings. Signals: price direction over 4 weeks and how many shops have sold out. Logic and thresholds are in `src/insights.js` and tested.
+- **Verdict** (release page, under Price history): Buy now, Wait, Likely to sell out or No strong signal. Sell-out and eBay signals work from day one; the price trend needs 14 days and the verdict is marked "Early read" until there are 56 days (about 8 weeks) of readings. It is worked out per product type (ETB, bundle, box), and price tables never rank different product types against each other. Signals: price direction over 4 weeks and how many shops have sold out. Logic and thresholds are in `src/insights.js` and tested.
 
 ## Alerts added
 - Pause all and quiet hours (Settings). The alert job runs once a day at 7am Brisbane, so quiet hours only matter if they cover that time; alerts wait up to 3 days.

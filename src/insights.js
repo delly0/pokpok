@@ -31,32 +31,39 @@ export function markupFor(listings, kind, ebayKind) {
   return { pct: Math.round(((ebayKind.median - shop.price) / shop.price) * 100), shop: shop.price, retailer: shop.retailer, ebay: ebayKind.median, listings: ebayKind.count };
 }
 
-// Verdicts need history: [[day, lowestInStock|null, lowestListed], ...] oldest first.
-// Signals: price direction over the last 4 weeks, and how many shops have sold out.
+// "When to buy" read for one product type (ETB, bundle, box...). Signals that need no history (sold-out share,
+// eBay premium) work from day one; the price trend needs two weeks and is only called a full read after 8 weeks.
+// shopHistory: [[day, lowestInStock|null, lowestListed], ...] oldest first.
+export const TREND_MIN_DAYS = 14;
 export function verdictFor({ shopHistory, listings, kind, date, today, ebay = null }) {
   const pts = (shopHistory || []).map(([d, low, any]) => ({ d, v: low ?? any })).filter((p) => p.v != null);
-  if (!pts.length) return { state: "gathering", days: 0, need: VERDICT_MIN_DAYS };
-  const span = Math.round((Date.parse(pts[pts.length - 1].d) - Date.parse(pts[0].d)) / 864e5) + 1;
-  if (span < VERDICT_MIN_DAYS) return { state: "gathering", days: span, need: VERDICT_MIN_DAYS - span };
-
-  const last = pts[pts.length - 1];
-  const target = Date.parse(last.d) - 28 * 864e5;
-  const ref = pts.reduce((best, p) => (Math.abs(Date.parse(p.d) - target) < Math.abs(Date.parse(best.d) - target) ? p : best), pts[0]);
-  const change = ((last.v - ref.v) / ref.v) * 100;
+  const span = pts.length ? Math.round((Date.parse(pts[pts.length - 1].d) - Date.parse(pts[0].d)) / 864e5) + 1 : 0;
+  const early = span < VERDICT_MIN_DAYS;
+  const base = { days: span, early };
 
   const rows = (listings || []).filter((l) => l.label === kind && typeof l.price === "number");
+  if (!rows.length && !pts.length) return { ...base, state: "gathering", need: VERDICT_MIN_DAYS };
   const open = rows.filter((l) => AVAILABLE(l.status)).length;
   const soldShare = rows.length >= 2 ? 1 - open / rows.length : 0;
   const left = daysUntil(date, today);
 
-  if (soldShare >= 0.5) return { state: "sellout", reason: `${rows.length - open} of ${rows.length} shops are already sold out.` };
-  if (rows.length >= 2 && open <= 1 && left <= 21) return { state: "sellout", reason: "Only one shop still has it." };
+  if (soldShare >= 0.5) return { ...base, state: "sellout", reason: `${rows.length - open} of ${rows.length} shops are already sold out.` };
+  if (rows.length >= 2 && open <= 1 && left <= 21) return { ...base, state: "sellout", reason: "Only one shop still has it." };
   const mk = markupFor(listings, kind, ebay);
-  if (mk && mk.pct >= 25 && mk.listings >= 3 && left <= 28) return { state: "buy", reason: `eBay sellers ask ${mk.pct}% over the cheapest shop price (A$${mk.shop} at ${mk.retailer}), which points to strong demand.` };
-  if (change >= 5) return { state: "buy", reason: `The cheapest price is up ${Math.round(change)}% in 4 weeks.` };
-  if (change <= -5 && left > 7) return { state: "wait", reason: `The cheapest price is down ${Math.round(-change)}% in 4 weeks and still falling.` };
-  if (left > 28) return { state: "wait", reason: "Prices are steady and release is more than 4 weeks away, so there is no rush." };
-  return { state: "steady", reason: "Prices and stock are steady. Buy when you are ready." };
+  if (mk && mk.pct >= 25 && mk.listings >= 3 && left <= 28) return { ...base, state: "buy", reason: `eBay sellers ask ${mk.pct}% over the cheapest shop price (A$${mk.shop} at ${mk.retailer}), which points to strong demand.` };
+
+  if (span >= TREND_MIN_DAYS) {
+    const last = pts[pts.length - 1];
+    const target = Date.parse(last.d) - 28 * 864e5;
+    const ref = pts.reduce((best, p) => (Math.abs(Date.parse(p.d) - target) < Math.abs(Date.parse(best.d) - target) ? p : best), pts[0]);
+    const change = ((last.v - ref.v) / ref.v) * 100;
+    const weeks = Math.max(1, Math.round((Date.parse(last.d) - Date.parse(ref.d)) / 6048e5));
+    if (change >= 5) return { ...base, state: "buy", reason: `The cheapest price is up ${Math.round(change)}% in ${weeks} week${weeks > 1 ? "s" : ""}.` };
+    if (change <= -5 && left > 7) return { ...base, state: "wait", reason: `The cheapest price is down ${Math.round(-change)}% in ${weeks} week${weeks > 1 ? "s" : ""} and still falling.` };
+  }
+  const note = span < TREND_MIN_DAYS ? ` Only ${span} day${span === 1 ? "" : "s"} of price history so far, so this is based on stock and eBay.` : "";
+  if (left > 28) return { ...base, state: "wait", reason: `No sell-out or price-rise signs and release is more than 4 weeks away, so there is no rush.${note}` };
+  return { ...base, state: "steady", reason: `No signs of a price rise or selling out. Buy when you are ready.${note}` };
 }
 
 export const VERDICT_TEXT = {
