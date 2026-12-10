@@ -1429,5 +1429,17 @@ export const events = [
     "price": 10,
     "prev": 10,
     "day": "2026-12-10"
+  },
+  {
+    "id": "price_drop|Gameology|perfect-order|Booster Bundle|2026-12-10",
+    "type": "price_drop",
+    "releaseId": "perfect-order",
+    "retailer": "Gameology",
+    "label": "Booster Bundle",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-bundle",
+    "language": null,
+    "price": 71,
+    "prev": 85,
+    "day": "2026-12-10"
   }
 ];

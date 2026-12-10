@@ -5,7 +5,7 @@ export const usual = {
   "sets": 4
  },
  "mega-evolution|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "mega-evolution|Booster Box": {
@@ -21,7 +21,7 @@ export const usual = {
   "sets": 4
  },
  "phantasmal-flames|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "phantasmal-flames|Booster Box": {
@@ -37,7 +37,7 @@ export const usual = {
   "sets": 4
  },
  "ascended-heroes|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "ascended-heroes|Booster Box": {
@@ -53,7 +53,7 @@ export const usual = {
   "sets": 4
  },
  "perfect-order|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "perfect-order|Booster Box": {
@@ -69,7 +69,7 @@ export const usual = {
   "sets": 4
  },
  "chaos-rising|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "chaos-rising|Booster Box": {
@@ -97,7 +97,7 @@ export const usual = {
   "sets": 4
  },
  "30th-celebration-classic-collection|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "30th-celebration-classic-collection|Booster Box": {
@@ -117,7 +117,7 @@ export const usual = {
   "sets": 3
  },
  "flowing-fists|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "flowing-fists|Booster Pack": {
@@ -129,7 +129,7 @@ export const usual = {
   "sets": 4
  },
  "jp-aura-seeker|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "jp-aura-seeker|Booster Box": {
@@ -145,7 +145,7 @@ export const usual = {
   "sets": 4
  },
  "30th-celebration-ultra-premium-collection|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "30th-celebration-ultra-premium-collection|Booster Box": {
@@ -161,7 +161,7 @@ export const usual = {
   "sets": 4
  },
  "deck-crafter-s-collection|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "deck-crafter-s-collection|Booster Box": {
@@ -177,7 +177,7 @@ export const usual = {
   "sets": 4
  },
  "black-bolt-white-flare-unova-heavy-hitters-premium-collection|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "black-bolt-white-flare-unova-heavy-hitters-premium-collection|Booster Box": {
@@ -193,7 +193,7 @@ export const usual = {
   "sets": 4
  },
  "mega-forces-tin|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "mega-forces-tin|Booster Box": {
@@ -209,7 +209,7 @@ export const usual = {
   "sets": 4
  },
  "mega-greninja-ex-league-battle-deck|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "mega-greninja-ex-league-battle-deck|Booster Box": {
@@ -225,7 +225,7 @@ export const usual = {
   "sets": 4
  },
  "valentine-s-box|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "valentine-s-box|Booster Box": {
@@ -241,7 +241,7 @@ export const usual = {
   "sets": 4
  },
  "pokemon-day-2027-collection|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "pokemon-day-2027-collection|Booster Box": {
@@ -257,7 +257,7 @@ export const usual = {
   "sets": 4
  },
  "mega-rayquaza-ex-premium-tournament-collection|Booster Bundle": {
-  "median": 78,
+  "median": 85,
   "sets": 3
  },
  "mega-rayquaza-ex-premium-tournament-collection|Booster Box": {
