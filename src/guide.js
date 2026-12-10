@@ -104,3 +104,14 @@ export function openKeepSell({ worth, ebay, price }) {
   if (premium != null && premium <= -5) return { action: "buy", text: `Sealed ones sell on eBay for less than this shop price, so check eBay before buying.`, premium };
   return null;
 }
+
+// "releaseId|kind" -> { median, sets }, written by the scraper so alerts can say whether a price is normal.
+export function usualTable(releases, today) {
+  const out = {};
+  for (const r of releases) for (const kind of OPENABLE) {
+    const u = usualPrice(releases, r, kind, today);
+    if (u) out[`${r.id}|${kind}`] = u;
+  }
+  return out;
+}
+export const usualSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const usual = ${JSON.stringify(table, null, 1)};\n`;

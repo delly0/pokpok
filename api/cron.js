@@ -3,6 +3,8 @@
 import { releases } from "../src/allReleases.js";
 import { events } from "../src/events.generated.js";
 import { lowest } from "../src/lowest.generated.js";
+import { usual } from "../src/usual.generated.js";
+import { priceVsUsual } from "../src/guide.js";
 import { cardNames } from "../src/cards.generated.js";
 import { matchNames } from "../src/fav.js";
 import { health } from "../src/health.generated.js";
@@ -17,16 +19,22 @@ const MAX_SEPARATE = 3; // more than this many alerts at once are sent as one su
 
 const money = (n) => (typeof n === "number" ? `A$${n}` : "");
 
+// " (cheaper than usual, about A$131)" for a standard product; empty when there is nothing to compare with.
+function usualNote(e) {
+  const vs = typeof e.price === "number" && e.label ? priceVsUsual(e.price, usual[`${e.releaseId}|${e.label}`]) : null;
+  return vs ? ` (${vs.text.toLowerCase()}, usually about A$${vs.median})` : "";
+}
+
 export function eventMessage(e, release) {
   const name = release ? release.name : e.name || "Pokémon TCG";
   const what = [e.label, money(e.price)].filter(Boolean).join(" ");
   switch (e.type) {
     case "preorder":
-      return { title: name, body: `Preorder open at ${e.retailer}: ${what}`, url: e.url };
+      return { title: name, body: `Preorder open at ${e.retailer}: ${what}${usualNote(e)}`, url: e.url };
     case "restock":
-      return { title: name, body: `Back in stock at ${e.retailer}: ${what}`, url: e.url };
+      return { title: name, body: `Back in stock at ${e.retailer}: ${what}${usualNote(e)}`, url: e.url };
     case "price_drop":
-      return { title: name, body: `Price drop at ${e.retailer}: ${e.label || "product"} ${money(e.prev)} to ${money(e.price)}`, url: e.url };
+      return { title: name, body: `Price drop at ${e.retailer}: ${e.label || "product"} ${money(e.prev)} to ${money(e.price)}${usualNote(e)}`, url: e.url };
     case "announced":
       return { title: "New release", body: `${name} is now on the calendar${e.date ? ` (${formatDate(e.date)})` : ""}`, url: "/" };
     case "firstAU":
