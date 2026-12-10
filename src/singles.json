@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10T09:10:47.825Z",
-  "fx": 1.5172,
+  "updated": "2026-12-10T23:09:33.899Z",
+  "fx": 1.5187,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
     "phantasmal-flames": {
@@ -82,7 +82,7 @@
           "Mega Charizard X ex",
           "13",
           "Double Rare",
-          7.69
+          7.7
         ],
         [
           "Moltres",
@@ -214,7 +214,7 @@
           "Misdreavus",
           "35",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Mismagius ex",
@@ -274,7 +274,7 @@
           "Zacian",
           "45",
           "Rare",
-          0.42
+          0.43
         ],
         [
           "Bramblin",
@@ -358,7 +358,7 @@
           "Sableye",
           "59",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Carvanha",
@@ -376,13 +376,13 @@
           "Seviper",
           "62",
           "Uncommon",
-          0.42
+          0.43
         ],
         [
           "Absol",
           "63",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Sandile",
@@ -586,13 +586,13 @@
           "Dewgong",
           "97",
           "Illustration Rare",
-          5.2
+          5.21
         ],
         [
           "Piplup",
           "98",
           "Illustration Rare",
-          16.96
+          16.98
         ],
         [
           "Yamper",
@@ -604,7 +604,7 @@
           "Zacian",
           "100",
           "Illustration Rare",
-          5.31
+          5.32
         ],
         [
           "Flygon",
@@ -616,13 +616,13 @@
           "Paldean Wooper",
           "102",
           "Illustration Rare",
-          5.67
+          5.68
         ],
         [
           "Toxtricity",
           "103",
           "Illustration Rare",
-          2.97
+          2.98
         ],
         [
           "Togedemaru",
@@ -634,13 +634,13 @@
           "Wigglytuff",
           "105",
           "Illustration Rare",
-          7.37
+          7.38
         ],
         [
           "Meowth",
           "106",
           "Illustration Rare",
-          20.95
+          20.97
         ],
         [
           "Ambipom",
@@ -658,7 +658,7 @@
           "Mega Charizard X ex",
           "109",
           "Ultra Rare",
-          31.75
+          31.79
         ],
         [
           "Oricorio ex",
@@ -688,7 +688,7 @@
           "Empoleon ex",
           "114",
           "Ultra Rare",
-          2.03
+          2.04
         ],
         [
           "Mega Lopunny ex",
@@ -724,7 +724,7 @@
           "Grimsley's Move",
           "120",
           "Ultra Rare",
-          1.24
+          1.25
         ],
         [
           "Punk Helmet",
@@ -754,37 +754,37 @@
           "Mega Charizard X ex",
           "125",
           "Special Illustration Rare",
-          939.36
+          940.29
         ],
         [
           "Rotom ex",
           "126",
           "Special Illustration Rare",
-          18.18
+          18.19
         ],
         [
           "Mega Sharpedo ex",
           "127",
           "Special Illustration Rare",
-          24.43
+          24.45
         ],
         [
           "Mega Lopunny ex",
           "128",
           "Special Illustration Rare",
-          18.66
+          18.68
         ],
         [
           "Dawn",
           "129",
           "Special Illustration Rare",
-          26.87
+          26.9
         ],
         [
           "Mega Charizard X ex",
           "130",
           "Mega Hyper Rare",
-          311.19
+          311.5
         ]
       ],
       "cards": 130,
@@ -794,52 +794,52 @@
           "name": "Mega Charizard X ex",
           "number": "125",
           "rarity": "Special Illustration Rare",
-          "aud": 939.36
+          "aud": 940.29
         },
         {
           "name": "Mega Charizard X ex",
           "number": "130",
           "rarity": "Mega Hyper Rare",
-          "aud": 311.19
+          "aud": 311.5
         },
         {
           "name": "Mega Charizard X ex",
           "number": "109",
           "rarity": "Ultra Rare",
-          "aud": 31.75
+          "aud": 31.79
         },
         {
           "name": "Dawn",
           "number": "129",
           "rarity": "Special Illustration Rare",
-          "aud": 26.87
+          "aud": 26.9
         },
         {
           "name": "Mega Sharpedo ex",
           "number": "127",
           "rarity": "Special Illustration Rare",
-          "aud": 24.43
+          "aud": 24.45
         },
         {
           "name": "Meowth",
           "number": "106",
           "rarity": "Illustration Rare",
-          "aud": 20.95
+          "aud": 20.97
         },
         {
           "name": "Mega Lopunny ex",
           "number": "128",
           "rarity": "Special Illustration Rare",
-          "aud": 18.66
+          "aud": 18.68
         },
         {
           "name": "Rotom ex",
           "number": "126",
           "rarity": "Special Illustration Rare",
-          "aud": 18.18
+          "aud": 18.19
         }
       ],
-      "top10": 1416.04,
+      "top10": 1417.45,
       "over10": 9,
       "at": "2026-12-10"
     },
@@ -892,7 +892,7 @@
           "Chikorita",
           "8",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Bayleef",
@@ -946,7 +946,7 @@
           "Dhelmise",
           "18",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Pyroar",
@@ -988,7 +988,7 @@
           "Mega Camerupt ex",
           "22",
           "Double Rare",
-          0.86
+          0.87
         ],
         [
           "Raboot",
@@ -1126,7 +1126,7 @@
           "Magnezone",
           "47",
           "Uncommon",
-          0.42
+          0.43
         ],
         [
           "Raikou",
@@ -1180,7 +1180,7 @@
           "Alakazam",
           "56",
           "Rare",
-          0.42
+          0.43
         ],
         [
           "Jynx",
@@ -1192,7 +1192,7 @@
           "Ralts",
           "58",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Kirlia",
@@ -1216,7 +1216,7 @@
           "Spoink",
           "62",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Grumpig",
@@ -1252,7 +1252,7 @@
           "Sandshrew",
           "68",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Makuhita",
@@ -1288,7 +1288,7 @@
           "Lunatone",
           "74",
           "Rare",
-          0.42
+          0.43
         ],
         [
           "Riolu",
@@ -1318,7 +1318,7 @@
           "Solrock",
           "75",
           "Uncommon",
-          0.42
+          0.43
         ],
         [
           "Toxicroak",
@@ -1408,7 +1408,7 @@
           "Mega Mawile ex",
           "94",
           "Double Rare",
-          0.86
+          0.87
         ],
         [
           "Dialga",
@@ -1582,13 +1582,13 @@
           "Pokémon Center Lady",
           "123",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Premium Power Pro",
           "124",
           "Uncommon",
-          0.42
+          0.43
         ],
         [
           "Rare Candy",
@@ -1612,7 +1612,7 @@
           "Strange Timepiece",
           "128",
           "Uncommon",
-          0.42
+          0.43
         ],
         [
           "Surfing Beach",
@@ -1624,7 +1624,7 @@
           "Switch",
           "130",
           "Common",
-          0.42
+          0.43
         ],
         [
           "Ultra Ball",
@@ -1642,13 +1642,13 @@
           "Bulbasaur",
           "133",
           "Illustration Rare",
-          25.2
+          25.23
         ],
         [
           "Ivysaur",
           "134",
           "Illustration Rare",
-          22.96
+          22.98
         ],
         [
           "Exeggutor",
@@ -1660,7 +1660,7 @@
           "Shuckle",
           "136",
           "Illustration Rare",
-          9.39
+          9.4
         ],
         [
           "Ninjask",
@@ -1672,19 +1672,19 @@
           "Vulpix",
           "138",
           "Illustration Rare",
-          27.39
+          27.41
         ],
         [
           "Litleo",
           "139",
           "Illustration Rare",
-          6.49
+          6.5
         ],
         [
           "Snover",
           "140",
           "Illustration Rare",
-          3.38
+          3.39
         ],
         [
           "Clawitzer",
@@ -1702,13 +1702,13 @@
           "Helioptile",
           "143",
           "Illustration Rare",
-          4.58
+          4.59
         ],
         [
           "Shedinja",
           "144",
           "Illustration Rare",
-          4.76
+          4.77
         ],
         [
           "Houndstone",
@@ -1720,7 +1720,7 @@
           "Marshadow",
           "146",
           "Illustration Rare",
-          14.75
+          14.76
         ],
         [
           "Garganacl",
@@ -1744,7 +1744,7 @@
           "Steelix",
           "150",
           "Illustration Rare",
-          9.65
+          9.66
         ],
         [
           "Spearow",
@@ -1756,7 +1756,7 @@
           "Delibird",
           "152",
           "Illustration Rare",
-          3.41
+          3.42
         ],
         [
           "Gumshoos",
@@ -1768,13 +1768,13 @@
           "Stufful",
           "154",
           "Illustration Rare",
-          10.74
+          10.75
         ],
         [
           "Mega Venusaur ex",
           "155",
           "Ultra Rare",
-          16.39
+          16.4
         ],
         [
           "Mega Camerupt ex",
@@ -1786,13 +1786,13 @@
           "Mega Gardevoir ex",
           "159",
           "Ultra Rare",
-          7.04
+          7.05
         ],
         [
           "Mega Lucario ex",
           "160",
           "Ultra Rare",
-          16.64
+          16.66
         ],
         [
           "Mega Abomasnow ex",
@@ -1804,7 +1804,7 @@
           "Mega Absol ex",
           "161",
           "Ultra Rare",
-          7.01
+          7.02
         ],
         [
           "Mega Manectric ex",
@@ -1834,7 +1834,7 @@
           "Buddy-Buddy Poffin",
           "167",
           "Ultra Rare",
-          8.01
+          8.02
         ],
         [
           "Mega Latias ex",
@@ -1846,7 +1846,7 @@
           "Mega Kangaskhan ex",
           "164",
           "Ultra Rare",
-          9.39
+          9.4
         ],
         [
           "Fighting Gong",
@@ -1858,7 +1858,7 @@
           "Lillie's Determination",
           "169",
           "Ultra Rare",
-          29.4
+          29.43
         ],
         [
           "Lt. Surge's Bargain",
@@ -1870,7 +1870,7 @@
           "Mega Signal",
           "171",
           "Ultra Rare",
-          1.27
+          1.28
         ],
         [
           "Mystery Garden",
@@ -1894,31 +1894,31 @@
           "Mega Absol ex",
           "180",
           "Special Illustration Rare",
-          73.93
+          74.01
         ],
         [
           "Lillie's Determination",
           "184",
           "Special Illustration Rare",
-          77.83
+          77.91
         ],
         [
           "Mega Gardevoir ex",
           "187",
           "Mega Hyper Rare",
-          254.04
+          254.29
         ],
         [
           "Mega Latias ex",
           "181",
           "Special Illustration Rare",
-          107.54
+          107.65
         ],
         [
           "Wally's Compassion",
           "186",
           "Special Illustration Rare",
-          31.27
+          31.3
         ],
         [
           "Premium Power Pro",
@@ -1936,43 +1936,43 @@
           "Mega Venusaur ex",
           "177",
           "Special Illustration Rare",
-          206.19
+          206.39
         ],
         [
           "Mega Gardevoir ex",
           "178",
           "Special Illustration Rare",
-          259.52
+          259.77
         ],
         [
           "Mega Kangaskhan ex",
           "182",
           "Special Illustration Rare",
-          79.12
+          79.2
         ],
         [
           "Mega Lucario ex",
           "179",
           "Special Illustration Rare",
-          255.25
+          255.51
         ],
         [
           "Acerola's Mischief",
           "183",
           "Special Illustration Rare",
-          41.3
+          41.34
         ],
         [
           "Lt. Surge's Bargain",
           "185",
           "Special Illustration Rare",
-          21.45
+          21.47
         ],
         [
           "Mega Lucario ex",
           "188",
           "Mega Hyper Rare",
-          342.19
+          342.53
         ]
       ],
       "cards": 188,
@@ -1982,52 +1982,52 @@
           "name": "Mega Lucario ex",
           "number": "188",
           "rarity": "Mega Hyper Rare",
-          "aud": 342.19
+          "aud": 342.53
         },
         {
           "name": "Mega Gardevoir ex",
           "number": "178",
           "rarity": "Special Illustration Rare",
-          "aud": 259.52
+          "aud": 259.77
         },
         {
           "name": "Mega Lucario ex",
           "number": "179",
           "rarity": "Special Illustration Rare",
-          "aud": 255.25
+          "aud": 255.51
         },
         {
           "name": "Mega Gardevoir ex",
           "number": "187",
           "rarity": "Mega Hyper Rare",
-          "aud": 254.04
+          "aud": 254.29
         },
         {
           "name": "Mega Venusaur ex",
           "number": "177",
           "rarity": "Special Illustration Rare",
-          "aud": 206.19
+          "aud": 206.39
         },
         {
           "name": "Mega Latias ex",
           "number": "181",
           "rarity": "Special Illustration Rare",
-          "aud": 107.54
+          "aud": 107.65
         },
         {
           "name": "Mega Kangaskhan ex",
           "number": "182",
           "rarity": "Special Illustration Rare",
-          "aud": 79.12
+          "aud": 79.2
         },
         {
           "name": "Lillie's Determination",
           "number": "184",
           "rarity": "Special Illustration Rare",
-          "aud": 77.83
+          "aud": 77.91
         }
       ],
-      "top10": 1696.91,
+      "top10": 1698.6,
       "over10": 20,
       "at": "2026-12-10"
     },

@@ -1469,5 +1469,65 @@ export const events = [
     "name": "Unova Heavy Hitters Premium Collection",
     "date": "2026-12-11",
     "day": "2026-12-11"
+  },
+  {
+    "id": "price_drop|Dropstore|ascended-heroes|Booster Pack|2026-12-11",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Dropstore",
+    "label": "Booster Pack",
+    "url": "https://dropstore.com.au/products/ascended-heroes-booster-pack-pokemon-tcg",
+    "language": null,
+    "price": 19.95,
+    "prev": 25,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|perfect-order|Booster Pack|2026-12-11",
+    "type": "restock",
+    "releaseId": "perfect-order",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-booster-pack",
+    "language": null,
+    "price": 9.99,
+    "prev": 9.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|chaos-rising|Booster Pack|2026-12-11",
+    "type": "restock",
+    "releaseId": "chaos-rising",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me04-chaos-rising-booster-pack",
+    "language": null,
+    "price": 9.99,
+    "prev": 9.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|pitch-black|Booster Pack|2026-12-11",
+    "type": "restock",
+    "releaseId": "pitch-black",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-booster-pack",
+    "language": null,
+    "price": 9.99,
+    "prev": 10.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "preorder|Good Games|unova-heavy-hitters-premium-collection|Unova Heavy Hitters Premium Collection|2026-12-11",
+    "type": "preorder",
+    "releaseId": "unova-heavy-hitters-premium-collection",
+    "retailer": "Good Games",
+    "label": "Unova Heavy Hitters Premium Collection",
+    "url": "https://goodgames.com.au/products/pokmon-tcg-unova-heavy-hitters-premium-collection",
+    "language": null,
+    "price": 199,
+    "prev": null,
+    "day": "2026-12-11"
   }
 ];
