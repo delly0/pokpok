@@ -121,7 +121,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-mega-lucario"
   },
   "mega-evolution|Booster Box": {
-    "price": 417,
+    "price": 418,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-assorted-36-packs"
   },

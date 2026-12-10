@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T18:18:53.661Z",
+  "updated": "2026-12-10T00:22:08.709Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -183,7 +183,7 @@
         "retailer": "The Games Corner",
         "label": "Elite Trainer Box",
         "price": 195,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-10",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026"
       },
@@ -758,7 +758,7 @@
       {
         "retailer": "Pushas",
         "label": "30th Celebration Knock Out Collection (24 Knock Out Boxes)",
-        "price": 1509,
+        "price": 1510,
         "status": "selling",
         "checked": "2026-12-10",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-knock-out-collection-24-knock-out-boxes"
@@ -783,7 +783,7 @@
         "retailer": "Cardbot",
         "label": "Elite Trainer Box",
         "price": 209,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-10",
         "url": "https://cardbot.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
       }
@@ -1280,7 +1280,7 @@
       {
         "retailer": "Dropstore",
         "label": "Ascended Heroes Focused Fighters Premium Collection | Pokemo",
-        "price": 249.95,
+        "price": 279.95,
         "status": "selling",
         "checked": "2026-12-10",
         "url": "https://dropstore.com.au/products/ascended-heroes-focused-fighters-premium-collection-pokemon-tcg"
@@ -2487,7 +2487,7 @@
         "retailer": "The Games Corner",
         "label": "Booster Pack",
         "price": 10,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-10",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-pitch-black-booster-pack-early-release-date-13-july-2026"
       },
@@ -2522,6 +2522,14 @@
         "status": "selling",
         "checked": "2026-12-10",
         "url": "https://www.gdgames.com.au/products/pitch-black-sleeved-booster-pack-pokemon-tcg"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "Pitch Black 3 Booster Blister - Pokemon TCG",
+        "price": 39.95,
+        "status": "selling",
+        "checked": "2026-12-10",
+        "url": "https://www.gdgames.com.au/products/pitch-black-3-booster-blister-pokemon-tcg"
       },
       {
         "retailer": "GD Games",
@@ -3202,7 +3210,7 @@
       {
         "retailer": "Gameology",
         "label": "Elite Trainer Box",
-        "price": 422,
+        "price": 423,
         "status": "selling",
         "checked": "2026-12-10",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-pair"
@@ -3466,7 +3474,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Box",
-        "price": 417,
+        "price": 418,
         "status": "selling",
         "checked": "2026-12-10",
         "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-assorted-36-packs"
@@ -3992,7 +4000,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Booster Box",
-        "price": 206,
+        "price": 207,
         "status": "out_of_stock",
         "checked": "2026-12-10",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-flowing-fists-booster-box"
@@ -4061,7 +4069,7 @@
         "retailer": "Gameology",
         "label": "Black Bolt & White Flare Unova Heavy Hitters Premium Collect",
         "price": 169,
-        "status": "out_of_stock",
+        "status": "preorder",
         "checked": "2026-12-10",
         "url": "https://www.gameology.com.au/products/pokemon-black-bolt-white-flare-unova-heavy-hitters-premium-collection"
       },
@@ -4222,7 +4230,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Mega Greninja ex League Battle Deck",
-        "price": 35,
+        "price": 36,
         "status": "preorder",
         "checked": "2026-12-10",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck"

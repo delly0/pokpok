@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09T05:13:19.192Z",
-  "fx": 1.5202,
+  "updated": "2026-12-10T00:30:20.529Z",
+  "fx": 1.5172,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
     "phantasmal-flames": {
@@ -82,7 +82,7 @@
           "Mega Charizard X ex",
           "13",
           "Double Rare",
-          7.71
+          7.69
         ],
         [
           "Moltres",
@@ -100,7 +100,7 @@
           "Darmanitan",
           "16",
           "Uncommon",
-          0.4
+          0.39
         ],
         [
           "Reshiram",
@@ -160,7 +160,7 @@
           "Suicune",
           "26",
           "Rare",
-          0.4
+          0.39
         ],
         [
           "Piplup",
@@ -172,13 +172,13 @@
           "Prinplup",
           "28",
           "Common",
-          0.4
+          0.39
         ],
         [
           "Rotom ex",
           "29",
           "Double Rare",
-          0.81
+          0.8
         ],
         [
           "Yamper",
@@ -214,7 +214,7 @@
           "Misdreavus",
           "35",
           "Common",
-          0.43
+          0.42
         ],
         [
           "Mismagius ex",
@@ -274,7 +274,7 @@
           "Zacian",
           "45",
           "Rare",
-          0.43
+          0.42
         ],
         [
           "Bramblin",
@@ -358,7 +358,7 @@
           "Sableye",
           "59",
           "Common",
-          0.43
+          0.42
         ],
         [
           "Carvanha",
@@ -376,13 +376,13 @@
           "Seviper",
           "62",
           "Uncommon",
-          0.43
+          0.42
         ],
         [
           "Absol",
           "63",
           "Common",
-          0.43
+          0.42
         ],
         [
           "Sandile",
@@ -586,61 +586,61 @@
           "Dewgong",
           "97",
           "Illustration Rare",
-          5.21
+          5.2
         ],
         [
           "Piplup",
           "98",
           "Illustration Rare",
-          17
+          16.96
         ],
         [
           "Yamper",
           "99",
           "Illustration Rare",
-          4.9
+          4.89
         ],
         [
           "Zacian",
           "100",
           "Illustration Rare",
-          5.32
+          5.31
         ],
         [
           "Flygon",
           "101",
           "Illustration Rare",
-          5.75
+          5.74
         ],
         [
           "Paldean Wooper",
           "102",
           "Illustration Rare",
-          5.69
+          5.67
         ],
         [
           "Toxtricity",
           "103",
           "Illustration Rare",
-          2.98
+          2.97
         ],
         [
           "Togedemaru",
           "104",
           "Illustration Rare",
-          3.09
+          3.08
         ],
         [
           "Wigglytuff",
           "105",
           "Illustration Rare",
-          7.39
+          7.37
         ],
         [
           "Meowth",
           "106",
           "Illustration Rare",
-          20.99
+          20.95
         ],
         [
           "Ambipom",
@@ -652,13 +652,13 @@
           "Mega Heracross ex",
           "108",
           "Ultra Rare",
-          2.36
+          2.35
         ],
         [
           "Mega Charizard X ex",
           "109",
           "Ultra Rare",
-          31.82
+          31.75
         ],
         [
           "Oricorio ex",
@@ -676,7 +676,7 @@
           "Mismagius ex",
           "112",
           "Ultra Rare",
-          2.36
+          2.35
         ],
         [
           "Mega Sharpedo ex",
@@ -688,13 +688,13 @@
           "Empoleon ex",
           "114",
           "Ultra Rare",
-          2.04
+          2.03
         ],
         [
           "Mega Lopunny ex",
           "115",
           "Ultra Rare",
-          2.68
+          2.67
         ],
         [
           "Battle Cage",
@@ -712,7 +712,7 @@
           "Dawn",
           "118",
           "Ultra Rare",
-          6.87
+          6.86
         ],
         [
           "Firebreather",
@@ -724,7 +724,7 @@
           "Grimsley's Move",
           "120",
           "Ultra Rare",
-          1.25
+          1.24
         ],
         [
           "Punk Helmet",
@@ -754,37 +754,37 @@
           "Mega Charizard X ex",
           "125",
           "Special Illustration Rare",
-          941.22
+          939.36
         ],
         [
           "Rotom ex",
           "126",
           "Special Illustration Rare",
-          18.21
+          18.18
         ],
         [
           "Mega Sharpedo ex",
           "127",
           "Special Illustration Rare",
-          24.48
+          24.43
         ],
         [
           "Mega Lopunny ex",
           "128",
           "Special Illustration Rare",
-          18.7
+          18.66
         ],
         [
           "Dawn",
           "129",
           "Special Illustration Rare",
-          26.92
+          26.87
         ],
         [
           "Mega Charizard X ex",
           "130",
           "Mega Hyper Rare",
-          311.81
+          311.19
         ]
       ],
       "cards": 130,
@@ -794,54 +794,54 @@
           "name": "Mega Charizard X ex",
           "number": "125",
           "rarity": "Special Illustration Rare",
-          "aud": 941.22
+          "aud": 939.36
         },
         {
           "name": "Mega Charizard X ex",
           "number": "130",
           "rarity": "Mega Hyper Rare",
-          "aud": 311.81
+          "aud": 311.19
         },
         {
           "name": "Mega Charizard X ex",
           "number": "109",
           "rarity": "Ultra Rare",
-          "aud": 31.82
+          "aud": 31.75
         },
         {
           "name": "Dawn",
           "number": "129",
           "rarity": "Special Illustration Rare",
-          "aud": 26.92
+          "aud": 26.87
         },
         {
           "name": "Mega Sharpedo ex",
           "number": "127",
           "rarity": "Special Illustration Rare",
-          "aud": 24.48
+          "aud": 24.43
         },
         {
           "name": "Meowth",
           "number": "106",
           "rarity": "Illustration Rare",
-          "aud": 20.99
+          "aud": 20.95
         },
         {
           "name": "Mega Lopunny ex",
           "number": "128",
           "rarity": "Special Illustration Rare",
-          "aud": 18.7
+          "aud": 18.66
         },
         {
           "name": "Rotom ex",
           "number": "126",
           "rarity": "Special Illustration Rare",
-          "aud": 18.21
+          "aud": 18.18
         }
       ],
-      "top10": 1418.86,
+      "top10": 1416.04,
       "over10": 9,
-      "at": "2026-12-09"
+      "at": "2026-12-10"
     },
     "mega-evolution": {
       "setId": "me1",
@@ -2035,6 +2035,12 @@
       "setId": "me2pt5",
       "list": [
         [
+          "Erika's Oddish",
+          "1",
+          "Common",
+          null
+        ],
+        [
           "Erika's Gloom",
           "2",
           "Uncommon",
@@ -2047,9 +2053,9 @@
           null
         ],
         [
-          "Dustox",
-          "15",
-          "Uncommon",
+          "Erika's Bellsprout",
+          "4",
+          "Common",
           null
         ],
         [
@@ -2059,51 +2065,9 @@
           null
         ],
         [
-          "Grubbin",
-          "17",
-          "Common",
-          null
-        ],
-        [
-          "Team Rocket's Tarountula",
-          "18",
-          "Common",
-          null
-        ],
-        [
-          "Erika's Oddish",
-          "1",
-          "Common",
-          null
-        ],
-        [
           "Erika's Victreebel",
           "6",
           "Rare",
-          null
-        ],
-        [
-          "Chikorita",
-          "8",
-          "Common",
-          null
-        ],
-        [
-          "Mega Meganium ex",
-          "10",
-          "Double Rare",
-          null
-        ],
-        [
-          "Team Rocket's Spidops",
-          "19",
-          "Rare",
-          null
-        ],
-        [
-          "Erika's Bellsprout",
-          "4",
-          "Common",
           null
         ],
         [
@@ -2113,9 +2077,21 @@
           null
         ],
         [
+          "Chikorita",
+          "8",
+          "Common",
+          null
+        ],
+        [
           "Bayleef",
           "9",
           "Uncommon",
+          null
+        ],
+        [
+          "Mega Meganium ex",
+          "10",
+          "Double Rare",
           null
         ],
         [
@@ -2143,9 +2119,33 @@
           null
         ],
         [
+          "Dustox",
+          "15",
+          "Uncommon",
+          null
+        ],
+        [
           "Budew",
           "16",
           "Common",
+          null
+        ],
+        [
+          "Grubbin",
+          "17",
+          "Common",
+          null
+        ],
+        [
+          "Team Rocket's Tarountula",
+          "18",
+          "Common",
+          null
+        ],
+        [
+          "Team Rocket's Spidops",
+          "19",
+          "Rare",
           null
         ],
         [
@@ -2161,14 +2161,14 @@
           null
         ],
         [
-          "Ethan's Slugma",
-          "23",
-          "Common",
+          "Mega Charizard Y ex",
+          "22",
+          "Double Rare",
           null
         ],
         [
-          "Numel",
-          "27",
+          "Ethan's Slugma",
+          "23",
           "Common",
           null
         ],
@@ -2191,27 +2191,21 @@
           null
         ],
         [
-          "Tepig",
-          "29",
+          "Numel",
+          "27",
           "Common",
-          null
-        ],
-        [
-          "N's Darumaka",
-          "32",
-          "Common",
-          null
-        ],
-        [
-          "Mega Charizard Y ex",
-          "22",
-          "Double Rare",
           null
         ],
         [
           "Camerupt",
           "28",
           "Uncommon",
+          null
+        ],
+        [
+          "Tepig",
+          "29",
+          "Common",
           null
         ],
         [
@@ -2227,8 +2221,8 @@
           null
         ],
         [
-          "Salandit",
-          "34",
+          "N's Darumaka",
+          "32",
           "Common",
           null
         ],
@@ -2239,8 +2233,8 @@
           null
         ],
         [
-          "Scorbunny",
-          "36",
+          "Salandit",
+          "34",
           "Common",
           null
         ],
@@ -2251,9 +2245,75 @@
           null
         ],
         [
+          "Scorbunny",
+          "36",
+          "Common",
+          null
+        ],
+        [
+          "Raboot",
+          "37",
+          "Common",
+          null
+        ],
+        [
+          "Cinderace ex",
+          "38",
+          "Double Rare",
+          null
+        ],
+        [
           "Psyduck",
           "39",
           "Common",
+          null
+        ],
+        [
+          "Golduck",
+          "40",
+          "Uncommon",
+          null
+        ],
+        [
+          "Totodile",
+          "41",
+          "Common",
+          null
+        ],
+        [
+          "Croconaw",
+          "42",
+          "Uncommon",
+          null
+        ],
+        [
+          "Mega Feraligatr ex",
+          "43",
+          "Double Rare",
+          null
+        ],
+        [
+          "Sneasel",
+          "44",
+          "Common",
+          null
+        ],
+        [
+          "Weavile",
+          "45",
+          "Uncommon",
+          null
+        ],
+        [
+          "Snorunt",
+          "46",
+          "Common",
+          null
+        ],
+        [
+          "Mega Froslass ex",
+          "47",
+          "Double Rare",
           null
         ],
         [
@@ -2263,8 +2323,50 @@
           null
         ],
         [
+          "N's Vanillite",
+          "49",
+          "Common",
+          null
+        ],
+        [
+          "N's Vanillish",
+          "50",
+          "Common",
+          null
+        ],
+        [
+          "N's Vanilluxe",
+          "51",
+          "Uncommon",
+          null
+        ],
+        [
+          "Snom",
+          "52",
+          "Common",
+          null
+        ],
+        [
+          "Frosmoth",
+          "53",
+          "Uncommon",
+          null
+        ],
+        [
           "Glastrier",
           "54",
+          "Uncommon",
+          null
+        ],
+        [
+          "Pikachu",
+          "55",
+          "Common",
+          null
+        ],
+        [
+          "Raichu",
+          "56",
           "Uncommon",
           null
         ],
@@ -2272,6 +2374,18 @@
           "Pikachu ex",
           "57",
           "Double Rare",
+          null
+        ],
+        [
+          "Voltorb ex",
+          "58",
+          "Double Rare",
+          null
+        ],
+        [
+          "Tynamo",
+          "59",
+          "Common",
           null
         ],
         [
@@ -2287,14 +2401,122 @@
           null
         ],
         [
+          "Stunfisk",
+          "62",
+          "Common",
+          null
+        ],
+        [
+          "Helioptile",
+          "63",
+          "Common",
+          null
+        ],
+        [
+          "Heliolisk",
+          "64",
+          "Uncommon",
+          null
+        ],
+        [
+          "Charjabug",
+          "65",
+          "Common",
+          null
+        ],
+        [
+          "Vikavolt",
+          "66",
+          "Uncommon",
+          null
+        ],
+        [
+          "Tapu Koko",
+          "67",
+          "Rare",
+          null
+        ],
+        [
+          "Hop's Pincurchin ex",
+          "68",
+          "Double Rare",
+          null
+        ],
+        [
+          "Iono's Tadbulb",
+          "69",
+          "Common",
+          null
+        ],
+        [
+          "Iono's Bellibolt ex",
+          "70",
+          "Double Rare",
+          null
+        ],
+        [
+          "Iono's Wattrel",
+          "71",
+          "Common",
+          null
+        ],
+        [
+          "Iono's Kilowattrel",
+          "72",
+          "Rare",
+          null
+        ],
+        [
+          "Miraidon ex",
+          "73",
+          "Double Rare",
+          null
+        ],
+        [
+          "Clefairy",
+          "74",
+          "Common",
+          null
+        ],
+        [
           "Clefable",
           "75",
           "Uncommon",
           null
         ],
         [
+          "Lillie's Clefairy ex",
+          "76",
+          "Double Rare",
+          null
+        ],
+        [
           "Team Rocket's Exeggcute",
           "77",
+          "Common",
+          null
+        ],
+        [
+          "Team Rocket's Exeggutor",
+          "78",
+          "Rare",
+          null
+        ],
+        [
+          "Team Rocket's Mewtwo ex",
+          "79",
+          "Double Rare",
+          null
+        ],
+        [
+          "Togepi",
+          "80",
+          "Common",
+          null
+        ],
+        [
+          "Togetic",
+          "81",
           "Common",
           null
         ],
@@ -2305,9 +2527,153 @@
           null
         ],
         [
+          "Marill",
+          "83",
+          "Common",
+          null
+        ],
+        [
+          "Azumarill ex",
+          "84",
+          "Double Rare",
+          null
+        ],
+        [
+          "Misdreavus",
+          "85",
+          "Common",
+          null
+        ],
+        [
           "Mismagius",
           "86",
           "Rare",
+          null
+        ],
+        [
+          "Ralts",
+          "87",
+          "Common",
+          null
+        ],
+        [
+          "Kirlia",
+          "88",
+          "Common",
+          null
+        ],
+        [
+          "Mega Gardevoir ex",
+          "89",
+          "Double Rare",
+          null
+        ],
+        [
+          "Shuppet",
+          "90",
+          "Common",
+          null
+        ],
+        [
+          "Banette",
+          "91",
+          "Uncommon",
+          null
+        ],
+        [
+          "Rotom",
+          "92",
+          "Common",
+          null
+        ],
+        [
+          "Swirlix",
+          "93",
+          "Common",
+          null
+        ],
+        [
+          "Slurpuff",
+          "94",
+          "Uncommon",
+          null
+        ],
+        [
+          "Hop's Phantump",
+          "95",
+          "Common",
+          null
+        ],
+        [
+          "Hop's Trevenant",
+          "96",
+          "Rare",
+          null
+        ],
+        [
+          "Team Rocket's Mimikyu",
+          "97",
+          "Uncommon",
+          null
+        ],
+        [
+          "Spectrier",
+          "98",
+          "Rare",
+          null
+        ],
+        [
+          "Munkidori",
+          "99",
+          "Rare",
+          null
+        ],
+        [
+          "Team Rocket's Diglett",
+          "100",
+          "Common",
+          null
+        ],
+        [
+          "Team Rocket's Dugtrio",
+          "101",
+          "Uncommon",
+          null
+        ],
+        [
+          "Hitmontop",
+          "102",
+          "Common",
+          null
+        ],
+        [
+          "Meditite",
+          "103",
+          "Common",
+          null
+        ],
+        [
+          "Medicham",
+          "104",
+          "Common",
+          null
+        ],
+        [
+          "Lunatone",
+          "105",
+          "Rare",
+          null
+        ],
+        [
+          "Solrock",
+          "106",
+          "Uncommon",
+          null
+        ],
+        [
+          "Regirock ex",
+          "107",
+          "Double Rare",
           null
         ],
         [
@@ -2335,6 +2701,42 @@
           null
         ],
         [
+          "Riolu",
+          "112",
+          "Common",
+          null
+        ],
+        [
+          "Mega Lucario ex",
+          "113",
+          "Double Rare",
+          null
+        ],
+        [
+          "Stunfisk ex",
+          "114",
+          "Double Rare",
+          null
+        ],
+        [
+          "Pancham",
+          "115",
+          "Common",
+          null
+        ],
+        [
+          "Mega Hawlucha ex",
+          "116",
+          "Double Rare",
+          null
+        ],
+        [
+          "Carbink",
+          "117",
+          "Uncommon",
+          null
+        ],
+        [
           "Rolycoly",
           "118",
           "Common",
@@ -2353,6 +2755,12 @@
           null
         ],
         [
+          "Koraidon ex",
+          "121",
+          "Double Rare",
+          null
+        ],
+        [
           "Okidogi",
           "122",
           "Rare",
@@ -2365,302 +2773,8 @@
           null
         ],
         [
-          "Poochyena",
-          "128",
-          "Common",
-          null
-        ],
-        [
-          "Mightyena",
-          "129",
-          "Uncommon",
-          null
-        ],
-        [
-          "Cynthia's Spiritomb",
-          "133",
-          "Uncommon",
-          null
-        ],
-        [
-          "Vullaby",
-          "138",
-          "Common",
-          null
-        ],
-        [
-          "Mandibuzz ex",
-          "139",
-          "Double Rare",
-          null
-        ],
-        [
-          "Pecharunt",
-          "143",
-          "Rare",
-          null
-        ],
-        [
-          "Dratini",
-          "150",
-          "Common",
-          null
-        ],
-        [
-          "Mega Dragonite ex",
-          "152",
-          "Double Rare",
-          null
-        ],
-        [
-          "N's Reshiram",
-          "154",
-          "Rare",
-          null
-        ],
-        [
-          "Noibat",
-          "156",
-          "Common",
-          null
-        ],
-        [
-          "Noivern",
-          "157",
-          "Uncommon",
-          null
-        ],
-        [
-          "Dreepy",
-          "158",
-          "Common",
-          null
-        ],
-        [
-          "Dragapult ex",
-          "160",
-          "Double Rare",
-          null
-        ],
-        [
-          "Delcatty",
-          "166",
-          "Uncommon",
-          null
-        ],
-        [
-          "Zangoose ex",
-          "167",
-          "Double Rare",
-          null
-        ],
-        [
-          "Larry's Staraptor",
-          "170",
-          "Rare",
-          null
-        ],
-        [
-          "Mega Audino ex",
-          "172",
-          "Double Rare",
-          null
-        ],
-        [
-          "Larry's Rufflet",
-          "173",
-          "Common",
-          null
-        ],
-        [
-          "Larry's Braviary",
-          "174",
-          "Uncommon",
-          null
-        ],
-        [
-          "Hop's Cramorant",
-          "177",
-          "Uncommon",
-          null
-        ],
-        [
-          "Premium Power Pro",
-          "199",
-          "Uncommon",
-          null
-        ],
-        [
-          "Tool Scrapper",
-          "212",
-          "Common",
-          null
-        ],
-        [
-          "Team Rocket's Energy",
-          "217",
-          "Uncommon",
-          null
-        ],
-        [
-          "Cinderace ex",
-          "38",
-          "Double Rare",
-          null
-        ],
-        [
-          "Golduck",
-          "40",
-          "Uncommon",
-          null
-        ],
-        [
-          "Totodile",
-          "41",
-          "Common",
-          null
-        ],
-        [
-          "Sneasel",
-          "44",
-          "Common",
-          null
-        ],
-        [
-          "Snorunt",
-          "46",
-          "Common",
-          null
-        ],
-        [
-          "Mega Froslass ex",
-          "47",
-          "Double Rare",
-          null
-        ],
-        [
-          "N's Vanillite",
-          "49",
-          "Common",
-          null
-        ],
-        [
-          "Frosmoth",
-          "53",
-          "Uncommon",
-          null
-        ],
-        [
-          "Pikachu",
-          "55",
-          "Common",
-          null
-        ],
-        [
-          "Voltorb ex",
-          "58",
-          "Double Rare",
-          null
-        ],
-        [
-          "Heliolisk",
-          "64",
-          "Uncommon",
-          null
-        ],
-        [
-          "Hop's Pincurchin ex",
-          "68",
-          "Double Rare",
-          null
-        ],
-        [
-          "Togepi",
-          "80",
-          "Common",
-          null
-        ],
-        [
-          "Azumarill ex",
-          "84",
-          "Double Rare",
-          null
-        ],
-        [
-          "Kirlia",
-          "88",
-          "Common",
-          null
-        ],
-        [
-          "Shuppet",
-          "90",
-          "Common",
-          null
-        ],
-        [
-          "Rotom",
-          "92",
-          "Common",
-          null
-        ],
-        [
-          "Slurpuff",
-          "94",
-          "Uncommon",
-          null
-        ],
-        [
-          "Hop's Trevenant",
-          "96",
-          "Rare",
-          null
-        ],
-        [
-          "Spectrier",
-          "98",
-          "Rare",
-          null
-        ],
-        [
-          "Team Rocket's Diglett",
-          "100",
-          "Common",
-          null
-        ],
-        [
-          "Team Rocket's Dugtrio",
-          "101",
-          "Uncommon",
-          null
-        ],
-        [
-          "Meditite",
-          "103",
-          "Common",
-          null
-        ],
-        [
-          "Riolu",
-          "112",
-          "Common",
-          null
-        ],
-        [
-          "Mega Lucario ex",
-          "113",
-          "Double Rare",
-          null
-        ],
-        [
-          "Pancham",
-          "115",
-          "Common",
-          null
-        ],
-        [
-          "Carbink",
-          "117",
+          "Haunter",
+          "124",
           "Uncommon",
           null
         ],
@@ -2668,288 +2782,6 @@
           "Mega Gengar ex",
           "125",
           "Double Rare",
-          null
-        ],
-        [
-          "N's Zorua",
-          "136",
-          "Common",
-          null
-        ],
-        [
-          "Mawile",
-          "144",
-          "Uncommon",
-          null
-        ],
-        [
-          "Registeel ex",
-          "145",
-          "Double Rare",
-          null
-        ],
-        [
-          "Rayquaza",
-          "153",
-          "Rare",
-          null
-        ],
-        [
-          "N's Zekrom",
-          "155",
-          "Rare",
-          null
-        ],
-        [
-          "Drakloak",
-          "159",
-          "Common",
-          null
-        ],
-        [
-          "Team Rocket's Kangaskhan ex",
-          "162",
-          "Double Rare",
-          null
-        ],
-        [
-          "Larry's Dudunsparce ex",
-          "164",
-          "Double Rare",
-          null
-        ],
-        [
-          "Larry's Staravia",
-          "169",
-          "Uncommon",
-          null
-        ],
-        [
-          "Counter Gain",
-          "186",
-          "Common",
-          null
-        ],
-        [
-          "Forest of Vitality",
-          "188",
-          "Uncommon",
-          null
-        ],
-        [
-          "N's PP Up",
-          "195",
-          "Uncommon",
-          null
-        ],
-        [
-          "Team Rocket's Great Ball",
-          "205",
-          "Uncommon",
-          null
-        ],
-        [
-          "Team Rocket's Hypnotizer",
-          "206",
-          "Uncommon",
-          null
-        ],
-        [
-          "Team Rocket's Petrel",
-          "207",
-          "Uncommon",
-          null
-        ],
-        [
-          "Team Rocket's Watchtower",
-          "210",
-          "Uncommon",
-          null
-        ],
-        [
-          "Thick Scale",
-          "211",
-          "Uncommon",
-          null
-        ],
-        [
-          "Prism Energy",
-          "216",
-          "Uncommon",
-          null
-        ],
-        [
-          "Beautifly",
-          "219",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Dustox",
-          "220",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Croconaw",
-          "42",
-          "Uncommon",
-          null
-        ],
-        [
-          "Mega Feraligatr ex",
-          "43",
-          "Double Rare",
-          null
-        ],
-        [
-          "N's Vanillish",
-          "50",
-          "Common",
-          null
-        ],
-        [
-          "Raichu",
-          "56",
-          "Uncommon",
-          null
-        ],
-        [
-          "Tynamo",
-          "59",
-          "Common",
-          null
-        ],
-        [
-          "Stunfisk",
-          "62",
-          "Common",
-          null
-        ],
-        [
-          "Helioptile",
-          "63",
-          "Common",
-          null
-        ],
-        [
-          "Charjabug",
-          "65",
-          "Common",
-          null
-        ],
-        [
-          "Vikavolt",
-          "66",
-          "Uncommon",
-          null
-        ],
-        [
-          "Iono's Kilowattrel",
-          "72",
-          "Rare",
-          null
-        ],
-        [
-          "Clefairy",
-          "74",
-          "Common",
-          null
-        ],
-        [
-          "Lillie's Clefairy ex",
-          "76",
-          "Double Rare",
-          null
-        ],
-        [
-          "Team Rocket's Exeggutor",
-          "78",
-          "Rare",
-          null
-        ],
-        [
-          "Team Rocket's Mewtwo ex",
-          "79",
-          "Double Rare",
-          null
-        ],
-        [
-          "Misdreavus",
-          "85",
-          "Common",
-          null
-        ],
-        [
-          "Ralts",
-          "87",
-          "Common",
-          null
-        ],
-        [
-          "Mega Gardevoir ex",
-          "89",
-          "Double Rare",
-          null
-        ],
-        [
-          "Banette",
-          "91",
-          "Uncommon",
-          null
-        ],
-        [
-          "Team Rocket's Mimikyu",
-          "97",
-          "Uncommon",
-          null
-        ],
-        [
-          "Munkidori",
-          "99",
-          "Rare",
-          null
-        ],
-        [
-          "Hitmontop",
-          "102",
-          "Common",
-          null
-        ],
-        [
-          "Medicham",
-          "104",
-          "Common",
-          null
-        ],
-        [
-          "Lunatone",
-          "105",
-          "Rare",
-          null
-        ],
-        [
-          "Regirock ex",
-          "107",
-          "Double Rare",
-          null
-        ],
-        [
-          "Stunfisk ex",
-          "114",
-          "Double Rare",
-          null
-        ],
-        [
-          "Mega Hawlucha ex",
-          "116",
-          "Double Rare",
-          null
-        ],
-        [
-          "Haunter",
-          "124",
-          "Uncommon",
           null
         ],
         [
@@ -2965,15 +2797,111 @@
           null
         ],
         [
+          "Poochyena",
+          "128",
+          "Common",
+          null
+        ],
+        [
+          "Mightyena",
+          "129",
+          "Uncommon",
+          null
+        ],
+        [
           "Galarian Zigzagoon",
           "130",
           "Common",
           null
         ],
         [
+          "Galarian Linoone",
+          "131",
+          "Common",
+          null
+        ],
+        [
+          "Galarian Obstagoon",
+          "132",
+          "Uncommon",
+          null
+        ],
+        [
+          "Cynthia's Spiritomb",
+          "133",
+          "Uncommon",
+          null
+        ],
+        [
           "Scraggy",
           "134",
           "Common",
+          null
+        ],
+        [
+          "Mega Scrafty ex",
+          "135",
+          "Double Rare",
+          null
+        ],
+        [
+          "N's Zorua",
+          "136",
+          "Common",
+          null
+        ],
+        [
+          "N's Zoroark ex",
+          "137",
+          "Double Rare",
+          null
+        ],
+        [
+          "Vullaby",
+          "138",
+          "Common",
+          null
+        ],
+        [
+          "Mandibuzz ex",
+          "139",
+          "Double Rare",
+          null
+        ],
+        [
+          "Pangoro",
+          "140",
+          "Uncommon",
+          null
+        ],
+        [
+          "Hoopa",
+          "141",
+          "Rare",
+          null
+        ],
+        [
+          "Fezandipiti ex",
+          "142",
+          "Double Rare",
+          null
+        ],
+        [
+          "Pecharunt",
+          "143",
+          "Rare",
+          null
+        ],
+        [
+          "Mawile",
+          "144",
+          "Uncommon",
+          null
+        ],
+        [
+          "Registeel ex",
+          "145",
+          "Double Rare",
           null
         ],
         [
@@ -3001,8 +2929,158 @@
           null
         ],
         [
+          "Dratini",
+          "150",
+          "Common",
+          null
+        ],
+        [
+          "Dragonair",
+          "151",
+          "Uncommon",
+          null
+        ],
+        [
+          "Mega Dragonite ex",
+          "152",
+          "Double Rare",
+          null
+        ],
+        [
+          "Rayquaza",
+          "153",
+          "Rare",
+          null
+        ],
+        [
+          "N's Reshiram",
+          "154",
+          "Rare",
+          null
+        ],
+        [
+          "N's Zekrom",
+          "155",
+          "Rare",
+          null
+        ],
+        [
+          "Noibat",
+          "156",
+          "Common",
+          null
+        ],
+        [
+          "Noivern",
+          "157",
+          "Uncommon",
+          null
+        ],
+        [
+          "Dreepy",
+          "158",
+          "Common",
+          null
+        ],
+        [
+          "Drakloak",
+          "159",
+          "Common",
+          null
+        ],
+        [
+          "Dragapult ex",
+          "160",
+          "Double Rare",
+          null
+        ],
+        [
           "Team Rocket's Meowth",
           "161",
+          "Common",
+          null
+        ],
+        [
+          "Team Rocket's Kangaskhan ex",
+          "162",
+          "Double Rare",
+          null
+        ],
+        [
+          "Larry's Dunsparce",
+          "163",
+          "Common",
+          null
+        ],
+        [
+          "Larry's Dudunsparce ex",
+          "164",
+          "Double Rare",
+          null
+        ],
+        [
+          "Skitty",
+          "165",
+          "Common",
+          null
+        ],
+        [
+          "Delcatty",
+          "166",
+          "Uncommon",
+          null
+        ],
+        [
+          "Zangoose ex",
+          "167",
+          "Double Rare",
+          null
+        ],
+        [
+          "Larry's Starly",
+          "168",
+          "Common",
+          null
+        ],
+        [
+          "Larry's Staravia",
+          "169",
+          "Uncommon",
+          null
+        ],
+        [
+          "Larry's Staraptor",
+          "170",
+          "Rare",
+          null
+        ],
+        [
+          "Fan Rotom",
+          "171",
+          "Common",
+          null
+        ],
+        [
+          "Mega Audino ex",
+          "172",
+          "Double Rare",
+          null
+        ],
+        [
+          "Larry's Rufflet",
+          "173",
+          "Common",
+          null
+        ],
+        [
+          "Larry's Braviary",
+          "174",
+          "Uncommon",
+          null
+        ],
+        [
+          "Larry's Komala",
+          "175",
           "Common",
           null
         ],
@@ -3013,14 +3091,38 @@
           null
         ],
         [
+          "Hop's Cramorant",
+          "177",
+          "Uncommon",
+          null
+        ],
+        [
           "Terapagos",
           "178",
           "Rare",
           null
         ],
         [
+          "Terapagos ex",
+          "179",
+          "Double Rare",
+          null
+        ],
+        [
+          "Acerola's Mischief",
+          "180",
+          "Uncommon",
+          null
+        ],
+        [
           "Air Balloon",
           "181",
+          "Uncommon",
+          null
+        ],
+        [
+          "Anthea & Concordia",
+          "182",
           "Uncommon",
           null
         ],
@@ -3031,9 +3133,39 @@
           null
         ],
         [
+          "Buddy-Buddy Poffin",
+          "184",
+          "Common",
+          null
+        ],
+        [
+          "Canari",
+          "185",
+          "Uncommon",
+          null
+        ],
+        [
+          "Counter Gain",
+          "186",
+          "Common",
+          null
+        ],
+        [
           "Fighting Gong",
           "187",
           "Uncommon",
+          null
+        ],
+        [
+          "Forest of Vitality",
+          "188",
+          "Uncommon",
+          null
+        ],
+        [
+          "Glass Trumpet",
+          "189",
+          "Common",
           null
         ],
         [
@@ -3055,9 +3187,27 @@
           null
         ],
         [
+          "Mega Signal",
+          "193",
+          "Common",
+          null
+        ],
+        [
           "Mystery Garden",
           "194",
           "Uncommon",
+          null
+        ],
+        [
+          "N's PP Up",
+          "195",
+          "Uncommon",
+          null
+        ],
+        [
+          "Night Stretcher",
+          "196",
+          "Common",
           null
         ],
         [
@@ -3073,8 +3223,26 @@
           null
         ],
         [
+          "Premium Power Pro",
+          "199",
+          "Uncommon",
+          null
+        ],
+        [
+          "Surfer",
+          "200",
+          "Common",
+          null
+        ],
+        [
           "Team Rocket's Archer",
           "201",
+          "Uncommon",
+          null
+        ],
+        [
+          "Team Rocket's Ariana",
+          "202",
           "Uncommon",
           null
         ],
@@ -3091,254 +3259,20 @@
           null
         ],
         [
-          "Team Rocket's Transceiver",
-          "209",
+          "Team Rocket's Great Ball",
+          "205",
           "Uncommon",
           null
         ],
         [
-          "Urbain",
-          "214",
+          "Team Rocket's Hypnotizer",
+          "206",
           "Uncommon",
           null
         ],
         [
-          "Erika's Tangela",
-          "218",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Budew",
-          "221",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Raboot",
-          "37",
-          "Common",
-          null
-        ],
-        [
-          "Weavile",
-          "45",
-          "Uncommon",
-          null
-        ],
-        [
-          "N's Vanilluxe",
-          "51",
-          "Uncommon",
-          null
-        ],
-        [
-          "Snom",
-          "52",
-          "Common",
-          null
-        ],
-        [
-          "Tapu Koko",
-          "67",
-          "Rare",
-          null
-        ],
-        [
-          "Iono's Tadbulb",
-          "69",
-          "Common",
-          null
-        ],
-        [
-          "Iono's Bellibolt ex",
-          "70",
-          "Double Rare",
-          null
-        ],
-        [
-          "Iono's Wattrel",
-          "71",
-          "Common",
-          null
-        ],
-        [
-          "Miraidon ex",
-          "73",
-          "Double Rare",
-          null
-        ],
-        [
-          "Togetic",
-          "81",
-          "Common",
-          null
-        ],
-        [
-          "Marill",
-          "83",
-          "Common",
-          null
-        ],
-        [
-          "Swirlix",
-          "93",
-          "Common",
-          null
-        ],
-        [
-          "Hop's Phantump",
-          "95",
-          "Common",
-          null
-        ],
-        [
-          "Solrock",
-          "106",
-          "Uncommon",
-          null
-        ],
-        [
-          "Koraidon ex",
-          "121",
-          "Double Rare",
-          null
-        ],
-        [
-          "Galarian Linoone",
-          "131",
-          "Common",
-          null
-        ],
-        [
-          "Galarian Obstagoon",
-          "132",
-          "Uncommon",
-          null
-        ],
-        [
-          "Mega Scrafty ex",
-          "135",
-          "Double Rare",
-          null
-        ],
-        [
-          "N's Zoroark ex",
-          "137",
-          "Double Rare",
-          null
-        ],
-        [
-          "Pangoro",
-          "140",
-          "Uncommon",
-          null
-        ],
-        [
-          "Hoopa",
-          "141",
-          "Rare",
-          null
-        ],
-        [
-          "Fezandipiti ex",
-          "142",
-          "Double Rare",
-          null
-        ],
-        [
-          "Dragonair",
-          "151",
-          "Uncommon",
-          null
-        ],
-        [
-          "Larry's Dunsparce",
-          "163",
-          "Common",
-          null
-        ],
-        [
-          "Skitty",
-          "165",
-          "Common",
-          null
-        ],
-        [
-          "Larry's Starly",
-          "168",
-          "Common",
-          null
-        ],
-        [
-          "Fan Rotom",
-          "171",
-          "Common",
-          null
-        ],
-        [
-          "Larry's Komala",
-          "175",
-          "Common",
-          null
-        ],
-        [
-          "Terapagos ex",
-          "179",
-          "Double Rare",
-          null
-        ],
-        [
-          "Acerola's Mischief",
-          "180",
-          "Uncommon",
-          null
-        ],
-        [
-          "Anthea & Concordia",
-          "182",
-          "Uncommon",
-          null
-        ],
-        [
-          "Buddy-Buddy Poffin",
-          "184",
-          "Common",
-          null
-        ],
-        [
-          "Canari",
-          "185",
-          "Uncommon",
-          null
-        ],
-        [
-          "Glass Trumpet",
-          "189",
-          "Common",
-          null
-        ],
-        [
-          "Mega Signal",
-          "193",
-          "Common",
-          null
-        ],
-        [
-          "Night Stretcher",
-          "196",
-          "Common",
-          null
-        ],
-        [
-          "Surfer",
-          "200",
-          "Common",
-          null
-        ],
-        [
-          "Team Rocket's Ariana",
-          "202",
+          "Team Rocket's Petrel",
+          "207",
           "Uncommon",
           null
         ],
@@ -3349,9 +3283,39 @@
           null
         ],
         [
+          "Team Rocket's Transceiver",
+          "209",
+          "Uncommon",
+          null
+        ],
+        [
+          "Team Rocket's Watchtower",
+          "210",
+          "Uncommon",
+          null
+        ],
+        [
+          "Thick Scale",
+          "211",
+          "Uncommon",
+          null
+        ],
+        [
+          "Tool Scrapper",
+          "212",
+          "Common",
+          null
+        ],
+        [
           "Ultra Ball",
           "213",
           "Common",
+          null
+        ],
+        [
+          "Urbain",
+          "214",
+          "Uncommon",
           null
         ],
         [
@@ -3361,26 +3325,38 @@
           null
         ],
         [
-          "Scorbunny",
-          "225",
+          "Prism Energy",
+          "216",
+          "Uncommon",
+          null
+        ],
+        [
+          "Team Rocket's Energy",
+          "217",
+          "Uncommon",
+          null
+        ],
+        [
+          "Erika's Tangela",
+          "218",
           "Illustration Rare",
           null
         ],
         [
-          "Iono's Wattrel",
-          "231",
+          "Beautifly",
+          "219",
           "Illustration Rare",
           null
         ],
         [
-          "Mightyena",
-          "243",
+          "Dustox",
+          "220",
           "Illustration Rare",
           null
         ],
         [
-          "Larry's Staraptor",
-          "249",
+          "Budew",
+          "221",
           "Illustration Rare",
           null
         ],
@@ -3403,86 +3379,14 @@
           null
         ],
         [
-          "Misdreavus",
-          "233",
+          "Scorbunny",
+          "225",
           "Illustration Rare",
-          null
-        ],
-        [
-          "Banette",
-          "234",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Slurpuff",
-          "236",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Mawile",
-          "246",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Dreepy",
-          "247",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Drakloak",
-          "248",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Sprigatito ex",
-          "251",
-          "Ultra Rare",
           null
         ],
         [
           "Psyduck",
           "226",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Vikavolt",
-          "230",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Marill",
-          "232",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Hop's Trevenant",
-          "237",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Team Rocket's Dugtrio",
-          "239",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Medicham",
-          "241",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Cynthia's Spiritomb",
-          "244",
           "Illustration Rare",
           null
         ],
@@ -3505,8 +3409,50 @@
           null
         ],
         [
+          "Vikavolt",
+          "230",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Iono's Wattrel",
+          "231",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Marill",
+          "232",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Misdreavus",
+          "233",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Banette",
+          "234",
+          "Illustration Rare",
+          null
+        ],
+        [
           "Togekiss",
           "235",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Slurpuff",
+          "236",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Hop's Trevenant",
+          "237",
           "Illustration Rare",
           null
         ],
@@ -3517,8 +3463,20 @@
           null
         ],
         [
+          "Team Rocket's Dugtrio",
+          "239",
+          "Illustration Rare",
+          null
+        ],
+        [
           "Hitmontop",
           "240",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Medicham",
+          "241",
           "Illustration Rare",
           null
         ],
@@ -3529,8 +3487,44 @@
           null
         ],
         [
+          "Mightyena",
+          "243",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Cynthia's Spiritomb",
+          "244",
+          "Illustration Rare",
+          null
+        ],
+        [
           "Galarian Obstagoon",
           "245",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Mawile",
+          "246",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Dreepy",
+          "247",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Drakloak",
+          "248",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Larry's Staraptor",
+          "249",
           "Illustration Rare",
           null
         ],
@@ -3541,20 +3535,26 @@
           null
         ],
         [
+          "Sprigatito ex",
+          "251",
+          "Ultra Rare",
+          null
+        ],
+        [
           "Stunfisk ex",
           "252",
           "Ultra Rare",
           null
         ],
         [
-          "Anthea & Concordia",
-          "254",
+          "Mega Audino ex",
+          "253",
           "Ultra Rare",
           null
         ],
         [
-          "Mega Audino ex",
-          "253",
+          "Anthea & Concordia",
+          "254",
           "Ultra Rare",
           null
         ],
@@ -3571,12 +3571,6 @@
           null
         ],
         [
-          "Counter Gain",
-          "259",
-          "Ultra Rare",
-          null
-        ],
-        [
           "Canari",
           "257",
           "Ultra Rare",
@@ -3589,26 +3583,8 @@
           null
         ],
         [
-          "Mega Froslass ex",
-          "265",
-          "MEGA_ATTACK_RARE",
-          null
-        ],
-        [
-          "Mega Gengar ex",
-          "269",
-          "MEGA_ATTACK_RARE",
-          null
-        ],
-        [
-          "Jamming Tower",
-          "261",
-          "Ultra Rare",
-          null
-        ],
-        [
-          "Team Rocket's Transceiver",
-          "263",
+          "Counter Gain",
+          "259",
           "Ultra Rare",
           null
         ],
@@ -3619,8 +3595,20 @@
           null
         ],
         [
+          "Jamming Tower",
+          "261",
+          "Ultra Rare",
+          null
+        ],
+        [
           "N's PP Up",
           "262",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Team Rocket's Transceiver",
+          "263",
           "Ultra Rare",
           null
         ],
@@ -3631,8 +3619,8 @@
           null
         ],
         [
-          "Mega Diancie ex",
-          "267",
+          "Mega Froslass ex",
+          "265",
           "MEGA_ATTACK_RARE",
           null
         ],
@@ -3643,8 +3631,26 @@
           null
         ],
         [
+          "Mega Diancie ex",
+          "267",
+          "MEGA_ATTACK_RARE",
+          null
+        ],
+        [
           "Mega Hawlucha ex",
           "268",
+          "MEGA_ATTACK_RARE",
+          null
+        ],
+        [
+          "Mega Gengar ex",
+          "269",
+          "MEGA_ATTACK_RARE",
+          null
+        ],
+        [
+          "Mega Scrafty ex",
+          "270",
           "MEGA_ATTACK_RARE",
           null
         ],
@@ -3655,8 +3661,20 @@
           null
         ],
         [
+          "Mega Meganium ex",
+          "272",
+          "Special Illustration Rare",
+          null
+        ],
+        [
           "Mega Emboar ex",
           "273",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Feraligatr ex",
+          "274",
           "Special Illustration Rare",
           null
         ],
@@ -3673,24 +3691,6 @@
           null
         ],
         [
-          "Mega Scrafty ex",
-          "270",
-          "MEGA_ATTACK_RARE",
-          null
-        ],
-        [
-          "Mega Meganium ex",
-          "272",
-          "Special Illustration Rare",
-          null
-        ],
-        [
-          "Mega Feraligatr ex",
-          "274",
-          "Special Illustration Rare",
-          null
-        ],
-        [
           "Pikachu ex",
           "277",
           "Special Illustration Rare",
@@ -3703,20 +3703,8 @@
           null
         ],
         [
-          "Mega Scrafty ex",
-          "285",
-          "Special Illustration Rare",
-          null
-        ],
-        [
           "Iono's Bellibolt ex",
           "279",
-          "Special Illustration Rare",
-          null
-        ],
-        [
-          "Mega Diancie ex",
-          "282",
           "Special Illustration Rare",
           null
         ],
@@ -3733,6 +3721,12 @@
           null
         ],
         [
+          "Mega Diancie ex",
+          "282",
+          "Special Illustration Rare",
+          null
+        ],
+        [
           "Mega Hawlucha ex",
           "283",
           "Special Illustration Rare",
@@ -3741,6 +3735,12 @@
         [
           "Mega Gengar ex",
           "284",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Mega Scrafty ex",
+          "285",
           "Special Illustration Rare",
           null
         ],
@@ -3810,17 +3810,11 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-09"
+      "at": "2026-12-10"
     },
     "chaos-rising": {
       "setId": "me4",
       "list": [
-        [
-          "Weedle",
-          "1",
-          "Common",
-          null
-        ],
         [
           "Kakuna",
           "2",
@@ -3834,14 +3828,20 @@
           null
         ],
         [
-          "Carnivine",
-          "4",
+          "Weedle",
+          "1",
           "Common",
           null
         ],
         [
-          "Chespin",
-          "5",
+          "Braixen",
+          "12",
+          "Common",
+          null
+        ],
+        [
+          "Litleo",
+          "14",
           "Common",
           null
         ],
@@ -3849,12 +3849,6 @@
           "Quilladin",
           "6",
           "Common",
-          null
-        ],
-        [
-          "Chesnaught",
-          "7",
-          "Rare",
           null
         ],
         [
@@ -3870,20 +3864,8 @@
           null
         ],
         [
-          "Ho-Oh",
-          "10",
-          "Rare",
-          null
-        ],
-        [
           "Fennekin",
           "11",
-          "Common",
-          null
-        ],
-        [
-          "Braixen",
-          "12",
           "Common",
           null
         ],
@@ -3894,9 +3876,27 @@
           null
         ],
         [
-          "Litleo",
-          "14",
+          "Chespin",
+          "5",
           "Common",
+          null
+        ],
+        [
+          "Carnivine",
+          "4",
+          "Common",
+          null
+        ],
+        [
+          "Chesnaught",
+          "7",
+          "Rare",
+          null
+        ],
+        [
+          "Ho-Oh",
+          "10",
+          "Rare",
           null
         ],
         [
@@ -3912,8 +3912,26 @@
           null
         ],
         [
-          "Octillery",
-          "17",
+          "Golisopod",
+          "26",
+          "Uncommon",
+          null
+        ],
+        [
+          "Frogadier",
+          "21",
+          "Common",
+          null
+        ],
+        [
+          "Mareep",
+          "27",
+          "Common",
+          null
+        ],
+        [
+          "Froakie",
+          "20",
           "Common",
           null
         ],
@@ -3930,14 +3948,8 @@
           null
         ],
         [
-          "Froakie",
-          "20",
-          "Common",
-          null
-        ],
-        [
-          "Frogadier",
-          "21",
+          "Bergmite",
+          "23",
           "Common",
           null
         ],
@@ -3948,38 +3960,20 @@
           null
         ],
         [
-          "Bergmite",
-          "23",
-          "Common",
-          null
-        ],
-        [
           "Avalugg",
           "24",
           "Uncommon",
           null
         ],
         [
+          "Octillery",
+          "17",
+          "Common",
+          null
+        ],
+        [
           "Wimpod",
           "25",
-          "Common",
-          null
-        ],
-        [
-          "Golisopod",
-          "26",
-          "Uncommon",
-          null
-        ],
-        [
-          "Mareep",
-          "27",
-          "Common",
-          null
-        ],
-        [
-          "Flaaffy",
-          "28",
           "Common",
           null
         ],
@@ -3990,26 +3984,38 @@
           null
         ],
         [
+          "Deoxys",
+          "33",
+          "Uncommon",
+          null
+        ],
+        [
           "Emolga",
           "30",
           "Common",
           null
         ],
         [
+          "Meowstic",
+          "37",
+          "Uncommon",
+          null
+        ],
+        [
+          "Espurr",
+          "36",
+          "Common",
+          null
+        ],
+        [
+          "Phantump",
+          "38",
+          "Common",
+          null
+        ],
+        [
           "Deoxys",
           "31",
-          "Uncommon",
-          null
-        ],
-        [
-          "Deoxys",
-          "32",
-          "Uncommon",
-          null
-        ],
-        [
-          "Deoxys",
-          "33",
           "Uncommon",
           null
         ],
@@ -4026,21 +4032,15 @@
           null
         ],
         [
-          "Espurr",
-          "36",
+          "Flaaffy",
+          "28",
           "Common",
           null
         ],
         [
-          "Meowstic",
-          "37",
+          "Deoxys",
+          "32",
           "Uncommon",
-          null
-        ],
-        [
-          "Phantump",
-          "38",
-          "Common",
           null
         ],
         [
@@ -4050,8 +4050,8 @@
           null
         ],
         [
-          "Pumpkaboo",
-          "40",
+          "Phanpy",
+          "44",
           "Common",
           null
         ],
@@ -4062,26 +4062,44 @@
           null
         ],
         [
-          "Xerneas",
-          "42",
-          "Rare",
-          null
-        ],
-        [
           "Sudowoodo",
           "43",
           "Uncommon",
           null
         ],
         [
-          "Phanpy",
-          "44",
+          "Donphan",
+          "45",
           "Common",
           null
         ],
         [
-          "Donphan",
-          "45",
+          "Pumpkaboo",
+          "40",
+          "Common",
+          null
+        ],
+        [
+          "Xerneas",
+          "42",
+          "Rare",
+          null
+        ],
+        [
+          "Skuntank",
+          "54",
+          "Uncommon",
+          null
+        ],
+        [
+          "Claydol",
+          "47",
+          "Uncommon",
+          null
+        ],
+        [
+          "Stunky",
+          "53",
           "Common",
           null
         ],
@@ -4092,26 +4110,14 @@
           null
         ],
         [
-          "Claydol",
-          "47",
-          "Uncommon",
-          null
-        ],
-        [
-          "Mega Gallade ex",
-          "48",
-          "Double Rare",
+          "Qwilfish",
+          "52",
+          "Common",
           null
         ],
         [
           "Zubat",
           "49",
-          "Common",
-          null
-        ],
-        [
-          "Golbat",
-          "50",
           "Common",
           null
         ],
@@ -4122,21 +4128,15 @@
           null
         ],
         [
-          "Qwilfish",
-          "52",
-          "Common",
-          null
-        ],
-        [
-          "Stunky",
-          "53",
-          "Common",
-          null
-        ],
-        [
-          "Skuntank",
-          "54",
+          "Garbodor",
+          "57",
           "Uncommon",
+          null
+        ],
+        [
+          "Golbat",
+          "50",
+          "Common",
           null
         ],
         [
@@ -4152,9 +4152,45 @@
           null
         ],
         [
-          "Garbodor",
-          "57",
+          "Mega Gallade ex",
+          "48",
+          "Double Rare",
+          null
+        ],
+        [
+          "Ferrothorn",
+          "63",
           "Uncommon",
+          null
+        ],
+        [
+          "Goodra",
+          "68",
+          "Rare",
+          null
+        ],
+        [
+          "Goomy",
+          "66",
+          "Common",
+          null
+        ],
+        [
+          "Tauros",
+          "69",
+          "Uncommon",
+          null
+        ],
+        [
+          "Metang",
+          "60",
+          "Common",
+          null
+        ],
+        [
+          "Cobalion ex",
+          "64",
+          "Double Rare",
           null
         ],
         [
@@ -4170,8 +4206,8 @@
           null
         ],
         [
-          "Metang",
-          "60",
+          "Ferroseed",
+          "62",
           "Common",
           null
         ],
@@ -4182,51 +4218,15 @@
           null
         ],
         [
-          "Ferroseed",
-          "62",
-          "Common",
-          null
-        ],
-        [
-          "Ferrothorn",
-          "63",
-          "Uncommon",
-          null
-        ],
-        [
-          "Cobalion ex",
-          "64",
-          "Double Rare",
-          null
-        ],
-        [
           "Mega Dragalge ex",
           "65",
           "Double Rare",
           null
         ],
         [
-          "Goomy",
-          "66",
-          "Common",
-          null
-        ],
-        [
           "Sliggoo",
           "67",
           "Common",
-          null
-        ],
-        [
-          "Goodra",
-          "68",
-          "Rare",
-          null
-        ],
-        [
-          "Tauros",
-          "69",
-          "Uncommon",
           null
         ],
         [
@@ -4248,26 +4248,32 @@
           null
         ],
         [
-          "Cinccino ex",
-          "73",
-          "Double Rare",
-          null
-        ],
-        [
           "Adversity Policy",
           "74",
           "Uncommon",
           null
         ],
         [
-          "Ange Floette",
-          "75",
+          "Special Red Card",
+          "82",
           "Uncommon",
           null
         ],
         [
-          "AZ's Tranquility",
-          "76",
+          "Cinccino ex",
+          "73",
+          "Double Rare",
+          null
+        ],
+        [
+          "Roxie's Performance",
+          "81",
+          "Uncommon",
+          null
+        ],
+        [
+          "Ange Floette",
+          "75",
           "Uncommon",
           null
         ],
@@ -4284,6 +4290,12 @@
           null
         ],
         [
+          "AZ's Tranquility",
+          "76",
+          "Uncommon",
+          null
+        ],
+        [
           "Philippe",
           "79",
           "Uncommon",
@@ -4296,56 +4308,20 @@
           null
         ],
         [
-          "Roxie's Performance",
-          "81",
-          "Uncommon",
-          null
-        ],
-        [
-          "Special Red Card",
-          "82",
-          "Uncommon",
-          null
-        ],
-        [
           "Transformation Tome",
           "83",
           "Uncommon",
           null
         ],
         [
-          "Bubbly Water Energy",
-          "84",
-          "Rare",
-          null
-        ],
-        [
-          "Magnetic Metal Energy",
-          "85",
-          "Rare",
-          null
-        ],
-        [
-          "Nitro Fire Energy",
-          "86",
-          "Rare",
+          "Frogadier",
+          "89",
+          "Illustration Rare",
           null
         ],
         [
           "Chespin",
           "87",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Froakie",
-          "88",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Frogadier",
-          "89",
           "Illustration Rare",
           null
         ],
@@ -4356,8 +4332,32 @@
           null
         ],
         [
-          "Xerneas",
-          "91",
+          "Bubbly Water Energy",
+          "84",
+          "Rare",
+          null
+        ],
+        [
+          "Nitro Fire Energy",
+          "86",
+          "Rare",
+          null
+        ],
+        [
+          "Froakie",
+          "88",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Magnetic Metal Energy",
+          "85",
+          "Rare",
+          null
+        ],
+        [
+          "Tauros",
+          "96",
           "Illustration Rare",
           null
         ],
@@ -4374,30 +4374,6 @@
           null
         ],
         [
-          "Metang",
-          "94",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Sliggoo",
-          "95",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Tauros",
-          "96",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Watchog",
-          "97",
-          "Illustration Rare",
-          null
-        ],
-        [
           "Beedrill ex",
           "98",
           "Ultra Rare",
@@ -4410,8 +4386,32 @@
           null
         ],
         [
-          "Mega Greninja ex",
-          "100",
+          "Cobalion ex",
+          "103",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Xerneas",
+          "91",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Sliggoo",
+          "95",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Watchog",
+          "97",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Gourgeist ex",
+          "102",
           "Ultra Rare",
           null
         ],
@@ -4422,20 +4422,26 @@
           null
         ],
         [
-          "Gourgeist ex",
-          "102",
+          "Mega Greninja ex",
+          "100",
           "Ultra Rare",
           null
         ],
         [
-          "Cobalion ex",
-          "103",
-          "Ultra Rare",
+          "Metang",
+          "94",
+          "Illustration Rare",
           null
         ],
         [
           "Mega Dragalge ex",
           "104",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Emma",
+          "107",
           "Ultra Rare",
           null
         ],
@@ -4448,12 +4454,6 @@
         [
           "AZ's Tranquility",
           "106",
-          "Ultra Rare",
-          null
-        ],
-        [
-          "Emma",
-          "107",
           "Ultra Rare",
           null
         ],
@@ -4476,50 +4476,14 @@
           null
         ],
         [
-          "Prism Tower",
-          "111",
-          "Ultra Rare",
-          null
-        ],
-        [
-          "Roxie's Performance",
-          "112",
-          "Ultra Rare",
-          null
-        ],
-        [
           "Special Red Card",
           "113",
           "Ultra Rare",
           null
         ],
         [
-          "Surfing Beach",
-          "114",
-          "Ultra Rare",
-          null
-        ],
-        [
-          "Tool Scrapper",
-          "115",
-          "Ultra Rare",
-          null
-        ],
-        [
-          "Mega Greninja ex",
-          "116",
-          "Special Illustration Rare",
-          null
-        ],
-        [
           "Mega Floette ex",
           "117",
-          "Special Illustration Rare",
-          null
-        ],
-        [
-          "Mega Dragalge ex",
-          "118",
           "Special Illustration Rare",
           null
         ],
@@ -4536,9 +4500,45 @@
           null
         ],
         [
+          "Surfing Beach",
+          "114",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Tool Scrapper",
+          "115",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Dragalge ex",
+          "118",
+          "Special Illustration Rare",
+          null
+        ],
+        [
+          "Roxie's Performance",
+          "112",
+          "Ultra Rare",
+          null
+        ],
+        [
+          "Mega Greninja ex",
+          "116",
+          "Special Illustration Rare",
+          null
+        ],
+        [
           "Roxie's Performance",
           "121",
           "Special Illustration Rare",
+          null
+        ],
+        [
+          "Prism Tower",
+          "111",
+          "Ultra Rare",
           null
         ],
         [
@@ -4553,7 +4553,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-08"
+      "at": "2026-12-10"
     },
     "pitch-black": {
       "setId": "me5",
@@ -5296,14 +5296,14 @@
           null
         ],
         [
-          "Alolan Exeggutor",
-          "2",
+          "Volbeat",
+          "3",
           "Common",
           null
         ],
         [
-          "Volbeat",
-          "3",
+          "Alolan Exeggutor",
+          "2",
           "Common",
           null
         ],
@@ -5320,14 +5320,14 @@
           null
         ],
         [
-          "Cherubi",
-          "6",
+          "Cherrim",
+          "7",
           "Common",
           null
         ],
         [
-          "Cherrim",
-          "7",
+          "Cherubi",
+          "6",
           "Common",
           null
         ],
@@ -5350,20 +5350,32 @@
           null
         ],
         [
-          "Moltres",
-          "11",
-          "Common",
-          null
-        ],
-        [
           "Ho-Oh",
           "12",
           "Rare",
           null
         ],
         [
+          "Moltres",
+          "11",
+          "Common",
+          null
+        ],
+        [
           "Victini",
           "13",
+          "Common",
+          null
+        ],
+        [
+          "Articuno",
+          "18",
+          "Common",
+          null
+        ],
+        [
+          "Slowpoke",
+          "16",
           "Common",
           null
         ],
@@ -5380,32 +5392,20 @@
           null
         ],
         [
-          "Slowpoke",
-          "16",
-          "Common",
-          null
-        ],
-        [
           "Lapras",
           "17",
           "Common",
           null
         ],
         [
-          "Articuno",
-          "18",
-          "Common",
+          "Palkia",
+          "20",
+          "Rare",
           null
         ],
         [
           "Kyogre",
           "19",
-          "Rare",
-          null
-        ],
-        [
-          "Palkia",
-          "20",
           "Rare",
           null
         ],
@@ -5416,6 +5416,12 @@
           null
         ],
         [
+          "Pikachu",
+          "23",
+          "Pikachu Rare",
+          null
+        ],
+        [
           "Wishiwashi",
           "22",
           "Common",
@@ -5423,7 +5429,7 @@
         ],
         [
           "Pikachu",
-          "23",
+          "26",
           "Pikachu Rare",
           null
         ],
@@ -5436,12 +5442,6 @@
         [
           "Pikachu",
           "25",
-          "Pikachu Rare",
-          null
-        ],
-        [
-          "Pikachu",
-          "26",
           "Pikachu Rare",
           null
         ],
@@ -5489,13 +5489,13 @@
         ],
         [
           "Pikachu",
-          "34",
+          "35",
           "Pikachu Rare",
           null
         ],
         [
           "Pikachu",
-          "35",
+          "34",
           "Pikachu Rare",
           null
         ],
@@ -5507,13 +5507,13 @@
         ],
         [
           "Pikachu",
-          "37",
+          "38",
           "Pikachu Rare",
           null
         ],
         [
           "Pikachu",
-          "38",
+          "37",
           "Pikachu Rare",
           null
         ],
@@ -5525,19 +5525,37 @@
         ],
         [
           "Pikachu",
-          "40",
-          "Pikachu Rare",
-          null
-        ],
-        [
-          "Pikachu",
           "41",
           "Pikachu Rare",
           null
         ],
         [
           "Pikachu",
+          "40",
+          "Pikachu Rare",
+          null
+        ],
+        [
+          "Pikachu",
+          "48",
+          "Pikachu Rare",
+          null
+        ],
+        [
+          "Pikachu",
+          "45",
+          "Pikachu Rare",
+          null
+        ],
+        [
+          "Pikachu",
           "42",
+          "Pikachu Rare",
+          null
+        ],
+        [
+          "Pikachu",
+          "47",
           "Pikachu Rare",
           null
         ],
@@ -5555,25 +5573,7 @@
         ],
         [
           "Pikachu",
-          "45",
-          "Pikachu Rare",
-          null
-        ],
-        [
-          "Pikachu",
           "46",
-          "Pikachu Rare",
-          null
-        ],
-        [
-          "Pikachu",
-          "47",
-          "Pikachu Rare",
-          null
-        ],
-        [
-          "Pikachu",
-          "48",
           "Pikachu Rare",
           null
         ],
@@ -5620,6 +5620,72 @@
           null
         ],
         [
+          "Toxel",
+          "58",
+          "Common",
+          null
+        ],
+        [
+          "Azumarill",
+          "68",
+          "Common",
+          null
+        ],
+        [
+          "Cresselia",
+          "74",
+          "Common",
+          null
+        ],
+        [
+          "Comfey",
+          "77",
+          "Common",
+          null
+        ],
+        [
+          "Cosmoem",
+          "79",
+          "Common",
+          null
+        ],
+        [
+          "Drifloon",
+          "73",
+          "Common",
+          null
+        ],
+        [
+          "Cosmog",
+          "78",
+          "Common",
+          null
+        ],
+        [
+          "Toxtricity",
+          "59",
+          "Common",
+          null
+        ],
+        [
+          "Miraidon",
+          "62",
+          "Rare",
+          null
+        ],
+        [
+          "Xerneas",
+          "76",
+          "Rare",
+          null
+        ],
+        [
+          "Lunala",
+          "80",
+          "Rare",
+          null
+        ],
+        [
           "Zekrom",
           "56",
           "Rare",
@@ -5632,69 +5698,9 @@
           null
         ],
         [
-          "Toxel",
-          "58",
-          "Common",
-          null
-        ],
-        [
-          "Toxtricity",
-          "59",
-          "Common",
-          null
-        ],
-        [
-          "Toxtricity",
-          "60",
-          "Common",
-          null
-        ],
-        [
-          "Morpeko",
-          "61",
-          "Common",
-          null
-        ],
-        [
-          "Miraidon",
-          "62",
-          "Rare",
-          null
-        ],
-        [
-          "Mewtwo",
-          "63",
-          "Rare",
-          null
-        ],
-        [
           "Mewtwo ex",
           "64",
           "Double Rare",
-          null
-        ],
-        [
-          "Mew",
-          "65",
-          "Rare",
-          null
-        ],
-        [
-          "Mew ex",
-          "66",
-          "Double Rare",
-          null
-        ],
-        [
-          "Marill",
-          "67",
-          "Common",
-          null
-        ],
-        [
-          "Azumarill",
-          "68",
-          "Common",
           null
         ],
         [
@@ -5722,14 +5728,44 @@
           null
         ],
         [
-          "Drifloon",
-          "73",
+          "Mewtwo",
+          "63",
+          "Rare",
+          null
+        ],
+        [
+          "Mew ex",
+          "66",
+          "Double Rare",
+          null
+        ],
+        [
+          "Gimmighoul",
+          "81",
           "Common",
           null
         ],
         [
-          "Cresselia",
-          "74",
+          "Toxtricity",
+          "60",
+          "Common",
+          null
+        ],
+        [
+          "Morpeko",
+          "61",
+          "Common",
+          null
+        ],
+        [
+          "Mew",
+          "65",
+          "Rare",
+          null
+        ],
+        [
+          "Marill",
+          "67",
           "Common",
           null
         ],
@@ -5740,45 +5776,15 @@
           null
         ],
         [
-          "Xerneas",
-          "76",
-          "Rare",
-          null
-        ],
-        [
-          "Comfey",
-          "77",
-          "Common",
-          null
-        ],
-        [
-          "Cosmog",
-          "78",
-          "Common",
-          null
-        ],
-        [
-          "Cosmoem",
-          "79",
-          "Common",
-          null
-        ],
-        [
-          "Lunala",
-          "80",
-          "Rare",
-          null
-        ],
-        [
-          "Gimmighoul",
-          "81",
-          "Common",
-          null
-        ],
-        [
           "Groudon",
           "82",
           "Rare",
+          null
+        ],
+        [
+          "Lycanroc",
+          "85",
+          "Common",
           null
         ],
         [
@@ -5790,12 +5796,6 @@
         [
           "Seismitoad",
           "84",
-          "Common",
-          null
-        ],
-        [
-          "Lycanroc",
-          "85",
           "Common",
           null
         ],
@@ -5824,20 +5824,14 @@
           null
         ],
         [
-          "Gengar ex",
-          "90",
-          "Double Rare",
-          null
-        ],
-        [
           "Umbreon",
           "91",
           "Common",
           null
         ],
         [
-          "Umbreon ex",
-          "92",
+          "Gengar ex",
+          "90",
           "Double Rare",
           null
         ],
@@ -5845,6 +5839,12 @@
           "Murkrow",
           "93",
           "Common",
+          null
+        ],
+        [
+          "Umbreon ex",
+          "92",
+          "Double Rare",
           null
         ],
         [
@@ -5860,8 +5860,8 @@
           null
         ],
         [
-          "Zoroark",
-          "96",
+          "Zweilous",
+          "98",
           "Common",
           null
         ],
@@ -5872,8 +5872,8 @@
           null
         ],
         [
-          "Zweilous",
-          "98",
+          "Zoroark",
+          "96",
           "Common",
           null
         ],
@@ -5902,12 +5902,6 @@
           null
         ],
         [
-          "Dialga",
-          "103",
-          "Rare",
-          null
-        ],
-        [
           "Ferrothorn",
           "104",
           "Common",
@@ -5916,6 +5910,12 @@
         [
           "Solgaleo",
           "105",
+          "Rare",
+          null
+        ],
+        [
+          "Dialga",
+          "103",
           "Rare",
           null
         ],
@@ -5950,14 +5950,14 @@
           null
         ],
         [
-          "Hakamo-o",
-          "111",
+          "Kommo-o",
+          "112",
           "Common",
           null
         ],
         [
-          "Kommo-o",
-          "112",
+          "Hakamo-o",
+          "111",
           "Common",
           null
         ],
@@ -5968,32 +5968,8 @@
           null
         ],
         [
-          "Kangaskhan",
-          "114",
-          "Common",
-          null
-        ],
-        [
-          "Ditto",
-          "115",
-          "Common",
-          null
-        ],
-        [
-          "Eevee",
-          "116",
-          "Common",
-          null
-        ],
-        [
-          "Eevee",
-          "117",
-          "Common",
-          null
-        ],
-        [
-          "Eevee",
-          "118",
+          "Hisuian Zoroark",
+          "123",
           "Common",
           null
         ],
@@ -6010,20 +5986,14 @@
           null
         ],
         [
-          "Lugia",
-          "121",
-          "Rare",
+          "Maushold",
+          "125",
+          "Common",
           null
         ],
         [
           "Hisuian Zorua",
           "122",
-          "Common",
-          null
-        ],
-        [
-          "Hisuian Zoroark",
-          "123",
           "Common",
           null
         ],
@@ -6034,9 +6004,21 @@
           null
         ],
         [
-          "Maushold",
-          "125",
+          "Kangaskhan",
+          "114",
           "Common",
+          null
+        ],
+        [
+          "Eevee",
+          "117",
+          "Common",
+          null
+        ],
+        [
+          "Lugia",
+          "121",
+          "Rare",
           null
         ],
         [
@@ -6046,8 +6028,20 @@
           null
         ],
         [
-          "Switch",
-          "127",
+          "Eevee",
+          "118",
+          "Common",
+          null
+        ],
+        [
+          "Eevee",
+          "116",
+          "Common",
+          null
+        ],
+        [
+          "Ditto",
+          "115",
           "Common",
           null
         ],
@@ -6055,18 +6049,6 @@
           "Ultra Ball",
           "128",
           "Common",
-          null
-        ],
-        [
-          "Alolan Exeggutor",
-          "129",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Moltres",
-          "130",
-          "Illustration Rare",
           null
         ],
         [
@@ -6078,6 +6060,30 @@
         [
           "Articuno",
           "132",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Switch",
+          "127",
+          "Common",
+          null
+        ],
+        [
+          "Morpeko",
+          "135",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Alolan Exeggutor",
+          "129",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Moltres",
+          "130",
           "Illustration Rare",
           null
         ],
@@ -6094,30 +6100,6 @@
           null
         ],
         [
-          "Morpeko",
-          "135",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Drifloon",
-          "136",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Chandelure",
-          "137",
-          "Illustration Rare",
-          null
-        ],
-        [
-          "Lycanroc",
-          "138",
-          "Illustration Rare",
-          null
-        ],
-        [
           "Alolan Meowth",
           "139",
           "Illustration Rare",
@@ -6130,20 +6112,38 @@
           null
         ],
         [
+          "Chandelure",
+          "137",
+          "Illustration Rare",
+          null
+        ],
+        [
           "Galarian Meowth",
           "141",
           "Illustration Rare",
           null
         ],
         [
-          "Gholdengo",
-          "142",
+          "Lycanroc",
+          "138",
           "Illustration Rare",
           null
         ],
         [
           "Kommo-o",
           "143",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Drifloon",
+          "136",
+          "Illustration Rare",
+          null
+        ],
+        [
+          "Gholdengo",
+          "142",
           "Illustration Rare",
           null
         ],
@@ -6160,15 +6160,15 @@
           null
         ],
         [
-          "Maushold",
-          "146",
-          "Illustration Rare",
-          null
-        ],
-        [
           "Fuecoco ex",
           "147",
           "Special Illustration Rare",
+          null
+        ],
+        [
+          "Maushold",
+          "146",
+          "Illustration Rare",
           null
         ],
         [
@@ -6232,15 +6232,15 @@
           null
         ],
         [
-          "Mew ex",
-          "158",
-          "Futuristic Rare",
+          "Mew",
+          "B",
+          "Common",
           null
         ],
         [
-          "Mew",
-          "R",
-          "Common",
+          "Mew ex",
+          "158",
+          "Futuristic Rare",
           null
         ],
         [
@@ -6251,7 +6251,7 @@
         ],
         [
           "Mew",
-          "B",
+          "R",
           "Common",
           null
         ]
@@ -6261,21 +6261,45 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-09"
+      "at": "2026-12-10"
     },
     "30th-celebration-classic-collection": {
       "setId": "me55c",
       "list": [
         [
-          "Pikachu",
-          "58",
-          "Common",
+          "Metagross",
+          "11",
+          "Rare Holo",
+          null
+        ],
+        [
+          "Delcatty",
+          "5",
+          "Rare Holo",
+          null
+        ],
+        [
+          "Scizor ex",
+          "108",
+          "Rare Holo ex",
           null
         ],
         [
           "Charizard",
           "4",
           "Rare Holo",
+          null
+        ],
+        [
+          "Palkia LV.X",
+          "106",
+          "Rare Holo LV.X",
+          null
+        ],
+        [
+          "Pikachu",
+          "58",
+          "Common",
           null
         ],
         [
@@ -6291,27 +6315,9 @@
           null
         ],
         [
-          "Sneasel",
-          "25",
-          "Rare",
-          null
-        ],
-        [
           "Shining Celebi",
           "106",
           "Rare Secret",
-          null
-        ],
-        [
-          "Lugia",
-          "149",
-          "Rare Secret",
-          null
-        ],
-        [
-          "Delcatty",
-          "5",
-          "Rare Holo",
           null
         ],
         [
@@ -6321,50 +6327,32 @@
           null
         ],
         [
-          "Scizor ex",
-          "108",
-          "Rare Holo ex",
-          null
-        ],
-        [
-          "Metagross",
-          "11",
-          "Rare Holo",
-          null
-        ],
-        [
-          "Palkia LV.X",
-          "106",
-          "Rare Holo LV.X",
-          null
-        ],
-        [
           "Uxie",
           "43",
           "Rare",
           null
         ],
         [
-          "Crobat G",
-          "47",
-          "Uncommon",
+          "Sneasel",
+          "25",
+          "Rare",
           null
         ],
         [
-          "Gengar",
-          "94",
-          "Rare Prime",
-          null
-        ],
-        [
-          "Darkrai & Cresselia LEGEND",
-          "99",
-          "LEGEND",
+          "Lugia",
+          "149",
+          "Rare Secret",
           null
         ],
         [
           "Darkrai & Cresselia LEGEND",
           "100",
+          "LEGEND",
+          null
+        ],
+        [
+          "Darkrai & Cresselia LEGEND",
+          "99",
           "LEGEND",
           null
         ],
@@ -6375,44 +6363,26 @@
           null
         ],
         [
+          "Gengar",
+          "94",
+          "Rare Prime",
+          null
+        ],
+        [
           "Rayquaza-EX",
           "85",
           "Rare Holo EX",
           null
         ],
         [
-          "Genesect-EX",
-          "11",
-          "Rare Holo EX",
-          null
-        ],
-        [
-          "M Gardevoir-EX",
-          "106",
-          "Rare Holo EX",
-          null
-        ],
-        [
-          "Greninja BREAK",
-          "41",
-          "Rare BREAK",
+          "Crobat G",
+          "47",
+          "Uncommon",
           null
         ],
         [
           "Solgaleo-GX",
           "89",
-          "Rare Holo GX",
-          null
-        ],
-        [
-          "Buzzwole-GX",
-          "57",
-          "Rare Holo GX",
-          null
-        ],
-        [
-          "Pikachu & Zekrom-GX",
-          "33",
           "Rare Holo GX",
           null
         ],
@@ -6426,6 +6396,36 @@
           "Raikou",
           "50",
           "Amazing Rare",
+          null
+        ],
+        [
+          "M Gardevoir-EX",
+          "106",
+          "Rare Holo EX",
+          null
+        ],
+        [
+          "Pikachu & Zekrom-GX",
+          "33",
+          "Rare Holo GX",
+          null
+        ],
+        [
+          "Buzzwole-GX",
+          "57",
+          "Rare Holo GX",
+          null
+        ],
+        [
+          "Genesect-EX",
+          "11",
+          "Rare Holo EX",
+          null
+        ],
+        [
+          "Greninja BREAK",
+          "41",
+          "Rare BREAK",
           null
         ],
         [
@@ -6452,7 +6452,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-09"
+      "at": "2026-12-10"
     },
     "delta-reign": {
       "setId": "me6",
@@ -7309,7 +7309,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-07"
+      "at": "2026-12-10"
     },
     "perfect-order": {
       "setId": "me3",

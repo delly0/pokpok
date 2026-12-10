@@ -1369,5 +1369,29 @@ export const events = [
     "price": 88,
     "prev": 102,
     "day": "2026-12-10"
+  },
+  {
+    "id": "restock|Cardbot|30th-celebration|Elite Trainer Box|2026-12-10",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "Cardbot",
+    "label": "Elite Trainer Box",
+    "url": "https://cardbot.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box",
+    "language": null,
+    "price": 209,
+    "prev": 209,
+    "day": "2026-12-10"
+  },
+  {
+    "id": "preorder|Gameology|black-bolt-white-flare-unova-heavy-hitters-premium-collection|Black Bolt & White Flare Unova Heavy Hitters Premium Collect|2026-12-10",
+    "type": "preorder",
+    "releaseId": "black-bolt-white-flare-unova-heavy-hitters-premium-collection",
+    "retailer": "Gameology",
+    "label": "Black Bolt & White Flare Unova Heavy Hitters Premium Collect",
+    "url": "https://www.gameology.com.au/products/pokemon-black-bolt-white-flare-unova-heavy-hitters-premium-collection",
+    "language": null,
+    "price": 169,
+    "prev": 169,
+    "day": "2026-12-10"
   }
 ];
