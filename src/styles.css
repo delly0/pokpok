@@ -250,3 +250,6 @@ label.btn { cursor: pointer; display: inline-flex; align-items: center; }
 .dot.bad { background: #d9534f; }
 
 .kind-row th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted, #8a7aa8); background: transparent; padding-top: 14px; border-bottom: 1px solid var(--line, #e6def5); }
+
+.guide-card { border: 1px solid var(--line, #e6def5); border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
+.guide-card p { margin: 4px 0; }

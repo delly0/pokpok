@@ -354,6 +354,7 @@ check("card names reduce to the Pokémon name", baseName("Mega Sableye ex") === 
 const sg = buildSuggestions(["Snom", "Spinda", "Shuppet"], [["Mega Sableye ex", "Spinda", "Basic Water Energy 1"]]);
 check("suggestions merge the Pokémon list with card names, without duplicates or junk", sg.join() === "Mega Sableye ex".replace("Mega Sableye ex", "Sableye") + ",Shuppet,Snom,Spinda" && !sg.some((n) => /\d/.test(n)), sg.join());
 check("search suggests prefix matches first and hides chosen ones", suggest("sn", sg, []).join() === "Snom" && suggest("s", sg, []).length === 0 && suggest("sp", sg, ["Spinda"]).length === 0 && suggest("ud", ["Spinda", "Audino"], []).join() === "Audino");
+import { packEV, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "../src/guide.js";
 import { groupedByKind } from "../src/lib.js";
 import { summariseHealth, problemWith } from "../src/health.js";
 const T = (h) => new Date(Date.now() - h * 3.6e6).toISOString();
@@ -368,5 +369,20 @@ check("health: no new readings for over a day is a problem", /40 hours/.test(pro
 check("health: no data yet is not a problem", problemWith({ at: null, shops: [] }) === null);
 const mixed = groupedByKind([{ label: "Booster Pack", price: 7, status: "selling" }, { label: "Booster Box", price: 200, status: "selling" }, { label: "Elite Trainer Box", price: 90, status: "selling" }, { label: "Elite Trainer Box", price: 80, status: "preorder" }, { label: "Booster Bundle", price: 40, status: "selling" }]);
 check("tables group by product type, cheapest first inside each", mixed.map((l) => l.label + l.price).join() === "Elite Trainer Box80,Elite Trainer Box90,Booster Bundle40,Booster Box200,Booster Pack7", mixed.map((l) => l.label + l.price).join());
+const mk = (rar, n, price) => Array.from({ length: n }, (_, i) => [`${rar}${i}`, String(i), rar, price]);
+const fakeSet = [...mk("Common", 40, 0.3), ...mk("Uncommon", 30, 0.5), ...mk("Rare", 10, 1), ...mk("Double Rare", 10, 2), ...mk("Illustration Rare", 10, 5), ...mk("Ultra Rare", 10, 4), ...mk("Special Illustration Rare", 5, 60), ...mk("Mega Hyper Rare", 1, 200)];
+const ev1 = packEV(fakeSet);
+check("pack value ignores cards under A$1 and adds hit chances", ev1 && Math.abs(ev1.perPack - (0.0 + 0.0 + (1 - 0.15 - 0.06 - 0.1 - 0.013 - 0.008) * 1 + 0.15 * 2 + 0.1 * 5 + 0.06 * 4 + 0.013 * 60 + 0.008 * 200)) < 0.001, JSON.stringify(ev1));
+const wo = worthOpening(fakeSet, "Elite Trainer Box", 100);
+check("worth opening scales with pack count and rates the result", wo && wo.packs === 9 && wo.pct === Math.round((ev1.perPack * 9) / 100 * 100) && ["good", "fair", "poor"].includes(wo.state), JSON.stringify(wo));
+check("no estimate for sets without card prices or for non-pack products", packEV(fakeSet.map((c) => [c[0], c[1], c[2], null])) === null && worthOpening(fakeSet, "Ultra Premium Collection", 100) === null);
+const hl = setHighlights(fakeSet);
+check("highlights list the best cards and how top-heavy the set is", hl.top[0].name === "Mega Hyper Rare0" && hl.top.length === 5 && hl.worth10 === 6 && hl.share > 0, JSON.stringify(hl));
+const rel = (id, price, lang = "English", date = "2026-10-01") => ({ id, language: lang, date, listings: price ? [{ label: "Elite Trainer Box", price, status: "selling" }] : [] });
+const us = usualPrice([rel("a", 100), rel("b", 110), rel("c", 90), rel("d", 500, "Japanese"), rel("me", 130)], { id: "me" }, "Elite Trainer Box", "2026-12-10");
+check("usual price is the middle of other recent English sets", us && us.median === 100 && us.sets === 3, JSON.stringify(us));
+check("usual price needs at least 3 other sets", usualPrice([rel("a", 100), rel("b", 110)], { id: "me" }, "Elite Trainer Box", "2026-12-10") === null);
+check("price vs usual bands", priceVsUsual(90, us).state === "cheap" && priceVsUsual(100, us).state === "normal" && priceVsUsual(110, us).state === "above" && priceVsUsual(125, us).state === "high");
+check("open/keep/sell: eBay premium means keep sealed, poor value means singles", openKeepSell({ worth: { state: "poor", pct: 40 }, ebay: { median: 150, count: 5 }, price: 100 }).action === "keep" && openKeepSell({ worth: { state: "poor", pct: 40 }, ebay: null, price: 100 }).action === "singles" && openKeepSell({ worth: null, ebay: null, price: 100 }) === null);
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

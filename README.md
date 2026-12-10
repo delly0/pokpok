@@ -127,3 +127,12 @@ Settings, "Backup and sync": save to a file, restore from a file, or create a sy
 ## Data health
 
 Settings has a "Data health" panel: every shop with whether it read fine on the last run, how many sealed products it matched, and when it last worked, plus the age of the release date, eBay and card price data. `scripts/health.mjs` writes it (`src/health.generated.js`) at the end of every run. If prices have not updated for 30 hours, or half the shops fail, the panel turns red, and anyone who ticked "The prices stop updating" in alerts gets one push a day until it is fixed (off by default; logic in `src/health.js`, tested).
+
+## Buying guide (release page, "Is it worth buying?")
+
+Written for people new to the hobby. All of it is estimated from data the app already has (logic in `src/guide.js`, tested):
+- **Set highlights**: best cards, how top-heavy the set is (share of value in the top 3 cards), how many cards are worth A$10 or A$1 or more.
+- **Worth opening?** Expected card value of a pack = typical modern pull rates (community estimates, set in `HIT_RATE`) times the average price of cards in each rarity, with cards under A$1 counted as nothing. Multiplied by packs in the product (ETB 9, bundle 6, box 36) and compared with the cheapest in-stock price. Needs card prices for the set, which fill in over the daily runs.
+- **Usual price**: the middle of the cheapest in-stock price of the same product in other English sets released in the last 5 months or coming up (at least 3), so a price is judged against what this product normally costs rather than against old marked-up sets.
+- **Open, keep or sell**: combines the above with eBay asking prices for sealed product (20% or more over the shop price suggests keeping it sealed or reselling). Fees and postage are not included.
+

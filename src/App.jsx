@@ -25,6 +25,7 @@ import { InstallPanel, useInstall } from "./Install.jsx";
 import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildSuggestions, suggest } from "./fav.js";
 import { cleanBackup } from "./backup.js";
 import { problemWith } from "./health.js";
+import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "./guide.js";
 import { health } from "./health.generated.js";
 import { pokemonNames } from "./pokemon.generated.js";
 import { dealFor, markupFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
@@ -283,6 +284,74 @@ function PriceHistory({ release }) {
   );
 }
 
+const GUIDE_TONE = { good: "good", fair: "", poor: "bad", cheap: "good", normal: "", above: "", high: "bad" };
+
+// Plain-English help for someone new: how good is each price, is it worth opening, open / keep / sell, and what makes the set exciting.
+function BuyingGuide({ release }) {
+  const list = release.singles && release.singles.list;
+  const hl = setHighlights(list);
+  const today = todayISO();
+  const rows = OPENABLE.map((kind) => {
+    const c = cheapestOpen(release.listings, kind);
+    if (!c) return null;
+    const vs = priceVsUsual(c.price, usualPrice(releases, release, kind, today));
+    const worth = worthOpening(list, kind, c.price);
+    const ebay = ((release.ebay || {}).kinds || {})[kind];
+    return { kind, c, vs, worth, osk: openKeepSell({ worth, ebay, price: c.price }) };
+  }).filter(Boolean);
+  if (!hl && !rows.length) return null;
+  return (
+    <>
+      <h3>Is it worth buying?</h3>
+      {hl && (
+        <div className="guide-card">
+          <p>
+            <strong>{hl.style === "topheavy" ? "Top-heavy set" : hl.style === "balanced" ? "Evenly spread set" : "Mixed set"}.</strong>{" "}
+            {hl.style === "topheavy"
+              ? `The 3 best cards make up ${hl.share}% of the set's value, so most packs have little in them and a few have a lot.`
+              : hl.style === "balanced"
+                ? `Value is spread out (the top 3 cards are ${hl.share}% of the total), so packs are less of a lottery.`
+                : `The top 3 cards are ${hl.share}% of the set's total value.`}{" "}
+            {hl.worth10} of {hl.cards} cards are worth A$10 or more and {hl.worth1} are worth A$1 or more.
+          </p>
+          <ul className="products">
+            {hl.top.slice(0, 3).map((c) => (
+              <li key={c.number + c.name + c.rarity}>
+                <strong>{c.name}</strong> <span className="muted">{c.rarity || ""} · A${Math.round(c.aud)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {rows.map(({ kind, c, vs, worth, osk }) => (
+        <div className="guide-card" key={kind}>
+          <p>
+            <strong>{kind}</strong> from A${c.price} at {c.retailer}
+            {vs && (
+              <>
+                {" "}· <span className={`deal ${GUIDE_TONE[vs.state]}`}>{vs.text}</span>{" "}
+                <span className="muted small">(usually about A${vs.median}, based on {vs.sets} other sets{vs.pct ? `, this is ${vs.pct > 0 ? "+" : ""}${vs.pct}%` : ""})</span>
+              </>
+            )}
+          </p>
+          {worth ? (
+            <p className="small">
+              Opening: about <strong>A${worth.value}</strong> of cards worth keeping or selling across {worth.packs} pack{worth.packs > 1 ? "s" : ""}, which is{" "}
+              <span className={`deal ${GUIDE_TONE[worth.state]}`}>{worth.pct}% of the price</span>.
+            </p>
+          ) : (
+            <p className="muted small">{list ? "Not enough card prices yet to judge opening it." : "Card prices for this set are not available yet, so opening it can't be judged."}</p>
+          )}
+          {osk && <p className="small">{osk.text}</p>}
+        </div>
+      ))}
+      <p className="muted small">
+        Estimates only. "Opening" uses card prices from TCGplayer (converted to AUD) and typical pack odds for modern sets, which the Pokémon Company does not publish. Cards under A$1 count as nothing, and selling costs (fees, postage) are not included. An Elite Trainer Box also includes sleeves, dice and other items that are not counted. "Usual price" is the middle of the cheapest in-stock price of the same product in other English sets from the last 5 months or coming up, so old marked-up sets don't skew it.
+      </p>
+    </>
+  );
+}
+
 // What the cards of a set are worth, to judge whether a sealed product is worth its price. US TCGplayer prices converted to AUD.
 function SinglesValue({ release }) {
   const sv = release.singles;
@@ -458,6 +527,8 @@ function Detail({ release, today, watch, toggle, onClose, addItem, targets, setT
             </a>
           ))}
         </div>
+
+        <BuyingGuide release={release} />
 
         <h3>Retailers</h3>
         <Contents release={release} />
