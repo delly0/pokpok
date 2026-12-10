@@ -25,7 +25,8 @@ import { InstallPanel, useInstall } from "./Install.jsx";
 import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildSuggestions, suggest } from "./fav.js";
 import { cleanBackup } from "./backup.js";
 import { problemWith } from "./health.js";
-import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "./guide.js";
+import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell, retailVs, shopSpread, chaseOdds, buyNow } from "./guide.js";
+import { RETAIL } from "./retail.js";
 import { health } from "./health.generated.js";
 import { pokemonNames } from "./pokemon.generated.js";
 import { dealFor, markupFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
@@ -297,7 +298,8 @@ function BuyingGuide({ release }) {
     const vs = priceVsUsual(c.price, usualPrice(releases, release, kind, today));
     const worth = worthOpening(list, kind, c.price);
     const ebay = ((release.ebay || {}).kinds || {})[kind];
-    return { kind, c, vs, worth, osk: openKeepSell({ worth, ebay, price: c.price }) };
+    const rv = retailVs(c.price, kind);
+    return { kind, c, vs, worth, rv, spread: shopSpread(release.listings, kind), odds: chaseOdds(list, kind), buy: buyNow({ vsRetail: rv, vsUsual: vs, worth }), osk: openKeepSell({ worth, ebay, price: c.price }) };
   }).filter(Boolean);
   if (!hl && !rows.length) return null;
   return (
@@ -323,8 +325,9 @@ function BuyingGuide({ release }) {
           </ul>
         </div>
       )}
-      {rows.map(({ kind, c, vs, worth, osk }) => (
-        <div className="guide-card" key={kind}>
+      {rows.map(({ kind, c, vs, worth, osk, rv, spread, odds, buy }) => (
+        <div className={`guide-card ${buy ? "buy-now" : ""}`} key={kind}>
+          {buy && <p className="buy-flag"><strong>Buy now?</strong> {buy.text}</p>}
           <p>
             <strong>{kind}</strong> from A${c.price} at {c.retailer}
             {vs && (
@@ -334,6 +337,16 @@ function BuyingGuide({ release }) {
               </>
             )}
           </p>
+          {rv && (
+            <p className="small">
+              <span className={`deal ${rv.state === "below" ? "good" : rv.state === "far" ? "bad" : ""}`}>{rv.text}</span>: big stores charge about A${rv.ref}, so this is {rv.pct === 0 ? "the same" : `${Math.abs(rv.pct)}% ${rv.pct < 0 ? "under" : "over"}`}.
+            </p>
+          )}
+          {spread && spread.shops > 1 && (
+            <p className="muted small">
+              Across {spread.shops} shops: lowest A${spread.low}, average A${spread.avg}, highest A${spread.high}.
+            </p>
+          )}
           {worth ? (
             <p className="small">
               Opening: about <strong>A${worth.value}</strong> of cards worth keeping or selling across {worth.packs} pack{worth.packs > 1 ? "s" : ""}, which is{" "}
@@ -342,11 +355,22 @@ function BuyingGuide({ release }) {
           ) : (
             <p className="muted small">{list ? "Not enough card prices yet to judge opening it." : "Card prices for this set are not available yet, so opening it can't be judged."}</p>
           )}
+          {odds && (
+            <p className="small">
+              Best case: {odds.map((o, i) => (
+                <span key={o.name + o.rarity}>
+                  {i ? "; " : ""}
+                  <strong>{o.name}</strong> (A${o.aud}) about {o.chance < 1 ? "<1" : o.chance}% chance{o.oneIn > 1 ? `, 1 in ${o.oneIn}` : ""}
+                </span>
+              ))}
+              . Chances are rough guesses for one {kind.toLowerCase()}.
+            </p>
+          )}
           {osk && <p className="small">{osk.text}</p>}
         </div>
       ))}
       <p className="muted small">
-        Estimates only. "Opening" uses card prices from TCGplayer (converted to AUD) and typical pack odds for modern sets, which the Pokémon Company does not publish. Cards under A$1 count as nothing, and selling costs (fees, postage) are not included. An Elite Trainer Box also includes sleeves, dice and other items that are not counted. "Usual price" is the middle of the cheapest in-stock price of the same product in other English sets from the last 5 months or coming up, so old marked-up sets don't skew it.
+        Estimates only. "Opening" uses card prices from TCGplayer (converted to AUD) and typical pack odds for modern sets, which the Pokémon Company does not publish. Cards under A$1 count as nothing, and selling costs (fees, postage) are not included. An Elite Trainer Box also includes sleeves, dice and other items that are not counted. "Store price" is what Target, Big W and JB Hi-Fi charge (as of {RETAIL.asOf}); Pokémon does not publish an official Australian RRP. "Usual price" is the middle of the cheapest in-stock price of the same product in other English sets from the last 5 months or coming up, so old marked-up sets don't skew it.
       </p>
     </>
   );

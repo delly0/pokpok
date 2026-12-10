@@ -354,7 +354,7 @@ check("card names reduce to the Pokémon name", baseName("Mega Sableye ex") === 
 const sg = buildSuggestions(["Snom", "Spinda", "Shuppet"], [["Mega Sableye ex", "Spinda", "Basic Water Energy 1"]]);
 check("suggestions merge the Pokémon list with card names, without duplicates or junk", sg.join() === "Mega Sableye ex".replace("Mega Sableye ex", "Sableye") + ",Shuppet,Snom,Spinda" && !sg.some((n) => /\d/.test(n)), sg.join());
 check("search suggests prefix matches first and hides chosen ones", suggest("sn", sg, []).join() === "Snom" && suggest("s", sg, []).length === 0 && suggest("sp", sg, ["Spinda"]).length === 0 && suggest("ud", ["Spinda", "Audino"], []).join() === "Audino");
-import { packEV, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "../src/guide.js";
+import { retailVs, shopSpread, chaseOdds, buyNow, packEV, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "../src/guide.js";
 import { groupedByKind } from "../src/lib.js";
 import { summariseHealth, problemWith } from "../src/health.js";
 const T = (h) => new Date(Date.now() - h * 3.6e6).toISOString();
@@ -384,5 +384,12 @@ check("usual price is the middle of other recent English sets", us && us.median 
 check("usual price needs at least 3 other sets", usualPrice([rel("a", 100), rel("b", 110)], { id: "me" }, "Elite Trainer Box", "2026-12-10") === null);
 check("price vs usual bands", priceVsUsual(90, us).state === "cheap" && priceVsUsual(100, us).state === "normal" && priceVsUsual(110, us).state === "above" && priceVsUsual(125, us).state === "high");
 check("open/keep/sell: eBay premium means keep sealed, poor value means singles", openKeepSell({ worth: { state: "poor", pct: 40 }, ebay: { median: 150, count: 5 }, price: 100 }).action === "keep" && openKeepSell({ worth: { state: "poor", pct: 40 }, ebay: null, price: 100 }).action === "singles" && openKeepSell({ worth: null, ebay: null, price: 100 }) === null);
+const rvs = (p) => retailVs(p, "Elite Trainer Box", { asOf: "x", prices: { "Elite Trainer Box": 100 } });
+check("price vs store price bands", rvs(85).state === "below" && rvs(85).pct === -15 && rvs(100).state === "at" && rvs(115).state === "over" && rvs(130).state === "far" && retailVs(5, "Tin") === null);
+const spread = shopSpread([{ label: "Booster Box", price: 200, status: "selling" }, { label: "Booster Box", price: 240, status: "preorder" }, { label: "Booster Box", price: 999, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 90, status: "selling" }], "Booster Box");
+check("shop spread covers only shops that have it", spread.low === 200 && spread.high === 240 && spread.avg === 220 && spread.shops === 2);
+const odds = chaseOdds(fakeSet, "Booster Box");
+check("chase odds: rarer cards are less likely, a box beats a pack", odds[0].name === "Mega Hyper Rare0" && odds[0].chance > 20 && odds[0].chance < 30 && chaseOdds(fakeSet, "Booster Pack")[0].chance < 1.5 && chaseOdds(fakeSet, "Tin") === null, JSON.stringify(odds));
+check("buy now needs a real reason", buyNow({ vsRetail: { pct: -5, ref: 100 }, vsUsual: { pct: -5 }, worth: { ratio: 0.5, pct: 50 } }) === null && /15% under the usual store price \(A\$100\)/.test(buyNow({ vsRetail: { pct: -15, ref: 100 }, vsUsual: null, worth: null }).text));
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

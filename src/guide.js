@@ -1,6 +1,8 @@
 // Buying guide maths: is a box worth opening, what are a set's best cards, is the price normal, open / keep / sell.
 // Everything here is an estimate from public data. Pure functions, tested in scripts/test-scrape.mjs.
 
+import { RETAIL } from "./retail.js";
+
 export const PACKS = { "Elite Trainer Box": 9, "Booster Bundle": 6, "Booster Box": 36, "Booster Pack": 1 };
 export const OPENABLE = Object.keys(PACKS);
 export const MIN_CARD_VALUE = 1; // cards worth under A$1 are counted as nothing: nobody pays for them one by one
@@ -115,3 +117,49 @@ export function usualTable(releases, today) {
   return out;
 }
 export const usualSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const usual = ${JSON.stringify(table, null, 1)};\n`;
+
+// How a price compares with what big stores charge (the closest thing to an RRP).
+export function retailVs(price, kind, retail = RETAIL) {
+  const ref = retail.prices[kind];
+  if (!ref || !(price > 0)) return null;
+  const pct = Math.round(((price - ref) / ref) * 100);
+  const state = pct <= -10 ? "below" : pct >= 25 ? "far" : pct >= 10 ? "over" : "at";
+  const text = { below: "Under the usual store price", at: "About the usual store price", over: "Over the usual store price", far: "Far over the usual store price" }[state];
+  return { ref, pct, state, text, asOf: retail.asOf };
+}
+
+// Lowest, average and highest price among shops that have it to buy.
+export function shopSpread(listings, kind) {
+  const p = (listings || []).filter((l) => l.label === kind && (l.status === "selling" || l.status === "preorder") && typeof l.price === "number").map((l) => l.price);
+  if (!p.length) return null;
+  return { low: Math.min(...p), high: Math.max(...p), avg: Math.round(p.reduce((s, x) => s + x, 0) / p.length), shops: p.length };
+}
+
+// Chance of pulling each of the set's best cards from this product, and the best case.
+export function chaseOdds(list, kind, count = 3) {
+  const packs = PACKS[kind];
+  if (!packs || !list) return null;
+  const priced = list.filter((c) => typeof c[3] === "number");
+  if (priced.length < list.length * 0.6) return null;
+  const tier = {};
+  for (const c of priced) tier[c[2]] = (tier[c[2]] || 0) + 1;
+  const odds = priced
+    .filter((c) => HIT_RATE[c[2]])
+    .sort((a, b) => b[3] - a[3])
+    .slice(0, count)
+    .map((c) => {
+      const perPack = HIT_RATE[c[2]] / tier[c[2]];
+      const chance = 1 - Math.pow(1 - perPack, packs);
+      return { name: c[0], rarity: c[2], aud: Math.round(c[3]), chance: Math.round(chance * 1000) / 10, oneIn: Math.round(1 / chance) };
+    });
+  return odds.length ? odds : null;
+}
+
+// "Buy now" when a product is unusually cheap against store prices, other sets, or what the cards inside are worth.
+export function buyNow({ vsRetail, vsUsual, worth }) {
+  const reasons = [];
+  if (vsRetail && vsRetail.pct <= -10) reasons.push(`${-vsRetail.pct}% under the usual store price (A$${vsRetail.ref})`);
+  if (vsUsual && vsUsual.pct <= -15) reasons.push(`${-vsUsual.pct}% under what other recent sets cost`);
+  if (worth && worth.ratio >= 1) reasons.push(`the cards inside are worth about ${worth.pct}% of the price`);
+  return reasons.length ? { reasons, text: `Unusually good price: ${reasons.join(", and ")}.` } : null;
+}

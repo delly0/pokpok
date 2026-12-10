@@ -253,3 +253,5 @@ label.btn { cursor: pointer; display: inline-flex; align-items: center; }
 
 .guide-card { border: 1px solid var(--line, #e6def5); border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
 .guide-card p { margin: 4px 0; }
+.guide-card.buy-now { border-color: #3fae6a; background: color-mix(in srgb, #3fae6a 10%, transparent); }
+.buy-flag { margin: 0 0 6px; }
