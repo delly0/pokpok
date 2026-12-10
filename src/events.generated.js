@@ -1393,5 +1393,41 @@ export const events = [
     "price": 169,
     "prev": 169,
     "day": "2026-12-10"
+  },
+  {
+    "id": "restock|Pokébox|30th-celebration|Booster Pack|2026-12-10",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-booster-pack",
+    "language": null,
+    "price": 21.99,
+    "prev": 22.99,
+    "day": "2026-12-10"
+  },
+  {
+    "id": "restock|The Games Corner|30th-celebration|Elite Trainer Box|2026-12-10",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "The Games Corner",
+    "label": "Elite Trainer Box",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box-release-date-16-sep-2026",
+    "language": null,
+    "price": 195,
+    "prev": 195,
+    "day": "2026-12-10"
+  },
+  {
+    "id": "restock|The Games Corner|pitch-black|Booster Pack|2026-12-10",
+    "type": "restock",
+    "releaseId": "pitch-black",
+    "retailer": "The Games Corner",
+    "label": "Booster Pack",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-pitch-black-booster-pack-early-release-date-13-july-2026",
+    "language": null,
+    "price": 10,
+    "prev": 10,
+    "day": "2026-12-10"
   }
 ];

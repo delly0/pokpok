@@ -1,24 +1,24 @@
 // Written by scripts/scrape.mjs. Do not edit by hand.
 export const lowest = {
+  "30th-celebration|Booster Pack": {
+    "price": 21.99,
+    "retailer": "Pokébox",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-booster-pack"
+  },
   "30th-celebration|Booster Bundle": {
-    "price": 107,
+    "price": 106,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-booster-bundle"
   },
   "30th-celebration|Elite Trainer Box": {
-    "price": 158,
-    "retailer": "Collectible Madness",
-    "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-elite-trainer-box"
+    "price": 169,
+    "retailer": "Ozzie Collectables",
+    "url": "https://ozziecollectables.com/products/pokemon-tcg-30th-celebration-elite-trainer-box"
   },
   "30th-celebration|Ultra Premium Collection": {
-    "price": 650,
+    "price": 699,
     "retailer": "Dropstore",
     "url": "https://dropstore.com.au/products/30th-celebration-pikachu-ex-day-ultra-premium-collection-pokemon-tcg"
-  },
-  "30th-celebration|Booster Pack": {
-    "price": 23,
-    "retailer": "Dropstore",
-    "url": "https://dropstore.com.au/products/30th-celebration-booster-pack-pokemon-tcg"
   },
   "ascended-heroes|Booster Pack": {
     "price": 17,
@@ -56,7 +56,7 @@ export const lowest = {
     "url": "https://ozziecollectables.com/products/perfect-order-pokemon-tcg-mega-evolution-me03-booster-pack"
   },
   "chaos-rising|Elite Trainer Box": {
-    "price": 114,
+    "price": 113,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-chaos-rising-elite-trainer-box"
   },
@@ -106,7 +106,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
   },
   "phantasmal-flames|Booster Box": {
-    "price": 580,
+    "price": 579,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-display-36-boosters"
   },
@@ -116,12 +116,12 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-booster-bundle"
   },
   "mega-evolution|Elite Trainer Box": {
-    "price": 213,
+    "price": 212,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-mega-lucario"
   },
   "mega-evolution|Booster Box": {
-    "price": 418,
+    "price": 417,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-assorted-36-packs"
   },
@@ -151,7 +151,7 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-bundle"
   },
   "delta-reign|Booster Box": {
-    "price": 294,
+    "price": 290,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs-2026"
   },
@@ -166,7 +166,7 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
   },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
-    "price": 534,
+    "price": 533,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day"
   }
