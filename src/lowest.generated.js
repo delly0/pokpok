@@ -26,7 +26,7 @@ export const lowest = {
     "url": "https://ozziecollectables.com/products/ascended-heroes-pokemon-tcg-mega-evolution-me2-5-booster-pack"
   },
   "ascended-heroes|Elite Trainer Box": {
-    "price": 197,
+    "price": 169,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
   },
@@ -46,7 +46,7 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-perfect-order-booster-bundle"
   },
   "perfect-order|Booster Box": {
-    "price": 215,
+    "price": 214,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-perfect-order-booster-box"
   },
@@ -66,7 +66,7 @@ export const lowest = {
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-chaos-rising-booster-bundle"
   },
   "chaos-rising|Booster Box": {
-    "price": 215,
+    "price": 214,
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-chaos-rising-booster-box"
   },
@@ -101,7 +101,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-bundle-6-packs"
   },
   "phantasmal-flames|Elite Trainer Box": {
-    "price": 244,
+    "price": 243,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
   },

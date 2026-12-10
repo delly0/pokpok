@@ -1441,5 +1441,33 @@ export const events = [
     "price": 71,
     "prev": 85,
     "day": "2026-12-10"
+  },
+  {
+    "id": "price_drop|Gameology|ascended-heroes|Elite Trainer Box|2026-12-11",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Gameology",
+    "label": "Elite Trainer Box",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box",
+    "language": null,
+    "price": 169,
+    "prev": 197,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "announced|mega-forces-tin-mega-darkrai-ex",
+    "type": "announced",
+    "releaseId": "mega-forces-tin-mega-darkrai-ex",
+    "name": "Mega Forces Tin-Mega Darkrai ex",
+    "date": "2026-12-11",
+    "day": "2026-12-11"
+  },
+  {
+    "id": "announced|unova-heavy-hitters-premium-collection",
+    "type": "announced",
+    "releaseId": "unova-heavy-hitters-premium-collection",
+    "name": "Unova Heavy Hitters Premium Collection",
+    "date": "2026-12-11",
+    "day": "2026-12-11"
   }
 ];
