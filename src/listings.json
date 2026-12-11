@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T01:14:07.748Z",
+  "updated": "2026-12-11T04:35:33.445Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -197,7 +197,7 @@
       },
       {
         "retailer": "The Games Corner",
-        "label": "30th Celebration Ditto Premium Collection (Release date 20 N",
+        "label": "30th Celebration Ditto Premium Collection (In Store Sale Onl",
         "price": 160,
         "status": "out_of_stock",
         "checked": "2026-12-11",
@@ -278,7 +278,7 @@
       {
         "retailer": "GD Games",
         "label": "Booster Bundle",
-        "price": 169.95,
+        "price": 149.95,
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://www.gdgames.com.au/products/pokemon-30th-celebration-booster-bundle-pokemon-tcg"
@@ -298,6 +298,14 @@
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://www.gdgames.com.au/products/pokemon-30th-celebration-greninja-ex-box-pokemon-tcg"
+      },
+      {
+        "retailer": "GD Games",
+        "label": "30th Celebration Knock Out Collection - Pokemon TCG",
+        "price": 54.95,
+        "status": "selling",
+        "checked": "2026-12-11",
+        "url": "https://www.gdgames.com.au/products/pokemon-30th-celebration-knock-out-collection-pokemon-tcg"
       },
       {
         "retailer": "GD Games",
@@ -430,7 +438,7 @@
       {
         "retailer": "Dropstore",
         "label": "30th Celebration Mini Tin - Random Artwork | Pokemon TCG",
-        "price": 49.95,
+        "price": 69.95,
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://dropstore.com.au/products/30th-celebration-mini-tin-random-artwork-pokemon-tcg"
@@ -817,7 +825,7 @@
         "retailer": "Pokébox",
         "label": "Elite Trainer Box",
         "price": 299.99,
-        "status": "selling",
+        "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box-etb"
       },
@@ -864,16 +872,16 @@
       {
         "retailer": "Pokébox",
         "label": "Mega Evolution - Ascended Heroes Mega Feraligatr EX Box",
-        "price": 99.99,
-        "status": "out_of_stock",
+        "price": 109.99,
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mega-feraligatr-ex-box"
       },
       {
         "retailer": "Pokébox",
         "label": "Mega Evolution - Ascended Heroes Mega Emboar EX Box",
-        "price": 99.99,
-        "status": "out_of_stock",
+        "price": 109.99,
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mega-emboar-ex-box"
       },
@@ -1024,8 +1032,8 @@
       {
         "retailer": "The Games Corner",
         "label": "Mega Evolution Ascended Heroes Focused Fighters Premium Coll",
-        "price": 280,
-        "status": "out_of_stock",
+        "price": 220,
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-focused-fighters-premium-collection-release-date-30-oct-2026"
       },
@@ -1565,7 +1573,8 @@
         "price": 299.99,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-booster-box"
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-booster-box",
+        "was": 349.99
       },
       {
         "retailer": "Pokébox",
@@ -1765,7 +1774,8 @@
         "price": 8,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-perfect-order-booster-pack"
+        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-perfect-order-booster-pack",
+        "was": 9
       },
       {
         "retailer": "Collectible Madness",
@@ -1781,7 +1791,8 @@
         "price": 28,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-perfect-order-three-booster-blister"
+        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-perfect-order-three-booster-blister",
+        "was": 30
       },
       {
         "retailer": "Collectible Madness",
@@ -1901,7 +1912,8 @@
         "price": 59,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-perfect-order-booster-bundle"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-perfect-order-booster-bundle",
+        "was": 64
       },
       {
         "retailer": "Good Games",
@@ -1917,7 +1929,8 @@
         "price": 34,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-perfect-order-three-booster-blister"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-perfect-order-three-booster-blister",
+        "was": 39
       },
       {
         "retailer": "Pushas",
@@ -2561,7 +2574,8 @@
         "price": 30,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-pitch-black-three-booster-blister-binacle"
+        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-pitch-black-three-booster-blister-binacle",
+        "was": 32
       },
       {
         "retailer": "Collectible Madness",
@@ -2593,7 +2607,8 @@
         "price": 304,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-pitch-black-booster-box"
+        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-pitch-black-booster-box",
+        "was": 306
       },
       {
         "retailer": "Dropstore",
@@ -2795,7 +2810,8 @@
         "price": 149.99,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-booster-bundle"
+        "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me02-phantasmal-flames-booster-bundle",
+        "was": 304.99
       },
       {
         "retailer": "Gameology",
@@ -3615,8 +3631,8 @@
       {
         "retailer": "Pokébox",
         "label": "Booster Bundle",
-        "price": 59.99,
-        "status": "out_of_stock",
+        "price": 89.99,
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-bundle"
       },
@@ -3826,7 +3842,8 @@
         "price": 59,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-bundle"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-bundle",
+        "was": 65
       },
       {
         "retailer": "Good Games",
@@ -3834,7 +3851,8 @@
         "price": 10,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-pack"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-pack",
+        "was": 11
       },
       {
         "retailer": "Good Games",
@@ -3850,7 +3868,8 @@
         "price": 319,
         "status": "selling",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-box"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-booster-box",
+        "was": 349
       },
       {
         "retailer": "Good Games",
@@ -3858,7 +3877,8 @@
         "price": 30,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-three-booster-blister"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-three-booster-blister",
+        "was": 33
       },
       {
         "retailer": "Good Games",
@@ -3866,7 +3886,8 @@
         "price": 149,
         "status": "selling",
         "checked": "2026-12-11",
-        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-elite-trainer-box"
+        "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-elite-trainer-box",
+        "was": 159
       },
       {
         "retailer": "Pushas",
@@ -3940,7 +3961,8 @@
         "price": 299.95,
         "status": "preorder",
         "checked": "2026-12-11",
-        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
+        "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box",
+        "was": 324
       },
       {
         "retailer": "Gameology",
@@ -4043,8 +4065,8 @@
       {
         "retailer": "Gameology",
         "label": "Ultra Premium Collection",
-        "price": 579.95,
-        "status": "selling",
+        "price": 629.95,
+        "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
       },
@@ -4052,7 +4074,7 @@
         "retailer": "The Games Corner",
         "label": "Ultra Premium Collection",
         "price": 550,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-release-date-13-nov-2026"
       },
@@ -4146,7 +4168,8 @@
         "price": 18,
         "status": "out_of_stock",
         "checked": "2026-12-11",
-        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-deck-crafters-collection"
+        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-deck-crafters-collection",
+        "was": 20
       },
       {
         "retailer": "Good Games",
@@ -4266,7 +4289,8 @@
         "price": 52,
         "status": "preorder",
         "checked": "2026-12-11",
-        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck"
+        "url": "https://collectiblemadness.com.au/products/pokemon-tcg-mega-greninja-ex-league-battle-deck",
+        "was": 60
       }
     ],
     "mega-forces-tin": [
@@ -4306,9 +4330,9 @@
     "unova-heavy-hitters-premium-collection": [
       {
         "retailer": "The Games Corner",
-        "label": "Unova Heavy Hitters Premium Collection (Release date 11 Dec ",
+        "label": "Unova Heavy Hitters Premium Collection (In Store Sale Only,R",
         "price": 180,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unova-heavy-hitters-premium-collection-release-date-11-dec-2026"
       },

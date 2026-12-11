@@ -140,15 +140,15 @@ export const lowest = {
     "retailer": "Collectible Madness",
     "url": "https://collectiblemadness.com.au/products/pokemon-tcg-delta-reign-sleeved-booster-pack-assorted"
   },
-  "delta-reign|Elite Trainer Box": {
-    "price": 149,
-    "retailer": "Good Games",
-    "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-elite-trainer-box"
-  },
   "delta-reign|Booster Bundle": {
     "price": 89.95,
     "retailer": "GD Games",
     "url": "https://www.gdgames.com.au/products/delta-reign-booster-bundle-pokemon-tcg"
+  },
+  "delta-reign|Elite Trainer Box": {
+    "price": 149,
+    "retailer": "Good Games",
+    "url": "https://goodgames.com.au/products/pokemon-tcg-delta-reign-elite-trainer-box"
   },
   "delta-reign|Booster Box": {
     "price": 300,
@@ -166,8 +166,8 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
   },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
-    "price": 579.95,
-    "retailer": "Gameology",
-    "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
+    "price": 550,
+    "retailer": "The Games Corner",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-release-date-13-nov-2026"
   }
 };

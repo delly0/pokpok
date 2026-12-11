@@ -1577,5 +1577,77 @@ export const events = [
     "price": 402,
     "prev": 403,
     "day": "2026-12-11"
+  },
+  {
+    "id": "price_drop|GD Games|30th-celebration|Booster Bundle|2026-12-11",
+    "type": "price_drop",
+    "releaseId": "30th-celebration",
+    "retailer": "GD Games",
+    "label": "Booster Bundle",
+    "url": "https://www.gdgames.com.au/products/pokemon-30th-celebration-booster-bundle-pokemon-tcg",
+    "language": null,
+    "price": 149.95,
+    "prev": 169.95,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|ascended-heroes|Mega Evolution - Ascended Heroes Mega Feraligatr EX Box|2026-12-11",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "Pokébox",
+    "label": "Mega Evolution - Ascended Heroes Mega Feraligatr EX Box",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mega-feraligatr-ex-box",
+    "language": null,
+    "price": 109.99,
+    "prev": 99.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|ascended-heroes|Mega Evolution - Ascended Heroes Mega Emboar EX Box|2026-12-11",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "Pokébox",
+    "label": "Mega Evolution - Ascended Heroes Mega Emboar EX Box",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-mega-emboar-ex-box",
+    "language": null,
+    "price": 109.99,
+    "prev": 99.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|The Games Corner|ascended-heroes|Mega Evolution Ascended Heroes Focused Fighters Premium Coll|2026-12-11",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "The Games Corner",
+    "label": "Mega Evolution Ascended Heroes Focused Fighters Premium Coll",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-focused-fighters-premium-collection-release-date-30-oct-2026",
+    "language": null,
+    "price": 220,
+    "prev": 280,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|delta-reign|Booster Bundle|2026-12-11",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Pokébox",
+    "label": "Booster Bundle",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-booster-bundle",
+    "language": null,
+    "price": 89.99,
+    "prev": 59.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|The Games Corner|30th-celebration-ultra-premium-collection|Ultra Premium Collection|2026-12-11",
+    "type": "restock",
+    "releaseId": "30th-celebration-ultra-premium-collection",
+    "retailer": "The Games Corner",
+    "label": "Ultra Premium Collection",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-release-date-13-nov-2026",
+    "language": null,
+    "price": 550,
+    "prev": 550,
+    "day": "2026-12-11"
   }
 ];
