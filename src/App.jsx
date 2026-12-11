@@ -299,7 +299,7 @@ function BuyingGuide({ release }) {
     const worth = worthOpening(list, kind, c.price);
     const ebay = ((release.ebay || {}).kinds || {})[kind];
     const rv = retailVs(c.price, kind);
-    return { kind, c, vs, worth, rv, spread: shopSpread(release.listings, kind), odds: chaseOdds(list, kind), buy: buyNow({ vsRetail: rv, vsUsual: vs, worth }), osk: openKeepSell({ worth, ebay, price: c.price }) };
+    return { kind, c, vs, worth, rv, spread: shopSpread(release.listings, kind), odds: chaseOdds(list, kind), buy: buyNow({ vsRetail: rv, vsUsual: vs, worth, preorder: c.status === "preorder" }), osk: openKeepSell({ worth, ebay, price: c.price }) };
   }).filter(Boolean);
   if (!hl && !rows.length) return null;
   return (
@@ -326,8 +326,8 @@ function BuyingGuide({ release }) {
         </div>
       )}
       {rows.map(({ kind, c, vs, worth, osk, rv, spread, odds, buy }) => (
-        <div className={`guide-card ${buy ? "buy-now" : ""}`} key={kind}>
-          {buy && <p className="buy-flag"><strong>Buy now?</strong> {buy.text}</p>}
+        <div className={`guide-card ${buy ? (buy.kind === "buy" ? "buy-now" : "check-price") : ""}`} key={kind}>
+          {buy && <p className="buy-flag"><strong>{buy.kind === "buy" ? "Good price" : "Check this price"}</strong> {buy.text}</p>}
           <p>
             <strong>{kind}</strong> from A${c.price} at {c.retailer}
             {vs && (

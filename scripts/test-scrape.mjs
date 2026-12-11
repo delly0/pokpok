@@ -390,6 +390,10 @@ const spread = shopSpread([{ label: "Booster Box", price: 200, status: "selling"
 check("shop spread covers only shops that have it", spread.low === 200 && spread.high === 240 && spread.avg === 220 && spread.shops === 2);
 const odds = chaseOdds(fakeSet, "Booster Box");
 check("chase odds: rarer cards are less likely, a box beats a pack", odds[0].name === "Mega Hyper Rare0" && odds[0].chance > 20 && odds[0].chance < 30 && chaseOdds(fakeSet, "Booster Pack")[0].chance < 1.5 && chaseOdds(fakeSet, "Tin") === null, JSON.stringify(odds));
-check("buy now needs a real reason", buyNow({ vsRetail: { pct: -5, ref: 100 }, vsUsual: { pct: -5 }, worth: { ratio: 0.5, pct: 50 } }) === null && /15% under the usual store price \(A\$100\)/.test(buyNow({ vsRetail: { pct: -15, ref: 100 }, vsUsual: null, worth: null }).text));
+check("buy now needs a real reason; other sets alone are not enough", buyNow({ vsRetail: { pct: -5, ref: 100 }, vsUsual: { pct: -30 }, worth: { ratio: 0.5, pct: 50 } }) === null && buyNow({ vsRetail: null, vsUsual: { pct: -30 }, worth: null }) === null);
+const bn = buyNow({ vsRetail: { pct: -15, ref: 100 }, vsUsual: null, worth: null, preorder: true });
+check("a clear store-price discount is a buy, with a preorder warning", bn.kind === "buy" && bn.text.includes("15% under the usual store price (A$100)") && bn.text.includes("Preorder prices can still change"), JSON.stringify(bn));
+const chk = buyNow({ vsRetail: { pct: -30, ref: 299 }, vsUsual: { pct: -30 }, worth: null, preorder: true });
+check("a price 30% or more under store price is flagged to check, not to buy", chk.kind === "check" && /check the price at checkout/.test(chk.text), JSON.stringify(chk));
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);
