@@ -117,7 +117,7 @@ export function usualTable(releases, today) {
 export const usualSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const usual = ${JSON.stringify(table, null, 1)};\n`;
 
 // The RRP of each product, only from what shops themselves show: a crossed-out "was" price (Gameology prints "7% off RRP"
-// with the RRP struck through). Booster boxes, bundles and packs without one use the per-pack RRP seen on other products
+// with the RRP struck through). Booster boxes, bundles and packs without one use the per-pack RRP of a shop-listed one, for sets released on or after it
 // (for example A$324 for 36 packs = A$9 a pack). Elite Trainer Boxes and other products with no listed RRP get none.
 // Returns { "releaseId|kind": { ref, source: "Gameology" | "per pack", perPack? } }.
 export function rrpTable(releases) {
@@ -137,8 +137,11 @@ export function rrpTable(releases) {
   }
   if (perPackSamples.length) {
     const perPack = Math.round(median(perPackSamples) * 100) / 100;
+    // The per-pack RRP only applies to sets released at or after the first set whose RRP is shown: earlier sets were priced lower.
+    const since = releases.filter((r) => perPackSamples.length && Object.keys(out).some((k) => k.startsWith(`${r.id}|`) && out[k].source !== "per pack")).map((r) => r.date).sort()[0];
     for (const r of releases) {
       if (r.language && r.language !== "English") continue;
+      if (!since || r.date < since) continue;
       for (const kind of ["Booster Box", "Booster Bundle", "Booster Pack"]) {
         const key = `${r.id}|${kind}`;
         if (!out[key] && (r.listings || []).some((l) => l.label === kind)) out[key] = { ref: Math.round(perPack * PACKS[kind] * 100) / 100, source: "per pack", perPack };

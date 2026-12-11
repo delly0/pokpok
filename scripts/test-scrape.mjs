@@ -116,8 +116,8 @@ check("catalogue parse", parseCatalog(cat).length === 6 && parseCatalog("<html>"
 const rows = extractProducts(parseCatalog(cat), { shop, releases: rels });
 check("only sealed, matched, priced products kept", rows.length === 3 && !rows.some((x) => /sleeves|other|free/.test(x.id)), JSON.stringify(rows.map((x) => x.id)));
 check("non-standard kinds keep own label, standard use kind", rows[0].label === "Elite Trainer Box" && extractProducts([{ handle: "c", title: "Pokemon TCG: 30th Celebration Pikachu Collection", variants: [{ price: "40.00", available: true }] }], { shop, releases: rels })[0].label === "30th Celebration Pikachu Collection");
-const wasRows = extractProducts([{ handle: "w", title: "Pokemon TCG: 30th Celebration Elite Trainer Box", variants: [{ price: "129.95", compare_at_price: "150.00", available: true }] }, { handle: "x", title: "Pokemon TCG: 30th Celebration Booster Bundle", variants: [{ price: "40.00", compare_at_price: null, available: true }] }], { shop, releases: rels });
-check("a crossed-out price is kept as the RRP, none when absent", wasRows[0].was === 150 && wasRows[1].was === undefined, JSON.stringify(wasRows.map((r) => r.was)));
+const wasRows = extractProducts([{ handle: "w", title: "Pokemon TCG: 30th Celebration Elite Trainer Box", variants: [{ price: "129.95", compare_at_price: "150.00", available: true }] }, { handle: "x", title: "Pokemon TCG: 30th Celebration Booster Bundle", variants: [{ price: "40.00", compare_at_price: null, available: true }] }], { shop: { ...shop, rrp: true }, releases: rels });
+check("a crossed-out price is kept as the RRP only for trusted shops, none when absent", wasRows[0].was === 150 && wasRows[1].was === undefined && extractProducts([{ handle: "w", title: "Pokemon TCG: 30th Celebration Elite Trainer Box", variants: [{ price: "129.95", compare_at_price: "150.00", available: true }] }], { shop, releases: rels })[0].was === undefined, JSON.stringify(wasRows.map((r) => r.was)));
 check("displays and cases skipped", extractProducts([{ handle: "d", title: "30th Celebration Mini Tin Display", variants: [{ price: "300", available: true }] }, { handle: "e", title: "30th Celebration Booster Box Case", variants: [{ price: "900", available: true }] }], { shop, releases: rels }).length === 0);
 check("catalogue price, status, url", rows[0].price === 129.99 && rows[0].status === "out_of_stock" && rows[0].url === "https://s.example/products/etb" && rows[1].status === "preorder" && rows[2].price === 59.95 && rows[2].releaseId === "pb");
 const cobs = [
@@ -390,10 +390,12 @@ const rvs = (p) => retailVs(p, { ref: 100, source: "Gameology" });
 check("price vs RRP bands", rvs(85).state === "below" && rvs(85).pct === -15 && rvs(100).state === "at" && rvs(110).state === "over" && rvs(130).state === "far" && retailVs(5, undefined) === null && rvs(85).note === "listed by Gameology");
 const lst = (label, price, was, retailer = "Gameology") => ({ label, price, was, status: "preorder", retailer });
 const tbl = rrpTable([
-  { id: "a", language: "English", listings: [lst("Booster Box", 299.95, 324), lst("Elite Trainer Box", 129.95)] },
-  { id: "b", language: "English", listings: [lst("Booster Box", 250), lst("Booster Bundle", 40), lst("Elite Trainer Box", 99)] },
+  { id: "a", date: "2027-02-06", language: "English", listings: [lst("Booster Box", 299.95, 324), lst("Elite Trainer Box", 129.95)] },
+  { id: "b", date: "2027-05-01", language: "English", listings: [lst("Booster Box", 250), lst("Booster Bundle", 40), lst("Elite Trainer Box", 99)] },
 ]);
 check("RRP comes from the crossed-out price shops print", tbl["a|Booster Box"].ref === 324 && tbl["a|Booster Box"].source === "Gameology");
+const early = rrpTable([{ id: "a", date: "2027-02-06", language: "English", listings: [lst("Booster Box", 299.95, 324)] }, { id: "old", date: "2026-03-01", language: "English", listings: [lst("Booster Box", 300)] }]);
+check("earlier sets (priced lower) get no per-pack RRP", !early["old|Booster Box"], JSON.stringify(early));
 check("boxes and bundles without a listed RRP use the per-pack RRP, ETBs get none", tbl["b|Booster Box"].ref === 324 && tbl["b|Booster Bundle"].ref === 54 && tbl["b|Booster Box"].source === "per pack" && !tbl["a|Elite Trainer Box"] && !tbl["b|Elite Trainer Box"], JSON.stringify(tbl));
 const flags = buyFlags({ id: "a", listings: [lst("Booster Box", 280, 324), lst("Elite Trainer Box", 129.95)] }, { "a|Booster Box": { ref: 324, source: "Gameology" } }, null);
 check("buy flags list the products that earn one", flags.length === 1 && flags[0].kind === "Booster Box" && flags[0].pct === -14, JSON.stringify(flags));

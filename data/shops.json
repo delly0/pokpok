@@ -18,7 +18,8 @@
       "/collections/pokemon",
       "/collections/pokemon-tcg",
       "/collections/pokemon-trading-card-game"
-    ]
+    ],
+    "rrp": true
   },
   {
     "id": "gamescorner",

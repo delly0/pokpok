@@ -164,7 +164,8 @@ export function extractProducts(products, { shop, releases }) {
     const preorder = /pre-?order/i.test(`${tags.join(" ")} ${p.title}`);
     // Some shops cross out the RRP ("was A$324"). It is kept so the app can compare with the real RRP of that product.
     const cheapest = pool.reduce((a, b) => (b.price < a.price ? b : a));
-    const was = Number.isFinite(cheapest.was) && cheapest.was > price ? Math.round(cheapest.was * 100) / 100 : null;
+    // Only shops marked "rrp": true in data/shops.json are trusted for this: most shops cross out their own old price instead.
+    const was = shop.rrp && Number.isFinite(cheapest.was) && cheapest.was > price ? Math.round(cheapest.was * 100) / 100 : null;
     rows.push({
       id: `cat:${shop.id}:${p.handle}`,
       ...(was ? { was } : {}),
