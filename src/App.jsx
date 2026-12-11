@@ -299,7 +299,7 @@ function BuyingGuide({ release }) {
     const worth = worthOpening(list, kind, c.price);
     const ebay = ((release.ebay || {}).kinds || {})[kind];
     const rv = retailVs(c.price, kind);
-    return { kind, c, vs, worth, rv, spread: shopSpread(release.listings, kind), odds: chaseOdds(list, kind), buy: buyNow({ vsRetail: rv, vsUsual: vs, worth, preorder: c.status === "preorder", spread: shopSpread(release.listings, kind), price: c.price }), osk: openKeepSell({ worth, ebay, price: c.price }) };
+    return { kind, c, vs, worth, rv, spread: shopSpread(release.listings, kind), odds: chaseOdds(list, kind), buy: buyNow({ vsRetail: rv, vsUsual: vs, worth, preorder: c.status === "preorder" }), osk: openKeepSell({ worth, ebay, price: c.price }) };
   }).filter(Boolean);
   if (!hl && !rows.length) return null;
   return (

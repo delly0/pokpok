@@ -30,8 +30,9 @@ async function get(url, accept) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 20000);
   try {
+    // The GitHub runner is in the US, so shops that sell in several currencies would otherwise answer in US dollars.
     return await fetch(url, {
-      headers: { "User-Agent": USER_AGENT, Accept: accept, "Accept-Language": "en-AU,en;q=0.8" },
+      headers: { "User-Agent": USER_AGENT, Accept: accept, "Accept-Language": "en-AU,en;q=0.8", Cookie: "cart_currency=AUD; localization=AU" },
       signal: ctl.signal,
       redirect: "follow",
     });

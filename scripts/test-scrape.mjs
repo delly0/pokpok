@@ -390,11 +390,9 @@ const spread = shopSpread([{ label: "Booster Box", price: 200, status: "selling"
 check("shop spread covers only shops that have it", spread.low === 200 && spread.high === 240 && spread.avg === 220 && spread.shops === 2);
 const odds = chaseOdds(fakeSet, "Booster Box");
 check("chase odds: rarer cards are less likely, a box beats a pack", odds[0].name === "Mega Hyper Rare0" && odds[0].chance > 20 && odds[0].chance < 30 && chaseOdds(fakeSet, "Booster Pack")[0].chance < 1.5 && chaseOdds(fakeSet, "Tin") === null, JSON.stringify(odds));
-const sp2 = { shops: 3, second: 100 };
-check("buy now: other sets alone are not enough", buyNow({ vsRetail: { pct: -5, ref: 100 }, vsUsual: { pct: -30 }, worth: { ratio: 0.5, pct: 50 }, spread: sp2, price: 100 }) === null);
-const bn = buyNow({ vsRetail: { pct: -15, ref: 100 }, vsUsual: null, worth: null, preorder: true, spread: sp2, price: 85 });
-check("buy now: a clear store-price discount confirmed by shops, with a preorder warning", bn && bn.kind === "buy" && bn.text.includes("confirmed by 3 shops") && bn.text.includes("15% under the usual store price (A$100)") && bn.text.includes("Preorder prices can still change"), JSON.stringify(bn));
-check("buy now: one shop alone never counts", buyNow({ vsRetail: { pct: -30, ref: 299 }, vsUsual: null, worth: null, spread: { shops: 1, second: undefined }, price: 208 }) === null);
-check("buy now: an outlier far below the next shop never counts", buyNow({ vsRetail: { pct: -30, ref: 299 }, vsUsual: null, worth: null, spread: { shops: 3, second: 300 }, price: 208 }) === null);
+check("buy now: other sets alone are not enough", buyNow({ vsRetail: { pct: -5, ref: 100 }, vsUsual: { pct: -30 }, worth: { ratio: 0.5, pct: 50 } }) === null);
+const bn = buyNow({ vsRetail: { pct: -15, ref: 100 }, vsUsual: null, worth: null, preorder: true });
+check("buy now: a clear store-price discount counts, even at one shop, with a preorder warning", bn && bn.kind === "buy" && bn.text.includes("15% under the usual store price (A$100)") && bn.text.includes("Preorder prices can still change"), JSON.stringify(bn));
+check("buy now: cards worth the price count", buyNow({ vsRetail: null, vsUsual: null, worth: { ratio: 1.1, pct: 110 } }).kind === "buy");
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

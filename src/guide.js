@@ -156,17 +156,14 @@ export function chaseOdds(list, kind, count = 3) {
   return odds.length ? odds : null;
 }
 
-// "Buy now" is deliberately hard to earn. It needs a real reason (clearly under the usual store price, or the cards inside
-// are worth the price) AND the price must be confirmed: at least two shops have it to buy, and the next cheapest is
-// within 25% of the lowest, so one odd or placeholder price cannot trigger it.
-export function buyNow({ vsRetail, vsUsual, worth, preorder = false, spread = null, price = 0 }) {
-  const confirmed = spread && spread.shops >= 2 && typeof spread.second === "number" && price > 0 && spread.second <= price * 1.25;
-  if (!confirmed) return null;
+// "Buy now" needs a real reason: clearly under the usual store price, or the cards inside are worth the price.
+// A deal at a single shop counts. Being cheap against other sets is only ever mentioned as extra.
+export function buyNow({ vsRetail, vsUsual, worth, preorder = false }) {
   const reasons = [];
   if (vsRetail && vsRetail.pct <= -10) reasons.push(`${-vsRetail.pct}% under the usual store price (A$${vsRetail.ref})`);
   if (worth && worth.ratio >= 1) reasons.push(`the cards inside are worth about ${worth.pct}% of the price`);
   if (!reasons.length) return null;
   if (vsUsual && vsUsual.pct <= -15) reasons.push(`${-vsUsual.pct}% under what other recent sets cost`);
   const note = preorder ? " Preorder prices can still change before release." : "";
-  return { kind: "buy", reasons, text: `Good price, confirmed by ${spread.shops} shops: ${reasons.join(", and ")}.${note}` };
+  return { kind: "buy", reasons, text: `Good price: ${reasons.join(", and ")}.${note}` };
 }
