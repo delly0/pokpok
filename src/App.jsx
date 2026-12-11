@@ -722,7 +722,23 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
   );
 }
 
-function PriceTable({ rows, showStatus }) {
+// Why there is no shop-to-shop deal rating: it needs three shops selling the same product. If the product has an RRP, show that instead.
+function NoDeal({ l, rows, releaseId }) {
+  const rv = retailVs(l.price, RRP[`${releaseId}|${l.label}`]);
+  if (rv && rv.state !== "at") {
+    return (
+      <span className={`deal ${rv.state === "below" ? "good" : rv.state === "far" ? "bad" : ""}`} title={`RRP A$${rv.ref} (${rv.note})`}>
+        {rv.text}
+        <span className="muted small"> {rv.pct > 0 ? "+" : "−"}{Math.abs(rv.pct)}%</span>
+      </span>
+    );
+  }
+  if (rv) return <span className="deal" title={`RRP A$${rv.ref} (${rv.note})`}>At RRP</span>;
+  const n = rows.filter((x) => x.label === l.label && typeof x.price === "number").length;
+  return <span className="muted small" title="A deal rating needs 3 shops selling the same product">only {n} shop{n === 1 ? "" : "s"}</span>;
+}
+
+function PriceTable({ rows, showStatus, releaseId }) {
   return (
     <div className="table-wrap">
       <table className="listings">
@@ -760,7 +776,7 @@ function PriceTable({ rows, showStatus }) {
                     <span className="muted small"> {l.deal.pct > 0 ? "−" : l.deal.pct < 0 ? "+" : ""}{Math.abs(l.deal.pct)}%</span>
                   </span>
                 ) : (
-                  <span className="muted small">n/a</span>
+                  <NoDeal l={l} rows={rows} releaseId={releaseId} />
                 )}
               </td>
               <td>{l.checked}</td>
@@ -866,7 +882,7 @@ function PreordersView({ today, open, items: visible }) {
               </button>{" "}
               <LangChip language={r.language} /> <BuyChip release={r} /> <span className="muted small">{formatDate(r.date)} · {countdownText(r.date, today)}</span>
             </h3>
-            <PriceTable rows={rows} />
+            <PriceTable rows={rows} releaseId={r.id} />
           </div>
         ))
       )}
@@ -890,7 +906,7 @@ function PreordersView({ today, open, items: visible }) {
                   {etb ? ` · ETB from A$${etb.price}` : anyOpen ? "" : " · all sold out"}
                 </span>
               </summary>
-              <PriceTable rows={rows} showStatus />
+              <PriceTable rows={rows} showStatus releaseId={r.id} />
               <button className="link-btn" onClick={() => open(r.id)}>Open release page →</button>
             </details>
           );
