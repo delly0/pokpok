@@ -241,10 +241,11 @@ check("alerts held by quiet hours arrive once they end", wp.sent.length > n0);
 const cronMod = await import("./api/cron.js");
 const au = { id: "firstAU|jp-set", type: "firstAU", releaseId: "jp-set", retailer: "Shop", label: "Booster Box", url: "https://shop.example/jp", language: "Japanese", price: 150, day: "2027-01-28" };
 check("first-AU alerts go to everyone with the switch on, watching or not", cronMod.eventsFor({ prefs: { triggers: { firstAU: true } }, watch: [] }, [au], "2027-01-29").length === 1 && cronMod.eventsFor({ prefs: { triggers: { firstAU: false } }, watch: [] }, [au], "2027-01-29").length === 0);
-const normalMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evolution", retailer: "Shop", label: "Elite Trainer Box", price: 1, url: "u" }, null).body;
+const normalMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evolution", retailer: "Shop", label: "Elite Trainer Box", price: 88, url: "u" }, null).body;
+const lowMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evolution", retailer: "Shop", label: "Elite Trainer Box", price: 1, url: "u" }, null).body;
 const plainMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evolution", retailer: "Shop", label: "Tin", price: 1, url: "u" }, null).body;
 check("preorder messages say whether the price is normal, only for standard products", normalMsg.includes("(cheaper than usual, usually about A") && !plainMsg.includes("usually"), normalMsg + " / " + plainMsg);
-check("alerts also compare with the usual store price", normalMsg.includes("under the usual store price of A$100") && normalMsg.includes("check the price at checkout"), normalMsg);
+check("alerts also compare with the usual store price", normalMsg.includes("12% under the usual store price of A$100") && !normalMsg.includes("check the price") && lowMsg.includes("check the price at checkout"), normalMsg);
 check("first-AU message says language and shop", /First Australian listing of this Japanese set at Shop/.test(cronMod.eventMessage(au, null).body));
 
 // favourite Pokémon
