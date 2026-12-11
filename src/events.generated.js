@@ -1685,5 +1685,17 @@ export const events = [
     "price": 39.99,
     "prev": 27.99,
     "day": "2026-12-11"
+  },
+  {
+    "id": "price_drop|Pushas|30th-celebration|Booster Bundle|2026-12-11",
+    "type": "price_drop",
+    "releaseId": "30th-celebration",
+    "retailer": "Pushas",
+    "label": "Booster Bundle",
+    "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-booster-bundle",
+    "language": null,
+    "price": 135,
+    "prev": 150,
+    "day": "2026-12-11"
   }
 ];

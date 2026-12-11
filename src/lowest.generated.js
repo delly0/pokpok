@@ -86,7 +86,7 @@ export const lowest = {
     "url": "https://www.gdgames.com.au/products/pitch-black-elite-trainer-box-pokemon-tcg"
   },
   "pitch-black|Booster Bundle": {
-    "price": 54.99,
+    "price": 64.99,
     "retailer": "Aus Sealed",
     "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-pitch-black-booster-bundle-6-packs"
   },

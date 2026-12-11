@@ -1,5 +1,5 @@
 // Written by scripts/sets.mjs. Do not edit by hand.
-export const generatedAt = "2026-12-11T04:51:50.096Z";
+export const generatedAt = "2026-12-11T08:14:36.885Z";
 export const generatedSets = [
   {
     "id": "mega-evolution",
@@ -142,6 +142,9 @@ export const shopDates = {
     "2027-01-22": 1
   },
   "mega-forces-tin": {
+    "2026-12-11": 2
+  },
+  "unova-heavy-hitters-premium-collection": {
     "2026-12-11": 1
   },
   "deck-crafter-s-collection": {
@@ -178,7 +181,7 @@ export const generatedProducts = [
     "id": "mega-forces-tin",
     "name": "Mega Forces Tin",
     "date": "2026-12-11",
-    "shops": 1,
+    "shops": 2,
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-forces-tin-set-of-3"
   },
   {
@@ -192,7 +195,7 @@ export const generatedProducts = [
     "id": "unova-heavy-hitters-premium-collection",
     "name": "Unova Heavy Hitters Premium Collection",
     "date": "2026-12-11",
-    "shops": 1,
+    "shops": 2,
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unova-heavy-hitters-premium-collection-release-date-11-dec-2026"
   },
   {

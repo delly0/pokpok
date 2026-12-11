@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T04:51:37.366Z",
+  "updated": "2026-12-11T08:14:23.553Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -382,7 +382,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "30th Celebration Greninja ex Box",
-        "price": 89,
+        "price": 99,
         "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-greninja-ex-box"
@@ -390,7 +390,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "30th Celebration Sylveon ex Box",
-        "price": 89,
+        "price": 99,
         "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-30th-celebration-sylveon-ex-box"
@@ -670,7 +670,7 @@
       {
         "retailer": "Pushas",
         "label": "Booster Bundle",
-        "price": 150,
+        "price": 135,
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-booster-bundle"
@@ -1176,7 +1176,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Ascended Heroes Focused Fighters Premium Collection",
-        "price": 249,
+        "price": 239,
         "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-focused-fighters-premium-collection"
@@ -1248,7 +1248,7 @@
       {
         "retailer": "Collectible Madness",
         "label": "Elite Trainer Box",
-        "price": 209,
+        "price": 219,
         "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://collectiblemadness.com.au/products/pokemon-tcg-ascended-heroes-elite-trainer-box"
@@ -2670,7 +2670,7 @@
       {
         "retailer": "Aus Sealed",
         "label": "Booster Bundle",
-        "price": 54.99,
+        "price": 64.99,
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-pitch-black-booster-bundle-6-packs"
