@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T08:14:23.553Z",
+  "updated": "2026-12-11T10:36:20.502Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -1296,7 +1296,7 @@
       {
         "retailer": "Dropstore",
         "label": "Ascended Heroes Focused Fighters Premium Collection | Pokemo",
-        "price": 279.95,
+        "price": 239.95,
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://dropstore.com.au/products/ascended-heroes-focused-fighters-premium-collection-pokemon-tcg"
@@ -4320,6 +4320,14 @@
         "status": "selling",
         "checked": "2026-12-11",
         "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-unova-heavy-hitters-premium-collection-release-date-11-dec-2026"
+      },
+      {
+        "retailer": "One Stop Poke Shop",
+        "label": "Unova Heavy Hitters Premium Collection - IN STORE ONLY",
+        "price": 140,
+        "status": "out_of_stock",
+        "checked": "2026-12-11",
+        "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-unova-heavy-hitters-premium-collection"
       },
       {
         "retailer": "Collectible Madness",

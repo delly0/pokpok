@@ -1697,5 +1697,17 @@ export const events = [
     "price": 135,
     "prev": 150,
     "day": "2026-12-11"
+  },
+  {
+    "id": "price_drop|Dropstore|ascended-heroes|Ascended Heroes Focused Fighters Premium Collection | Pokemo|2026-12-11",
+    "type": "price_drop",
+    "releaseId": "ascended-heroes",
+    "retailer": "Dropstore",
+    "label": "Ascended Heroes Focused Fighters Premium Collection | Pokemo",
+    "url": "https://dropstore.com.au/products/ascended-heroes-focused-fighters-premium-collection-pokemon-tcg",
+    "language": null,
+    "price": 239.95,
+    "prev": 279.95,
+    "day": "2026-12-11"
   }
 ];
