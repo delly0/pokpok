@@ -24,7 +24,6 @@ function usualNote(e) {
   const vs = typeof e.price === "number" && e.label ? priceVsUsual(e.price, usual[`${e.releaseId}|${e.label}`]) : null;
   const rv = typeof e.price === "number" && e.label ? retailVs(e.price, e.label) : null;
   const store = rv && rv.state === "below" ? ` ${-rv.pct}% under the usual store price of A$${rv.ref}` : rv && (rv.state === "over" || rv.state === "far") ? ` ${rv.pct}% over the usual store price of A$${rv.ref}` : "";
-  if (rv && rv.pct <= -30) return ` (${-rv.pct}% under the usual store price of A$${rv.ref}, which is unusually low: check the price at checkout)`;
   if (vs) return ` (${vs.text.toLowerCase()}, usually about A$${vs.median}${store ? "," + store : ""})`;
   return store ? ` (${store.trim()})` : "";
 }

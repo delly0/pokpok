@@ -132,7 +132,8 @@ export function retailVs(price, kind, retail = RETAIL) {
 export function shopSpread(listings, kind) {
   const p = (listings || []).filter((l) => l.label === kind && (l.status === "selling" || l.status === "preorder") && typeof l.price === "number").map((l) => l.price);
   if (!p.length) return null;
-  return { low: Math.min(...p), high: Math.max(...p), avg: Math.round(p.reduce((s, x) => s + x, 0) / p.length), shops: p.length };
+  const sorted = [...p].sort((a, b) => a - b);
+  return { second: sorted[1], low: Math.min(...p), high: Math.max(...p), avg: Math.round(p.reduce((s, x) => s + x, 0) / p.length), shops: p.length };
 }
 
 // Chance of pulling each of the set's best cards from this product, and the best case.
@@ -155,18 +156,17 @@ export function chaseOdds(list, kind, count = 3) {
   return odds.length ? odds : null;
 }
 
-// "Buy now" needs a real reason: clearly under the usual store price, or the cards inside are worth the price.
-// A price far below the store price is more likely a placeholder (shops often list a rough preorder price and change it later), so it gets a "check" flag instead.
-export function buyNow({ vsRetail, vsUsual, worth, preorder = false }) {
+// "Buy now" is deliberately hard to earn. It needs a real reason (clearly under the usual store price, or the cards inside
+// are worth the price) AND the price must be confirmed: at least two shops have it to buy, and the next cheapest is
+// within 25% of the lowest, so one odd or placeholder price cannot trigger it.
+export function buyNow({ vsRetail, vsUsual, worth, preorder = false, spread = null, price = 0 }) {
+  const confirmed = spread && spread.shops >= 2 && typeof spread.second === "number" && price > 0 && spread.second <= price * 1.25;
+  if (!confirmed) return null;
   const reasons = [];
-  const tooLow = vsRetail && vsRetail.pct <= -30;
-  if (vsRetail && vsRetail.pct <= -10 && !tooLow) reasons.push(`${-vsRetail.pct}% under the usual store price (A$${vsRetail.ref})`);
+  if (vsRetail && vsRetail.pct <= -10) reasons.push(`${-vsRetail.pct}% under the usual store price (A$${vsRetail.ref})`);
   if (worth && worth.ratio >= 1) reasons.push(`the cards inside are worth about ${worth.pct}% of the price`);
-  if (tooLow) {
-    return { kind: "check", reasons: [], text: `This is ${-vsRetail.pct}% under the usual store price (A$${vsRetail.ref}), which is unusual.${preorder ? " Shops sometimes list a rough preorder price and raise it before release," : ""} so check the price at checkout before counting on it.`.replace(", so check", " so check") };
-  }
   if (!reasons.length) return null;
   if (vsUsual && vsUsual.pct <= -15) reasons.push(`${-vsUsual.pct}% under what other recent sets cost`);
   const note = preorder ? " Preorder prices can still change before release." : "";
-  return { kind: "buy", reasons, text: `Good price: ${reasons.join(", and ")}.${note}` };
+  return { kind: "buy", reasons, text: `Good price, confirmed by ${spread.shops} shops: ${reasons.join(", and ")}.${note}` };
 }
