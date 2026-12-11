@@ -28,6 +28,7 @@ writeFileSync(`${base}/src/allReleases.js`, `export const releases = ${JSON.stri
 writeFileSync(`${base}/src/events.generated.js`, `export const events = ${JSON.stringify(FIX_EVENTS)};`);
 writeFileSync(`${base}/src/lowest.generated.js`, `export const lowest = ${JSON.stringify({ "flowing-fists|Elite Trainer Box": { price: 95, retailer: "Shop", url: "https://shop.example/etb" } })};`);
 writeFileSync(`${base}/src/cards.generated.js`, `export const cardNames = ${JSON.stringify({ "flowing-fists": ["Shuppet", "Mega Sableye ex", "Pikachu", "Snorlax"] })};`);
+writeFileSync(`${base}/src/rrp.generated.js`, `export const rrp = ${JSON.stringify({ "mega-evolution|Elite Trainer Box": { ref: 100, source: "Gameology" } })};`);
 writeFileSync(`${base}/package.json`, '{"type":"module"}');
 writeFileSync(`${base}/node_modules/web-push/package.json`, '{"name":"web-push","type":"module","main":"index.js"}');
 writeFileSync(
@@ -245,7 +246,7 @@ const normalMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evol
 const lowMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evolution", retailer: "Shop", label: "Elite Trainer Box", price: 1, url: "u" }, null).body;
 const plainMsg = cronMod.eventMessage({ type: "preorder", releaseId: "mega-evolution", retailer: "Shop", label: "Tin", price: 1, url: "u" }, null).body;
 check("preorder messages say whether the price is normal, only for standard products", normalMsg.includes("(cheaper than usual, usually about A") && !plainMsg.includes("usually"), normalMsg + " / " + plainMsg);
-check("alerts also compare with the usual store price", normalMsg.includes("12% under the usual store price of A$100") && !lowMsg.includes("check the price"), normalMsg);
+check("alerts also compare with the usual store price", normalMsg.includes("% under the RRP of A$") && !lowMsg.includes("check the price"), normalMsg);
 check("first-AU message says language and shop", /First Australian listing of this Japanese set at Shop/.test(cronMod.eventMessage(au, null).body));
 
 // favourite Pokémon

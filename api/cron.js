@@ -4,6 +4,7 @@ import { releases } from "../src/allReleases.js";
 import { events } from "../src/events.generated.js";
 import { lowest } from "../src/lowest.generated.js";
 import { usual } from "../src/usual.generated.js";
+import { rrp } from "../src/rrp.generated.js";
 import { priceVsUsual, retailVs } from "../src/guide.js";
 import { cardNames } from "../src/cards.generated.js";
 import { matchNames } from "../src/fav.js";
@@ -22,8 +23,8 @@ const money = (n) => (typeof n === "number" ? `A$${n}` : "");
 // " (cheaper than usual, about A$131)" for a standard product; empty when there is nothing to compare with.
 function usualNote(e) {
   const vs = typeof e.price === "number" && e.label ? priceVsUsual(e.price, usual[`${e.releaseId}|${e.label}`]) : null;
-  const rv = typeof e.price === "number" && e.label ? retailVs(e.price, e.label) : null;
-  const store = rv && rv.state === "below" ? ` ${-rv.pct}% under the usual store price of A$${rv.ref}` : rv && (rv.state === "over" || rv.state === "far") ? ` ${rv.pct}% over the usual store price of A$${rv.ref}` : "";
+  const rv = typeof e.price === "number" && e.label ? retailVs(e.price, rrp[`${e.releaseId}|${e.label}`]) : null;
+  const store = rv && rv.state === "below" ? ` ${-rv.pct}% under the RRP of A$${rv.ref}` : rv && (rv.state === "over" || rv.state === "far") ? ` ${rv.pct}% over the RRP of A$${rv.ref}` : "";
   if (vs) return ` (${vs.text.toLowerCase()}, usually about A$${vs.median}${store ? "," + store : ""})`;
   return store ? ` (${store.trim()})` : "";
 }

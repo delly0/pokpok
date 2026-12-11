@@ -25,8 +25,7 @@ import { InstallPanel, useInstall } from "./Install.jsx";
 import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildSuggestions, suggest } from "./fav.js";
 import { cleanBackup } from "./backup.js";
 import { problemWith } from "./health.js";
-import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell, retailVs, shopSpread, chaseOdds, buyNow } from "./guide.js";
-import { RETAIL } from "./retail.js";
+import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell, retailVs, shopSpread, chaseOdds, buyNow, buyFlags, rrpTable } from "./guide.js";
 import { health } from "./health.generated.js";
 import { pokemonNames } from "./pokemon.generated.js";
 import { dealFor, markupFor, verdictFor, VERDICT_TEXT, VERDICT_MIN_DAYS } from "./insights.js";
@@ -34,6 +33,24 @@ import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, 
 
 const TYPES = ["all", "main", "special", "premium", "promo"];
 const FavContext = createContext([]);
+// Each product's RRP, from the crossed-out price shops print (see guide.js), and the products worth a "buy now" flag.
+const RRP = rrpTable(releases);
+const flagCache = new Map();
+const flagsOf = (r) => {
+  if (!flagCache.has(r.id)) flagCache.set(r.id, buyFlags(r, RRP, r.singles && r.singles.list));
+  return flagCache.get(r.id);
+};
+const SHORT_KIND = { "Elite Trainer Box": "ETB", "Booster Bundle": "Bundle", "Booster Box": "Box", "Booster Pack": "Pack" };
+function BuyChip({ release }) {
+  const f = flagsOf(release);
+  if (!f.length) return null;
+  return (
+    <span className="chip buy" title={f.map((x) => `${x.kind} A$${x.listing.price} at ${x.listing.retailer}: ${x.text}`).join("\n")}>
+      Buy now: {f.map((x) => `${SHORT_KIND[x.kind]}${x.pct != null && x.pct < 0 ? ` ${x.pct}%` : ""}`).join(", ")}
+    </span>
+  );
+}
+
 const SUGGESTIONS = buildSuggestions(pokemonNames, releases.map((r) => (r.singles && r.singles.list ? r.singles.list.map((c) => c[0]) : [])));
 const REGIONS = ["all", "AU", "US", "JP", "GLOBAL"];
 const LANGUAGES = ["all", ...[...new Set(releases.map((r) => r.language || "English"))].sort((a, b) => (a === "English" ? -1 : b === "English" ? 1 : a.localeCompare(b)))];
@@ -298,7 +315,7 @@ function BuyingGuide({ release }) {
     const vs = priceVsUsual(c.price, usualPrice(releases, release, kind, today));
     const worth = worthOpening(list, kind, c.price);
     const ebay = ((release.ebay || {}).kinds || {})[kind];
-    const rv = retailVs(c.price, kind);
+    const rv = retailVs(c.price, RRP[`${release.id}|${kind}`]);
     return { kind, c, vs, worth, rv, spread: shopSpread(release.listings, kind), odds: chaseOdds(list, kind), buy: buyNow({ vsRetail: rv, vsUsual: vs, worth, preorder: c.status === "preorder" }), osk: openKeepSell({ worth, ebay, price: c.price }) };
   }).filter(Boolean);
   if (!hl && !rows.length) return null;
@@ -337,10 +354,12 @@ function BuyingGuide({ release }) {
               </>
             )}
           </p>
-          {rv && (
+          {rv ? (
             <p className="small">
-              <span className={`deal ${rv.state === "below" ? "good" : rv.state === "far" ? "bad" : ""}`}>{rv.text}</span>: big stores charge about A${rv.ref}, so this is {rv.pct === 0 ? "the same" : `${Math.abs(rv.pct)}% ${rv.pct < 0 ? "under" : "over"}`}.
+              <span className={`deal ${rv.state === "below" ? "good" : rv.state === "far" ? "bad" : ""}`}>{rv.text}</span>: the RRP is A${rv.ref} ({rv.note}), so this is {rv.pct === 0 ? "the same" : `${Math.abs(rv.pct)}% ${rv.pct < 0 ? "under" : "over"}`}.
             </p>
+          ) : (
+            <p className="muted small">No RRP found for this product, so it isn't compared with one.</p>
           )}
           {spread && spread.shops > 1 && (
             <p className="muted small">
@@ -370,7 +389,7 @@ function BuyingGuide({ release }) {
         </div>
       ))}
       <p className="muted small">
-        Estimates only. "Opening" uses card prices from TCGplayer (converted to AUD) and typical pack odds for modern sets, which the Pokémon Company does not publish. Cards under A$1 count as nothing, and selling costs (fees, postage) are not included. An Elite Trainer Box also includes sleeves, dice and other items that are not counted. "Store price" is what Target, Big W and JB Hi-Fi charge (as of {RETAIL.asOf}); Pokémon does not publish an official Australian RRP. "Usual price" is the middle of the cheapest in-stock price of the same product in other English sets from the last 5 months or coming up, so old marked-up sets don't skew it.
+        Estimates only. "Opening" uses card prices from TCGplayer (converted to AUD) and typical pack odds for modern sets, which the Pokémon Company does not publish. Cards under A$1 count as nothing, and selling costs (fees, postage) are not included. An Elite Trainer Box also includes sleeves, dice and other items that are not counted. "RRP" is read from the crossed-out price shops print on that product (for example Gameology shows the RRP struck through); boxes, bundles and packs with none use the per-pack RRP seen on other products. Pokémon does not publish an official Australian RRP, so products with none found are not compared. "Usual price" is the middle of the cheapest in-stock price of the same product in other English sets from the last 5 months or coming up, so old marked-up sets don't skew it.
       </p>
     </>
   );
@@ -674,6 +693,7 @@ function Tiles({ items, today, onPick, onDetails, watch, toggle, pickedDate, emp
                 <span className={`chip t-${r.type}`}>{r.type}</span>
                 {r.kind && <span className="chip kind">{r.kind}</span>}
                 <LangChip language={r.language} />
+                <BuyChip release={r} />
                 {(() => {
                   const f = releaseFavs(r, favs);
                   return f.length ? <span className="chip fav" title={`Has cards of: ${f.join(", ")}`}>♥ {f.length}</span> : null;
@@ -844,7 +864,7 @@ function PreordersView({ today, open, items: visible }) {
               <button className="link-btn" onClick={() => open(r.id)}>
                 {r.name}
               </button>{" "}
-              <LangChip language={r.language} /> <span className="muted small">{formatDate(r.date)} · {countdownText(r.date, today)}</span>
+              <LangChip language={r.language} /> <BuyChip release={r} /> <span className="muted small">{formatDate(r.date)} · {countdownText(r.date, today)}</span>
             </h3>
             <PriceTable rows={rows} />
           </div>
@@ -864,7 +884,7 @@ function PreordersView({ today, open, items: visible }) {
           return (
             <details className="panel released" key={r.id}>
               <summary>
-                <strong>{r.name}</strong> <LangChip language={r.language} />{" "}
+                <strong>{r.name}</strong> <LangChip language={r.language} /> <BuyChip release={r} />{" "}
                 <span className="muted small">
                   {formatDate(r.date, false)} · {rows.length} {rows.length === 1 ? "listing" : "listings"}
                   {etb ? ` · ETB from A$${etb.price}` : anyOpen ? "" : " · all sold out"}

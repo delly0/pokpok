@@ -1,8 +1,6 @@
 // Buying guide maths: is a box worth opening, what are a set's best cards, is the price normal, open / keep / sell.
 // Everything here is an estimate from public data. Pure functions, tested in scripts/test-scrape.mjs.
 
-import { RETAIL } from "./retail.js";
-
 export const PACKS = { "Elite Trainer Box": 9, "Booster Bundle": 6, "Booster Box": 36, "Booster Pack": 1 };
 export const OPENABLE = Object.keys(PACKS);
 export const MIN_CARD_VALUE = 1; // cards worth under A$1 are counted as nothing: nobody pays for them one by one
@@ -118,14 +116,61 @@ export function usualTable(releases, today) {
 }
 export const usualSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const usual = ${JSON.stringify(table, null, 1)};\n`;
 
-// How a price compares with what big stores charge (the closest thing to an RRP).
-export function retailVs(price, kind, retail = RETAIL) {
-  const ref = retail.prices[kind];
-  if (!ref || !(price > 0)) return null;
-  const pct = Math.round(((price - ref) / ref) * 100);
-  const state = pct <= -10 ? "below" : pct >= 25 ? "far" : pct >= 10 ? "over" : "at";
-  const text = { below: "Under the usual store price", at: "About the usual store price", over: "Over the usual store price", far: "Far over the usual store price" }[state];
-  return { ref, pct, state, text, asOf: retail.asOf };
+// The RRP of each product, only from what shops themselves show: a crossed-out "was" price (Gameology prints "7% off RRP"
+// with the RRP struck through). Booster boxes, bundles and packs without one use the per-pack RRP seen on other products
+// (for example A$324 for 36 packs = A$9 a pack). Elite Trainer Boxes and other products with no listed RRP get none.
+// Returns { "releaseId|kind": { ref, source: "Gameology" | "per pack", perPack? } }.
+export function rrpTable(releases) {
+  const out = {};
+  const perPackSamples = [];
+  for (const r of releases) {
+    if (r.language && r.language !== "English") continue;
+    for (const kind of OPENABLE) {
+      const was = (r.listings || []).filter((l) => l.label === kind && typeof l.was === "number" && l.was > l.price);
+      if (!was.length) continue;
+      const counts = new Map();
+      for (const l of was) counts.set(l.was, (counts.get(l.was) || 0) + 1);
+      const ref = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+      out[`${r.id}|${kind}`] = { ref, source: was.find((l) => l.was === ref).retailer };
+      if (kind !== "Elite Trainer Box") perPackSamples.push(ref / PACKS[kind]);
+    }
+  }
+  if (perPackSamples.length) {
+    const perPack = Math.round(median(perPackSamples) * 100) / 100;
+    for (const r of releases) {
+      if (r.language && r.language !== "English") continue;
+      for (const kind of ["Booster Box", "Booster Bundle", "Booster Pack"]) {
+        const key = `${r.id}|${kind}`;
+        if (!out[key] && (r.listings || []).some((l) => l.label === kind)) out[key] = { ref: Math.round(perPack * PACKS[kind] * 100) / 100, source: "per pack", perPack };
+      }
+    }
+  }
+  return out;
+}
+export const rrpSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const rrp = ${JSON.stringify(table, null, 1)};\n`;
+
+// How a price compares with the RRP of that product. rrp = { ref, source }.
+export function retailVs(price, rrp) {
+  if (!rrp || !rrp.ref || !(price > 0)) return null;
+  const pct = Math.round(((price - rrp.ref) / rrp.ref) * 100);
+  const state = pct <= -5 ? "below" : pct >= 25 ? "far" : pct >= 5 ? "over" : "at";
+  const text = { below: "Under RRP", at: "At RRP", over: "Over RRP", far: "Far over RRP" }[state];
+  const note = rrp.source === "per pack" ? `A$${rrp.perPack} a pack` : `listed by ${rrp.source}`;
+  return { ref: rrp.ref, pct, state, text, note };
+}
+
+// Every standard product of a release that earns a "buy now" flag (used on calendar cards, the Prices tab and the release page).
+export function buyFlags(release, rrp, list) {
+  const out = [];
+  for (const kind of OPENABLE) {
+    const c = cheapestOpen(release.listings, kind);
+    if (!c) continue;
+    const rv = retailVs(c.price, rrp[`${release.id}|${kind}`]);
+    const worth = worthOpening(list, kind, c.price);
+    const b = buyNow({ vsRetail: rv, worth, preorder: c.status === "preorder" });
+    if (b) out.push({ ...b, kind, listing: c, pct: rv ? rv.pct : null });
+  }
+  return out;
 }
 
 // Lowest, average and highest price among shops that have it to buy.
@@ -156,11 +201,11 @@ export function chaseOdds(list, kind, count = 3) {
   return odds.length ? odds : null;
 }
 
-// "Buy now" needs a real reason: clearly under the usual store price, or the cards inside are worth the price.
+// "Buy now" needs a real reason: clearly under the RRP, or the cards inside are worth the price.
 // A deal at a single shop counts. Being cheap against other sets is only ever mentioned as extra.
 export function buyNow({ vsRetail, vsUsual, worth, preorder = false }) {
   const reasons = [];
-  if (vsRetail && vsRetail.pct <= -10) reasons.push(`${-vsRetail.pct}% under the usual store price (A$${vsRetail.ref})`);
+  if (vsRetail && vsRetail.pct <= -10) reasons.push(`${-vsRetail.pct}% under the RRP (A$${vsRetail.ref}, ${vsRetail.note})`);
   if (worth && worth.ratio >= 1) reasons.push(`the cards inside are worth about ${worth.pct}% of the price`);
   if (!reasons.length) return null;
   if (vsUsual && vsUsual.pct <= -15) reasons.push(`${-vsUsual.pct}% under what other recent sets cost`);

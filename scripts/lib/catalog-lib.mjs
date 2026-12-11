@@ -155,15 +155,19 @@ export function extractProducts(products, { shop, releases }) {
     const releaseId = language === "English" ? matchRelease(p.title, releases) : matchRelease(p.title, releases, ["jpKeywords"]);
     if (!releaseId) continue;
     const variants = (Array.isArray(p.variants) ? p.variants : [])
-      .map((v) => ({ price: priceOf(v.price), available: v.available === true }))
+      .map((v) => ({ price: priceOf(v.price), was: priceOf(v.compare_at_price), available: v.available === true }))
       .filter((v) => Number.isFinite(v.price));
     if (!variants.length) continue;
     const inStock = variants.filter((v) => v.available);
     const pool = inStock.length ? inStock : variants;
     const price = Math.round(Math.min(...pool.map((v) => v.price)) * 100) / 100;
     const preorder = /pre-?order/i.test(`${tags.join(" ")} ${p.title}`);
+    // Some shops cross out the RRP ("was A$324"). It is kept so the app can compare with the real RRP of that product.
+    const cheapest = pool.reduce((a, b) => (b.price < a.price ? b : a));
+    const was = Number.isFinite(cheapest.was) && cheapest.was > price ? Math.round(cheapest.was * 100) / 100 : null;
     rows.push({
       id: `cat:${shop.id}:${p.handle}`,
+      ...(was ? { was } : {}),
       releaseId,
       retailer: shop.retailer,
       kind,

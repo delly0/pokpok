@@ -15,7 +15,7 @@ import {
 } from "./lib/scrape-lib.mjs";
 import { parseCatalog, extractProducts, extractCandidates, buildCatalogListings } from "./lib/catalog-lib.mjs";
 import { releases } from "../src/allReleases.js";
-import { usualTable, usualSource } from "../src/guide.js";
+import { usualTable, usualSource, rrpTable, rrpSource } from "../src/guide.js";
 import { diffListings, mergeEvents, readEvents, eventsSource, lowestPrices, lowestSource } from "./lib/events-lib.mjs";
 
 const TARGETS = new URL("../data/targets.json", import.meta.url);
@@ -210,6 +210,7 @@ for (const o of buildCatalogListings(all)) {
     status: o.status,
     checked: brisbaneDate(o.t),
     url: o.url,
+    ...(o.was ? { was: o.was } : {}),
     ...(o.language ? { language: o.language } : {}),
   });
 }
@@ -234,6 +235,7 @@ console.log(`${changes.length} changes since last run`);
 await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), languageTracking: true, byRelease }, null, 2) + "\n");
 // The cheapest in-stock price per release and product type, as a small module the alert job can import (used for your price targets).
 await writeFile(new URL("../src/lowest.generated.js", import.meta.url), lowestSource(lowestPrices(byRelease)));
+await writeFile(new URL("../src/rrp.generated.js", import.meta.url), rrpSource(rrpTable(releases.map((r) => ({ ...r, listings: byRelease[r.id] || [] })))));
 await writeFile(new URL("../src/usual.generated.js", import.meta.url), usualSource(usualTable(releases.map((r) => ({ ...r, listings: byRelease[r.id] || [] })), brisbaneDate(run))));
 
 const okCount = observations.filter((o) => o.ok).length;

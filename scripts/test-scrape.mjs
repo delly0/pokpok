@@ -116,6 +116,8 @@ check("catalogue parse", parseCatalog(cat).length === 6 && parseCatalog("<html>"
 const rows = extractProducts(parseCatalog(cat), { shop, releases: rels });
 check("only sealed, matched, priced products kept", rows.length === 3 && !rows.some((x) => /sleeves|other|free/.test(x.id)), JSON.stringify(rows.map((x) => x.id)));
 check("non-standard kinds keep own label, standard use kind", rows[0].label === "Elite Trainer Box" && extractProducts([{ handle: "c", title: "Pokemon TCG: 30th Celebration Pikachu Collection", variants: [{ price: "40.00", available: true }] }], { shop, releases: rels })[0].label === "30th Celebration Pikachu Collection");
+const wasRows = extractProducts([{ handle: "w", title: "Pokemon TCG: 30th Celebration Elite Trainer Box", variants: [{ price: "129.95", compare_at_price: "150.00", available: true }] }, { handle: "x", title: "Pokemon TCG: 30th Celebration Booster Bundle", variants: [{ price: "40.00", compare_at_price: null, available: true }] }], { shop, releases: rels });
+check("a crossed-out price is kept as the RRP, none when absent", wasRows[0].was === 150 && wasRows[1].was === undefined, JSON.stringify(wasRows.map((r) => r.was)));
 check("displays and cases skipped", extractProducts([{ handle: "d", title: "30th Celebration Mini Tin Display", variants: [{ price: "300", available: true }] }, { handle: "e", title: "30th Celebration Booster Box Case", variants: [{ price: "900", available: true }] }], { shop, releases: rels }).length === 0);
 check("catalogue price, status, url", rows[0].price === 129.99 && rows[0].status === "out_of_stock" && rows[0].url === "https://s.example/products/etb" && rows[1].status === "preorder" && rows[2].price === 59.95 && rows[2].releaseId === "pb");
 const cobs = [
@@ -354,7 +356,7 @@ check("card names reduce to the Pokémon name", baseName("Mega Sableye ex") === 
 const sg = buildSuggestions(["Snom", "Spinda", "Shuppet"], [["Mega Sableye ex", "Spinda", "Basic Water Energy 1"]]);
 check("suggestions merge the Pokémon list with card names, without duplicates or junk", sg.join() === "Mega Sableye ex".replace("Mega Sableye ex", "Sableye") + ",Shuppet,Snom,Spinda" && !sg.some((n) => /\d/.test(n)), sg.join());
 check("search suggests prefix matches first and hides chosen ones", suggest("sn", sg, []).join() === "Snom" && suggest("s", sg, []).length === 0 && suggest("sp", sg, ["Spinda"]).length === 0 && suggest("ud", ["Spinda", "Audino"], []).join() === "Audino");
-import { retailVs, shopSpread, chaseOdds, buyNow, packEV, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "../src/guide.js";
+import { rrpTable, buyFlags, retailVs, shopSpread, chaseOdds, buyNow, packEV, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "../src/guide.js";
 import { groupedByKind } from "../src/lib.js";
 import { summariseHealth, problemWith } from "../src/health.js";
 const T = (h) => new Date(Date.now() - h * 3.6e6).toISOString();
@@ -384,15 +386,24 @@ check("usual price is the middle of other recent English sets", us && us.median 
 check("usual price needs at least 3 other sets", usualPrice([rel("a", 100), rel("b", 110)], { id: "me" }, "Elite Trainer Box", "2026-12-10") === null);
 check("price vs usual bands", priceVsUsual(90, us).state === "cheap" && priceVsUsual(100, us).state === "normal" && priceVsUsual(110, us).state === "above" && priceVsUsual(125, us).state === "high");
 check("open/keep/sell: eBay premium means keep sealed, poor value means singles", openKeepSell({ worth: { state: "poor", pct: 40 }, ebay: { median: 150, count: 5 }, price: 100 }).action === "keep" && openKeepSell({ worth: { state: "poor", pct: 40 }, ebay: null, price: 100 }).action === "singles" && openKeepSell({ worth: null, ebay: null, price: 100 }) === null);
-const rvs = (p) => retailVs(p, "Elite Trainer Box", { asOf: "x", prices: { "Elite Trainer Box": 100 } });
-check("price vs store price bands", rvs(85).state === "below" && rvs(85).pct === -15 && rvs(100).state === "at" && rvs(115).state === "over" && rvs(130).state === "far" && retailVs(5, "Tin") === null);
+const rvs = (p) => retailVs(p, { ref: 100, source: "Gameology" });
+check("price vs RRP bands", rvs(85).state === "below" && rvs(85).pct === -15 && rvs(100).state === "at" && rvs(110).state === "over" && rvs(130).state === "far" && retailVs(5, undefined) === null && rvs(85).note === "listed by Gameology");
+const lst = (label, price, was, retailer = "Gameology") => ({ label, price, was, status: "preorder", retailer });
+const tbl = rrpTable([
+  { id: "a", language: "English", listings: [lst("Booster Box", 299.95, 324), lst("Elite Trainer Box", 129.95)] },
+  { id: "b", language: "English", listings: [lst("Booster Box", 250), lst("Booster Bundle", 40), lst("Elite Trainer Box", 99)] },
+]);
+check("RRP comes from the crossed-out price shops print", tbl["a|Booster Box"].ref === 324 && tbl["a|Booster Box"].source === "Gameology");
+check("boxes and bundles without a listed RRP use the per-pack RRP, ETBs get none", tbl["b|Booster Box"].ref === 324 && tbl["b|Booster Bundle"].ref === 54 && tbl["b|Booster Box"].source === "per pack" && !tbl["a|Elite Trainer Box"] && !tbl["b|Elite Trainer Box"], JSON.stringify(tbl));
+const flags = buyFlags({ id: "a", listings: [lst("Booster Box", 280, 324), lst("Elite Trainer Box", 129.95)] }, { "a|Booster Box": { ref: 324, source: "Gameology" } }, null);
+check("buy flags list the products that earn one", flags.length === 1 && flags[0].kind === "Booster Box" && flags[0].pct === -14, JSON.stringify(flags));
 const spread = shopSpread([{ label: "Booster Box", price: 200, status: "selling" }, { label: "Booster Box", price: 240, status: "preorder" }, { label: "Booster Box", price: 999, status: "out_of_stock" }, { label: "Elite Trainer Box", price: 90, status: "selling" }], "Booster Box");
 check("shop spread covers only shops that have it", spread.low === 200 && spread.high === 240 && spread.avg === 220 && spread.shops === 2);
 const odds = chaseOdds(fakeSet, "Booster Box");
 check("chase odds: rarer cards are less likely, a box beats a pack", odds[0].name === "Mega Hyper Rare0" && odds[0].chance > 20 && odds[0].chance < 30 && chaseOdds(fakeSet, "Booster Pack")[0].chance < 1.5 && chaseOdds(fakeSet, "Tin") === null, JSON.stringify(odds));
 check("buy now: other sets alone are not enough", buyNow({ vsRetail: { pct: -5, ref: 100 }, vsUsual: { pct: -30 }, worth: { ratio: 0.5, pct: 50 } }) === null);
-const bn = buyNow({ vsRetail: { pct: -15, ref: 100 }, vsUsual: null, worth: null, preorder: true });
-check("buy now: a clear store-price discount counts, even at one shop, with a preorder warning", bn && bn.kind === "buy" && bn.text.includes("15% under the usual store price (A$100)") && bn.text.includes("Preorder prices can still change"), JSON.stringify(bn));
+const bn = buyNow({ vsRetail: { pct: -15, ref: 100, note: "listed by X" }, vsUsual: null, worth: null, preorder: true });
+check("buy now: a clear store-price discount counts, even at one shop, with a preorder warning", bn && bn.kind === "buy" && bn.text.includes("15% under the RRP (A$100, listed by X)") && bn.text.includes("Preorder prices can still change"), JSON.stringify(bn));
 check("buy now: cards worth the price count", buyNow({ vsRetail: null, vsUsual: null, worth: { ratio: 1.1, pct: 110 } }).kind === "buy");
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);
