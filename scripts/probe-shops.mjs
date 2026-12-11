@@ -20,7 +20,15 @@ async function get(url) {
 const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
 const pokey = (t) => /pok[eé]mon|pok[eé]/i.test(t || "");
 
-for (const d of candidates) {
+for (const d of candidates.filter((c) => c.startsWith("http"))) {
+  // A full product address: print the raw variants so prices can be checked by eye.
+  const r = await get(d.replace(/\/?(\.json)?$/, ".json"));
+  const j = json(r.text);
+  const p = j && j.product;
+  console.log(JSON.stringify(p ? { url: d, title: p.title, tags: p.tags, variants: (p.variants || []).map((v) => ({ title: v.title, price: v.price, compare: v.compare_at_price, available: v.available, qty: v.inventory_quantity, policy: v.inventory_policy })) } : { url: d, status: r.status }));
+  await sleep(3000);
+}
+for (const d of candidates.filter((c) => !c.startsWith("http"))) {
   const o = `https://${d}`;
   const out = { domain: d };
   const rb = await get(`${o}/robots.txt`);
