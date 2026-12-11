@@ -1649,5 +1649,41 @@ export const events = [
     "price": 550,
     "prev": 550,
     "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|ascended-heroes|Booster Bundle|2026-12-11",
+    "type": "restock",
+    "releaseId": "ascended-heroes",
+    "retailer": "Pokébox",
+    "label": "Booster Bundle",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle",
+    "language": null,
+    "price": 169.99,
+    "prev": 169.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|perfect-order|Elite Trainer Box|2026-12-11",
+    "type": "restock",
+    "releaseId": "perfect-order",
+    "retailer": "Pokébox",
+    "label": "Elite Trainer Box",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-elite-trainer-box-etb",
+    "language": null,
+    "price": 159.99,
+    "prev": 149.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|delta-reign|Mega Evolution ME06 - Delta Reign 3-Booster Blister|2026-12-11",
+    "type": "restock",
+    "releaseId": "delta-reign",
+    "retailer": "Pokébox",
+    "label": "Mega Evolution ME06 - Delta Reign 3-Booster Blister",
+    "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-3-booster-blister",
+    "language": null,
+    "price": 39.99,
+    "prev": 27.99,
+    "day": "2026-12-11"
   }
 ];

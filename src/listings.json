@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T04:35:33.445Z",
+  "updated": "2026-12-11T04:51:37.366Z",
   "languageTracking": true,
   "byRelease": {
     "30th-celebration": [
@@ -817,7 +817,7 @@
         "retailer": "Pokébox",
         "label": "Booster Bundle",
         "price": 169.99,
-        "status": "out_of_stock",
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle"
       },
@@ -1578,8 +1578,8 @@
       {
         "retailer": "Pokébox",
         "label": "Elite Trainer Box",
-        "price": 149.99,
-        "status": "out_of_stock",
+        "price": 159.99,
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me03-perfect-order-elite-trainer-box-etb"
       },
@@ -2406,7 +2406,7 @@
       {
         "retailer": "Pokébox",
         "label": "Elite Trainer Box",
-        "price": 149.99,
+        "price": 119.99,
         "status": "out_of_stock",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me05-pitch-black-elite-trainer-box-etb"
@@ -3631,8 +3631,8 @@
       {
         "retailer": "Pokébox",
         "label": "Mega Evolution ME06 - Delta Reign 3-Booster Blister",
-        "price": 27.99,
-        "status": "out_of_stock",
+        "price": 39.99,
+        "status": "selling",
         "checked": "2026-12-11",
         "url": "https://pokebox.com.au/products/pokemon-tcg-mega-evolution-me06-delta-reign-3-booster-blister"
       },

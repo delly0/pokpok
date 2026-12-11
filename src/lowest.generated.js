@@ -25,15 +25,15 @@ export const lowest = {
     "retailer": "Dropstore",
     "url": "https://dropstore.com.au/products/ascended-heroes-booster-pack-pokemon-tcg"
   },
-  "ascended-heroes|Elite Trainer Box": {
-    "price": 239.95,
-    "retailer": "Gameology",
-    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
-  },
   "ascended-heroes|Booster Bundle": {
     "price": 150,
     "retailer": "The Games Corner",
     "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle-release-date-24-april-2026"
+  },
+  "ascended-heroes|Elite Trainer Box": {
+    "price": 239.95,
+    "retailer": "Gameology",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
   },
   "perfect-order|Booster Pack": {
     "price": 8.5,
