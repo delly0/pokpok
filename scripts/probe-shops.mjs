@@ -5,11 +5,11 @@ import { USER_AGENT } from "./lib/scrape-lib.mjs";
 const candidates = (process.env.DOMAINS || "").split(/[\s,]+/).filter(Boolean);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url) {
+async function get(url, extra = {}) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 20000);
   try {
-    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json,text/plain,*/*" }, signal: ctl.signal, redirect: "follow" });
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json,text/plain,*/*", ...extra }, signal: ctl.signal, redirect: "follow" });
     return { status: res.status, type: res.headers.get("content-type") || "", text: (await res.text()).slice(0, 3_000_000), url: res.url };
   } catch (e) {
     return { status: 0, type: "", text: "", error: e.name };
@@ -22,7 +22,20 @@ const pokey = (t) => /pok[eé]mon|pok[eé]/i.test(t || "");
 
 for (const d of candidates.filter((c) => c.startsWith("http"))) {
   // A full product address: print the raw variants so prices can be checked by eye.
-  const r = await get(d.replace(/\/?(\.json)?$/, ".json"));
+  const base = d.replace(/\/?(\.json)?$/, ".json");
+  for (const [name, url, hdr] of [
+    ["plain", base, {}],
+    ["query", `${base}?currency=AUD&country=AU`, {}],
+    ["cookie", base, { Cookie: "cart_currency=AUD; localization=AU" }],
+    ["both", `${base}?currency=AUD&country=AU`, { Cookie: "cart_currency=AUD; localization=AU" }],
+    ["lang", base, { "Accept-Language": "en-AU,en;q=0.9", Cookie: "localization=AU" }],
+  ]) {
+    const x = await get(url, hdr);
+    const pj = json(x.text);
+    console.log(JSON.stringify({ variantTest: name, d, prices: pj && pj.product ? pj.product.variants.map((v) => v.price) : x.status }));
+    await sleep(3000);
+  }
+  const r = await get(base);
   const j = json(r.text);
   const p = j && j.product;
   console.log(JSON.stringify(p ? { url: d, title: p.title, tags: p.tags, variants: (p.variants || []).map((v) => ({ title: v.title, price: v.price, compare: v.compare_at_price, available: v.available, qty: v.inventory_quantity, policy: v.inventory_policy })) } : { url: d, status: r.status }));
