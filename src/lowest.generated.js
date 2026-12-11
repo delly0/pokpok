@@ -101,12 +101,12 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-bundle-6-packs"
   },
   "phantasmal-flames|Elite Trainer Box": {
-    "price": 241,
+    "price": 240,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-elite-trainer-box"
   },
   "phantasmal-flames|Booster Box": {
-    "price": 572,
+    "price": 571,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-phantasmal-flames-booster-display-36-boosters"
   },
@@ -121,7 +121,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-elite-trainer-box-mega-lucario"
   },
   "mega-evolution|Booster Box": {
-    "price": 412,
+    "price": 411,
     "retailer": "Pushas",
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-enhanced-booster-box-assorted-36-packs"
   },
@@ -132,8 +132,8 @@ export const lowest = {
   },
   "jp-aura-seeker|Booster Pack": {
     "price": 5.99,
-    "retailer": "Cardbot",
-    "url": "https://cardbot.com.au/products/pokemon-tcg-aura-seeker-m7-booster-pack-japanese"
+    "retailer": "Pokébox",
+    "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-pack-japanese-pokemon-tcg"
   },
   "delta-reign|Booster Pack": {
     "price": 7,
@@ -156,7 +156,7 @@ export const lowest = {
     "url": "https://pushas.com.au/products/pokemon-tcg-mega-evolution-delta-reign-booster-box-36-packs-2026"
   },
   "flowing-fists|Elite Trainer Box": {
-    "price": 91,
+    "price": 90,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-elite-trainer-box"
   },
@@ -166,8 +166,8 @@ export const lowest = {
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-flowing-fists-booster-box"
   },
   "30th-celebration-ultra-premium-collection|Ultra Premium Collection": {
-    "price": 526,
-    "retailer": "Pushas",
-    "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day"
+    "price": 402,
+    "retailer": "Gameology",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select"
   }
 };

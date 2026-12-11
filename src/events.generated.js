@@ -1529,5 +1529,53 @@ export const events = [
     "price": 199,
     "prev": null,
     "day": "2026-12-11"
+  },
+  {
+    "id": "restock|The Games Corner|30th-celebration|30th Celebration Battle Deck-Espeon ex (Release Date 30 Oct |2026-12-11",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "The Games Corner",
+    "label": "30th Celebration Battle Deck-Espeon ex (Release Date 30 Oct ",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-battle-deck-espeon-ex-release-date-30-oct-2026",
+    "language": null,
+    "price": 60,
+    "prev": 60,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|jp-aura-seeker|Booster Box|2026-12-11",
+    "type": "restock",
+    "releaseId": "jp-aura-seeker",
+    "retailer": "Pokébox",
+    "label": "Booster Box",
+    "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-box-japanese-pokemon-tcg",
+    "language": "Japanese",
+    "price": 109.99,
+    "prev": 109.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Pokébox|jp-aura-seeker|Booster Pack|2026-12-11",
+    "type": "restock",
+    "releaseId": "jp-aura-seeker",
+    "retailer": "Pokébox",
+    "label": "Booster Pack",
+    "url": "https://pokebox.com.au/products/mega-aura-seeker-m7-booster-pack-japanese-pokemon-tcg",
+    "language": "Japanese",
+    "price": 5.99,
+    "prev": 5.99,
+    "day": "2026-12-11"
+  },
+  {
+    "id": "restock|Gameology|30th-celebration-ultra-premium-collection|Ultra Premium Collection|2026-12-11",
+    "type": "restock",
+    "releaseId": "30th-celebration-ultra-premium-collection",
+    "retailer": "Gameology",
+    "label": "Ultra Premium Collection",
+    "url": "https://www.gameology.com.au/products/pokemon-tcg-30th-celebration-ultra-premium-collection-day-night-random-select",
+    "language": null,
+    "price": 402,
+    "prev": 403,
+    "day": "2026-12-11"
   }
 ];
