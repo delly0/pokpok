@@ -13,7 +13,9 @@
     "sets": "node scripts/sets.mjs",
     "history": "node scripts/history.mjs",
     "test:scrape": "node scripts/test-scrape.mjs",
-    "test:alerts": "node scripts/test-alerts.mjs"
+    "test:alerts": "node scripts/test-alerts.mjs",
+    "test:sw": "node scripts/test-sw.mjs",
+    "test:prices": "node scripts/test-prices.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

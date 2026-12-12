@@ -1298,6 +1298,26 @@ function SettingsView({ prefs, setPrefs, watch, targets, install, favs, getBacku
   );
 }
 
+function OfflineNotice() {
+  const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine !== false);
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
+  if (online) return null;
+  return (
+    <p className="notice warn offline" role="status">
+      You are offline. Everything you see was saved on your phone{scrapedAt ? `: shop prices were read ${formatDate(todayISO(new Date(scrapedAt)), false)}` : ""}. Prices may have changed. Alerts and sync need a connection.
+    </p>
+  );
+}
+
 export default function App() {
   const today = todayISO();
   const [viewRaw, setView] = useStored("rr-view", "calendar");
@@ -1433,6 +1453,7 @@ export default function App() {
 
       <main className="wrap">
         {view === "calendar" && (
+        <OfflineNotice />
         <header className="hero">
           <h1>Never miss a Pokémon TCG drop ✨</h1>
           <p className="muted">
