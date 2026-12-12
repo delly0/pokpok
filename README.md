@@ -40,7 +40,7 @@ Vercel                                             Convex
 
 ### Schedules (`vercel.json`)
 
-- `/api/cron/shops` every 4 hours: reads each shop, saves listings, rebuilds lowest and average prices, adds today's point to each price chart, sends alerts.
+- `/api/cron/shops` daily at 6am Brisbane, after the catalogue: reads each shop, saves listings, rebuilds lowest and average prices, adds today's point to each price chart, sends alerts.
 - `/api/cron/catalog` daily at 5am Brisbane: exchange rate, set lists and release dates, then cards and card prices for upcoming, recent, watched and collected sets.
 
 The cron only starts a workflow and returns; the workflow does the work in steps with pauses between shops.

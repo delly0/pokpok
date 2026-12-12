@@ -169,9 +169,9 @@ Also in Vercel:
 - Settings → Environment Variables: keep **Enable access to System Environment Variables** ticked. Vercel Workflows need it; without it every run fails.
 - Settings → Deployment Protection: turn on **Vercel Authentication** if the site should be private. There is no sign-in inside the app; without protection anyone with the link can change the watchlist and collection. Check after enabling it that the scheduled runs still start (Vercel → the project → Cron Jobs → last run); if they are blocked, add a protection bypass for automation and set `CRON_SECRET`.
 
-The schedules are in `vercel.json`: shops every four hours, the catalogue once a day. On the Hobby plan
-Vercel only allows cron jobs that run once a day; either use a plan that allows more, or change the shops
-schedule to one time a day.
+The schedules are in `vercel.json`: the catalogue daily at 5am Brisbane, then the shops at 6am. On the Hobby plan
+Vercel only allows cron jobs that run once a day (and may fire any time within the hour). On Pro the shops
+can run more often, e.g. `30 0,4,8,12,16,20 * * *` for every four hours.
 
 Deploy (push to `main`), then start the first runs once against production (send the header if `CRON_SECRET` is set):
 

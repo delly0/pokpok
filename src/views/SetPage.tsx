@@ -71,7 +71,7 @@ function Shop({ setKey, upcoming }: { setKey: string; upcoming: boolean }) {
   if (!items.length) {
     return (
       <Empty title="No Australian shop lists this set yet">
-        {upcoming ? "Turn on alerts above and you will hear when the first preorder opens." : "Shops are checked every four hours. Turn on alerts above to hear when it appears."}
+        {upcoming ? "Turn on alerts above and you will hear when the first preorder opens." : "Shops are checked once a day. Turn on alerts above to hear when it appears."}
       </Empty>
     );
   }
