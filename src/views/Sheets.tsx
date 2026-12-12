@@ -1,7 +1,8 @@
 // The two detail panels: one card, and one thing you can buy.
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
-import { bigImage, money } from "../lib";
+import { delivered, postageFor } from "../../shared/shipping";
+import { bigImage, money, useStored } from "../lib";
 import { ownedOf, setOwned, useMe, watchOf } from "../store";
 import { Empty, Icon, LangChip, Loading, PriceChart, Sheet, StatusChip, Stepper, TargetPrice, WatchButton } from "../ui";
 
@@ -89,7 +90,12 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
   }
   const watch = { kind: "item" as const, key: item.key, name: item.name };
   const have = ownedOf(me, "item", item.key);
-  const best = item.offers.find((o) => o.status !== "out_of_stock");
+  // "Include postage": prices become shelf price + standard postage to Brisbane, where the shop states it.
+  const [postageRaw, setPostage] = useStored("pokpok-postage", false);
+  const postage = postageRaw === true;
+  const cost = (o: { shopId: string; price: number }) => (postage ? delivered(o.shopId, o.price) : o.price);
+  const offers = postage ? [...item.offers].sort((a, b) => Number(a.status === "out_of_stock") - Number(b.status === "out_of_stock") || cost(a) - cost(b)) : item.offers;
+  const best = offers.find((o) => o.status !== "out_of_stock");
 
   return (
     <Sheet title={item.name} onClose={onClose}>
@@ -114,7 +120,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
       </div>
       {best && (
         <a className="btn primary wide" href={best.url} target="_blank" rel="noreferrer">
-          Buy at {best.retailer} · {money(best.price)} <Icon name="out" size={16} />
+          Buy at {best.retailer} · {money(cost(best))} <Icon name="out" size={16} />
         </a>
       )}
 
@@ -129,8 +135,14 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
       {item.usAud ? <p className="hint">US market price for the same product: about {money(item.usAud)} before shipping.</p> : null}
 
       <h3>Shops</h3>
+      <label className="postage-toggle">
+        <input type="checkbox" checked={postage} onChange={(e) => setPostage(e.target.checked)} />
+        <span>
+          Include postage <span className="muted small">(to Brisbane, where the shop says what it charges)</span>
+        </span>
+      </label>
       <ul className="offers">
-        {item.offers.map((o) => (
+        {offers.map((o) => (
           <li key={o._id}>
             <a href={o.url} target="_blank" rel="noreferrer">
               <div>
@@ -138,8 +150,8 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
                 <span className="muted small">{o.title}</span>
               </div>
               <div className="offer-end">
-                <strong>{money(o.price)}</strong>
-                {o.was ? <s className="muted small">{money(o.was)}</s> : null}
+                <strong>{money(cost(o))}</strong>
+                {postage ? <span className="muted small">{postageFor(o.shopId, o.price).cost ? `${money(o.price)} + ${postageFor(o.shopId, o.price).text}` : postageFor(o.shopId, o.price).text}</span> : o.was ? <s className="muted small">{money(o.was)}</s> : null}
                 <StatusChip status={o.status} />
               </div>
             </a>

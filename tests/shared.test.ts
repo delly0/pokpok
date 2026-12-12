@@ -1,3 +1,4 @@
+import { delivered, postageFor } from "../shared/shipping";
 import { describe, expect, it } from "vitest";
 import { allowed, parseRobots } from "../server/lib/http";
 import { classify, extractOffers, itemKeyFor, languageOf, matchSet, parseReleaseDate, type MatchSet } from "../shared/catalog";
@@ -143,5 +144,22 @@ describe("robots.txt", () => {
   });
   it("obeys a group that names us", () => {
     expect(allowed("/anything", parseRobots("User-agent: pokpokbot\nDisallow: /"))).toBe(false);
+  });
+});
+
+describe("postage", () => {
+  const SH = { a: { flat: 10, freeOver: 250 }, b: { flat: null, freeOver: 175 }, c: { flat: 9, freeOver: null } };
+  it("is flat under the limit, free over it, unknown when not stated", () => {
+    expect(postageFor("a", 100, SH).cost).toBe(10);
+    expect(postageFor("a", 250, SH).cost).toBe(0);
+    expect(postageFor("b", 100, SH).cost).toBeNull();
+    expect(postageFor("b", 100, SH).text).toMatch(/free over A\$175/);
+    expect(postageFor("c", 500, SH).cost).toBe(9);
+    expect(postageFor("z", 50, SH).cost).toBeNull();
+  });
+  it("gives the delivered price and leaves it alone when postage is unknown", () => {
+    expect(delivered("a", 100, SH)).toBe(110);
+    expect(delivered("a", 300, SH)).toBe(300);
+    expect(delivered("z", 80, SH)).toBe(80);
   });
 });
