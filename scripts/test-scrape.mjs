@@ -407,5 +407,8 @@ check("buy now: other sets alone are not enough", buyNow({ vsRetail: { pct: -5, 
 const bn = buyNow({ vsRetail: { pct: -15, ref: 100, note: "listed by X" }, vsUsual: null, worth: null, preorder: true });
 check("buy now: a clear store-price discount counts, even at one shop, with a preorder warning", bn && bn.kind === "buy" && bn.text.includes("15% under the RRP (A$100, listed by X)") && bn.text.includes("Preorder prices can still change"), JSON.stringify(bn));
 check("buy now: cards worth the price count", buyNow({ vsRetail: null, vsUsual: null, worth: { ratio: 1.1, pct: 110 } }).kind === "buy");
+const priceChk = { at: "2026-12-12T00:00:00Z", shops: { A: { checked: 2, matched: 0, off: [{ feed: 208, page: 299.95 }], unread: 0, state: "wrong" } } };
+const hc = summariseHealth([run("a", true, 1, { retailer: "A" }), run("b", true, 1), run("c", true, 1), run("d", true, 1)].map((o, i) => (i === 0 ? { ...o, retailer: "A" } : o)), { priceCheck: priceChk });
+check("health: a shop whose price differs from its page is reported", /A shows a different price/.test(problemWith(hc) || "") && hc.shops.find((s) => s.retailer === "A").check.state === "wrong", problemWith(hc));
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

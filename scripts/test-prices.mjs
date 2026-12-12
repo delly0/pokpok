@@ -1,0 +1,14 @@
+import { pickSamples, samePrice, summariseCheck } from "./lib/pricecheck-lib.mjs";
+let fails = 0;
+const check = (n, ok, x = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${n}${ok ? "" : " " + x}`); if (!ok) fails++; };
+const L = (retailer, label, price, status = "selling") => ({ retailer, label, price, status, url: `https://${retailer}.test/${label}${price}` });
+const by = { a: [L("A", "Booster Box", 300), L("A", "Booster Box", 280), L("A", "Elite Trainer Box", 100), L("A", "Booster Pack", 9), L("A", "Tin", 50, "out_of_stock")], b: [L("B", "Booster Box", 208)] };
+const s = pickSamples(by, 2);
+check("two products per shop, different kinds, dearest first", s.filter((x) => x.retailer === "A").map((x) => x.label).join() === "Booster Box,Elite Trainer Box" && s.filter((x) => x.retailer === "B").length === 1, JSON.stringify(s));
+check("sold out products are never sampled", !s.some((x) => x.label === "Tin"));
+check("same price allows small rounding", samePrice(299.95, 299.95) && samePrice(100, 102) && !samePrice(208, 299.95) && !samePrice(90, 129.95));
+const r = (retailer, feed, page) => ({ retailer, label: "x", url: "u", feed, page });
+const sum = summariseCheck([r("A", 100, 100), r("A", 50, 50), r("B", 208, 299.95), r("B", 90, 129.95), r("C", 100, 100), r("C", 100, 150), r("D", 10, null)]);
+check("shop states: ok, wrong, unsure, unknown", sum.A.state === "ok" && sum.B.state === "wrong" && sum.C.state === "unsure" && sum.D.state === "unknown", JSON.stringify(sum));
+console.log(fails ? `${fails} failed` : "all passed");
+process.exit(fails ? 1 : 0);

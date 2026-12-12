@@ -1123,6 +1123,16 @@ function HealthPanel() {
               <span className="muted small">
                 {s.ok ? `${s.matched} sealed products found, ${ago(s.at)}` : `${s.error || "not readable"} (last worked ${ago(s.lastOkAt)})`}
               </span>
+              {s.check && s.check.state !== "unknown" && (
+                <span className={`small ${s.check.state === "ok" ? "muted" : "warn-text"}`}>
+                  {" "}
+                  · {s.check.state === "ok"
+                    ? `price matches the shop page (${s.check.checked} checked)`
+                    : s.check.state === "wrong"
+                      ? `price differs from the shop page: ${s.check.off.map((o) => `A$${o.feed} here vs A$${o.page} there`).join("; ")}`
+                      : "one price differs from its shop page (may be a different option)"}
+                </span>
+              )}
             </li>
           ))}
         </ul>

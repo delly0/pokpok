@@ -2,7 +2,7 @@
 export const STALE_HOURS = 30; // shops are read every 4 hours, so a day and a bit without news means something is wrong
 
 // Builds the health summary from the observation lines (newest shop reads win).
-export function summariseHealth(observations, { sets, marketUpdated, singlesUpdated } = {}) {
+export function summariseHealth(observations, { sets, marketUpdated, singlesUpdated, priceCheck } = {}) {
   const runs = observations.filter((o) => o.source === "catalog-run");
   const byShop = new Map();
   for (const o of runs) {
@@ -25,6 +25,7 @@ export function summariseHealth(observations, { sets, marketUpdated, singlesUpda
       error: last.ok ? null : String(last.error || "Could not be read").slice(0, 120),
       lastOkAt: lastOk ? lastOk.t : null,
       okRate: Math.round((recent.filter((r) => r.ok).length / recent.length) * 100),
+      check: priceCheck && priceCheck.shops && priceCheck.shops[s.retailer] ? { ...priceCheck.shops[s.retailer], at: priceCheck.at } : null,
     };
   });
   shops.sort((a, b) => Number(a.ok) - Number(b.ok) || a.retailer.localeCompare(b.retailer));
@@ -47,6 +48,8 @@ export function problemWith(health, now = Date.now()) {
   if (hours > STALE_HOURS) return `Prices have not been updated for ${Math.floor(hours)} hours. The scraper may have stopped.`;
   const shops = health.shops || [];
   const bad = shops.filter((s) => !s.ok);
+  const wrong = shops.filter((s) => s.check && s.check.state === "wrong");
+  if (wrong.length) return `${wrong.map((s) => s.retailer).join(", ")} ${wrong.length === 1 ? "shows" : "show"} a different price on ${wrong.length === 1 ? "its" : "their"} own page than the one the app has. Prices for ${wrong.length === 1 ? "it" : "them"} may be wrong.`;
   if (shops.length >= 4 && bad.length * 2 >= shops.length) return `${bad.length} of ${shops.length} shops could not be read on the last run.`;
   return null;
 }
