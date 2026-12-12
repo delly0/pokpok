@@ -13,6 +13,7 @@ export default function Alerts() {
   const me = useMe();
   const health = useQuery(api.catalog.health);
   const feed = useQuery(api.catalog.feed);
+  const [more, setMore] = useState(false);
   const { openItem, openCard } = useSheets();
   const [ntfy, setNtfy] = useState<Ntfy | null>(null);
   const [test, setTest] = useState<string | null>(null);
@@ -65,7 +66,7 @@ export default function Alerts() {
           </>
         ) : (
           <p>
-            Not set up yet. Add an <code>NTFY_TOPIC</code> environment variable (a long random name) to the project and redeploy. Alerts are still recorded below in the meantime.
+            Not set up yet, so nothing is sent to your phone and there is no test button. Alerts are still listed below. To turn it on, whoever hosts the site adds a topic name in its settings (<code>NTFY_TOPIC</code>, see SETUP.md).
           </p>
         )}
       </section>
@@ -97,7 +98,7 @@ export default function Alerts() {
         <h3>Recent activity</h3>
         {!feed ? <Loading /> : !feed.length ? <Empty title="Nothing has changed yet">Shop changes show here after the second run.</Empty> : null}
         <ul className="feed">
-          {(feed ?? []).map((e) => (
+          {(feed ?? []).slice(0, more ? 100 : 8).map((e) => (
             <li key={e._id} className={e.notified ? "sent" : ""}>
               <span className={`chip type-${e.type}`}>{TYPE[e.type] ?? e.type}</span>
               <div>
@@ -118,6 +119,11 @@ export default function Alerts() {
             </li>
           ))}
         </ul>
+        {feed && feed.length > 8 && (
+          <button type="button" className="btn ghost wide" onClick={() => setMore(!more)}>
+            {more ? "Show fewer" : `Show all ${feed.length}`}
+          </button>
+        )}
       </section>
 
       <section className="panel">

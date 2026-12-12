@@ -1,13 +1,14 @@
 import { useQuery } from "convex/react";
+import { useState } from "react";
 import { api } from "../../convex/_generated/api";
-import { countdown, dayNum, daysUntil, longDate, monthOf, useStored, weekday } from "../lib";
+import { countdown, dayNum, daysUntil, longDate, monthOf, weekday } from "../lib";
 import { Chips, Empty, LangChip, Loading, WatchButton } from "../ui";
 
 type Lang = "all" | "en" | "ja";
 
 export default function Upcoming() {
   const sets = useQuery(api.catalog.upcoming);
-  const [lang, setLang] = useStored<Lang>("pokpok-up-lang", "all");
+  const [lang, setLang] = useState<Lang>("all"); // not remembered: a forgotten filter would hide releases
   if (!sets) return <Loading label="Loading release dates" />;
 
   const shown = sets.filter((s) => (lang === "all" || s.lang === lang) && s.kind !== "deck");
@@ -43,7 +44,9 @@ export default function Upcoming() {
 
       <Chips label="Language" value={lang} onChange={setLang} options={[{ value: "all", label: "All" }, { value: "en", label: "English" }, { value: "ja", label: "Japanese" }]} />
 
-      {!ahead.length && <Empty title="Nothing announced yet">New sets appear here as soon as a date is published.</Empty>}
+      {!ahead.length && <Empty title={lang === "all" ? "No upcoming sets announced yet" : `No upcoming ${lang === "ja" ? "Japanese" : "English"} sets announced yet`}>
+          New sets appear here as soon as a date is published.{recent.length ? " Recent releases are below." : ""}
+        </Empty>}
 
       {[...months].map(([month, list]) => (
         <section key={month} className="month">

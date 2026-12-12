@@ -32,7 +32,7 @@ export function SetCard({ s, footer }: { s: SetTile; footer?: React.ReactNode })
         <strong>{s.name}</strong>
         <div className="row-meta">
           <LangChip lang={s.lang} />
-          {dated && <span className="muted small">{daysUntil(s.releaseDate) > 0 ? `Out ${longDate(s.releaseDate)}` : longDate(s.releaseDate)}</span>}
+          {dated && <span className="muted small">{daysUntil(s.releaseDate) > 0 ? `Releases ${longDate(s.releaseDate)}` : longDate(s.releaseDate)}</span>}
         </div>
         {footer ?? (
           <div className="set-shop">
@@ -40,7 +40,7 @@ export function SetCard({ s, footer }: { s: SetTile; footer?: React.ReactNode })
               <>
                 <span className="price">{s.fromAud ? `from ${money(s.fromAud)}` : "Sold out"}</span>
                 <span className="muted small">
-                  {s.inStock} of {s.items} items in stock
+                  {s.inStock} of {s.items} {s.items === 1 ? "item" : "items"} in stock
                 </span>
               </>
             ) : (

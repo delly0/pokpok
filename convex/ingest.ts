@@ -1,5 +1,6 @@
 // Writes from the scheduled runs. Every function needs the shared secret (see lib.guard).
 import { v } from "convex/values";
+import { typicalPrice } from "../shared/text";
 import { mutation, query } from "./_generated/server";
 import { addDays, aud, emit, getMeta, guard, setMeta, todayAU } from "./lib";
 
@@ -266,7 +267,7 @@ export const finishShopRun = mutation({
       const open = shops.filter((s) => s.open);
       const pool = (open.length ? open : shops).map((s) => s.price);
       const low = Math.min(...pool);
-      const avg = Math.round((pool.reduce((a, b) => a + b, 0) / pool.length) * 100) / 100;
+      const avg = typicalPrice(pool);
       const first = offers[0];
       const status = offers.some((o) => o.status === "selling") ? "selling" : offers.some((o) => o.status === "preorder") ? "preorder" : "out_of_stock";
       const cur = existing.get(key);
@@ -318,7 +319,15 @@ export const finishShopRun = mutation({
       }
     }
     // Items no shop lists any more stay, marked sold out, so their price history remains visible.
-    for (const it of existing.values()) if (it.shops !== 0) await ctx.db.patch(it._id, { inStock: 0, shops: 0, status: "out_of_stock", updatedAt: now });
+    // The exception: one seen for under three days that nobody watches or owns (usually a listing a shop retitled) is removed.
+    const owned = new Set((await ctx.db.query("collection").collect()).filter((c) => c.kind === "item").map((c) => c.key));
+    for (const it of existing.values()) {
+      const h = await ctx.db.query("itemHistory").withIndex("by_item", (q) => q.eq("itemKey", it.key)).first();
+      if ((h?.points.length ?? 0) < 3 && !itemWatch.has(it.key) && !owned.has(it.key)) {
+        if (h) await ctx.db.delete(h._id);
+        await ctx.db.delete(it._id);
+      } else if (it.shops !== 0) await ctx.db.patch(it._id, { inStock: 0, shops: 0, status: "out_of_stock", updatedAt: now });
+    }
 
     for (const set of await ctx.db.query("sets").collect()) {
       const s = perSet.get(set.key);

@@ -90,7 +90,8 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
       </Sheet>
     );
   }
-  const watch = { kind: "item" as const, key: item.key, name: item.name };
+  // The set is part of the alert's name, so "Booster Box" rows in the watch list can be told apart.
+  const watch = { kind: "item" as const, key: item.key, name: item.setName ? `${item.name} (${item.setName})` : item.name };
   const have = ownedOf(me, "item", item.key);
   // "Include postage": prices become shelf price + standard postage to Brisbane, where the shop states it.
   const postage = postageRaw === true;
@@ -105,7 +106,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
         <div className="stats">
           <div>
             <span>Lowest</span>
-            <strong>{money(item.lowAud)}</strong>
+            <strong>{money(postage && best ? cost(best) : item.lowAud)}</strong>
           </div>
           <div>
             <span>Average</span>
@@ -152,7 +153,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
               </div>
               <div className="offer-end">
                 <strong>{money(cost(o))}</strong>
-                {postage ? <span className="muted small">{postageFor(o.shopId, o.price).cost ? `${money(o.price)} + ${postageFor(o.shopId, o.price).text}` : postageFor(o.shopId, o.price).text}</span> : o.was ? <s className="muted small">{money(o.was)}</s> : null}
+                {postage ? <span className="muted small">{postageFor(o.shopId, o.price).cost ? `${money(o.price)} + ${postageFor(o.shopId, o.price).text}` : postageFor(o.shopId, o.price).text}</span> : o.was ? <span className="muted small">was <s>{money(o.was)}</s></span> : null}
                 <StatusChip status={o.status} />
               </div>
             </a>
@@ -170,6 +171,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
         <WatchButton watch={watch} />
       </div>
       <TargetPrice watch={watch} hint={item.lowAud ? Math.floor(item.lowAud * 0.9).toString() : "0"} />
+      <p className="hint">The target is checked against the lowest shop price, before postage.</p>
 
       <h3>Collection</h3>
       <div className="own-row">

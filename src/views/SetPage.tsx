@@ -22,7 +22,9 @@ export default function SetPage({ setKey, tab }: { setKey: string; tab: Tab }) {
   }, [set, setKey]);
 
   if (set === undefined) return <Loading label="Loading set" />;
-  if (set === null) return <Empty title="Set not found">It may have been renamed. Go back to Sets.</Empty>;
+  if (set === null) return <Empty title="Set not found">
+        It may have been renamed. <a href="#/sets">Go back to Sets</a>.
+      </Empty>;
   const dated = set.releaseDate > "1996";
 
   return (
@@ -91,7 +93,7 @@ function Shop({ setKey, upcoming }: { setKey: string; upcoming: boolean }) {
                 <strong>{it.name}</strong>
                 <div className="row-meta">
                   <StatusChip status={it.status} />
-                  <span className="muted small">{it.inStock > 0 ? `${it.inStock} of ${it.shops} shops` : `${it.shops} shop${it.shops === 1 ? "" : "s"}`}</span>
+                  <span className="muted small">{it.inStock > 0 ? `${it.inStock} of ${it.shops} ${it.shops === 1 ? "shop" : "shops"}` : `${it.shops} shop${it.shops === 1 ? "" : "s"}`}</span>
                 </div>
               </div>
               <div className="item-price">

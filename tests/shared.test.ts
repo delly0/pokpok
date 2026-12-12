@@ -1,4 +1,6 @@
 import { delivered, postageFor } from "../shared/shipping";
+import { itemName } from "../shared/catalog";
+import { typicalPrice } from "../shared/text";
 import { describe, expect, it } from "vitest";
 import { allowed, parseRobots } from "../server/lib/http";
 import { classify, extractOffers, itemKeyFor, languageOf, matchSet, parseReleaseDate, type MatchSet } from "../shared/catalog";
@@ -161,5 +163,23 @@ describe("postage", () => {
     expect(delivered("a", 100, SH)).toBe(110);
     expect(delivered("a", 300, SH)).toBe(300);
     expect(delivered("z", 80, SH)).toBe(80);
+  });
+});
+
+describe("item names and averages", () => {
+  it("gives differently worded listings of one product the same name", () => {
+    const words = ["flowing fists"];
+    expect(itemName("Pokemon TCG: Mega Evolution Flowing Fists Three-Booster Blister", words)).toBe("3 Booster Blister");
+    expect(itemName("Flowing Fists Three Booster Blister", words)).toBe("3 Booster Blister");
+    expect(itemName("Pokémon TCG ME07 Flowing Fists 3 Booster Blister (Preorder)", words)).toBe("3 Booster Blister");
+  });
+  it("does not treat a bundle of packs as one booster pack", () => {
+    expect(classify("Delta Reign Sleeved Booster Pack Art Set (4 Packs)")).not.toBe("Booster Pack");
+    expect(classify("Delta Reign Booster Pack")).toBe("Booster Pack");
+  });
+  it("leaves far-off prices out of the average", () => {
+    expect(typicalPrice([299.95, 339.95, 375, 2799.95])).toBe(338.3);
+    expect(typicalPrice([9.95, 9.99, 9.99, 10, 19.95, 60])).toBe(11.98);
+    expect(typicalPrice([100])).toBe(100);
   });
 });

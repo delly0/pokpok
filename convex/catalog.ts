@@ -93,7 +93,8 @@ export const item = query({
     const h = await ctx.db.query("itemHistory").withIndex("by_item", (q) => q.eq("itemKey", key)).first();
     const rank = (s: string) => (s === "selling" ? 0 : s === "preorder" ? 1 : 2);
     offers.sort((a, b) => rank(a.status) - rank(b.status) || a.price - b.price);
-    return { ...it, offers, history: h?.points ?? [] };
+    const set = await ctx.db.query("sets").withIndex("by_key", (q) => q.eq("key", it.setKey)).unique();
+    return { ...it, setName: set?.name ?? "", offers, history: h?.points ?? [] };
   },
 });
 

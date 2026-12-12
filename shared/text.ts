@@ -23,3 +23,14 @@ export const median = (values: number[]): number => {
   const mid = v.length >> 1;
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
 };
+
+// The average of a set of shop prices, ignoring ones far from the middle (under half or over double the median):
+// one shop asking A$2,800 for a A$300 box, or a mislabelled multi-pack, must not move the average.
+export function typicalPrice(prices: number[]): number {
+  if (!prices.length) return 0;
+  const sorted = [...prices].sort((a, b) => a - b);
+  const mid = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+  const kept = sorted.filter((p) => p >= mid / 2 && p <= mid * 2);
+  const pool = kept.length ? kept : sorted;
+  return Math.round((pool.reduce((a, b) => a + b, 0) / pool.length) * 100) / 100;
+}

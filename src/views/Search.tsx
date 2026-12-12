@@ -23,8 +23,9 @@ export default function Search({ q }: { q: string }) {
 
       {q.trim().length >= 2 && hits === undefined && <Loading label="Searching" />}
       {hits && !hits.length && (
-        <Empty title="No cards found">Search covers sets whose cards are loaded: recent sets, plus any set you have opened. Open an older set from Collection to add it.</Empty>
+        <Empty title="No cards found">Search covers sets whose cards are loaded: recent sets, plus any set you have opened. Open an older set from Sets to add its cards.</Empty>
       )}
+      {hits && hits.length >= 40 && <p className="hint">Showing the first 40 matches. Type more of the name to narrow it down.</p>}
       <ul className="results">
         {(hits ?? []).map((c) => (
           <li key={c.productId}>

@@ -225,7 +225,7 @@ export function TargetPrice({ watch, hint }: { watch: Watch; hint: string }) {
   const cur = watchOf(me, watch.kind, watch.key);
   const [text, setText] = useState(cur?.targetAud ? String(cur.targetAud) : "");
   const value = Number(text);
-  const valid = text !== "" && Number.isFinite(value) && value > 0;
+  const valid = /^\d+(\.\d{1,2})?$/.test(text) && value > 0;
   const same = cur?.targetAud === value;
   return (
     <form
@@ -239,12 +239,13 @@ export function TargetPrice({ watch, hint }: { watch: Watch; hint: string }) {
         <span>Price target</span>
         <div className="money-input">
           <span>A$</span>
-          <input inputMode="decimal" placeholder={hint} value={text} onChange={(e) => setText(e.target.value.replace(/[^0-9.]/g, ""))} />
+          <input inputMode="decimal" placeholder={hint} value={text} aria-invalid={text !== "" && !valid} onChange={(e) => setText(e.target.value.trim())} />
         </div>
       </label>
       <button type="submit" className="btn" disabled={!valid || same}>
         {cur?.targetAud && same ? "Saved" : "Set target"}
       </button>
+      {text !== "" && !valid && <p className="hint target-error">Enter an amount in dollars, such as 250 or 249.95.</p>}
       {cur?.targetAud ? (
         <button type="button" className="btn ghost" onClick={() => (setText(""), void setWatch({ kind: watch.kind, key: watch.key, name: watch.name }, true))}>
           Clear

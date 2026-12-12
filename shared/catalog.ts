@@ -62,9 +62,15 @@ export function classify(title: string, tags: string[] = [], productType = ""): 
   const hay = norm(`${title} ${tags.join(" ")} ${productType}`).replace(FOREIGN, " ");
   if (NOT_SEALED.test(hay)) return null;
   const t = norm(title).replace(FOREIGN, " ");
-  for (const [kind, re] of KINDS) if (re.test(t)) return kind;
+  for (const [kind, re] of KINDS) {
+    if (!re.test(t)) continue;
+    // "Booster Pack Art Set (4 Packs)" is a bundle of packs, not one pack: it must not share the single pack's price.
+    if (kind === "Booster Pack" && MULTI_PACK.test(t)) return "Collection";
+    return kind;
+  }
   return null;
 }
+const MULTI_PACK = /\b(art set|(?:[2-9]|\d{2,}|two|three|four|five|six|eight|ten)[ -]?(?:x[ -]?)?(?:booster[ -]?)?packs?)\b/;
 
 // A set matches when one of its keywords appears in the title as whole words; the longest keyword wins,
 // so "30th celebration classic collection" beats "30th celebration". Weak sets (named like a whole series,
@@ -136,8 +142,29 @@ export const cleanTitle = (t: string): string =>
     .replace(/^[\s\-–:|,]+|[\s\-–:|,]+$/g, "")
     .slice(0, 70);
 
-export const itemKeyFor = (setKey: string, kind: string, title: string): string =>
-  STANDARD_KINDS.has(kind) ? `${setKey}|${slug(kind)}` : `${setKey}|${slug(cleanTitle(title)).slice(0, 60)}`;
+const SERIES = /\b(mega evolution|scarlet (?:&|and) violet|sword (?:&|and) shield|sun (?:&|and) moon|(?:me|sv|swsh|sm)\s?\d{1,2}(?:\.\d)?)\b\s*[:\-–]?/gi;
+const NUMBER_WORDS: Record<string, string> = { two: "2", three: "3", four: "4", five: "5", six: "6", eight: "8", ten: "10" };
+
+// The name an item is shown and grouped under. Shops word the same product differently
+// ("Mega Evolution Flowing Fists Three-Booster Blister", "Flowing Fists 3 Booster Blister"), so the series,
+// the set's own name and number spelling are taken out: both become "3 Booster Blister".
+export function itemName(title: string, setWords: string[] = []): string {
+  let t = cleanTitle(title).replace(SERIES, " ");
+  for (const w of [...setWords].sort((a, b) => b.length - a.length)) {
+    if (w.length < 4) continue;
+    t = t.replace(new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s\\-:&]+")}\\b`, "gi"), " ");
+  }
+  t = t
+    .replace(/\b(two|three|four|five|six|eight|ten)\b/gi, (m) => NUMBER_WORDS[m.toLowerCase()])
+    .replace(/(\d)\s*-\s*(?=[a-z])/gi, "$1 ")
+    .replace(/\bblister packs?\b/gi, "Blister")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s\-–:|,&]+|[\s\-–:|,&]+$/g, "");
+  return t.length >= 3 ? t : cleanTitle(title);
+}
+
+export const itemKeyFor = (setKey: string, kind: string, title: string, setWords: string[] = []): string =>
+  STANDARD_KINDS.has(kind) ? `${setKey}|${slug(kind)}` : `${setKey}|${slug(itemName(title, setWords)).slice(0, 60)}`;
 
 // Turns one catalogue page into offers for products that are sealed and match a tracked set.
 export function extractOffers(products: any[], shop: Shop, sets: MatchSet[]): Offer[] {
@@ -151,6 +178,7 @@ export function extractOffers(products: any[], shop: Shop, sets: MatchSet[]): Of
     if (!kind || kind === "Display" || kind === "Case") continue; // multi-unit lots are not comparable
     const setKey = matchSet(p.title, sets, lang);
     if (!setKey) continue;
+    const words = sets.find((s) => s.key === setKey)?.keywords ?? [];
     const variants = (Array.isArray(p.variants) ? p.variants : [])
       .map((v: any) => ({ price: priceOf(v.price), was: priceOf(v.compare_at_price), available: v.available === true }))
       .filter((v: any) => Number.isFinite(v.price));
@@ -168,9 +196,9 @@ export function extractOffers(products: any[], shop: Shop, sets: MatchSet[]): Of
       shopId: shop.id,
       retailer: shop.retailer,
       setKey,
-      itemKey: itemKeyFor(setKey, kind, p.title),
+      itemKey: itemKeyFor(setKey, kind, p.title, words),
       kind,
-      name: STANDARD_KINDS.has(kind) ? kind : cleanTitle(p.title),
+      name: STANDARD_KINDS.has(kind) ? kind : itemName(p.title, words),
       title: String(p.title).slice(0, 140),
       url: `${shop.origin}/products/${p.handle}`,
       price,
