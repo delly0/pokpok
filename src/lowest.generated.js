@@ -5,18 +5,18 @@ export const lowest = {
     "retailer": "Pokébox",
     "url": "https://pokebox.com.au/products/pokemon-tcg-30th-celebration-booster-pack"
   },
-  "30th-celebration|Booster Bundle": {
-    "price": 120,
-    "retailer": "The Games Corner",
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-booster-bundle-release-date-2-oct-2026"
-  },
   "30th-celebration|Elite Trainer Box": {
     "price": 219.95,
     "retailer": "Dropstore",
     "url": "https://dropstore.com.au/products/30th-celebration-elite-trainer-box-pokemon-tcg"
   },
+  "30th-celebration|Booster Bundle": {
+    "price": 120,
+    "retailer": "The Games Corner",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-booster-bundle-release-date-2-oct-2026"
+  },
   "30th-celebration|Ultra Premium Collection": {
-    "price": 699,
+    "price": 750,
     "retailer": "Dropstore",
     "url": "https://dropstore.com.au/products/30th-celebration-pikachu-ex-day-ultra-premium-collection-pokemon-tcg"
   },
@@ -25,15 +25,15 @@ export const lowest = {
     "retailer": "Dropstore",
     "url": "https://dropstore.com.au/products/ascended-heroes-booster-pack-pokemon-tcg"
   },
-  "ascended-heroes|Booster Bundle": {
-    "price": 150,
-    "retailer": "The Games Corner",
-    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle-release-date-24-april-2026"
-  },
   "ascended-heroes|Elite Trainer Box": {
     "price": 239.95,
     "retailer": "Gameology",
     "url": "https://www.gameology.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-elite-trainer-box"
+  },
+  "ascended-heroes|Booster Bundle": {
+    "price": 150,
+    "retailer": "The Games Corner",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-mega-evolution-ascended-heroes-booster-bundle-release-date-24-april-2026"
   },
   "perfect-order|Booster Pack": {
     "price": 8.5,
@@ -61,9 +61,9 @@ export const lowest = {
     "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-chaos-rising-booster-pack-individual-pack"
   },
   "chaos-rising|Elite Trainer Box": {
-    "price": 127.99,
-    "retailer": "Aus Sealed",
-    "url": "https://aussealed.com/products/pokemon-tcg-mega-evolution-chaos-rising-elite-trainer-box"
+    "price": 120,
+    "retailer": "One Stop Poke Shop",
+    "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-chaos-rising-elite-trainer-box"
   },
   "chaos-rising|Booster Bundle": {
     "price": 68,
@@ -126,9 +126,9 @@ export const lowest = {
     "url": "https://dropstore.com.au/products/mega-evolution-enhanced-booster-box-pokemon-tcg"
   },
   "jp-aura-seeker|Booster Box": {
-    "price": 99.95,
-    "retailer": "GD Games",
-    "url": "https://www.gdgames.com.au/products/aura-seeker-booster-box-japanese-pokemon-tcg"
+    "price": 100,
+    "retailer": "One Stop Poke Shop",
+    "url": "https://onestoppokeshop.com.au/products/pokemon-tcg-mega-m7-aura-seeker-booster-box-japanese-pokemon-tcg"
   },
   "jp-aura-seeker|Booster Pack": {
     "price": 4.99,

@@ -1709,5 +1709,17 @@ export const events = [
     "price": 239.95,
     "prev": 279.95,
     "day": "2026-12-11"
+  },
+  {
+    "id": "restock|The Games Corner|30th-celebration|30th Celebration Battle Deck-Umbreon ex (Release Date 30 Oct|2026-12-12",
+    "type": "restock",
+    "releaseId": "30th-celebration",
+    "retailer": "The Games Corner",
+    "label": "30th Celebration Battle Deck-Umbreon ex (Release Date 30 Oct",
+    "url": "https://www.thegamescorner.com.au/products/pokemon-tcg-30th-celebration-battle-deck-umbreon-ex-release-date-30-oct-2026",
+    "language": null,
+    "price": 60,
+    "prev": 60,
+    "day": "2026-12-12"
   }
 ];
