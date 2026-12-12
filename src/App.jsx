@@ -26,6 +26,7 @@ import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildS
 import { cleanBackup } from "./backup.js";
 import { problemWith } from "./health.js";
 import { rrp } from "./rrp.generated.js";
+import { withPostage } from "./shipping.js";
 import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell, retailVs, shopSpread, chaseOdds, buyNow, buyFlags, rrpTable } from "./guide.js";
 import { health } from "./health.generated.js";
 import { pokemonNames } from "./pokemon.generated.js";
@@ -34,6 +35,31 @@ import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, 
 
 const TYPES = ["all", "main", "special", "premium", "promo"];
 const FavContext = createContext([]);
+// "Include postage": prices become price + standard postage to Brisbane where the shop states it.
+const PostageContext = createContext(false);
+const usePostage = (listings) => {
+  const on = useContext(PostageContext);
+  return useMemo(() => (on ? withPostage(listings) : listings), [on, listings]);
+};
+function PriceCell({ l }) {
+  if (l.price == null) return "n/a";
+  if (!l.post) return `A$${l.price}`;
+  return (
+    <>
+      A${l.price}
+      <div className="muted small">{l.post.cost == null ? `A$${l.shelf} + ${l.post.text}` : l.post.cost === 0 ? `A$${l.shelf}, free postage` : `A$${l.shelf} + A$${l.post.cost} postage`}</div>
+    </>
+  );
+}
+function PostageToggle() {
+  const [on, setOn] = useContext(PostageToggleContext);
+  return (
+    <label className="postage-toggle">
+      <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} /> Include postage <span className="muted small">(to Brisbane, where the shop says what it charges)</span>
+    </label>
+  );
+}
+const PostageToggleContext = createContext([false, () => {}]);
 // Each product's RRP, from the crossed-out price shops print (see guide.js), and the products worth a "buy now" flag.
 const RRP = rrp;
 const flagCache = new Map();
@@ -140,13 +166,15 @@ function WatchButton({ id, watch, toggle, label }) {
 
 const LISTING_ROWS = 10;
 
-function Listings({ listings }) {
+function Listings({ listings: shelfListings }) {
   const [all, setAll] = useState(false);
+  const listings = usePostage(shelfListings);
   if (!listings.length) {
     return <p className="muted">No retailer prices tracked yet. Use the search links above.</p>;
   }
   return (
     <div className="table-wrap">
+      <PostageToggle />
       <table className="listings">
         <thead>
           <tr>
@@ -167,7 +195,7 @@ function Listings({ listings }) {
                 </a>
                 {l.label ? <span className="muted small"> · {l.label}</span> : null}
               </td>
-              <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
+              <td><PriceCell l={l} /></td>
               <td>{LISTING_LABELS[l.status]}</td>
               <td>{l.checked}</td>
             </tr>
@@ -768,7 +796,7 @@ function PriceTable({ rows, showStatus, releaseId }) {
                 </a>
               </td>
               <td>{l.retailer}</td>
-              <td>{l.price == null ? "n/a" : `A$${l.price}`}</td>
+              <td><PriceCell l={l} /></td>
               {showStatus && <td>{LISTING_LABELS[l.status]}</td>}
               <td>
                 {l.deal ? (
@@ -794,10 +822,12 @@ function PriceTable({ rows, showStatus, releaseId }) {
 function BestDeals({ visible, open }) {
   const [all, setAll] = useState(false);
   const rows = [];
+  const on = useContext(PostageContext);
   for (const r of visible) {
-    for (const l of r.listings) {
+    const ls = on ? withPostage(r.listings) : r.listings;
+    for (const l of ls) {
       if (l.status !== "selling" && l.status !== "preorder") continue;
-      const deal = dealFor(l, r.listings);
+      const deal = dealFor(l, ls);
       if (deal) rows.push({ r, l, deal });
     }
   }
@@ -836,7 +866,7 @@ function BestDeals({ visible, open }) {
                     </div>
                   </td>
                   <td>{l.retailer}</td>
-                  <td>A${l.price}</td>
+                  <td><PriceCell l={l} /></td>
                   <td className="muted">A${deal.median} <span className="small">({deal.shops} shops)</span></td>
                 </tr>
               ))}
@@ -854,7 +884,12 @@ function BestDeals({ visible, open }) {
 // Preorders first (cheapest first), then every released item that shops still list, so old sets can be price compared too.
 function PreordersView({ today, open, items: visible }) {
   const [sort, setSort] = useState("date");
-  const withDeals = (r, rows) => groupedByKind(rows).map((l) => ({ ...l, deal: dealFor(l, r.listings) }));
+  const postageOn = useContext(PostageContext);
+  const eff = (rows) => (postageOn ? withPostage(rows) : rows);
+  const withDeals = (r, rows) => {
+    const peers = eff(r.listings);
+    return groupedByKind(eff(rows)).map((l) => ({ ...l, deal: dealFor(l, peers) }));
+  };
   const pre = visible
     .filter((r) => daysUntil(r.date, today) >= 0)
     .map((r) => ({ r, rows: withDeals(r, r.listings.filter((l) => l.status === "preorder")) }))
@@ -869,6 +904,7 @@ function PreordersView({ today, open, items: visible }) {
     <section>
       <h2>Preorders</h2>
       <p className="muted">Shops with preorders open right now, cheapest first. Read from shop catalogues once a day.</p>
+      <PostageToggle />
       <div className="row-gap"><Select label="Order by" value={sort} options={["date", "deal"]} onChange={setSort} /></div>
       {sort === "deal" ? (
         <BestDeals visible={visible} open={open} />
@@ -1338,6 +1374,8 @@ export default function App() {
   const [storedPrefs, setPrefs] = useStored("rr-prefs", DEFAULT_PREFS);
   // Older saved settings may lack newer options, so fill them in from the defaults.
   const prefs = useMemo(() => ({ ...DEFAULT_PREFS, ...storedPrefs, triggers: { ...DEFAULT_PREFS.triggers, ...(storedPrefs.triggers || {}) }, quiet: { ...DEFAULT_PREFS.quiet, ...(storedPrefs.quiet || {}) } }), [storedPrefs]);
+  const [postageRaw, setPostageOn] = useStored("rr-postage", false);
+  const postageOn = postageRaw === true;
   const [watch, setWatch] = useStored("rr-watch", []);
   const [items, setItems] = useStored("rr-collection", []);
   const [targets, setTargets] = useStored("rr-targets", []);
@@ -1430,6 +1468,8 @@ export default function App() {
 
   return (
     <FavContext.Provider value={favs}>
+      <PostageToggleContext.Provider value={[postageOn, setPostageOn]}>
+      <PostageContext.Provider value={postageOn}>
       <nav className="nav">
         <div className="nav-in">
           <a className="brand" href="/" onClick={(e) => { e.preventDefault(); setView("calendar"); }}>
@@ -1542,6 +1582,8 @@ export default function App() {
       <footer className="foot muted">Unofficial fan project. Not affiliated with The Pokémon Company, Nintendo or any retailer.</footer>
 
       {current && <Detail release={current} today={today} watch={watch} toggle={toggle} onClose={() => setSelected(null)} addItem={(i) => setItems((x) => [...x, i])} targets={targets} setTargets={setTargets} />}
+      </PostageContext.Provider>
+      </PostageToggleContext.Provider>
     </FavContext.Provider>
   );
 }

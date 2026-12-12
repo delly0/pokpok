@@ -356,6 +356,7 @@ check("card names reduce to the Pokémon name", baseName("Mega Sableye ex") === 
 const sg = buildSuggestions(["Snom", "Spinda", "Shuppet"], [["Mega Sableye ex", "Spinda", "Basic Water Energy 1"]]);
 check("suggestions merge the Pokémon list with card names, without duplicates or junk", sg.join() === "Mega Sableye ex".replace("Mega Sableye ex", "Sableye") + ",Shuppet,Snom,Spinda" && !sg.some((n) => /\d/.test(n)), sg.join());
 check("search suggests prefix matches first and hides chosen ones", suggest("sn", sg, []).join() === "Snom" && suggest("s", sg, []).length === 0 && suggest("sp", sg, ["Spinda"]).length === 0 && suggest("ud", ["Spinda", "Audino"], []).join() === "Audino");
+import { postageFor, withPostage } from "../src/shipping.js";
 import { rrpTable, buyFlags, retailVs, shopSpread, chaseOdds, buyNow, packEV, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell } from "../src/guide.js";
 import { groupedByKind } from "../src/lib.js";
 import { summariseHealth, problemWith } from "../src/health.js";
@@ -417,5 +418,9 @@ const auto = rrpTable([...consistent, ...messy]);
 check("a shop whose crossed-out prices agree per pack is trusted automatically", auto["a|Booster Box"] && auto["a|Booster Box"].source === "Honest Shop" && auto["a|Booster Box"].ref === 324, JSON.stringify(auto));
 check("a shop whose crossed-out prices are all over the place is not", !Object.values(auto).some((v) => v.source === "Messy Shop"), JSON.stringify(auto));
 check("a hand-entered RRP wins", rrpTable(consistent, { overrides: { "a|Booster Box": 310, "a|Elite Trainer Box": 100 } })["a|Booster Box"].ref === 310 && rrpTable(consistent, { overrides: { "a|Elite Trainer Box": 100 } })["a|Elite Trainer Box"].source === "entered");
+const SH = { A: { flat: 10, freeOver: 250 }, B: { flat: null, freeOver: 175 }, C: { flat: 9, freeOver: null } };
+check("postage: flat under the limit, free over it, unknown when not stated", postageFor("A", 100, SH).cost === 10 && postageFor("A", 250, SH).cost === 0 && postageFor("B", 100, SH).cost === null && /free over A\$175/.test(postageFor("B", 100, SH).text) && postageFor("C", 500, SH).cost === 9 && postageFor("Z", 50, SH).cost === null);
+const wp = withPostage([{ retailer: "A", price: 100, label: "x" }, { retailer: "A", price: 300, label: "x" }, { retailer: "Z", price: 80, label: "x" }], SH);
+check("with postage: price becomes the delivered price, shelf price is kept", wp[0].price === 110 && wp[0].shelf === 100 && wp[1].price === 300 && wp[2].price === 80 && wp[2].post.cost === null);
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

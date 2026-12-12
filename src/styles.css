@@ -258,3 +258,4 @@ label.btn { cursor: pointer; display: inline-flex; align-items: center; }
 .guide-card.check-price { border-color: #e0a030; background: color-mix(in srgb, #e0a030 12%, transparent); }
 .chip.buy { background: #3fae6a; color: #fff; font-weight: 600; }
 .warn-text { color: #d9534f; font-weight: 600; }
+.postage-toggle { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 0.9rem; }
