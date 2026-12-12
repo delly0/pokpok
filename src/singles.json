@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T03:03:22.827Z",
+  "updated": "2026-12-12T03:18:28.405Z",
   "fx": 1.5306,
   "fxSource": "frankfurter.app (ECB)",
   "byRelease": {
@@ -7309,7 +7309,7 @@
       "top": [],
       "top10": 0,
       "over10": 0,
-      "at": "2026-12-11"
+      "at": "2026-12-12"
     },
     "perfect-order": {
       "setId": "me3",

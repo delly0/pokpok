@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-12T03:21:33.502Z",
+ "shops": {
+  "Pokébox": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "Gameology": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "The Games Corner": {
+   "checked": 0,
+   "matched": 0,
+   "off": [],
+   "unread": 2,
+   "state": "unknown"
+  },
+  "GD Games": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "Dropstore": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "Aus Sealed": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "Pushas": {
+   "checked": 2,
+   "matched": 1,
+   "off": [
+    {
+     "label": "30th Celebration Ex Box (6 Ex Boxes)",
+     "url": "https://pushas.com.au/products/pokemon-tcg-30th-celebration-ex-box-6-ex-boxes",
+     "feed": 845,
+     "page": 875
+    }
+   ],
+   "unread": 0,
+   "state": "unsure"
+  },
+  "Ozzie Collectables": {
+   "checked": 2,
+   "matched": 0,
+   "off": [
+    {
+     "label": "Booster Box",
+     "url": "https://ozziecollectables.com/products/pokemon-tcg-mega-evolution-chaos-rising-booster",
+     "feed": 324.99,
+     "page": 217
+    },
+    {
+     "label": "Elite Trainer Box",
+     "url": "https://ozziecollectables.com/products/pokemon-tcg-mega-evolution-pitch-black-pokemon-center-elite-trainer-box",
+     "feed": 299.99,
+     "page": 200
+    }
+   ],
+   "unread": 0,
+   "state": "wrong"
+  },
+  "Good Games": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "One Stop Poke Shop": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "Collectible Madness": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  },
+  "Cardbot": {
+   "checked": 2,
+   "matched": 2,
+   "off": [],
+   "unread": 0,
+   "state": "ok"
+  }
+ }
+}
