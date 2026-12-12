@@ -1452,8 +1452,8 @@ export default function App() {
       </nav>
 
       <main className="wrap">
-        {view === "calendar" && (
         <OfflineNotice />
+        {view === "calendar" && (
         <header className="hero">
           <h1>Never miss a Pokémon TCG drop ✨</h1>
           <p className="muted">
