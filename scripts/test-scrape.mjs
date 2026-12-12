@@ -117,7 +117,7 @@ const rows = extractProducts(parseCatalog(cat), { shop, releases: rels });
 check("only sealed, matched, priced products kept", rows.length === 3 && !rows.some((x) => /sleeves|other|free/.test(x.id)), JSON.stringify(rows.map((x) => x.id)));
 check("non-standard kinds keep own label, standard use kind", rows[0].label === "Elite Trainer Box" && extractProducts([{ handle: "c", title: "Pokemon TCG: 30th Celebration Pikachu Collection", variants: [{ price: "40.00", available: true }] }], { shop, releases: rels })[0].label === "30th Celebration Pikachu Collection");
 const wasRows = extractProducts([{ handle: "w", title: "Pokemon TCG: 30th Celebration Elite Trainer Box", variants: [{ price: "129.95", compare_at_price: "150.00", available: true }] }, { handle: "x", title: "Pokemon TCG: 30th Celebration Booster Bundle", variants: [{ price: "40.00", compare_at_price: null, available: true }] }], { shop: { ...shop, rrp: true }, releases: rels });
-check("a crossed-out price is kept as the RRP only for trusted shops, none when absent", wasRows[0].was === 150 && wasRows[1].was === undefined && extractProducts([{ handle: "w", title: "Pokemon TCG: 30th Celebration Elite Trainer Box", variants: [{ price: "129.95", compare_at_price: "150.00", available: true }] }], { shop, releases: rels })[0].was === undefined, JSON.stringify(wasRows.map((r) => r.was)));
+check("a crossed-out price is kept on the listing, none when absent", wasRows[0].was === 150 && wasRows[1].was === undefined, JSON.stringify(wasRows.map((r) => r.was)));
 check("displays and cases skipped", extractProducts([{ handle: "d", title: "30th Celebration Mini Tin Display", variants: [{ price: "300", available: true }] }, { handle: "e", title: "30th Celebration Booster Box Case", variants: [{ price: "900", available: true }] }], { shop, releases: rels }).length === 0);
 check("catalogue price, status, url", rows[0].price === 129.99 && rows[0].status === "out_of_stock" && rows[0].url === "https://s.example/products/etb" && rows[1].status === "preorder" && rows[2].price === 59.95 && rows[2].releaseId === "pb");
 const cobs = [
@@ -392,9 +392,9 @@ const lst = (label, price, was, retailer = "Gameology") => ({ label, price, was,
 const tbl = rrpTable([
   { id: "a", date: "2027-02-06", language: "English", listings: [lst("Booster Box", 299.95, 324), lst("Elite Trainer Box", 129.95)] },
   { id: "b", date: "2027-05-01", language: "English", listings: [lst("Booster Box", 250), lst("Booster Bundle", 40), lst("Elite Trainer Box", 99)] },
-]);
+], { forced: ["Gameology"] });
 check("RRP comes from the crossed-out price shops print", tbl["a|Booster Box"].ref === 324 && tbl["a|Booster Box"].source === "Gameology");
-const early = rrpTable([{ id: "a", date: "2027-02-06", language: "English", listings: [lst("Booster Box", 299.95, 324)] }, { id: "old", date: "2026-03-01", language: "English", listings: [lst("Booster Box", 300)] }]);
+const early = rrpTable([{ id: "a", date: "2027-02-06", language: "English", listings: [lst("Booster Box", 299.95, 324)] }, { id: "old", date: "2026-03-01", language: "English", listings: [lst("Booster Box", 300)] }], { forced: ["Gameology"] });
 check("earlier sets (priced lower) get no per-pack RRP", !early["old|Booster Box"], JSON.stringify(early));
 check("boxes and bundles without a listed RRP use the per-pack RRP, ETBs get none", tbl["b|Booster Box"].ref === 324 && tbl["b|Booster Bundle"].ref === 54 && tbl["b|Booster Box"].source === "per pack" && !tbl["a|Elite Trainer Box"] && !tbl["b|Elite Trainer Box"], JSON.stringify(tbl));
 const flags = buyFlags({ id: "a", listings: [lst("Booster Box", 280, 324), lst("Elite Trainer Box", 129.95)] }, { "a|Booster Box": { ref: 324, source: "Gameology" } }, null);
@@ -410,5 +410,12 @@ check("buy now: cards worth the price count", buyNow({ vsRetail: null, vsUsual: 
 const priceChk = { at: "2026-12-12T00:00:00Z", shops: { A: { checked: 2, matched: 0, off: [{ feed: 208, page: 299.95 }], unread: 0, state: "wrong" } } };
 const hc = summariseHealth([run("a", true, 1, { retailer: "A" }), run("b", true, 1), run("c", true, 1), run("d", true, 1)].map((o, i) => (i === 0 ? { ...o, retailer: "A" } : o)), { priceCheck: priceChk });
 check("health: a shop whose price differs from its page is reported", /A shows a different price/.test(problemWith(hc) || "") && hc.shops.find((s) => s.retailer === "A").check.state === "wrong", problemWith(hc));
+const mkRel = (id, shop, kind, price, was) => ({ id, date: "2027-02-06", language: "English", listings: [{ label: kind, price, was, retailer: shop, status: "selling" }] });
+const consistent = ["a", "b", "c"].map((id) => mkRel(id, "Honest Shop", "Booster Box", 280, 324));
+const messy = [mkRel("m1", "Messy Shop", "Booster Box", 200, 349.99), mkRel("m2", "Messy Shop", "Booster Bundle", 40, 304.99), mkRel("m3", "Messy Shop", "Booster Box", 250, 400)];
+const auto = rrpTable([...consistent, ...messy]);
+check("a shop whose crossed-out prices agree per pack is trusted automatically", auto["a|Booster Box"] && auto["a|Booster Box"].source === "Honest Shop" && auto["a|Booster Box"].ref === 324, JSON.stringify(auto));
+check("a shop whose crossed-out prices are all over the place is not", !Object.values(auto).some((v) => v.source === "Messy Shop"), JSON.stringify(auto));
+check("a hand-entered RRP wins", rrpTable(consistent, { overrides: { "a|Booster Box": 310, "a|Elite Trainer Box": 100 } })["a|Booster Box"].ref === 310 && rrpTable(consistent, { overrides: { "a|Elite Trainer Box": 100 } })["a|Elite Trainer Box"].source === "entered");
 console.log(fails ? `${fails} failed` : "all passed");
 process.exit(fails ? 1 : 0);

@@ -116,17 +116,40 @@ export function usualTable(releases, today) {
 }
 export const usualSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const usual = ${JSON.stringify(table, null, 1)};\n`;
 
-// The RRP of each product, only from what shops themselves show: a crossed-out "was" price (Gameology prints "7% off RRP"
-// with the RRP struck through). Booster boxes, bundles and packs without one use the per-pack RRP of a shop-listed one, for sets released on or after it
-// (for example A$324 for 36 packs = A$9 a pack). Elite Trainer Boxes and other products with no listed RRP get none.
-// Returns { "releaseId|kind": { ref, source: "Gameology" | "per pack", perPack? } }.
-export function rrpTable(releases) {
+// The RRP of each product, only from what shops themselves show: a crossed-out "was" price.
+// Many shops cross out their own old or aftermarket price instead, so a shop only counts when it is forced (marked "rrp": true
+// in data/shops.json, like Gameology which prints "7% off RRP") or its crossed-out prices behave like an RRP: at least 3
+// boxes/bundles whose per-pack figure agrees within 6%.
+// Boxes, bundles and packs with no listed RRP use the per-pack RRP of a trusted one, for sets released on or after it.
+// Hand-entered RRPs in data/rrp-overrides.json ({"releaseId|kind": amount}) win over everything.
+// Returns { "releaseId|kind": { ref, source: "Gameology" | "per pack" | "entered", perPack? } }.
+export function trustedRrpShops(releases, forced = []) {
+  const per = new Map();
+  for (const r of releases) {
+    for (const l of r.listings || []) {
+      if (!(typeof l.was === "number" && l.was > l.price) || !["Booster Box", "Booster Bundle"].includes(l.label)) continue;
+      const a = per.get(l.retailer) || [];
+      a.push(l.was / PACKS[l.label]);
+      per.set(l.retailer, a);
+    }
+  }
+  const trusted = new Set(forced);
+  for (const [shop, v] of per) {
+    if (v.length < 3) continue;
+    const m = median(v);
+    if (v.every((x) => Math.abs(x - m) / m <= 0.06)) trusted.add(shop);
+  }
+  return trusted;
+}
+
+export function rrpTable(releases, { forced = [], overrides = {} } = {}) {
+  const trusted = trustedRrpShops(releases, forced);
   const out = {};
   const perPackSamples = [];
   for (const r of releases) {
     if (r.language && r.language !== "English") continue;
     for (const kind of OPENABLE) {
-      const was = (r.listings || []).filter((l) => l.label === kind && typeof l.was === "number" && l.was > l.price);
+      const was = (r.listings || []).filter((l) => l.label === kind && trusted.has(l.retailer) && typeof l.was === "number" && l.was > l.price);
       if (!was.length) continue;
       const counts = new Map();
       for (const l of was) counts.set(l.was, (counts.get(l.was) || 0) + 1);
@@ -138,7 +161,7 @@ export function rrpTable(releases) {
   if (perPackSamples.length) {
     const perPack = Math.round(median(perPackSamples) * 100) / 100;
     // The per-pack RRP only applies to sets released at or after the first set whose RRP is shown: earlier sets were priced lower.
-    const since = releases.filter((r) => perPackSamples.length && Object.keys(out).some((k) => k.startsWith(`${r.id}|`) && out[k].source !== "per pack")).map((r) => r.date).sort()[0];
+    const since = releases.filter((r) => Object.keys(out).some((k) => k.startsWith(`${r.id}|`) && out[k].source !== "per pack")).map((r) => r.date).sort()[0];
     for (const r of releases) {
       if (r.language && r.language !== "English") continue;
       if (!since || r.date < since) continue;
@@ -148,6 +171,7 @@ export function rrpTable(releases) {
       }
     }
   }
+  for (const [key, ref] of Object.entries(overrides)) if (typeof ref === "number" && ref > 0) out[key] = { ref, source: "entered" };
   return out;
 }
 export const rrpSource = (table) => `// Written by scripts/scrape.mjs. Do not edit by hand.\nexport const rrp = ${JSON.stringify(table, null, 1)};\n`;
@@ -158,7 +182,7 @@ export function retailVs(price, rrp) {
   const pct = Math.round(((price - rrp.ref) / rrp.ref) * 100);
   const state = pct <= -5 ? "below" : pct >= 25 ? "far" : pct >= 5 ? "over" : "at";
   const text = { below: "Under RRP", at: "At RRP", over: "Over RRP", far: "Far over RRP" }[state];
-  const note = rrp.source === "per pack" ? `A$${rrp.perPack} a pack` : `listed by ${rrp.source}`;
+  const note = rrp.source === "per pack" ? `A$${rrp.perPack} a pack` : rrp.source === "entered" ? "entered by hand" : `listed by ${rrp.source}`;
   return { ref: rrp.ref, pct, state, text, note };
 }
 

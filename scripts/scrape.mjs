@@ -235,7 +235,7 @@ console.log(`${changes.length} changes since last run`);
 await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), languageTracking: true, byRelease }, null, 2) + "\n");
 // The cheapest in-stock price per release and product type, as a small module the alert job can import (used for your price targets).
 await writeFile(new URL("../src/lowest.generated.js", import.meta.url), lowestSource(lowestPrices(byRelease)));
-await writeFile(new URL("../src/rrp.generated.js", import.meta.url), rrpSource(rrpTable(releases.map((r) => ({ ...r, listings: byRelease[r.id] || [] })))));
+await writeFile(new URL("../src/rrp.generated.js", import.meta.url), rrpSource(rrpTable(releases.map((r) => ({ ...r, listings: byRelease[r.id] || [] })), { forced: shops.filter((x) => x.rrp).map((x) => x.retailer), overrides: JSON.parse(await readFile(new URL("../data/rrp-overrides.json", import.meta.url), "utf8").catch(() => "{}")) })));
 await writeFile(new URL("../src/usual.generated.js", import.meta.url), usualSource(usualTable(releases.map((r) => ({ ...r, listings: byRelease[r.id] || [] })), brisbaneDate(run))));
 
 const okCount = observations.filter((o) => o.ok).length;

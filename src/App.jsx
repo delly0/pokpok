@@ -25,6 +25,7 @@ import { InstallPanel, useInstall } from "./Install.jsx";
 import { DEFAULT_FAVOURITES, cleanFavourites, matchNames, favouriteCards, buildSuggestions, suggest } from "./fav.js";
 import { cleanBackup } from "./backup.js";
 import { problemWith } from "./health.js";
+import { rrp } from "./rrp.generated.js";
 import { OPENABLE, cheapestOpen, worthOpening, setHighlights, usualPrice, priceVsUsual, openKeepSell, retailVs, shopSpread, chaseOdds, buyNow, buyFlags, rrpTable } from "./guide.js";
 import { health } from "./health.generated.js";
 import { pokemonNames } from "./pokemon.generated.js";
@@ -34,7 +35,7 @@ import { pushSupported, currentSubscription, enablePush, disablePush, sendTest, 
 const TYPES = ["all", "main", "special", "premium", "promo"];
 const FavContext = createContext([]);
 // Each product's RRP, from the crossed-out price shops print (see guide.js), and the products worth a "buy now" flag.
-const RRP = rrpTable(releases);
+const RRP = rrp;
 const flagCache = new Map();
 const flagsOf = (r) => {
   if (!flagCache.has(r.id)) flagCache.set(r.id, buyFlags(r, RRP, r.singles && r.singles.list));
