@@ -1,14 +1,7 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "crons": [
-    {
-      "path": "/api/cron",
-      "schedule": "0 21 * * *"
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/calendar.ics",
-      "destination": "/api/calendar"
-    }
+    { "path": "/api/cron/shops", "schedule": "30 0,4,8,12,16,20 * * *" },
+    { "path": "/api/cron/catalog", "schedule": "0 19 * * *" }
   ]
 }

@@ -19,8 +19,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Calendar",
-      "url": "/?view=calendar",
+      "name": "Upcoming",
+      "url": "/#/",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -29,8 +29,8 @@
       ]
     },
     {
-      "name": "Preorders",
-      "url": "/?view=preorders",
+      "name": "Sets",
+      "url": "/#/sets",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -40,7 +40,7 @@
     },
     {
       "name": "Collection",
-      "url": "/?view=collection",
+      "url": "/#/collection",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -48,5 +48,6 @@
         }
       ]
     }
-  ]
+  ],
+  "description": "Pokémon TCG release dates, Australian shop prices and your collection."
 }

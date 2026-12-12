@@ -1,29 +1,33 @@
 {
-  "name": "pokemon-release-radar",
+  "name": "pokpok",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node --env-file-if-exists=.env.local node_modules/vite/bin/vite.js --port 5173 --strictPort",
+    "dev:convex": "convex dev",
     "build": "vite build",
     "preview": "vite preview",
-    "validate": "node scripts/validate-data.mjs",
-    "scrape": "node scripts/scrape.mjs",
-    "ebay": "node scripts/ebay.mjs",
-    "sets": "node scripts/sets.mjs",
-    "history": "node scripts/history.mjs",
-    "test:scrape": "node scripts/test-scrape.mjs",
-    "test:alerts": "node scripts/test-alerts.mjs",
-    "test:sw": "node scripts/test-sw.mjs",
-    "test:prices": "node scripts/test-prices.mjs"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@hono/zod-validator": "^0.9.1",
+    "convex": "^1.51.2",
+    "hono": "^5.0.1",
+    "nitro": "^3.0.261211-rc",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "web-push": "^3.6.7"
+    "workflow": "^5.10.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.0"
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,4 +1,11 @@
 node_modules
 dist
+.output
+.nitro
+.vercel
+.workflow-data
 .env
+.env.local
 .DS_Store
+/.swc
+.ingest-secret*

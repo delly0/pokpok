@@ -1,0 +1,168 @@
+// The two detail panels: one card, and one thing you can buy.
+import { useQuery } from "convex/react";
+import { api } from "../../convex/_generated/api";
+import { bigImage, money } from "../lib";
+import { ownedOf, setOwned, useMe, watchOf } from "../store";
+import { Empty, Icon, LangChip, Loading, PriceChart, Sheet, StatusChip, Stepper, TargetPrice, WatchButton } from "../ui";
+
+export function CardSheet({ productId, onClose }: { productId: number; onClose: () => void }) {
+  const card = useQuery(api.catalog.card, { productId });
+  const me = useMe();
+  if (card === undefined) {
+    return (
+      <Sheet title="Card" onClose={onClose}>
+        <Loading />
+      </Sheet>
+    );
+  }
+  if (card === null) {
+    return (
+      <Sheet title="Card" onClose={onClose}>
+        <Empty title="Card not found" />
+      </Sheet>
+    );
+  }
+  const have = ownedOf(me, "card", productId);
+  const watch = { kind: "card" as const, key: String(productId), name: `${card.name} (${card.setName})` };
+  const own = (qty: number) => void setOwned({ kind: "card", key: String(productId), setKey: card.setKey, qty, name: card.name, image: card.image, aud: card.aud, number: card.number });
+
+  return (
+    <Sheet title={card.name} onClose={onClose}>
+      <div className="card-detail">
+        <img className="card-big" src={bigImage(card.image)} alt={`${card.name}, ${card.number}`} onError={(e) => (e.currentTarget.src = card.image)} />
+        <div className="card-facts">
+          <a className="set-link" href={`#/set/${card.setKey}/cards`} onClick={onClose}>
+            {card.setName}
+          </a>
+          <div className="row-meta">
+            <LangChip lang={card.lang} />
+            <span className="chip">{card.number}</span>
+            {!/^(none|unknown)$/i.test(card.rarity) && <span className="chip">{card.rarity}</span>}
+          </div>
+          <div className="big-price">
+            <strong>{money(card.aud)}</strong>
+            <span className="muted small">{card.aud ? `Market price, ${card.variant.toLowerCase()}` : "No recent sales"}</span>
+          </div>
+          <div className="own-row">
+            <span>In my collection</span>
+            <Stepper label="Copies owned" qty={have?.qty ?? 0} onChange={own} />
+          </div>
+        </div>
+      </div>
+
+      <h3>Price history</h3>
+      <PriceChart
+        empty={card.aud && card.aud >= 2 ? "History builds from today, one reading a day." : "Cards under A$2 are not charted."}
+        series={[{ label: "Market price", color: "var(--accent-ink)", points: card.history.map((p) => ({ d: p.d, v: p.aud })) }]}
+      />
+
+      <h3>Alert</h3>
+      <TargetPrice watch={watch} hint={card.aud ? (card.aud * 0.9).toFixed(2) : "0.00"} />
+      {watchOf(me, "card", watch.key)?.targetAud ? <p className="hint">You will get an alert when the market price is at or under your target.</p> : null}
+
+      <p className="source">
+        Prices are TCGplayer market prices converted from US dollars at the day's rate.{" "}
+        <a href={card.url} target="_blank" rel="noreferrer">
+          View on TCGplayer <Icon name="out" size={14} />
+        </a>
+      </p>
+    </Sheet>
+  );
+}
+
+export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () => void }) {
+  const item = useQuery(api.catalog.item, { key: itemKey });
+  const me = useMe();
+  if (item === undefined) {
+    return (
+      <Sheet title="Item" onClose={onClose}>
+        <Loading />
+      </Sheet>
+    );
+  }
+  if (item === null) {
+    return (
+      <Sheet title="Item" onClose={onClose}>
+        <Empty title="Item not found" />
+      </Sheet>
+    );
+  }
+  const watch = { kind: "item" as const, key: item.key, name: item.name };
+  const have = ownedOf(me, "item", item.key);
+  const best = item.offers.find((o) => o.status !== "out_of_stock");
+
+  return (
+    <Sheet title={item.name} onClose={onClose}>
+      <div className="item-detail">
+        <div className="item-img big">{item.image ? <img src={item.image} alt="" /> : <Icon name="box" size={40} />}</div>
+        <div className="stats">
+          <div>
+            <span>Lowest</span>
+            <strong>{money(item.lowAud)}</strong>
+          </div>
+          <div>
+            <span>Average</span>
+            <strong>{money(item.avgAud)}</strong>
+          </div>
+          <div>
+            <span>In stock</span>
+            <strong>
+              {item.inStock}/{item.shops}
+            </strong>
+          </div>
+        </div>
+      </div>
+      {best && (
+        <a className="btn primary wide" href={best.url} target="_blank" rel="noreferrer">
+          Buy at {best.retailer} · {money(best.price)} <Icon name="out" size={16} />
+        </a>
+      )}
+
+      <h3>Average price</h3>
+      <PriceChart
+        empty="History builds from today, one reading a day."
+        series={[
+          { label: "Average", color: "var(--accent-ink)", points: item.history.map((p) => ({ d: p.d, v: p.avg })) },
+          { label: "Lowest", color: "var(--accent2-ink)", dashed: true, points: item.history.map((p) => ({ d: p.d, v: p.low })) },
+        ]}
+      />
+      {item.usAud ? <p className="hint">US market price for the same product: about {money(item.usAud)} before shipping.</p> : null}
+
+      <h3>Shops</h3>
+      <ul className="offers">
+        {item.offers.map((o) => (
+          <li key={o._id}>
+            <a href={o.url} target="_blank" rel="noreferrer">
+              <div>
+                <strong>{o.retailer}</strong>
+                <span className="muted small">{o.title}</span>
+              </div>
+              <div className="offer-end">
+                <strong>{money(o.price)}</strong>
+                {o.was ? <s className="muted small">{money(o.was)}</s> : null}
+                <StatusChip status={o.status} />
+              </div>
+            </a>
+          </li>
+        ))}
+        {!item.offers.length && <li className="muted small pad">No shop lists this right now. Its price history is kept.</li>}
+      </ul>
+
+      <h3>Alerts</h3>
+      <div className="alert-row">
+        <div>
+          <strong>Restocks, preorders and price drops</strong>
+          <span className="muted small">For this item at any shop.</span>
+        </div>
+        <WatchButton watch={watch} />
+      </div>
+      <TargetPrice watch={watch} hint={item.lowAud ? Math.floor(item.lowAud * 0.9).toString() : "0"} />
+
+      <h3>Collection</h3>
+      <div className="own-row">
+        <span>Sealed, in my collection</span>
+        <Stepper label="Owned" qty={have?.qty ?? 0} onChange={(qty) => void setOwned({ kind: "item", key: item.key, setKey: item.setKey, qty, name: item.name, image: item.image, aud: item.lowAud })} />
+      </div>
+    </Sheet>
+  );
+}
