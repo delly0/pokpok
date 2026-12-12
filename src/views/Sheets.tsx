@@ -72,6 +72,8 @@ export function CardSheet({ productId, onClose }: { productId: number; onClose: 
 }
 
 export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () => void }) {
+  // Hooks stay above the early returns below.
+  const [postageRaw, setPostage] = useStored("pokpok-postage", false);
   const item = useQuery(api.catalog.item, { key: itemKey });
   const me = useMe();
   if (item === undefined) {
@@ -91,7 +93,6 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
   const watch = { kind: "item" as const, key: item.key, name: item.name };
   const have = ownedOf(me, "item", item.key);
   // "Include postage": prices become shelf price + standard postage to Brisbane, where the shop states it.
-  const [postageRaw, setPostage] = useStored("pokpok-postage", false);
   const postage = postageRaw === true;
   const cost = (o: { shopId: string; price: number }) => (postage ? delivered(o.shopId, o.price) : o.price);
   const offers = postage ? [...item.offers].sort((a, b) => Number(a.status === "out_of_stock") - Number(b.status === "out_of_stock") || cost(a) - cost(b)) : item.offers;
