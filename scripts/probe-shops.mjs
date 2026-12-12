@@ -20,6 +20,21 @@ async function get(url, extra = {}) {
 const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
 const pokey = (t) => /pok[eé]mon|pok[eé]/i.test(t || "");
 
+// "ship:shop.example" prints the shipping wording from the shop's policy pages.
+for (const d of candidates.filter((c) => c.startsWith("ship:"))) {
+  const origin = `https://${d.slice(5)}`;
+  for (const path of ["/policies/shipping-policy", "/pages/shipping", "/pages/shipping-policy", "/pages/shipping-information", "/pages/delivery"]) {
+    const r = await get(origin + path, {});
+    if (r.status === 200 && r.text.length > 500) {
+      const text = r.text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#\d+;/g, " ").replace(/\s+/g, " ");
+      const bits = text.match(/[^.]{0,120}(free|flat|\$\s?\d)[^.]{0,160}\./gi) || [];
+      console.log(JSON.stringify({ ship: d.slice(5), path, bits: bits.slice(0, 9).map((b) => b.trim()) }));
+      break;
+    }
+    await sleep(2500);
+  }
+  await sleep(3000);
+}
 for (const d of candidates.filter((c) => c.startsWith("http"))) {
   // A full product address: print the raw variants so prices can be checked by eye.
   const base = d.replace(/\/?(\.json)?$/, ".json");
