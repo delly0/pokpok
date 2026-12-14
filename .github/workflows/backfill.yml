@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       end:
-        description: "Last day to fetch (YYYY-MM-DD)"
+        description: "Last day to fetch, written YYYY-MM-DD (for example 2026-12-14)"
         required: true
       probe:
         description: "Only fetch the first day and report its sealed row count"

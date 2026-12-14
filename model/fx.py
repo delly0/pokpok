@@ -12,7 +12,7 @@ import json
 import urllib.request
 from pathlib import Path
 
-from seed import ffill_rates, write_rows
+from seed import iso_date, ffill_rates, write_rows
 
 
 def fetch(start: str, end: str) -> dict[str, float]:
@@ -24,8 +24,8 @@ def fetch(start: str, end: str) -> dict[str, float]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2024-02-08")
-    ap.add_argument("--end", required=True)
+    ap.add_argument("--start", default="2024-02-08", type=iso_date)
+    ap.add_argument("--end", required=True, type=iso_date)
     ap.add_argument("--out", default="data/seed/fx.csv")
     a = ap.parse_args(argv)
     rates = ffill_rates(fetch(a.start, a.end), a.start, a.end)

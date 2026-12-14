@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import check_day
-from seed import SEALED_COLUMNS, day_range, export_sealed, ffill_rates, parse_prices, sealed_ids, usable, write_rows
+from seed import SEALED_COLUMNS, day_range, iso_date, export_sealed, ffill_rates, parse_prices, sealed_ids, usable, write_rows
 
 PRODUCTS = {
     "results": [
@@ -68,3 +68,13 @@ def test_gate_passes_when_archive_has_every_usable_sealed_product(tmp_path):
     assert res["unusable"] == ["Booster Box"] and res["pass"]
     write_rows(day, [], SEALED_COLUMNS)
     assert not check_day.check(day, export)["pass"]
+
+
+def test_iso_date_accepts_slashes_and_rejects_junk():
+    assert iso_date("2026/12/15") == "2026-12-15"
+    assert iso_date("20261215") == "2026-12-15"
+    assert iso_date("2026-12-15") == "2026-12-15"
+    import pytest
+
+    with pytest.raises(ValueError):
+        iso_date("15/12/2026")

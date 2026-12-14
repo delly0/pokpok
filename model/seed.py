@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Iterable
@@ -68,6 +69,14 @@ def ffill_rates(rates: dict[str, float], start: str, end: str) -> dict[str, floa
             out[iso] = last
         d += timedelta(days=1)
     return out
+
+
+def iso_date(text: str) -> str:
+    """Accept 2026-12-15, 2026/12/15 or 20261215 and return 2026-12-15. Anything else is an error, said plainly."""
+    m = re.fullmatch(r"\s*(\d{4})[-/.]?(\d{2})[-/.]?(\d{2})\s*", text)
+    if not m:
+        raise ValueError(f"not a date: {text!r} (use YYYY-MM-DD)")
+    return date(int(m[1]), int(m[2]), int(m[3])).isoformat()
 
 
 def day_range(start: str, end: str) -> list[str]:

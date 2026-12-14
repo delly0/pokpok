@@ -17,7 +17,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from seed import SEALED_COLUMNS, day_range, parse_prices, sealed_ids, write_rows
+from seed import iso_date, SEALED_COLUMNS, day_range, parse_prices, sealed_ids, write_rows
 
 BASE = "https://tcgcsv.com"
 UA = "pokpok-backfill/1.0 (personal price tracker; one-off archive download)"
@@ -74,8 +74,8 @@ def day_rows(day: str, archive_dir: Path, index: dict[tuple[int, int], dict[int,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2024-02-08")
-    ap.add_argument("--end", required=True)
+    ap.add_argument("--start", default="2024-02-08", type=iso_date)
+    ap.add_argument("--end", required=True, type=iso_date)
     ap.add_argument("--out", default="data/seed")
     ap.add_argument("--pause", type=float, default=3.0, help="seconds between archive downloads")
     ap.add_argument("--probe", action="store_true", help="download only --start, print its layout and sealed row count, then stop")
