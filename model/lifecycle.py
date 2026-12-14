@@ -1,0 +1,88 @@
+"""Lifecycle curve: how sealed prices of one product kind typically move at each age, learned from every set.
+
+Prices of Elite Trainer Boxes behave like other ETBs at the same age, so a product's forecast starts from the
+changes that comparable products went through at its age. Kinds with few examples borrow from all products
+(partial pooling) so a thin class is not forecast from a handful of boxes.
+"""
+from __future__ import annotations
+
+import math
+from bisect import bisect_right
+
+from harness import Context, Series, add_days, quantile, QUANTILES
+
+BUCKET_DAYS = 90      # products are compared at the same age, in three-month bands
+MIN_CLASS = 40        # fewer same-kind examples than this and the class borrows from all kinds
+BORROW_TO = 120       # how many all-kind examples are mixed in when borrowing
+
+
+def age_days(release: str | None, d: str) -> int | None:
+    if not release:
+        return None
+    from datetime import date
+
+    return (date.fromisoformat(d) - date.fromisoformat(release)).days
+
+
+def bucket(age: int) -> int:
+    return max(0, age) // BUCKET_DAYS
+
+
+def samples(ctx: Context, meta: dict[int, dict], horizon: int, kind: str | None, b: int, exclude: int | None) -> list[float]:
+    """Log changes over `horizon` days, from products of `kind` (any kind if None) that were in age band `b` when
+    the change began, using only changes that had finished by the origin."""
+    out: list[float] = []
+    for pid, s in ctx.known.items():
+        if pid == exclude or len(s) < 2:
+            continue
+        m = meta.get(pid)
+        if not m or (kind is not None and m["kind"] != kind):
+            continue
+        dates = [d for d, _ in s]
+        step = max(1, len(s) // 60)
+        for d, p in s[::step]:
+            a = age_days(m["release_date"], d)
+            if a is None or bucket(a) != b:
+                continue
+            end = add_days(d, horizon)
+            if end > ctx.origin:
+                break
+            j = bisect_right(dates, end) - 1
+            if j >= 0 and dates[j] > d:
+                out.append(math.log(s[j][1] / p))
+    return sorted(out)
+
+
+def lifecycle_quantiles(ctx: Context, meta: dict[int, dict], pid: int, horizon: int, last_date: str) -> tuple[dict[float, float], int, str] | None:
+    """Log-change quantiles for a product, with the number of examples behind them and how they were found."""
+    m = meta.get(pid)
+    if not m:
+        return None
+    a = age_days(m["release_date"], last_date)
+    if a is None:
+        return None
+    b = bucket(a)
+    same = samples(ctx, meta, horizon, m["kind"], b, pid)
+    how = "same kind"
+    if len(same) < MIN_CLASS:
+        every = samples(ctx, meta, horizon, None, b, pid)
+        stride = max(1, len(every) // BORROW_TO)
+        same = sorted(same + every[::stride])
+        how = "borrowed from all kinds"
+    if len(same) < 30:
+        return None
+    return {q: quantile(same, q) for q in QUANTILES}, len(same), how
+
+
+def make_forecaster(meta: dict[int, dict]):
+    def lifecycle(history: Series, horizon: int, ctx: Context):
+        if ctx.pid is None:
+            return None
+        res = lifecycle_quantiles(ctx, meta, ctx.pid, horizon, history[-1][0])
+        if not res:
+            return None
+        qs, _, _ = res
+        last = history[-1][1]
+        return {q: last * math.exp(v) for q, v in qs.items()}
+
+    return lifecycle

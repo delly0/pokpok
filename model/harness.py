@@ -74,6 +74,7 @@ class Context:
 
     def __init__(self, all_series: dict[int, Series], origin: str):
         self.origin = origin
+        self.pid: int | None = None
         self.known = {pid: [(d, p) for d, p in s if d <= origin] for pid, s in all_series.items()}
 
     def pooled_log_returns(self, horizon: int, exclude: int | None = None) -> list[float]:
@@ -147,6 +148,7 @@ def evaluate(all_series: dict[int, Series], forecaster: Forecaster, horizon: int
             if not outcome:
                 continue
             y = outcome[0]
+            ctx.pid = pid
             pred = forecaster(hist, horizon, ctx)
             if pred is None:
                 continue
@@ -189,3 +191,40 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+
+
+def evaluate_with_aci(all_series: dict[int, Series], forecaster: Forecaster, horizon: int, step_days: int = 30, gamma: float = 0.02) -> dict:
+    """Like evaluate(), but the 10th to 90th range is widened or narrowed by adaptive conformal inference. An
+    outcome only updates the correction once its target date has passed at the forecast origin, so nothing leaks."""
+    from conformal import ACI
+
+    aci = ACI(gamma=gamma)
+    pending: list[tuple[str, float, float, float, float]] = []  # target date, raw lo, raw hi, outcome, scale
+    loss = {q: 0.0 for q in QUANTILES}
+    inside = n = 0
+    for o in origins(all_series, step_days):
+        for item in [p for p in pending if p[0] <= o]:
+            aci.update(item[1], item[2], item[3], item[4])
+        pending = [p for p in pending if p[0] > o]
+        ctx = Context(all_series, o)
+        for pid, s in all_series.items():
+            hist = ctx.known[pid]
+            if not hist or hist[0][0] > add_days(o, -MIN_HISTORY_DAYS) or hist[-1][0] < add_days(o, -7):
+                continue
+            target = add_days(o, horizon)
+            outcome = [p for d, p in s if target <= d <= add_days(target, 7)]
+            if not outcome:
+                continue
+            ctx.pid = pid
+            pred = forecaster(hist, horizon, ctx)
+            if pred is None:
+                continue
+            y, scale = outcome[0], hist[-1][1]
+            lo, hi = aci.apply(pred[0.1], pred[0.9], scale)
+            adj = {0.1: lo, 0.5: pred[0.5], 0.9: hi}
+            for q in QUANTILES:
+                loss[q] += pinball(q, y, adj[q]) / scale
+            inside += lo <= y <= hi
+            n += 1
+            pending.append((target, pred[0.1], pred[0.9], y, scale))
+    return {"n": n, "pinball": {q: (loss[q] / n if n else None) for q in QUANTILES}, "coverage_10_90": (inside / n if n else None), "final_alpha": aci.alpha}
