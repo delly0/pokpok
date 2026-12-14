@@ -1,0 +1,191 @@
+"""Phase 2: the test harness. Scores any forecaster on past data without peeking at the future.
+
+A forecaster is a function (history, horizon_days) -> {quantile: price}. The harness picks forecast origins through
+time, shows the forecaster only data up to each origin, then scores its range against what really happened.
+Baselines here are the bar the phase 3 model has to beat. Standard library only.
+
+    python model/harness.py data/seed/sealed_prices.csv data/seed/fx.csv
+"""
+from __future__ import annotations
+
+import csv
+import math
+import sys
+from bisect import bisect_right
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Callable
+
+QUANTILES = (0.1, 0.5, 0.9)
+HORIZONS = {"3 months": 91, "6 months": 182, "1 year": 365, "18 months": 548}
+MIN_HISTORY_DAYS = 90  # a product needs this much price history before it is forecast
+
+Series = list[tuple[str, float]]  # (iso date, AUD price), oldest first
+Forecaster = Callable[[Series, int, "Context"], dict[float, float] | None]
+
+
+def load_series(sealed_csv: Path, fx_csv: Path) -> dict[int, Series]:
+    """AUD market price per day for each sealed product, from rows that have a market price.
+    A product with several printings keeps the one with the most days of data."""
+    fx = {r["date"]: float(r["aud_per_usd"]) for r in csv.DictReader(fx_csv.open(newline=""))}
+    per: dict[tuple[int, str], Series] = defaultdict(list)
+    with sealed_csv.open(newline="") as f:
+        for r in csv.DictReader(f):
+            m, d = r["marketPrice"], r["date"]
+            if not m or d not in fx:
+                continue
+            usd = float(m)
+            if usd <= 0:
+                continue
+            per[(int(r["product_id"]), r["subtype"])].append((d, round(usd * fx[d], 2)))
+    best: dict[int, Series] = {}
+    for (pid, _), s in per.items():
+        s.sort()
+        if pid not in best or len(s) > len(best[pid]):
+            best[pid] = s
+    return best
+
+
+def pinball(q: float, y: float, pred: float) -> float:
+    """Penalty for a quantile forecast: under-forecasts cost q per unit, over-forecasts cost (1 - q)."""
+    return q * (y - pred) if y >= pred else (1 - q) * (pred - y)
+
+
+def quantile(sorted_vals: list[float], q: float) -> float:
+    if not sorted_vals:
+        raise ValueError("no values")
+    pos = q * (len(sorted_vals) - 1)
+    lo, hi = math.floor(pos), math.ceil(pos)
+    return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (pos - lo)
+
+
+def add_days(iso: str, n: int) -> str:
+    return (date.fromisoformat(iso) + timedelta(days=n)).isoformat()
+
+
+def price_on_or_before(s: Series, iso: str) -> float | None:
+    i = bisect_right([d for d, _ in s], iso)
+    return s[i - 1][1] if i else None
+
+
+class Context:
+    """What a forecaster may use: everything strictly known at the origin, for every product."""
+
+    def __init__(self, all_series: dict[int, Series], origin: str):
+        self.origin = origin
+        self.known = {pid: [(d, p) for d, p in s if d <= origin] for pid, s in all_series.items()}
+
+    def pooled_log_returns(self, horizon: int, exclude: int | None = None) -> list[float]:
+        """Log price changes over `horizon` days that had fully played out by the origin, across products."""
+        out: list[float] = []
+        for pid, s in self.known.items():
+            if pid == exclude or len(s) < 2:
+                continue
+            dates = [d for d, _ in s]
+            for d, p in s[:: max(1, len(s) // 60)]:  # thin out: one start point every few days is plenty
+                end = add_days(d, horizon)
+                if end > self.origin:
+                    break
+                j = bisect_right(dates, end) - 1
+                if j >= 0 and dates[j] > d:
+                    out.append(math.log(s[j][1] / p))
+        return sorted(out)
+
+
+def naive_flat(history: Series, horizon: int, ctx: Context) -> dict[float, float] | None:
+    """No change: the price stays where it is. A single point, so its range has no width."""
+    last = history[-1][1]
+    return {q: last for q in QUANTILES}
+
+
+def naive_with_spread(history: Series, horizon: int, ctx: Context) -> dict[float, float] | None:
+    """No change in the middle, with a range from how much prices of all products moved over past horizons."""
+    rets = ctx.pooled_log_returns(horizon)
+    if len(rets) < 30:
+        return None
+    last = history[-1][1]
+    med = quantile(rets, 0.5)
+    return {q: last * math.exp(quantile(rets, q) - med) for q in QUANTILES}
+
+
+def pooled_drift(history: Series, horizon: int, ctx: Context) -> dict[float, float] | None:
+    """The typical past change applied to today's price: middle and range both from pooled history."""
+    rets = ctx.pooled_log_returns(horizon)
+    if len(rets) < 30:
+        return None
+    last = history[-1][1]
+    return {q: last * math.exp(quantile(rets, q)) for q in QUANTILES}
+
+
+BASELINES: dict[str, Forecaster] = {"no change": naive_flat, "no change + spread": naive_with_spread, "pooled drift": pooled_drift}
+
+
+def origins(all_series: dict[int, Series], step_days: int = 30) -> list[str]:
+    first = min(s[0][0] for s in all_series.values() if s)
+    last = max(s[-1][0] for s in all_series.values() if s)
+    out, d = [], add_days(first, MIN_HISTORY_DAYS)
+    while d <= last:
+        out.append(d)
+        d = add_days(d, step_days)
+    return out
+
+
+def evaluate(all_series: dict[int, Series], forecaster: Forecaster, horizon: int, step_days: int = 30) -> dict:
+    """Walk-forward score. Returns the average pinball loss for each quantile (as a share of the current price, so
+    cheap and dear products count equally), the share of outcomes inside the 10th to 90th range, and the count."""
+    loss = {q: 0.0 for q in QUANTILES}
+    inside = n = 0
+    for o in origins(all_series, step_days):
+        ctx = Context(all_series, o)
+        for pid, s in all_series.items():
+            hist = ctx.known[pid]
+            if not hist or hist[0][0] > add_days(o, -MIN_HISTORY_DAYS) or hist[-1][0] < add_days(o, -7):
+                continue
+            target = add_days(o, horizon)
+            outcome = [p for d, p in s if target <= d <= add_days(target, 7)]
+            if not outcome:
+                continue
+            y = outcome[0]
+            pred = forecaster(hist, horizon, ctx)
+            if pred is None:
+                continue
+            scale = hist[-1][1]
+            for q in QUANTILES:
+                loss[q] += pinball(q, y, pred[q]) / scale
+            inside += pred[0.1] <= y <= pred[0.9]
+            n += 1
+    return {"n": n, "pinball": {q: (loss[q] / n if n else None) for q in QUANTILES}, "coverage_10_90": (inside / n if n else None)}
+
+
+def coverage_report(all_series: dict[int, Series]) -> dict[str, int]:
+    """How many products could be forecast and checked at each horizon: enough history before an origin and an
+    observed price at the horizon after it."""
+    out = {}
+    for name, h in HORIZONS.items():
+        ok = 0
+        for s in all_series.values():
+            if s and (date.fromisoformat(s[-1][0]) - date.fromisoformat(s[0][0])).days >= MIN_HISTORY_DAYS + h:
+                ok += 1
+        out[name] = ok
+    return out
+
+
+def main(argv: list[str]) -> int:
+    series = load_series(Path(argv[1]), Path(argv[2]))
+    print(f"{len(series)} sealed products with a market price")
+    print("products testable at each horizon:", coverage_report(series))
+    for hname, h in HORIZONS.items():
+        print(f"\n{hname}")
+        for bname, fn in BASELINES.items():
+            r = evaluate(series, fn, h)
+            if not r["n"]:
+                print(f"  {bname:20s} no forecasts")
+                continue
+            p = r["pinball"]
+            print(f"  {bname:20s} n={r['n']:6d}  pinball 10/50/90: {p[0.1]:.3f} {p[0.5]:.3f} {p[0.9]:.3f}  in 10-90 range: {r['coverage_10_90']:.0%}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
