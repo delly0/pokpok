@@ -1,0 +1,36 @@
+# One-off, run by hand from the Actions tab: downloads the TCGCSV archive and exchange rates and keeps them as a
+# build artifact. Nothing here runs on a schedule, and it needs no secrets in this phase.
+name: backfill-seed-data
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "Last day to fetch (YYYY-MM-DD)"
+        required: true
+      probe:
+        description: "Only fetch the first day and report its sealed row count"
+        type: boolean
+        default: true
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r model/requirements.txt
+      - run: python -m pytest model/tests -q
+      - run: python model/fx.py --end "${{ inputs.end }}" --out data/seed/fx.csv
+        working-directory: .
+        env:
+          PYTHONPATH: model
+      - run: python model/backfill.py --end "${{ inputs.end }}" --out data/seed ${{ inputs.probe && '--probe' || '' }}
+        env:
+          PYTHONPATH: model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed-data
+          path: |
+            data/seed/sealed_prices.csv
+            data/seed/fx.csv
