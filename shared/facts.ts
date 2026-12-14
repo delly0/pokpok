@@ -148,3 +148,71 @@ export function rarityStructure(cards: { number: string; rarity: string; usd: nu
   const top5 = values.slice(0, 5).reduce((a, b) => a + b, 0);
   return { setSize, byRarity, secretCount, top5Share: total > 0 ? Math.round((top5 / total) * 1000) / 1000 : null };
 }
+
+// --- All facts for one item, in one call ------------------------------------------------------------------------
+
+export type FirstPrice = { shopId: string; price: number; d: string };
+
+export type ItemFacts = {
+  packs: number | null;
+  packsSure: Sure | null;
+  rrp: number | null;
+  rrpShops: number;
+  rrpSure: Sure | null;
+  firstPrices: FirstPrice[];
+  releaseDate: string;
+  releaseSure: Sure;
+  special: boolean;
+  specialWhy: string[];
+  oop: boolean;
+  oopSince?: string;
+  reprints: string[];
+  firstSeen: string;
+};
+
+// Called once a day after the shop run. `previous` is what was stored yesterday, so a shop's first price is
+// remembered and never overwritten by later (possibly cheaper or dearer) prices.
+export function deriveItemFacts(input: {
+  today: string;
+  name: string;
+  kind: string;
+  titles: string[];
+  offers: { shopId: string; price: number; releaseDate?: string }[];
+  history: { d: string; avg: number; shops: number }[];
+  setReleaseDate?: string;
+  setKind?: string;
+  shopsTracked: number;
+  previous?: Pick<ItemFacts, "firstPrices" | "firstSeen"> | null;
+}): ItemFacts {
+  const firstPrices = [...(input.previous?.firstPrices ?? [])];
+  for (const o of input.offers) {
+    if (!firstPrices.some((f) => f.shopId === o.shopId)) firstPrices.push({ shopId: o.shopId, price: o.price, d: input.today });
+  }
+  const rrp = australianRrp(firstPrices.map((f) => f.price));
+  const packs = packCount(input.titles.join(" "), input.kind);
+  const release = releaseDate(
+    input.setReleaseDate,
+    input.offers.map((o) => o.releaseDate).filter((d): d is string => Boolean(d)),
+    input.previous?.firstSeen ?? input.today,
+  );
+  const everStocking = new Set(firstPrices.map((f) => f.shopId)).size;
+  const special = isSpecial({ name: input.name, kind: input.kind, shopsEverStocking: everStocking, shopsTracked: input.shopsTracked, setKind: input.setKind });
+  const stock = input.history.map((h) => ({ d: h.d, shopsInStock: h.shops }));
+  const oop = outOfPrint(stock);
+  return {
+    packs: packs?.packs ?? null,
+    packsSure: packs?.sure ?? null,
+    rrp: rrp?.rrp ?? null,
+    rrpShops: rrp?.shops ?? 0,
+    rrpSure: rrp?.sure ?? null,
+    firstPrices,
+    releaseDate: release.date,
+    releaseSure: release.sure,
+    special: special.special,
+    specialWhy: special.why,
+    oop: oop.oop,
+    ...(oop.since ? { oopSince: oop.since } : {}),
+    reprints: reprintFromStock(input.history.map((h) => ({ d: h.d, shopsInStock: h.shops, avg: h.avg }))),
+    firstSeen: input.previous?.firstSeen ?? input.today,
+  };
+}

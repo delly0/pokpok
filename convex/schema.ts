@@ -75,6 +75,28 @@ export default defineSchema({
     points: v.array(v.object({ d: v.string(), avg: v.number(), low: v.number(), shops: v.number() })),
   }).index("by_item", ["itemKey"]),
 
+  // What the forecasting model needs to know about an item, worked out by the scraper each day (shared/facts.ts).
+  // Nothing here is typed in by hand.
+  itemFacts: defineTable({
+    itemKey: v.string(),
+    setKey: v.string(),
+    packs: v.union(v.number(), v.null()),
+    packsSure: v.union(v.literal("high"), v.literal("low"), v.null()),
+    rrp: v.union(v.number(), v.null()),
+    rrpShops: v.number(),
+    rrpSure: v.union(v.literal("high"), v.literal("low"), v.null()),
+    firstPrices: v.array(v.object({ shopId: v.string(), price: v.number(), d: v.string() })),
+    releaseDate: v.string(),
+    releaseSure: v.union(v.literal("high"), v.literal("low")),
+    special: v.boolean(),
+    specialWhy: v.array(v.string()),
+    oop: v.boolean(),
+    oopSince: v.optional(v.string()),
+    reprints: v.array(v.string()),
+    firstSeen: v.string(),
+    updatedAt: v.number(),
+  }).index("by_item", ["itemKey"]),
+
   // One shop listing. Kept when it disappears from the shop (gone: true) so a return counts as a restock.
   offers: defineTable({
     offerId: v.string(),

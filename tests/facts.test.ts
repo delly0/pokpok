@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { australianRrp, isSpecial, outOfPrint, packCount, rarityStructure, releaseDate, reprintFromProducts, reprintFromStock } from "../shared/facts";
+import { deriveItemFacts, australianRrp, isSpecial, outOfPrint, packCount, rarityStructure, releaseDate, reprintFromProducts, reprintFromStock } from "../shared/facts";
 
 describe("packCount", () => {
   it("reads the number a shop states", () => {
@@ -81,5 +81,32 @@ describe("rarityStructure", () => {
     expect(r.secretCount).toBe(2);
     expect(r.byRarity["Secret Rare"]).toBe(2);
     expect(r.top5Share).toBeGreaterThan(0.99);
+  });
+});
+
+describe("deriveItemFacts", () => {
+  const base = {
+    today: "2026-12-14",
+    name: "Elite Trainer Box",
+    kind: "Elite Trainer Box",
+    titles: ["Delta Reign Elite Trainer Box"],
+    offers: [
+      { shopId: "a", price: 120 },
+      { shopId: "b", price: 119.95 },
+      { shopId: "c", price: 240 },
+    ],
+    history: [{ d: "2026-12-14", avg: 120, shops: 3 }],
+    setReleaseDate: "2026-12-01",
+    shopsTracked: 16,
+  };
+  it("sets RRP from the median of first prices and remembers each shop's first price", () => {
+    const first = deriveItemFacts(base);
+    expect(first.rrp).toBe(120);
+    expect(first.rrpSure).toBe("high");
+    expect(first.packs).toBe(9);
+    const later = deriveItemFacts({ ...base, today: "2026-12-20", offers: [{ shopId: "a", price: 90 }, { shopId: "d", price: 95 }], previous: first });
+    expect(later.firstPrices.find((f) => f.shopId === "a")?.price).toBe(120);
+    expect(later.firstPrices).toHaveLength(4);
+    expect(later.firstSeen).toBe("2026-12-14");
   });
 });

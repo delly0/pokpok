@@ -1,5 +1,7 @@
 // Writes from the scheduled runs. Every function needs the shared secret (see lib.guard).
 import { v } from "convex/values";
+import { deriveItemFacts } from "../shared/facts";
+import { SHOPS } from "../shared/shops";
 import { typicalPrice } from "../shared/text";
 import { mutation, query } from "./_generated/server";
 import { addDays, aud, emit, getMeta, guard, setMeta, todayAU } from "./lib";
@@ -255,6 +257,7 @@ export const finishShopRun = mutation({
     const perSet = new Map<string, { items: number; inStock: number; from: number }>();
     const itemWatch = new Map((await ctx.db.query("watches").collect()).filter((w) => w.kind === "item").map((w) => [w.key, w]));
     const existing = new Map((await ctx.db.query("items").collect()).map((i) => [i.key, i]));
+    const setRows = new Map((await ctx.db.query("sets").collect()).map((s) => [s.key, s]));
     for (const [key, offers] of byItem) {
       // One price per shop: its cheapest in-stock listing, otherwise its cheapest listing.
       const perShop = new Map<string, { price: number; open: boolean }>();
@@ -295,6 +298,29 @@ export const finishShopRun = mutation({
       points.push({ d, avg, low, shops: open.length });
       if (h) await ctx.db.patch(h._id, { points: points.slice(-HISTORY_DAYS) });
       else await ctx.db.insert("itemHistory", { itemKey: key, points });
+
+      // Facts for the forecasting model. A failure here must never stop the price rebuild.
+      try {
+        const prev = await ctx.db.query("itemFacts").withIndex("by_item", (q) => q.eq("itemKey", key)).first();
+        const set = setRows.get(first.setKey);
+        const facts = deriveItemFacts({
+          today: d,
+          name: first.name,
+          kind: first.kind,
+          titles: offers.map((o) => o.title),
+          offers: offers.map((o) => ({ shopId: o.shopId, price: o.price, releaseDate: o.releaseDate })),
+          history: points.slice(-90),
+          setReleaseDate: set?.releaseDate,
+          setKind: set?.kind,
+          shopsTracked: SHOPS.length,
+          previous: prev,
+        });
+        const factsRow = { itemKey: key, setKey: first.setKey, ...facts, updatedAt: now };
+        if (prev) await ctx.db.replace(prev._id, factsRow);
+        else await ctx.db.insert("itemFacts", factsRow);
+      } catch (e) {
+        console.error("itemFacts failed for", key, e);
+      }
 
       const s = perSet.get(first.setKey) ?? { items: 0, inStock: 0, from: Infinity };
       s.items++;
