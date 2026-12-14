@@ -9,3 +9,8 @@ dist
 .DS_Store
 /.swc
 .ingest-secret*
+
+# Phase 1 seed data (downloaded, not committed)
+data/seed/
+__pycache__/
+.pytest_cache/
