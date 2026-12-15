@@ -28,29 +28,33 @@ def bucket(age: int) -> int:
     return max(0, age) // BUCKET_DAYS
 
 
-def samples(ctx: Context, meta: dict[int, dict], horizon: int, kind: str | None, b: int, exclude: int | None) -> list[float]:
+def samples(ctx: Context, meta: dict[int, dict], horizon: int, kind: str | None, b: int, exclude: int | None = None) -> list[float]:
     """Log changes over `horizon` days, from products of `kind` (any kind if None) that were in age band `b` when
-    the change began, using only changes that had finished by the origin."""
+    the change began, using only changes that had finished by the origin. Worked out once per origin and shared."""
+    key = ("lifecycle", horizon, kind, b)
+    if key in ctx.cache:
+        return ctx.cache[key]
     out: list[float] = []
-    for pid, s in ctx.known.items():
-        if pid == exclude or len(s) < 2:
-            continue
+    for pid, n in ctx.end.items():
         m = meta.get(pid)
-        if not m or (kind is not None and m["kind"] != kind):
+        if n < 2 or not m or (kind is not None and m["kind"] != kind):
             continue
-        dates = [d for d, _ in s]
-        step = max(1, len(s) // 60)
-        for d, p in s[::step]:
+        s, dates = ctx.series[pid], ctx._dates[pid]
+        step = max(1, n // 60)
+        for i in range(0, n, step):
+            d, p = s[i]
             a = age_days(m["release_date"], d)
             if a is None or bucket(a) != b:
                 continue
             end = add_days(d, horizon)
             if end > ctx.origin:
                 break
-            j = bisect_right(dates, end) - 1
-            if j >= 0 and dates[j] > d:
+            j = bisect_right(dates, end, 0, n) - 1
+            if j > i:
                 out.append(math.log(s[j][1] / p))
-    return sorted(out)
+    out.sort()
+    ctx.cache[key] = out
+    return out
 
 
 def lifecycle_quantiles(ctx: Context, meta: dict[int, dict], pid: int, horizon: int, last_date: str) -> tuple[dict[float, float], int, str] | None:
