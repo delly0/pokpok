@@ -25,6 +25,9 @@ Series = list[tuple[str, float]]  # (iso date, AUD price), oldest first
 Forecaster = Callable[[Series, int, "Context"], dict[float, float] | None]
 
 
+LOWS: dict[int, list[float | None]] = {}
+
+
 def load_rows(sealed_csv: Path, fx_csv: Path) -> dict[int, list[dict]]:
     """AUD market and cheapest-listing price per day for each sealed product. A product with several printings
     keeps the one with the most days of data."""
@@ -53,6 +56,8 @@ def load_rows(sealed_csv: Path, fx_csv: Path) -> dict[int, list[dict]]:
 def load_series(sealed_csv: Path, fx_csv: Path, clean: bool = False) -> dict[int, Series]:
     """AUD market price per day for each sealed product. With clean=True, single-sale noise is removed (clean.py)."""
     rows = load_rows(sealed_csv, fx_csv)
+    LOWS.clear()
+    LOWS.update({pid: [r["low"] for r in rs] for pid, rs in rows.items()})  # cheapest listing, aligned with each series
     if clean:
         from clean import clean_all
 
@@ -84,6 +89,11 @@ def quantile(sorted_vals: list[float], q: float) -> float:
     pos = q * (len(sorted_vals) - 1)
     lo, hi = math.floor(pos), math.ceil(pos)
     return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (pos - lo)
+
+
+def days_between(a: str, b: str) -> int:
+    """Days from b to a (positive when a is later)."""
+    return (date.fromisoformat(a) - date.fromisoformat(b)).days
 
 
 def add_days(iso: str, n: int) -> str:
