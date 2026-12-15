@@ -101,3 +101,9 @@ def test_cleaning_flags_an_absurd_price():
     r = [{"date": h.add_days("2025-01-01", i), "market": 50.0 if i != 6 else 100000.0, "low": None, "group": 1} for i in range(12)]
     s, f = clean.clean_product(r, {})
     assert s[6][1] == 50.0 and f[0]["why"] == "absurd"
+
+
+def test_only_sealed_drops_cards_and_unknown_kinds():
+    series = {1: walk(), 2: walk(seed=2), 3: walk(seed=3), 4: walk(seed=4)}
+    meta = {1: {"kind": "Elite Trainer Box"}, 2: {"kind": "Other"}, 3: {"kind": "Case"}}
+    assert set(h.only_sealed(series, meta)) == {1}
