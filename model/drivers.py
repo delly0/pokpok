@@ -64,6 +64,7 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
             a = age_days(m["release_date"], o)
             if a is None:
                 continue
+            a = max(a, 0)  # prices listed before the release date count as age 0
             p30 = at_or_before(dates, s, n, h.add_days(o, -30))
             p90 = at_or_before(dates, s, n, h.add_days(o, -90))
             w180 = [p for d, p in s[:n] if d >= h.add_days(o, -180)]

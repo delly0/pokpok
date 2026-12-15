@@ -131,3 +131,13 @@ def test_drivers_pipeline_runs_and_a_real_signal_helps():
     assert base and full
     s0, s1 = drivers.score(base), drivers.score(full)
     assert s0 and s1 and 0.4 < s1[1] <= 1.0
+
+
+def test_drivers_handle_prices_listed_before_release():
+    import drivers
+
+    series, m = _world(n=15)
+    for pid in m:
+        m[pid]["release_date"] = h.add_days(m[pid]["release_date"], 60)  # some prices now predate the release
+    table = drivers.build_table(series, m)
+    assert table["rows"] and all(r["age"] >= 0 for r in table["rows"])
