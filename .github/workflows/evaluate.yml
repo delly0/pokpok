@@ -9,6 +9,9 @@ on:
       gate_day:
         description: "Archive day to compare with the Team Rocket export, written YYYY-MM-DD"
         default: "2026-12-02"
+permissions:
+  actions: read
+  contents: read
 jobs:
   evaluate:
     runs-on: ubuntu-latest
