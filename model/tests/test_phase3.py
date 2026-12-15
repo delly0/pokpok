@@ -101,3 +101,33 @@ def test_analogs_return_closest_same_kind_products():
     out = analogs.analog_outcomes(ctx, m, 0, 91, "2025-01-01", k=5)
     assert 0 < len(out) <= 5 and all("ratio" in x for x in out)
     assert out == sorted(out, key=lambda x: x["age_gap_days"])
+
+
+def test_quantile_regression_recovers_a_known_relationship():
+    import numpy as np
+
+    import drivers
+
+    rnd = np.random.default_rng(0)
+    x = rnd.normal(size=4000)
+    y = 0.5 * x + rnd.normal(size=4000) * 0.2
+    X = np.column_stack([np.ones(4000), x])
+    b50 = drivers.fit_quantile(X, y, 0.5, lam=0.0)
+    b10 = drivers.fit_quantile(X, y, 0.1, lam=0.0)
+    b90 = drivers.fit_quantile(X, y, 0.9, lam=0.0)
+    assert abs(b50[1] - 0.5) < 0.03 and abs(b50[0]) < 0.03
+    assert b10[0] < b50[0] < b90[0]
+    assert 0.76 < np.mean((y >= X @ b10) & (y <= X @ b90)) < 0.84
+
+
+def test_drivers_pipeline_runs_and_a_real_signal_helps():
+    import drivers
+
+    series, m = _world(n=40)
+    table = drivers.build_table(series, m)
+    assert len(table["rows"]) > 400
+    base = drivers.walk_forward(table, "3 months", 91, [], False)
+    full = drivers.walk_forward(table, "3 months", 91, ["age", "mom30", "mom90", "noise"], False)
+    assert base and full
+    s0, s1 = drivers.score(base), drivers.score(full)
+    assert s0 and s1 and 0.4 < s1[1] <= 1.0
