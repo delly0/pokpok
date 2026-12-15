@@ -1,6 +1,6 @@
 """The phase 1 gate: does one archive day carry the same sealed products and prices as the live feed?
 
-    python model/check_day.py data/seed/days/2026-12-02.csv path/to/live-export.csv
+    python model/check_day.py data/seed/sealed_prices.csv path/to/live-export.csv 2026-12-02
 
 The live export is a TCGCSV products+prices join (like the Team Rocket CSV). Prints how many sealed products the
 export has, how many have a usable market price, and which of them appear in the archive day. Exit 0 only if
@@ -15,10 +15,10 @@ from pathlib import Path
 from seed import export_sealed, usable
 
 
-def check(day_csv: Path, export_csv: Path) -> dict:
+def check(day_csv: Path, export_csv: Path, day: str | None = None) -> dict:
     live = export_sealed(export_csv)
     with day_csv.open(newline="") as f:
-        arch = {int(r["product_id"]): r for r in csv.DictReader(f)}
+        arch = {int(r["product_id"]): r for r in csv.DictReader(f) if day is None or r["date"] == day}
     ok = [r for r in live if usable(r)]
     missing = [r["name"] for r in ok if r["product_id"] not in arch]
     return {
@@ -31,7 +31,7 @@ def check(day_csv: Path, export_csv: Path) -> dict:
 
 
 if __name__ == "__main__":
-    res = check(Path(sys.argv[1]), Path(sys.argv[2]))
+    res = check(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)
     for k, v in res.items():
         print(f"{k}: {v}")
     raise SystemExit(0 if res["pass"] else 1)
