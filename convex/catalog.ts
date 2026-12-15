@@ -136,3 +136,22 @@ export const feed = query({
   args: {},
   handler: async (ctx) => (await ctx.db.query("events").withIndex("by_at").order("desc").take(40)).map(({ dedupe, ...e }) => e),
 });
+
+// What the forecasting model learns from: one light row per item, derived by the scraper (shared/facts.ts).
+export const factsExport = query({
+  args: {},
+  handler: async (ctx) =>
+    (await ctx.db.query("itemFacts").collect()).map((f) => ({
+      itemKey: f.itemKey,
+      setKey: f.setKey,
+      rrp: f.rrp,
+      rrpSure: f.rrpSure,
+      packs: f.packs,
+      special: f.special,
+      oop: f.oop,
+      oopSince: f.oopSince ?? null,
+      reprints: f.reprints.length,
+      releaseDate: f.releaseDate,
+      firstSeen: f.firstSeen,
+    })),
+});

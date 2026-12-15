@@ -157,3 +157,15 @@ def test_trees_pipeline_runs_and_calibration_shift_is_sane():
     shift = trees.cqr_shift(y, np.full(2000, -0.1), np.full(2000, 0.1))
     assert shift > 0.5  # a far-too-narrow range must be widened a lot
     assert abs(trees.cqr_shift(y, np.full(2000, -1.2816), np.full(2000, 1.2816))) < 0.1  # a correct one barely moves
+
+
+def test_facts_join_and_signals():
+    import facts
+
+    assert facts.item_key(3, 23353, "Elite Trainer Box") == "en:23353|elite-trainer-box"
+    assert facts.item_key(85, 9, "Build & Battle") == "ja:9|build-battle"
+    assert facts.item_key(3, 1, "Tin") is None  # not a standard kind, so no shared item key
+    table = {"en:23353|elite-trainer-box": {"rrp": "80", "packs": "9", "special": "false"}}
+    sig = facts.signals_for(table, 3, 23353, "Elite Trainer Box", 100.0)
+    assert abs(sig["vs_rrp"] - 0.2231) < 0.001 and sig["packs"] == 9 and sig["special_fact"] == 0.0
+    assert facts.signals_for(table, 3, 1, "Tin", 10.0)["vs_rrp"] != facts.signals_for(table, 3, 1, "Tin", 10.0)["vs_rrp"]  # NaN when unknown

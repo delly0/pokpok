@@ -47,7 +47,7 @@ def at_or_before(dates: list[str], s: h.Series, n: int, iso: str) -> float | Non
     return s[i][1] if i >= 0 else None
 
 
-def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 30) -> dict:
+def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 30, facts: dict | None = None) -> dict:
     """One row per (forecast date, product): signals known at that date, and what the price did next over each horizon."""
     release_dates = sorted({m["release_date"] for m in meta.values() if m.get("release_date")})
     kinds = sorted({meta[p]["kind"] for p in series if p in meta})
@@ -81,8 +81,14 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
                 tgt = h.add_days(o, hd)
                 out = h.outcome_at(ctx, pid, tgt)
                 ys[name] = math.log(out[0] / last) if out and last > 0 else float("nan")
+            fx = {}
+            if facts is not None:
+                import facts as fmod
+
+                fx = fmod.signals_for(facts, m.get("category"), m.get("group_id"), m["kind"], last)
             cur.append(
                 {
+                    **fx,
                     "origin": o, "pid": pid, "kind": m["kind"], "last": last, "age_band": bucket(a),
                     "age": math.log1p(a / 30), "mom30": log_ratio(last, p30) if p30 else 0.0, "mom90": log_ratio(last, p90) if p90 else 0.0,
                     "off_high": log_ratio(last, max(w180)), "off_low": log_ratio(last, min(w180)),

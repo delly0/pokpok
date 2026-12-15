@@ -21,6 +21,7 @@ import harness as h
 from meta import load_meta
 
 SIGNALS = [c for cs in d.GROUPS.values() for c in cs]
+FACT_SIGNALS = ["vs_rrp", "packs", "price_per_pack", "special_fact"]
 CAL_DAYS = 120  # the newest training rows are held out to calibrate the range
 
 
@@ -35,9 +36,10 @@ def fit_trees(X: np.ndarray, y: np.ndarray, kind_col: int) -> dict[float, HistGr
     return models
 
 
-def matrix(rows: list[dict], kinds: list[str]) -> np.ndarray:
+def matrix(rows: list[dict], kinds: list[str], signals: list[str] | None = None) -> np.ndarray:
     idx = {k: i for i, k in enumerate(kinds)}
-    return np.array([[r[c] for c in SIGNALS] + [idx.get(r["kind"], 0)] for r in rows], dtype=float)
+    cols = SIGNALS if signals is None else signals
+    return np.array([[r.get(c, float("nan")) for c in cols] + [idx.get(r["kind"], 0)] for r in rows], dtype=float)
 
 
 def cqr_shift(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, alpha: float = 0.2) -> float:
@@ -47,7 +49,7 @@ def cqr_shift(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, alpha: float = 0.2)
     return float(np.sort(scores)[max(k, 0)])
 
 
-def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit_every: int = 3) -> list[dict]:
+def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit_every: int = 3, signals: list[str] | None = None) -> list[dict]:
     rows, kinds = table["rows"], table["kinds"]
     key = "y_" + horizon_name
     out: list[dict] = []
@@ -67,16 +69,16 @@ def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit
                 continue
             yf = np.array([r[key] for r in fit])
             lo_c, hi_c = np.percentile(yf, [1, 99])
-            kc = len(SIGNALS)
-            models = fit_trees(matrix(fit, kinds), np.clip(yf, lo_c, hi_c), kc)
+            kc = len(SIGNALS if signals is None else signals)
+            models = fit_trees(matrix(fit, kinds, signals), np.clip(yf, lo_c, hi_c), kc)
             shift = 0.0
             if len(cal) >= 300:
-                P = np.sort(np.stack([models[t].predict(matrix(cal, kinds)) for t in d.Q], axis=1), axis=1)
+                P = np.sort(np.stack([models[t].predict(matrix(cal, kinds, signals)) for t in d.Q], axis=1), axis=1)
                 shift = cqr_shift(np.array([r[key] for r in cal]), P[:, 0], P[:, 2])
-            tr = float(np.mean(d.pin(0.5, np.clip(yf, lo_c, hi_c), models[0.5].predict(matrix(fit, kinds)))))
+            tr = float(np.mean(d.pin(0.5, np.clip(yf, lo_c, hi_c), models[0.5].predict(matrix(fit, kinds, signals)))))
             state = (models, shift, tr)
         models, shift, tr = state
-        P = np.sort(np.stack([models[t].predict(matrix(test, kinds)) for t in d.Q], axis=1), axis=1)
+        P = np.sort(np.stack([models[t].predict(matrix(test, kinds, signals)) for t in d.Q], axis=1), axis=1)
         P[:, 0] -= shift
         P[:, 2] += shift
         for r, p in zip(test, P):
@@ -86,10 +88,20 @@ def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit
 
 def main(argv: list[str]) -> int:
     use_clean = "--clean" in argv
+    facts = None
+    if "--facts" in argv:
+        import facts as fmod
+
+        i = argv.index("--facts")
+        facts = fmod.load(Path(argv[i + 1]))
+        argv = argv[:i] + argv[i + 2 :]
     argv = [a for a in argv if a != "--clean"]
     meta = load_meta(Path(argv[3]))
     series = h.only_sealed(h.load_series(Path(argv[1]), Path(argv[2]), clean=use_clean), meta)
-    table = d.build_table(series, meta)
+    table = d.build_table(series, meta, facts=facts)
+    if facts is not None:
+        have = sum(1 for r in table["rows"] if r.get("vs_rrp") == r.get("vs_rrp"))
+        print(f"item facts: {len(facts)} items; {have} of {len(table['rows'])} forecast rows have a recommended price")
     d.GROUPS["kind"] = []
     print(f"{len(series)} products, {len(table['rows'])} forecast rows ({'cleaned' if use_clean else 'raw'})")
     best = d.GROUPS["listings"] + d.GROUPS["own level"] + ["mom30", "mom90", "noise", "age"]
@@ -101,11 +113,13 @@ def main(argv: list[str]) -> int:
             "trees": walk_forward(table, hname, hd, False),
             "trees + calibrated range": walk_forward(table, hname, hd, True),
         }
+        if facts is not None:
+            runs["trees + facts + calibrated"] = walk_forward(table, hname, hd, True, signals=SIGNALS + FACT_SIGNALS)
         for name, preds in runs.items():
             s, k = d.score(preds), d.score(preds, lambda r: r["kind"] in d.KEY_KINDS)
             if s:
                 print(f"  {name:28s} all {s[0]:.3f} cover {s[1]:.0%} n={s[2]:6d} | boxes+ETBs " + (f"{k[0]:.3f} cover {k[1]:.0%}" if k else "n/a") + f" | train {s[3]:.3f}")
-        final = runs["trees + calibrated range"]
+        final = runs.get("trees + facts + calibrated") or runs["trees + calibrated range"]
         base = runs["pooled average (no signals)"]
         if final:
             print("  by kind (pooled -> trees+calibrated): pinball, coverage")
