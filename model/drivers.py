@@ -32,6 +32,7 @@ GROUPS: dict[str, list[str]] = {
     "market": ["idx30", "idx90"],
     "vs peers": ["rel_peers"],
     "listings": ["low_gap"],
+    "own level": ["hist_med", "vs_first"],
     "new releases": ["since_release", "recent_sets"],
     "kind": [],  # filled in from the data
 }
@@ -72,6 +73,9 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
             lows = (h.LOWS.get(pid) or [])[max(0, n - 7) : n]
             lows = [x for x in lows if x]
             gap = log_ratio(statistics.median(lows), last) if lows else 0.0
+            hist = [p for _, p in s[:n]]
+            hist_med = log_ratio(last, statistics.median(hist))
+            vs_first = log_ratio(last, hist[0])
             ys = {}
             for name, hd in HORIZONS.items():
                 tgt = h.add_days(o, hd)
@@ -82,7 +86,7 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
                     "origin": o, "pid": pid, "kind": m["kind"], "last": last, "age_band": bucket(a),
                     "age": math.log1p(a / 30), "mom30": log_ratio(last, p30) if p30 else 0.0, "mom90": log_ratio(last, p90) if p90 else 0.0,
                     "off_high": log_ratio(last, max(w180)), "off_low": log_ratio(last, min(w180)),
-                    "noise": statistics.pstdev(recent) if len(recent) > 2 else 0.0, "low_gap": gap, **{"y_" + k: v for k, v in ys.items()},
+                    "noise": statistics.pstdev(recent) if len(recent) > 2 else 0.0, "low_gap": gap, "hist_med": hist_med, "vs_first": vs_first, **{"y_" + k: v for k, v in ys.items()},
                 }
             )
         if not cur:
@@ -113,7 +117,7 @@ def design(rows: list[dict], cols: list[str], kinds: list[str], with_kind: bool)
     return np.array(X, dtype=float)
 
 
-def fit_quantile(X: np.ndarray, y: np.ndarray, tau: float, lam: float = 5.0, iters: int = 40) -> np.ndarray:
+def fit_quantile(X: np.ndarray, y: np.ndarray, tau: float, lam: float = 300.0, iters: int = 40) -> np.ndarray:
     """Ridge-penalised linear quantile regression by iteratively reweighted least squares. The intercept is not penalised."""
     pen = np.eye(X.shape[1]) * lam
     pen[0, 0] = 0.0
@@ -155,15 +159,25 @@ def walk_forward(table: dict, horizon_name: str, hd: int, cols: list[str], with_
             if len(train) < 500:
                 continue
             Xtr, ytr = design(train, cols, kinds, with_kind), np.array([r[key] for r in train])
-            Xtr, _ = scale_cols(Xtr, Xtr[:1])
-            mu, sd = design(train, cols, kinds, with_kind)[:, 1:].mean(0), design(train, cols, kinds, with_kind)[:, 1:].std(0) + 1e-9
-            betas = ({tau: fit_quantile(Xtr, ytr, tau) for tau in Q}, mu, sd)
-        b, mu, sd = betas
+            nc = len(cols)
+            # Winsorise: extreme signals and outcomes are clipped to the 1st-99th percentile of the training data.
+            lo, hi = np.percentile(Xtr[:, 1 : 1 + nc], 1, axis=0), np.percentile(Xtr[:, 1 : 1 + nc], 99, axis=0)
+            Xtr[:, 1 : 1 + nc] = np.clip(Xtr[:, 1 : 1 + nc], lo, hi)
+            ylo, yhi = np.percentile(ytr, [1, 99])
+            ytr = np.clip(ytr, ylo, yhi)
+            mu, sd = Xtr[:, 1:].mean(0), Xtr[:, 1:].std(0) + 1e-9
+            Xs = Xtr.copy()
+            Xs[:, 1:] = (Xtr[:, 1:] - mu) / sd
+            bs = {tau: fit_quantile(Xs, ytr, tau) for tau in Q}
+            tr_loss = float(np.mean(pin(0.5, ytr, Xs @ bs[0.5])))
+            betas = (bs, mu, sd, lo, hi, nc, tr_loss)
+        b, mu, sd, lo, hi, nc, tr_loss = betas
         X = design(test, cols, kinds, with_kind)
+        X[:, 1 : 1 + nc] = np.clip(X[:, 1 : 1 + nc], lo, hi)
         X[:, 1:] = (X[:, 1:] - mu) / sd
         preds = np.sort(np.stack([X @ b[tau] for tau in Q], axis=1), axis=1)
         for r, p in zip(test, preds):
-            out.append({"origin": o, "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": p})
+            out.append({"origin": o, "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": p, "train": tr_loss})
     return out
 
 
@@ -176,7 +190,7 @@ def score(preds: list[dict], subset=lambda r: True) -> tuple[float, float, int] 
     # median pinball as a share of the current price (same measure as the earlier runs)
     loss = float(np.mean([pin(0.5, y, P[:, 1]) * 1.0]))
     cover = float(np.mean((y >= P[:, 0]) & (y <= P[:, 2])))
-    return loss, cover, len(rs)
+    return loss, cover, len(rs), float(np.mean([r["train"] for r in rs]))
 
 
 BAND = lambda r: "under A$20" if r["last"] < 20 else "A$20-60" if r["last"] < 60 else "A$60-150" if r["last"] < 150 else "over A$150"
@@ -198,6 +212,8 @@ def main(argv: list[str]) -> int:
             configs[f"+ {g}"] = (cols, g == "kind")
         allcols = [c for g, cs in GROUPS.items() for c in cs]
         configs["all drivers"] = (allcols, True)
+        configs["best: listings+momentum+own level"] = (GROUPS["listings"] + GROUPS["own level"] + ["mom30", "mom90"], False)
+        configs["best + noise + age"] = (GROUPS["listings"] + GROUPS["own level"] + ["mom30", "mom90", "noise", "age"], False)
         results = {}
         for name, (cols, wk) in configs.items():
             preds = walk_forward(table, hname, hd, cols, wk)
@@ -205,7 +221,7 @@ def main(argv: list[str]) -> int:
             s = score(preds)
             k = score(preds, lambda r: r["kind"] in KEY_KINDS)
             if s:
-                print(f"  {name:26s} all {s[0]:.3f} cover {s[1]:.0%} n={s[2]:6d} | boxes+ETBs " + (f"{k[0]:.3f} cover {k[1]:.0%} n={k[2]}" if k else "n/a"))
+                print(f"  {name:26s} all {s[0]:.3f} cover {s[1]:.0%} n={s[2]:6d} | boxes+ETBs " + (f"{k[0]:.3f} cover {k[1]:.0%} n={k[2]}" if k else "n/a") + f" | train {s[3]:.3f}")
         base, full = results["nothing (pooled average)"], results["all drivers"]
         if full:
             print("  by kind (all drivers vs nothing): pinball, coverage")
