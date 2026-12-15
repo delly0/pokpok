@@ -18,6 +18,10 @@ from meta import load_meta
 def main(argv: list[str]) -> int:
     rows = h.load_rows(Path(argv[1]), Path(argv[2]))
     meta = load_meta(Path(argv[3])) if len(argv) > 3 else {}
+    if meta:
+        kinds = Counter(m["kind"] for m in meta.values())
+        print("all listed 'sealed' products by kind (before filtering):", dict(kinds.most_common()))
+        rows = {pid: r for pid, r in rows.items() if meta.get(pid, {}).get("kind") in h.SEALED_KINDS}
     n_rows = sum(len(r) for r in rows.values())
     series, report = clean_all(rows)
     flagged = [(pid, f) for pid, fs in report.items() for f in fs]

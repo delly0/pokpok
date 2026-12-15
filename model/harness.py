@@ -60,6 +60,19 @@ def load_series(sealed_csv: Path, fx_csv: Path, clean: bool = False) -> dict[int
     return {pid: [(r["date"], r["market"]) for r in rs] for pid, rs in rows.items()}
 
 
+# Product kinds that are real sealed product. TCGplayer lists many cards with no card number (energies, old trainers,
+# code cards) beside sealed product; the first scoring run included them, and half of its "sealed" products were kind
+# "Other". Cases and displays are multi-unit lots, left out as the app leaves them out.
+SEALED_KINDS = {
+    "Elite Trainer Box", "Booster Box", "Booster Bundle", "Ultra Premium Collection", "Build & Battle", "Battle Deck",
+    "Mini Tin", "Tin", "Blister", "Booster Pack", "Collection",
+}
+
+
+def only_sealed(series: dict[int, Series], meta: dict[int, dict]) -> dict[int, Series]:
+    return {pid: s for pid, s in series.items() if meta.get(pid, {}).get("kind") in SEALED_KINDS}
+
+
 def pinball(q: float, y: float, pred: float) -> float:
     """Penalty for a quantile forecast: under-forecasts cost q per unit, over-forecasts cost (1 - q)."""
     return q * (y - pred) if y >= pred else (1 - q) * (pred - y)
@@ -248,6 +261,10 @@ def main(argv: list[str]) -> int:
     use_clean = "--clean" in argv
     argv = [a for a in argv if a != "--clean"]
     series = load_series(Path(argv[1]), Path(argv[2]), clean=use_clean)
+    if len(argv) > 3:
+        from meta import load_meta
+
+        series = only_sealed(series, load_meta(Path(argv[3])))
     print(f"{len(series)} sealed products with a market price" + (" (cleaned)" if use_clean else " (raw)"))
     print("products testable at each horizon:", coverage_report(series))
     for hname, h in HORIZONS.items():

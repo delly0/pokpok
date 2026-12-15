@@ -21,7 +21,7 @@ def main(argv: list[str]) -> int:
     argv = [a for a in argv if a != "--clean"]
     series = h.load_series(Path(argv[1]), Path(argv[2]), clean=use_clean)
     meta = load_meta(Path(argv[3]))
-    series = {pid: s for pid, s in series.items() if pid in meta}
+    series = h.only_sealed({pid: s for pid, s in series.items() if pid in meta}, meta)
     print(f"{len(series)} sealed products with prices and metadata")
     methods = {**h.BASELINES, "lifecycle": lifecycle.make_forecaster(meta)}
     for hname, hd in h.HORIZONS.items():
