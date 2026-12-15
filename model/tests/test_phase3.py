@@ -141,3 +141,19 @@ def test_drivers_handle_prices_listed_before_release():
         m[pid]["release_date"] = h.add_days(m[pid]["release_date"], 60)  # some prices now predate the release
     table = drivers.build_table(series, m)
     assert table["rows"] and all(r["age"] >= 0 for r in table["rows"])
+
+
+def test_trees_pipeline_runs_and_calibration_shift_is_sane():
+    import numpy as np
+
+    import trees
+
+    series, m = _world(n=120)
+    table = trees.d.build_table(series, m)
+    preds = trees.walk_forward(table, "3 months", 91, False)
+    assert preds and all(p["p"][0] <= p["p"][1] <= p["p"][2] for p in preds)
+    rnd = np.random.default_rng(1)
+    y = rnd.normal(size=2000)
+    shift = trees.cqr_shift(y, np.full(2000, -0.1), np.full(2000, 0.1))
+    assert shift > 0.5  # a far-too-narrow range must be widened a lot
+    assert abs(trees.cqr_shift(y, np.full(2000, -1.2816), np.full(2000, 1.2816))) < 0.1  # a correct one barely moves
