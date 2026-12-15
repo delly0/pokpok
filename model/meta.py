@@ -28,6 +28,8 @@ SPECIAL = re.compile(r"\b(pok[eé]mon center|premium|anniversary|celebration|col
 
 
 def kind_of(name: str) -> str:
+    if re.match(r"\s*code card", name, re.I):
+        return "Other"  # a digital code, not a box: the app drops these too
     for kind, rx in KINDS:
         if rx.search(name):
             return kind

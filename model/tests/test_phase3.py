@@ -18,6 +18,7 @@ def test_kind_of_names_standard_products():
     assert meta.kind_of("Team Rocket Booster Box [1st Edition]") == "Booster Box"
     assert meta.kind_of("Pokemon Center Ultra Premium Collection") == "Ultra Premium Collection"
     assert meta.kind_of("Mystery thing") == "Other"
+    assert meta.kind_of("Code Card - Perfect Order Booster Bundle") == "Other"
 
 
 def test_release_dates_skip_undated_groups():
