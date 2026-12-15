@@ -25,11 +25,11 @@ Series = list[tuple[str, float]]  # (iso date, AUD price), oldest first
 Forecaster = Callable[[Series, int, "Context"], dict[float, float] | None]
 
 
-def load_series(sealed_csv: Path, fx_csv: Path) -> dict[int, Series]:
-    """AUD market price per day for each sealed product, from rows that have a market price.
-    A product with several printings keeps the one with the most days of data."""
+def load_rows(sealed_csv: Path, fx_csv: Path) -> dict[int, list[dict]]:
+    """AUD market and cheapest-listing price per day for each sealed product. A product with several printings
+    keeps the one with the most days of data."""
     fx = {r["date"]: float(r["aud_per_usd"]) for r in csv.DictReader(fx_csv.open(newline=""))}
-    per: dict[tuple[int, str], Series] = defaultdict(list)
+    per: dict[tuple[int, str], list[dict]] = defaultdict(list)
     with sealed_csv.open(newline="") as f:
         for r in csv.DictReader(f):
             m, d = r["marketPrice"], r["date"]
@@ -38,13 +38,26 @@ def load_series(sealed_csv: Path, fx_csv: Path) -> dict[int, Series]:
             usd = float(m)
             if usd <= 0:
                 continue
-            per[(int(r["product_id"]), r["subtype"])].append((d, round(usd * fx[d], 2)))
-    best: dict[int, Series] = {}
-    for (pid, _), s in per.items():
-        s.sort()
-        if pid not in best or len(s) > len(best[pid]):
-            best[pid] = s
+            low = float(r["lowPrice"]) * fx[d] if r.get("lowPrice") else None
+            per[(int(r["product_id"]), r["subtype"])].append(
+                {"date": d, "market": round(usd * fx[d], 2), "low": round(low, 2) if low else None, "group": int(r["group_id"])}
+            )
+    best: dict[int, list[dict]] = {}
+    for (pid, _), rows in per.items():
+        rows.sort(key=lambda x: x["date"])
+        if pid not in best or len(rows) > len(best[pid]):
+            best[pid] = rows
     return best
+
+
+def load_series(sealed_csv: Path, fx_csv: Path, clean: bool = False) -> dict[int, Series]:
+    """AUD market price per day for each sealed product. With clean=True, single-sale noise is removed (clean.py)."""
+    rows = load_rows(sealed_csv, fx_csv)
+    if clean:
+        from clean import clean_all
+
+        return clean_all(rows)[0]
+    return {pid: [(r["date"], r["market"]) for r in rs] for pid, rs in rows.items()}
 
 
 def pinball(q: float, y: float, pred: float) -> float:
@@ -232,8 +245,10 @@ def coverage_report(all_series: dict[int, Series]) -> dict[str, int]:
 
 
 def main(argv: list[str]) -> int:
-    series = load_series(Path(argv[1]), Path(argv[2]))
-    print(f"{len(series)} sealed products with a market price")
+    use_clean = "--clean" in argv
+    argv = [a for a in argv if a != "--clean"]
+    series = load_series(Path(argv[1]), Path(argv[2]), clean=use_clean)
+    print(f"{len(series)} sealed products with a market price" + (" (cleaned)" if use_clean else " (raw)"))
     print("products testable at each horizon:", coverage_report(series))
     for hname, h in HORIZONS.items():
         print(f"\n{hname}")

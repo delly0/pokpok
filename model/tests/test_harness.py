@@ -71,3 +71,33 @@ def test_load_series_converts_to_aud_and_skips_blank_prices(tmp_path):
     (tmp_path / "fx.csv").write_text("date,aud_per_usd\n2024-02-08,1.5\n2024-02-09,1.5\n2024-02-10,1.6\n")
     s = h.load_series(tmp_path / "s.csv", tmp_path / "fx.csv")
     assert s[7] == [("2024-02-08", 150.0), ("2024-02-10", 176.0)]
+
+
+def test_cleaning_removes_a_one_day_spike_and_keeps_a_lasting_move():
+    import clean
+
+    def rows(prices, lows=None):
+        return [{"date": h.add_days("2025-01-01", i), "market": p, "low": (lows or prices)[i], "group": 1} for i, p in enumerate(prices)]
+
+    spike = [100] * 10 + [300] + [100] * 10
+    s, f = clean.clean_product(rows(spike, [100] * 21), {})
+    assert [p for _, p in s][10] == 100 and len(f) == 1 and f[0]["why"] == "market-only jump"
+    lasting = [100] * 10 + [300] * 10
+    s2, _ = clean.clean_product(rows(lasting, lasting), {})
+    assert [p for _, p in s2][-1] == 300  # the cheapest listing moved too, so it is real
+
+
+def test_cleaning_keeps_a_jump_when_the_whole_set_moves():
+    import clean
+
+    prods = {i: [{"date": h.add_days("2025-01-01", k), "market": 100.0 if k < 10 else 200.0, "low": None, "group": 7} for k in range(14)] for i in range(5)}
+    series, report = clean.clean_all(prods)
+    assert not report and series[0][10][1] == 200.0
+
+
+def test_cleaning_flags_an_absurd_price():
+    import clean
+
+    r = [{"date": h.add_days("2025-01-01", i), "market": 50.0 if i != 6 else 100000.0, "low": None, "group": 1} for i in range(12)]
+    s, f = clean.clean_product(r, {})
+    assert s[6][1] == 50.0 and f[0]["why"] == "absurd"

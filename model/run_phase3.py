@@ -17,7 +17,9 @@ from meta import load_meta
 
 
 def main(argv: list[str]) -> int:
-    series = h.load_series(Path(argv[1]), Path(argv[2]))
+    use_clean = "--clean" in argv
+    argv = [a for a in argv if a != "--clean"]
+    series = h.load_series(Path(argv[1]), Path(argv[2]), clean=use_clean)
     meta = load_meta(Path(argv[3]))
     series = {pid: s for pid, s in series.items() if pid in meta}
     print(f"{len(series)} sealed products with prices and metadata")
