@@ -37,11 +37,17 @@ jobs:
       - name: Product facts
         run: python model/meta.py data/seed/products.csv
         env: { PYTHONPATH: model }
+      - name: Where the price jumps are, and what cleaning changes
+        run: python model/spikes.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv | tee spikes.txt
+        env: { PYTHONPATH: model }
+      - name: Phase 2 baselines on cleaned prices
+        run: python model/harness.py data/seed/sealed_prices.csv data/seed/fx.csv --clean | tee baselines_clean.txt
+        env: { PYTHONPATH: model }
       - name: Phase 2 baselines
         run: python model/harness.py data/seed/sealed_prices.csv data/seed/fx.csv | tee baselines.txt
         env: { PYTHONPATH: model }
-      - name: Phase 3 lifecycle vs baselines
-        run: python model/run_phase3.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv | tee phase3.txt
+      - name: Phase 3 lifecycle vs baselines, cleaned prices
+        run: python model/run_phase3.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv --clean | tee phase3_clean.txt
         env: { PYTHONPATH: model }
       - uses: actions/upload-artifact@v4
         with:
@@ -49,5 +55,7 @@ jobs:
           path: |
             gate.txt
             baselines.txt
-            phase3.txt
+            phase3_clean.txt
+            baselines_clean.txt
+            spikes.txt
             data/seed/products.csv
