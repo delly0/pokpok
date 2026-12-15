@@ -1,0 +1,50 @@
+# Scores the forecasting model on the backfilled data. Run by hand from the Actions tab; needs no secrets.
+name: evaluate-model
+on:
+  workflow_dispatch:
+    inputs:
+      backfill_run:
+        description: "Run id of the finished backfill-seed-data run (the number at the end of its address)"
+        required: true
+      gate_day:
+        description: "Archive day to compare with the Team Rocket export, written YYYY-MM-DD"
+        default: "2026-12-02"
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r model/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: seed-data
+          path: data/seed
+          run-id: ${{ inputs.backfill_run }}
+          github-token: ${{ github.token }}
+      - run: python -m pytest model/tests -q
+        env: { PYTHONPATH: model }
+      - name: Phase 1 gate (archive day vs live export)
+        run: python model/check_day.py data/seed/sealed_prices.csv model/fixtures/team_rocket_export.csv "${{ inputs.gate_day }}" | tee gate.txt
+        env: { PYTHONPATH: model }
+        continue-on-error: true
+      - name: Product facts
+        run: python model/meta.py data/seed/products.csv
+        env: { PYTHONPATH: model }
+      - name: Phase 2 baselines
+        run: python model/harness.py data/seed/sealed_prices.csv data/seed/fx.csv | tee baselines.txt
+        env: { PYTHONPATH: model }
+      - name: Phase 3 lifecycle vs baselines
+        run: python model/run_phase3.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv | tee phase3.txt
+        env: { PYTHONPATH: model }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores
+          path: |
+            gate.txt
+            baselines.txt
+            phase3.txt
+            data/seed/products.csv
