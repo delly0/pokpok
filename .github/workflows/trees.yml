@@ -29,10 +29,21 @@ jobs:
         env: { PYTHONPATH: model }
       - run: python model/meta.py data/seed/products.csv
         env: { PYTHONPATH: model }
+      - name: Read item facts from Convex (waits for the newest deploy to be live)
+        shell: bash
+        run: |
+          for i in $(seq 1 20); do
+            python model/facts.py data/seed/facts.csv && exit 0
+            echo "not ready, retrying in 30s"; sleep 30
+          done
+          exit 1
+        env: { PYTHONPATH: model }
       - shell: bash
-        run: set -o pipefail; python model/trees.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv --clean | tee trees.txt
+        run: set -o pipefail; python model/trees.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv --clean --facts data/seed/facts.csv | tee trees.txt
         env: { PYTHONPATH: model }
       - uses: actions/upload-artifact@v4
         with:
           name: trees
-          path: trees.txt
+          path: |
+            trees.txt
+            data/seed/facts.csv
