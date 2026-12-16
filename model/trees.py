@@ -146,7 +146,7 @@ def walk_forward(table: dict, horizon_name: str, hd: int, opts: dict, signals: l
                 continue
         P = predict_ranges(state, test, kinds, signals, opts)
         for r, p in zip(test, P):
-            out.append({"origin": o, "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": p, "train": state[2]})
+            out.append({"origin": o, "pid": r["pid"], "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": p, "train": state[2]})
     return out
 
 
@@ -165,7 +165,7 @@ def pooled_walk_forward(table: dict, horizon_name: str, hd: int) -> list[dict]:
         allq = np.percentile([r[key] for r in known], [10, 50, 90])
         qs = {k: np.percentile(v, [10, 50, 90]) if len(v) >= 200 else allq for k, v in by_kind.items()}
         for r in test:
-            out.append({"origin": o, "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": qs.get(r["kind"], allq), "train": 0.0})
+            out.append({"origin": o, "pid": r["pid"], "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": qs.get(r["kind"], allq), "train": 0.0})
     return out
 
 
