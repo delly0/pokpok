@@ -159,7 +159,7 @@ def post(rows: list[dict], as_of: str, url: str, secret: str, chunk: int = 60) -
         with urllib.request.urlopen(req, timeout=120) as r:
             res = json.loads(r.read())
         if res.get("status") != "success":
-            raise RuntimeError(f"Convex refused the forecasts: {res.get('errorMessage') or res}")
+            raise RuntimeError(f"Convex refused the forecasts: {res.get('errorData') or res.get('errorMessage') or res}")
 
 
 def main(argv: list[str]) -> int:
@@ -169,7 +169,7 @@ def main(argv: list[str]) -> int:
     print(json.dumps(stats, indent=2))
     if "--dry-run" in argv:
         return 0
-    url, secret = os.environ.get("CONVEX_URL"), os.environ.get("INGEST_SECRET")
+    url, secret = (os.environ.get("CONVEX_URL") or "").strip(), (os.environ.get("INGEST_SECRET") or "").strip()
     if not url or not secret:
         print("CONVEX_URL and INGEST_SECRET are not set, so nothing was sent.", file=sys.stderr)
         return 1

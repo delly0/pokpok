@@ -1,5 +1,5 @@
 // Writes from the scheduled runs. Every function needs the shared secret (see lib.guard).
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { deriveItemFacts } from "../shared/facts";
 import { SHOPS } from "../shared/shops";
 import { typicalPrice } from "../shared/text";
@@ -425,15 +425,20 @@ export const markAlerts = mutation({
 export const saveForecasts = mutation({
   args: { secret: v.string(), asOf: v.string(), rows: v.array(v.any()), last: v.boolean() },
   handler: async (ctx, { secret, asOf, rows, last }) => {
-    guard(secret);
-    const now = Date.now();
-    for (const r of rows) {
-      const row = { itemKey: String(r.itemKey), asOf, basisAud: Number(r.basisAud), horizons: r.horizons, advice: r.advice, updatedAt: now };
-      const cur = await ctx.db.query("forecasts").withIndex("by_item", (q) => q.eq("itemKey", row.itemKey)).first();
-      if (cur) await ctx.db.replace(cur._id, row);
-      else await ctx.db.insert("forecasts", row);
+    // Production hides ordinary error text behind "Server Error", so failures here are ConvexErrors the job can read.
+    try {
+      guard(secret);
+      const now = Date.now();
+      for (const r of rows) {
+        const row = { itemKey: String(r.itemKey), asOf, basisAud: Number(r.basisAud), horizons: r.horizons, advice: r.advice, updatedAt: now };
+        const cur = await ctx.db.query("forecasts").withIndex("by_item", (q) => q.eq("itemKey", row.itemKey)).first();
+        if (cur) await ctx.db.replace(cur._id, row);
+        else await ctx.db.insert("forecasts", row);
+      }
+      if (last) for (const f of await ctx.db.query("forecasts").collect()) if (f.asOf < asOf) await ctx.db.delete(f._id);
+      return rows.length;
+    } catch (e) {
+      throw new ConvexError(`saveForecasts: ${e instanceof Error ? e.message : String(e)}`);
     }
-    if (last) for (const f of await ctx.db.query("forecasts").collect()) if (f.asOf < asOf) await ctx.db.delete(f._id);
-    return rows.length;
   },
 });
