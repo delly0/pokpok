@@ -1,7 +1,9 @@
 // The two detail panels: one card, and one thing you can buy.
 import { buyBelow, SELL_FEE, shouldSell } from "../../shared/advice";
 import { useQuery } from "convex/react";
+import { useMemo } from "react";
 import { api } from "../../convex/_generated/api";
+import { packsFor, pullRatesFor, rippedValue } from "../../shared/rip";
 import { delivered, postageFor } from "../../shared/shipping";
 import { bigImage, money, useStored } from "../lib";
 import { ownedOf, setOwned, useMe, watchOf } from "../store";
@@ -100,6 +102,9 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
   const cost = (o: { shopId: string; price: number }) => (postage ? delivered(o.shopId, o.price) : o.price);
   const offers = postage ? [...item.offers].sort((a, b) => Number(a.status === "out_of_stock") - Number(b.status === "out_of_stock") || cost(a) - cost(b)) : item.offers;
   const best = offers.find((o) => o.status !== "out_of_stock");
+  // The cheapest price delivered to Brisbane at any shop you can buy from, whether or not postage is switched on above.
+  const buyable = item.offers.filter((o) => o.status !== "out_of_stock").map((o) => delivered(o.shopId, o.price));
+  const cheapestDelivered = buyable.length ? Math.min(...buyable) : null;
 
   return (
     <Sheet title={item.name} onClose={onClose}>
@@ -122,6 +127,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
           </div>
         </div>
       </div>
+      <RippedValue item={item} cheapest={cheapestDelivered} />
       {best && (
         <a className="btn primary wide" href={best.url} target="_blank" rel="noreferrer">
           Buy at {best.retailer} · {money(cost(best))} <Icon name="out" size={16} />
@@ -234,6 +240,45 @@ function Outlook({ f }: { f: OutlookData }) {
       </ul>
       <p className="hint">
         The market price (US price in AUD) is meant to land inside the range about 8 times in 10, though in surges it has missed far more often. It is worked out from past price moves by fixed rules, not a promise. Updated {f.asOf}.
+      </p>
+    </>
+  );
+}
+
+type ItemData = NonNullable<ReturnType<typeof useQuery<typeof api.catalog.item>>>;
+
+// What the packs inside this product are worth if opened, next to the sealed price. Only for sets with sourced pull
+// rates and for plain booster products; everything else shows nothing.
+function RippedValue({ item, cheapest }: { item: ItemData; cheapest: number | null }) {
+  const entry = pullRatesFor(item.setKey, item.setName);
+  const packs = entry && !item.packs?.special ? packsFor(item.kind, item.packs, entry) : null;
+  const cards = useQuery(api.catalog.cards, entry && packs ? { setKey: item.setKey } : "skip");
+  const ripped = useMemo(() => (entry && packs && cards ? rippedValue(entry, cards, packs, cheapest) : null), [entry, packs, cards, cheapest]);
+  if (!entry || !packs || !ripped) return null;
+  const chance = ripped.pBeat == null ? null : ripped.pBeat < 0.01 ? "under 1%" : ripped.pBeat > 0.99 ? "over 99%" : `${Math.round(ripped.pBeat * 100)}%`;
+  return (
+    <>
+      <h3>Ripped value</h3>
+      <div className="ripped">
+        <div className="ripped-main">
+          <strong>{money(ripped.typical)}</strong>
+          <span className="muted small">
+            typical value of the cards in {packs} {packs === 1 ? "pack" : "packs"}; 8 in 10 openings land between {money(ripped.lo)} and {money(ripped.hi)}
+          </span>
+        </div>
+        {chance && cheapest != null && (
+          <div className="ripped-chance">
+            <strong>{chance}</strong>
+            <span className="muted small">chance the cards are worth more than the cheapest delivered shop price, {money(cheapest)}</span>
+          </div>
+        )}
+      </div>
+      <p className="hint">
+        Promo cards and selling costs are not included. Only Double Rare and rarer cards are counted, and cards under A$1 count as nothing. Pull rates: {entry.source.publisher}, {entry.sample.label} opened ({entry.source.publishedOn}),{" "}
+        <a href={entry.source.url} target="_blank" rel="noreferrer">
+          source <Icon name="out" size={14} />
+        </a>
+        . Card prices are US market prices in AUD.
       </p>
     </>
   );

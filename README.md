@@ -10,6 +10,7 @@ Unofficial fan project, not affiliated with The Pokémon Company, Nintendo or an
 - **Sets**: sets Australian shops are selling. Inside a set:
   - **Shop**: every item you can buy (booster box, Elite Trainer Box, tins, collections), the lowest and average price across shops, a price chart, and each shop's listing. Set an alert on the whole set or on one item, with an optional price target.
   - **Cards**: every card in the set with its picture and market price. Tap to see its price history.
+  - **Ripped value** (item panel, plain booster products only): what the cards in the packs are typically worth, the range 8 in 10 openings fall in, and the chance of beating the cheapest delivered shop price. Shown only for sets with sourced pull rates (`PULL_RATES` in `shared/rip.ts`, each with its source and sample size); currently Pitch Black. Promo cards and selling costs are not included.
 - **Collection**: open a set and tap the cards you own (Quick add makes it one tap each). Shows progress per set and what the collection is worth. Sealed items can be added from their item panel.
 - **Search**: find a card by name; results show the picture, card name, set name, number and price.
 - **Alerts**: restocks, preorders opening, price drops, price targets, new sets, date changes and release countdowns, sent to your phone through [ntfy](https://ntfy.sh).
