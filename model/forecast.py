@@ -47,15 +47,23 @@ def pooled_range(rows: list[dict], key: str, kind: str, cutoff: str) -> tuple[fl
     return float(lo), float(mid), float(hi)
 
 
-def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: str, signals: list[str]) -> dict[int, tuple]:
-    """Calibrated tree ranges for each of today's rows, keyed by product id. Empty when there is too little resolved history."""
+def live_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: str, signals: list[str], trees_on: bool) -> dict[int, tuple[float, float, float]]:
+    """Today's ranges from the self-adjusting runner that model/validate.py tested: it learns from every resolved forecast
+    how often the range missed and widens or narrows itself, and (for trees) re-centres the middle on recent misses.
+    Empty when there is too little resolved history, and the caller falls back to plain percentiles."""
+    import validate as v
+
     if not now_rows:
         return {}
-    state = trees.fit_state(table["rows"], table["kinds"], "y_" + name, hd, latest, signals, trees.ARMS[LIVE_ARM])
-    if state is None:
+    if trees_on:
+        run = v.Calibrated(table, name, hd, v.TreeBase(signals, trees.ARMS[LIVE_ARM]), recenter=True)
+    else:
+        run = v.Calibrated(table, name, hd, v.PooledBase(), refit_on_all=True)
+    got = run.forecast_now(now_rows, latest)
+    if got is None:
         return {}
-    P = trees.predict_ranges(state, now_rows, table["kinds"], signals, trees.ARMS[LIVE_ARM])
-    return {r["pid"]: ((float(p[0]), float(p[1]), float(p[2])), chances(p[1] + state[3])) for r, p in zip(now_rows, P)}
+    P = got[0]
+    return {r["pid"]: (float(p[0]), float(p[1]), float(p[2])) for r, p in zip(now_rows, P)}
 
 
 def advice(hz: dict[int, dict], typical: float | None = None) -> dict:
@@ -98,16 +106,18 @@ def build(data: Path) -> tuple[list[dict], dict]:
     out: dict[int, dict] = {r["pid"]: {"row": r, "hz": {}} for r in now_rows}
     stats = {"asOf": latest, "products": len(now_rows), "method": {}}
     for months, (name, hd) in LIVE.items():
-        tr = tree_ranges(table, name, hd, now_rows, latest, signals) if months == 3 else {}
+        # 3 months: boosted trees. 6 and 12 months: what the same kind did before (trees did not beat it there). Both
+        # have self-adjusting ranges. The chance-of-rising and chance-of-covering-fees figures failed their reliability
+        # test, so they are no longer produced.
+        tr = live_ranges(table, name, hd, now_rows, latest, signals, months == 3)
+        how_ok = "trees" if months == 3 else "pooled"
         for r in now_rows:
             rng, how, odds = None, "pooled", {}
             if r["pid"] in tr:
-                (rng, odds), how = tr[r["pid"]], "trees"
+                rng, how = tr[r["pid"]], how_ok
             if rng is None:
                 cut = h.add_days(latest, -hd)
                 rng = pooled_range(table["rows"], "y_" + name, r["kind"], cut)
-                past = [x["y_" + name] for x in table["rows"] if x["kind"] == r["kind"] and x["origin"] <= cut and not math.isnan(x["y_" + name])]
-                odds = chances(past) if len(past) >= 200 else {}
             if rng:
                 lo, mid, hi = sorted(rng)
                 out[r["pid"]]["hz"][months] = {"months": months, "lo": round(lo, 4), "mid": round(mid, 4), "hi": round(hi, 4), "method": how, **odds}
