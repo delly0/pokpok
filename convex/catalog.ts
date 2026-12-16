@@ -94,7 +94,15 @@ export const item = query({
     const rank = (s: string) => (s === "selling" ? 0 : s === "preorder" ? 1 : 2);
     offers.sort((a, b) => rank(a.status) - rank(b.status) || a.price - b.price);
     const set = await ctx.db.query("sets").withIndex("by_key", (q) => q.eq("key", it.setKey)).unique();
-    return { ...it, setName: set?.name ?? "", offers, history: h?.points ?? [] };
+    // Packs in the product as the shops state it (shared/facts.ts), for the ripped value.
+    const facts = await ctx.db.query("itemFacts").withIndex("by_item", (q) => q.eq("itemKey", key)).first();
+    return {
+      ...it,
+      setName: set?.name ?? "",
+      offers,
+      history: h?.points ?? [],
+      packs: facts ? { packs: facts.packs, sure: facts.packsSure, special: facts.special } : null,
+    };
   },
 });
 
