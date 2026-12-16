@@ -211,13 +211,13 @@ def test_self_adjusting_ranges_learn_only_from_resolved_forecasts_and_move_the_r
     assert preds and all(p["p"][0] <= p["p"][1] <= p["p"][2] and 0 <= p["pup"] <= 1 for p in preds)
     # a batch that missed far more than 20% must lower alpha (widen ranges); one that missed less must raise it
     c2 = validate.Calibrated(table, "3 months", 91, validate.PooledBase())
-    bad = [{"origin": "2025-01-01", "kind": "Booster Box", "y": 5.0, "p": np.array([-0.1, 0.0, 0.1])} for _ in range(30)]
+    bad = [{"origin": "2025-01-01", "kind": "Booster Box", "y": 5.0, "p": np.array([-0.1, 0.0, 0.1]), "pup": 0.9, "pfee": 0.5} for _ in range(30)]
     c2.by_origin["2025-01-01"] = bad
     c2.learn("2025-03-01")  # only 59 days later: the outcome is not known yet
     assert c2.alpha["premium"] == 0.2
     c2.learn("2025-04-15")
     assert c2.alpha["premium"] < 0.2
-    good = [{"origin": "2025-02-01", "kind": "Booster Box", "y": 0.0, "p": np.array([-0.1, 0.0, 0.1])} for _ in range(30)]
+    good = [{"origin": "2025-02-01", "kind": "Booster Box", "y": 0.0, "p": np.array([-0.1, 0.0, 0.1]), "pup": 0.9, "pfee": 0.5} for _ in range(30)]
     c2.by_origin["2025-02-01"] = good
     before = c2.alpha["premium"]
     c2.learn("2025-06-01")
@@ -249,3 +249,19 @@ def test_score_log_waits_for_outcomes_and_scores_the_ones_that_are_in():
     late = score_log.scored([log], prices, "2027-03-20")
     assert [x["months"] for x in late] == [3] and abs(late[0]["y"] - math.log(1.2)) < 1e-9  # 6 months is not due yet
     assert "no outcomes yet" in "\n".join(score_log.summary([], [log]))
+
+
+def test_odds_are_corrected_from_resolved_forecasts_only():
+    import numpy as np
+
+    import validate
+
+    series, m = _world(n=120)
+    table = validate.d.build_table(series, m)
+    c = validate.Calibrated(table, "3 months", 91, validate.PooledBase(), iso_min=50)
+    # forecasts that said 90% rise but only 40% rose, all resolved long ago
+    c.by_origin["2025-01-01"] = [{"origin": "2025-01-01", "kind": "Booster Box", "y": (0.1 if i % 5 < 2 else -0.1), "p": np.array([-0.2, 0.0, 0.2]), "pup": 0.9, "pfee": 0.6} for i in range(100)]
+    c.learn("2026-01-01")
+    assert abs(float(c.iso["pup"].predict([0.9])[0]) - 0.4) < 0.01
+    c3 = validate.Calibrated(table, "3 months", 91, validate.PooledBase(), min_fit=100, min_cal=60, recenter=True, refit_on_all=True)
+    assert c3.run()

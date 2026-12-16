@@ -164,8 +164,13 @@ def pooled_walk_forward(table: dict, horizon_name: str, hd: int) -> list[dict]:
             by_kind.setdefault(r["kind"], []).append(r[key])
         allq = np.percentile([r[key] for r in known], [10, 50, 90])
         qs = {k: np.percentile(v, [10, 50, 90]) if len(v) >= 200 else allq for k, v in by_kind.items()}
+        fee = -math.log(1 - 0.13)
+        odds = {k: (float(np.mean(np.array(v) > 0)), float(np.mean(np.array(v) > fee))) for k, v in by_kind.items() if len(v) >= 200}
+        allv = np.array([r[key] for r in known])
+        odds_all = (float(np.mean(allv > 0)), float(np.mean(allv > fee)))
         for r in test:
-            out.append({"origin": o, "pid": r["pid"], "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": qs.get(r["kind"], allq), "train": 0.0})
+            u, f = odds.get(r["kind"], odds_all)
+            out.append({"origin": o, "pid": r["pid"], "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": qs.get(r["kind"], allq), "pup": u, "pfee": f, "pup_c": u, "pfee_c": f, "train": 0.0})
     return out
 
 
