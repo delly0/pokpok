@@ -155,3 +155,14 @@ export const factsExport = query({
       firstSeen: f.firstSeen,
     })),
 });
+
+// The model's price outlook for one item. Hidden once it is more than ten days old, so a stalled job never shows stale advice.
+export const forecast = query({
+  args: { itemKey: v.string() },
+  handler: async (ctx, { itemKey }) => {
+    const f = await ctx.db.query("forecasts").withIndex("by_item", (q) => q.eq("itemKey", itemKey)).first();
+    if (!f || f.asOf < addDays(todayAU(), -10)) return null;
+    const { _id, _creationTime, ...rest } = f;
+    return rest;
+  },
+});

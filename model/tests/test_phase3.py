@@ -169,3 +169,28 @@ def test_facts_join_and_signals():
     sig = facts.signals_for(table, 3, 23353, "Elite Trainer Box", 100.0)
     assert abs(sig["vs_rrp"] - 0.2231) < 0.001 and sig["packs"] == 9 and sig["special_fact"] == 0.0
     assert facts.signals_for(table, 3, 1, "Tin", 10.0)["vs_rrp"] != facts.signals_for(table, 3, 1, "Tin", 10.0)["vs_rrp"]  # NaN when unknown
+
+
+def test_advice_rules():
+    import forecast
+
+    up = forecast.advice({3: {"lo": 0.0, "mid": 0.12, "hi": 0.25}})
+    assert up["tone"] == "up"
+    down = forecast.advice({3: {"lo": -0.25, "mid": -0.12, "hi": 0.02}})
+    assert down["tone"] == "down"
+    assert forecast.advice({3: {"lo": -0.5, "mid": 0.1, "hi": 0.6}})["tone"] == "none"  # too wide to call
+    assert forecast.advice({3: {"lo": -0.05, "mid": 0.01, "hi": 0.06}})["tone"] == "flat"
+    assert forecast.advice({})["tone"] == "none"
+
+
+def test_forecast_pipeline_writes_ranges_for_standard_items(tmp_path):
+    import forecast
+
+    series, m = _world(n=120)
+    for pid in m:
+        m[pid].update({"category": "3", "group_id": str(1000 + pid), "special_name": "0"})
+    table = forecast.d.build_table(series, m, extra_origins=["2026-06-30"])
+    now = [r for r in table["rows"] if r["origin"] == "2026-06-30"]
+    assert now and all(math.isnan(r["y_3 months"]) for r in now)  # the future is unknown, as it should be
+    rng = forecast.pooled_range(table["rows"], "y_3 months", "Elite Trainer Box", h.add_days("2026-06-30", -91))
+    assert rng and rng[0] < rng[1] < rng[2]

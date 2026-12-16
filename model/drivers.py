@@ -47,12 +47,12 @@ def at_or_before(dates: list[str], s: h.Series, n: int, iso: str) -> float | Non
     return s[i][1] if i >= 0 else None
 
 
-def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 30, facts: dict | None = None) -> dict:
+def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 30, facts: dict | None = None, extra_origins: list[str] | None = None) -> dict:
     """One row per (forecast date, product): signals known at that date, and what the price did next over each horizon."""
     release_dates = sorted({m["release_date"] for m in meta.values() if m.get("release_date")})
     kinds = sorted({meta[p]["kind"] for p in series if p in meta})
     rows = []
-    for o in h.origins(series, step):
+    for o in [*h.origins(series, step), *(extra_origins or [])]:
         ctx = h.Context(series, o)
         cur = []
         for pid, s in series.items():

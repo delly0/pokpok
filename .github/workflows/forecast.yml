@@ -1,0 +1,74 @@
+# Daily price outlook. Runs after the morning shop scrape: brings the price data up to date, trains the models, and
+# sends each item's outlook to Convex. Nothing here is typed in by hand. The price data lives in the "seed-data" release.
+#
+# One-time setup (repository Settings > Secrets and variables > Actions > New repository secret):
+#   CONVEX_URL      https://ardent-wildcat-124.convex.cloud
+#   INGEST_SECRET   the same value as INGEST_SECRET in Convex and Vercel
+# Without them the run still updates the data and scores everything, but sends nothing.
+name: daily-forecast
+on:
+  schedule:
+    - cron: "30 21 * * *" # 07:30 Brisbane
+  workflow_dispatch:
+    inputs:
+      backfill_run:
+        description: "First run only: id of the finished backfill-seed-data run to start from"
+        required: false
+      dry_run:
+        description: "Work out forecasts but do not send them"
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: write
+concurrency: daily-forecast
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r model/requirements.txt
+      - run: python -m pytest model/tests -q
+      - name: Get the price data
+        shell: bash
+        run: |
+          mkdir -p data/seed
+          if gh release download seed-data -D data/seed -p '*.csv' --clobber 2>/dev/null; then echo "started from the seed-data release"
+          elif [ -n "${{ inputs.backfill_run }}" ]; then gh run download "${{ inputs.backfill_run }}" -n seed-data -D data/seed && echo "started from the backfill run"
+          else echo "No price data yet. Run once by hand and give the finished backfill run id."; exit 1; fi
+          ls -la data/seed
+      - name: Bring the data up to date
+        run: python model/update.py data/seed --end "$(date -u -d yesterday +%F)"
+      - name: Save the updated data for tomorrow
+        shell: bash
+        run: |
+          gh release view seed-data >/dev/null 2>&1 || gh release create seed-data --title "Price data for the forecast" --notes "Kept current by the daily-forecast workflow. TCGCSV sealed prices, exchange rates and product list."
+          gh release upload seed-data data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv --clobber
+      - name: Read item facts
+        shell: bash
+        run: |
+          for i in 1 2 3 4 5; do python model/facts.py data/seed/facts.csv && exit 0; sleep 30; done
+          echo "item facts unavailable, forecasting without them"
+      - name: Forecast and send
+        shell: bash
+        env:
+          CONVEX_URL: ${{ secrets.CONVEX_URL }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ] || [ -z "$INGEST_SECRET" ]; then FLAG="--dry-run"; echo "dry run: nothing will be sent"; fi
+          set -o pipefail
+          python model/forecast.py data/seed $FLAG | tee forecast.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forecast
+          path: |
+            forecast.txt
+            data/seed/forecasts.json
