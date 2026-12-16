@@ -1,11 +1,8 @@
-"""Phase 3, state regression: put the price drivers into the model and test which ones earn their place.
+"""The signal table: one row per (forecast date, product) with everything known at that date and what the price did next.
 
 Each driver from the research becomes a signal worked out from data known at the forecast date (age, momentum,
-market-wide movement, price against comparable products, cheapest listing against market price, trading noise, how
-recently new sets came out). A quantile regression learns how each signal shifts the 10th, 50th and 90th percentile of
-the future price. Signals are added in groups and kept only if the score improves on data the model has not seen.
-
-    python model/drivers.py data/seed/sealed_prices.csv data/seed/fx.csv data/seed/products.csv --clean
+market-wide movement, price against comparable products, cheapest listing against market price, trading noise, the
+release calendar). model/trees.py learns from this table; nothing here fits a model. Also holds the scoring helpers.
 """
 from __future__ import annotations
 
@@ -82,10 +79,15 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
                 out = h.outcome_at(ctx, pid, tgt)
                 ys[name] = math.log(out[0] / last) if out and last > 0 else float("nan")
             fx = {}
+            rel_p = m["release_date"]
+            newer = sum(1 for dd in release_dates if rel_p < dd <= o) if rel_p else 0
+            upcoming = [dd for dd in release_dates if dd > o]
+            nxt = min(h.days_between(dd, o) for dd in upcoming[:1]) if upcoming else 60
+            fx.update({"newer_sets": float(newer), "next_release_days": float(min(nxt, 60)), "releases_next_60": float(sum(1 for dd in upcoming if h.days_between(dd, o) <= 60))})
             if facts is not None:
                 import facts as fmod
 
-                fx = fmod.signals_for(facts, m.get("category"), m.get("group_id"), m["kind"], last)
+                fx.update(fmod.signals_for(facts, m.get("category"), m.get("group_id"), m["kind"], last))
             cur.append(
                 {
                     **fx,
@@ -118,73 +120,9 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
     return {"rows": rows, "kinds": kinds}
 
 
-def design(rows: list[dict], cols: list[str], kinds: list[str], with_kind: bool) -> np.ndarray:
-    X = [[1.0] + [r[c] for c in cols] + ([1.0 if r["kind"] == k else 0.0 for k in kinds[1:]] if with_kind else []) for r in rows]
-    return np.array(X, dtype=float)
-
-
-def fit_quantile(X: np.ndarray, y: np.ndarray, tau: float, lam: float = 300.0, iters: int = 40) -> np.ndarray:
-    """Ridge-penalised linear quantile regression by iteratively reweighted least squares. The intercept is not penalised."""
-    pen = np.eye(X.shape[1]) * lam
-    pen[0, 0] = 0.0
-    beta = np.linalg.solve(X.T @ X + pen, X.T @ y)
-    for _ in range(iters):
-        r = y - X @ beta
-        w = np.where(r >= 0, tau, 1 - tau) / np.maximum(np.abs(r), 1e-3)
-        Xw = X * w[:, None]
-        beta = np.linalg.solve(Xw.T @ X + pen, Xw.T @ y)
-    return beta
-
-
-def scale_cols(train: np.ndarray, test: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    mu, sd = train[:, 1:].mean(0), train[:, 1:].std(0) + 1e-9
-    a, b = train.copy(), test.copy()
-    a[:, 1:], b[:, 1:] = (train[:, 1:] - mu) / sd, (test[:, 1:] - mu) / sd
-    return a, b
-
-
 def pin(tau: float, y: np.ndarray, p: np.ndarray) -> np.ndarray:
     d = y - p
     return np.where(d >= 0, tau * d, (tau - 1) * d)
-
-
-def walk_forward(table: dict, horizon_name: str, hd: int, cols: list[str], with_kind: bool, refit_every: int = 3) -> list[dict]:
-    """Predictions for every test row. Each fit uses only rows whose outcome had already happened at the fit date."""
-    rows, kinds = table["rows"], table["kinds"]
-    key = "y_" + horizon_name
-    origins_ = sorted({r["origin"] for r in rows})
-    out: list[dict] = []
-    betas = None
-    for i, o in enumerate(origins_):
-        test = [r for r in rows if r["origin"] == o and not math.isnan(r[key])]
-        if not test:
-            continue
-        if betas is None or i % refit_every == 0:
-            cutoff = h.add_days(o, -hd)
-            train = [r for r in rows if r["origin"] <= cutoff and not math.isnan(r[key])]
-            if len(train) < 500:
-                continue
-            Xtr, ytr = design(train, cols, kinds, with_kind), np.array([r[key] for r in train])
-            nc = len(cols)
-            # Winsorise: extreme signals and outcomes are clipped to the 1st-99th percentile of the training data.
-            lo, hi = np.percentile(Xtr[:, 1 : 1 + nc], 1, axis=0), np.percentile(Xtr[:, 1 : 1 + nc], 99, axis=0)
-            Xtr[:, 1 : 1 + nc] = np.clip(Xtr[:, 1 : 1 + nc], lo, hi)
-            ylo, yhi = np.percentile(ytr, [1, 99])
-            ytr = np.clip(ytr, ylo, yhi)
-            mu, sd = Xtr[:, 1:].mean(0), Xtr[:, 1:].std(0) + 1e-9
-            Xs = Xtr.copy()
-            Xs[:, 1:] = (Xtr[:, 1:] - mu) / sd
-            bs = {tau: fit_quantile(Xs, ytr, tau) for tau in Q}
-            tr_loss = float(np.mean(pin(0.5, ytr, Xs @ bs[0.5])))
-            betas = (bs, mu, sd, lo, hi, nc, tr_loss)
-        b, mu, sd, lo, hi, nc, tr_loss = betas
-        X = design(test, cols, kinds, with_kind)
-        X[:, 1 : 1 + nc] = np.clip(X[:, 1 : 1 + nc], lo, hi)
-        X[:, 1:] = (X[:, 1:] - mu) / sd
-        preds = np.sort(np.stack([X @ b[tau] for tau in Q], axis=1), axis=1)
-        for r, p in zip(test, preds):
-            out.append({"origin": o, "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[key], "p": p, "train": tr_loss})
-    return out
 
 
 def score(preds: list[dict], subset=lambda r: True) -> tuple[float, float, int] | None:
@@ -201,52 +139,3 @@ def score(preds: list[dict], subset=lambda r: True) -> tuple[float, float, int] 
 
 BAND = lambda r: "under A$20" if r["last"] < 20 else "A$20-60" if r["last"] < 60 else "A$60-150" if r["last"] < 150 else "over A$150"
 KEY_KINDS = {"Booster Box", "Elite Trainer Box"}
-
-
-def main(argv: list[str]) -> int:
-    use_clean = "--clean" in argv
-    argv = [a for a in argv if a != "--clean"]
-    meta = load_meta(Path(argv[3]))
-    series = h.only_sealed(h.load_series(Path(argv[1]), Path(argv[2]), clean=use_clean), meta)
-    table = build_table(series, meta)
-    GROUPS["kind"] = []
-    print(f"{len(series)} products, {len(table['rows'])} forecast rows ({'cleaned' if use_clean else 'raw'})")
-    for hname, hd in HORIZONS.items():
-        print(f"\n=== {hname}  (median pinball as share of price, 10-90 coverage, rows)")
-        configs = {"nothing (pooled average)": ([], False)}
-        for g, cols in GROUPS.items():
-            configs[f"+ {g}"] = (cols, g == "kind")
-        allcols = [c for g, cs in GROUPS.items() for c in cs]
-        configs["all drivers"] = (allcols, True)
-        configs["best: listings+momentum+own level"] = (GROUPS["listings"] + GROUPS["own level"] + ["mom30", "mom90"], False)
-        configs["best + noise + age"] = (GROUPS["listings"] + GROUPS["own level"] + ["mom30", "mom90", "noise", "age"], False)
-        results = {}
-        for name, (cols, wk) in configs.items():
-            preds = walk_forward(table, hname, hd, cols, wk)
-            results[name] = preds
-            s = score(preds)
-            k = score(preds, lambda r: r["kind"] in KEY_KINDS)
-            if s:
-                print(f"  {name:26s} all {s[0]:.3f} cover {s[1]:.0%} n={s[2]:6d} | boxes+ETBs " + (f"{k[0]:.3f} cover {k[1]:.0%} n={k[2]}" if k else "n/a") + f" | train {s[3]:.3f}")
-        base, full = results["nothing (pooled average)"], results["all drivers"]
-        if full:
-            print("  by kind (all drivers vs nothing): pinball, coverage")
-            for kind in sorted({r["kind"] for r in full}):
-                a, b = score(base, lambda r: r["kind"] == kind), score(full, lambda r: r["kind"] == kind)
-                if a and b and a[2] > 200:
-                    print(f"    {kind:26s} {a[0]:.3f} -> {b[0]:.3f}   cover {a[1]:.0%} -> {b[1]:.0%}   n={b[2]}")
-            print("  by price band:")
-            for band in ["under A$20", "A$20-60", "A$60-150", "over A$150"]:
-                a, b = score(base, lambda r: BAND(r) == band), score(full, lambda r: BAND(r) == band)
-                if a and b and a[2] > 200:
-                    print(f"    {band:14s} {a[0]:.3f} -> {b[0]:.3f}   cover {a[1]:.0%} -> {b[1]:.0%}   n={b[2]}")
-            print("  stability by year of forecast date (all drivers vs nothing):")
-            for yr in sorted({r["origin"][:4] for r in full}):
-                a, b = score(base, lambda r: r["origin"][:4] == yr), score(full, lambda r: r["origin"][:4] == yr)
-                if a and b and a[2] > 200:
-                    print(f"    {yr}  {a[0]:.3f} -> {b[0]:.3f}   n={b[2]}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv))
