@@ -62,24 +62,31 @@ def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: s
     return {r["pid"]: (float(p[0] - shift), float(p[1]), float(p[2] + shift)) for r, p in zip(now_rows, P)}
 
 
-def advice(hz: dict[int, dict]) -> dict:
-    """Plain rules on the 3 and 12 month ranges. It states what the numbers say and how sure they are, never more."""
+def advice(hz: dict[int, dict], typical: float | None = None) -> dict:
+    """Plain rules on the 3 and 12 month ranges. Sealed product has mostly risen over the years the data covers, so a
+    rise alone says little: the label compares the item with similar products today (`typical`, the middle expected
+    3 month move of the same kind) and says so."""
     a = hz.get(3)
     if not a:
         return {"label": "Not enough history", "tone": "none", "reason": "This product has too little price history to forecast."}
     lo, mid, hi = (math.exp(a[k]) - 1 for k in ("lo", "mid", "hi"))
     hurdle3 = HURDLE_PER_YEAR / 4
-    year = hz.get(12)
-    ymid = f" Over a year the typical move for this kind of product is {math.exp(year['mid']) * 100 - 100:+.0f}%." if year else ""
     pr = lambda x: f"{x * 100:+.0f}%"  # noqa: E731
     span = f"Most likely {pr(mid)} over 3 months (range {pr(lo)} to {pr(hi)})."
+    edge = (a["mid"] - typical) if typical is not None else 0.0
+    ref = f" Similar products are expected {pr(math.exp(typical) - 1)}, because this kind of product has mostly risen in the past 2 to 3 years; that may not continue." if typical is not None else ""
+    year = hz.get(12)
+    yr = f" Over a year the typical move for this kind of product has been {pr(math.exp(year['mid']) - 1)}." if year else ""
     if hi - lo > 0.6:
-        return {"label": "Too uncertain to call", "tone": "none", "reason": f"{span} That range is too wide to lean on.{ymid}"}
-    if mid >= max(0.05, hurdle3) and lo >= -0.08:
-        return {"label": "Good time to buy", "tone": "up", "reason": f"{span} Even the low end loses little.{ymid}"}
-    if mid <= -0.05 and hi <= 0.08:
-        return {"label": "Likely to get cheaper, consider waiting", "tone": "down", "reason": f"{span}{ymid}"}
-    return {"label": "No clear edge either way", "tone": "flat", "reason": f"{span}{ymid}"}
+        return {"label": "Too uncertain to call", "tone": "none", "reason": f"{span} That range is too wide to lean on.{yr}"}
+    rising = mid >= max(0.05, hurdle3) and lo >= -0.08
+    if rising and edge >= 0.03:
+        return {"label": "Good time to buy", "tone": "up", "reason": f"{span} Expected to rise more than similar products, and even the low end loses little.{ref}{yr}"}
+    if mid <= -0.05 and hi <= 0.08 or (edge <= -0.04 and mid < max(0.05, hurdle3)):
+        return {"label": "Likely to lag, consider waiting", "tone": "down", "reason": f"{span} Expected to do worse than similar products.{ref}{yr}"}
+    if rising:
+        return {"label": "Expected to rise, in line with similar products", "tone": "flat", "reason": f"{span}{ref}{yr}"}
+    return {"label": "No clear edge either way", "tone": "flat", "reason": f"{span}{ref}{yr}"}
 
 
 def build(data: Path) -> tuple[list[dict], dict]:
@@ -117,10 +124,15 @@ def build(data: Path) -> tuple[list[dict], dict]:
         if key not in chosen or rank > chosen[key][0]:
             chosen[key] = (rank, pid)
     rows = []
+    by_kind: dict[str, list[float]] = {}
+    for key, (_, pid) in chosen.items():
+        if 3 in out[pid]["hz"]:
+            by_kind.setdefault(out[pid]["row"]["kind"], []).append(out[pid]["hz"][3]["mid"])
+    typical = {k: float(np.median(v)) for k, v in by_kind.items() if len(v) >= 5}
     for key, (_, pid) in chosen.items():
         o = out[pid]
         hz = {mo: v for mo, v in o["hz"].items()}
-        rows.append({"itemKey": key, "basisAud": round(o["row"]["last"], 2), "horizons": [hz[m] for m in sorted(hz)], "advice": advice({m: {k: v[k] for k in ("lo", "mid", "hi")} for m, v in hz.items()})})
+        rows.append({"itemKey": key, "basisAud": round(o["row"]["last"], 2), "horizons": [hz[m] for m in sorted(hz)], "advice": advice({m: {k: v[k] for k in ("lo", "mid", "hi")} for m, v in hz.items()}, typical.get(o["row"]["kind"]))})
     stats["items"] = len(rows)
     stats["advice"] = {}
     for r in rows:
