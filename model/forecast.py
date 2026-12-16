@@ -1,9 +1,8 @@
 """The daily forecast: train on everything resolved so far, forecast every current product, write the outlook to Convex.
 
 Plain code, no AI at run time. Which method gives each range, and why (from the walk-forward tests):
-  3 months   boosted quantile trees + conformal calibration (about 12% lower error than the pooled average, range 80%)
-  6 months   the same for battle decks, tins, mini tins and collections, where the tests showed a gain; the pooled range for
-             everything else
+  3 months   boosted quantile trees + conformal calibration (a few percent lower error than the pooled average)
+  6 months   pooled range (trees only helped kinds the app cannot show)
   1 year     pooled range for the product's kind (the trees overfit at this length)
 Longer holds are not forecast: with under three years of history they cannot be tested.
 
@@ -27,9 +26,15 @@ import trees
 from meta import load_meta
 
 LIVE = {3: ("3 months", 91), 6: ("6 months", 182), 12: ("1 year", 365)}
-TREES_AT_6 = {"Battle Deck", "Mini Tin", "Tin", "Collection"}  # the only kinds where the 6 month tests showed a gain
+SELL_FEE = 0.13  # assumed cost of selling, as a share of the sale price
 LIVE_ARM = "+ group calibration"  # set from the walk-forward tests (see model/README.md)
 HURDLE_PER_YEAR = 0.045  # what the money would earn in savings; a hold has to beat it
+
+
+def chances(moves) -> dict[str, float]:
+    """Share of past-style outcomes that rose at all, and that rose enough to cover the selling fee."""
+    m = np.asarray(moves)
+    return {"pUp": round(float(np.mean(m > 0)), 2), "pFees": round(float(np.mean(m > -math.log(1 - SELL_FEE))), 2)}
 
 
 def pooled_range(rows: list[dict], key: str, kind: str, cutoff: str) -> tuple[float, float, float] | None:
@@ -42,7 +47,7 @@ def pooled_range(rows: list[dict], key: str, kind: str, cutoff: str) -> tuple[fl
     return float(lo), float(mid), float(hi)
 
 
-def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: str, signals: list[str]) -> dict[int, tuple[float, float, float]]:
+def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: str, signals: list[str]) -> dict[int, tuple]:
     """Calibrated tree ranges for each of today's rows, keyed by product id. Empty when there is too little resolved history."""
     if not now_rows:
         return {}
@@ -50,7 +55,7 @@ def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: s
     if state is None:
         return {}
     P = trees.predict_ranges(state, now_rows, table["kinds"], signals, trees.ARMS[LIVE_ARM])
-    return {r["pid"]: (float(p[0]), float(p[1]), float(p[2])) for r, p in zip(now_rows, P)}
+    return {r["pid"]: ((float(p[0]), float(p[1]), float(p[2])), chances(p[1] + state[3])) for r, p in zip(now_rows, P)}
 
 
 def advice(hz: dict[int, dict], typical: float | None = None) -> dict:
@@ -93,16 +98,19 @@ def build(data: Path) -> tuple[list[dict], dict]:
     out: dict[int, dict] = {r["pid"]: {"row": r, "hz": {}} for r in now_rows}
     stats = {"asOf": latest, "products": len(now_rows), "method": {}}
     for months, (name, hd) in LIVE.items():
-        tr = tree_ranges(table, name, hd, now_rows, latest, signals) if months in (3, 6) else {}
+        tr = tree_ranges(table, name, hd, now_rows, latest, signals) if months == 3 else {}
         for r in now_rows:
-            rng, how = None, "pooled"
-            if r["pid"] in tr and not (months == 6 and r["kind"] not in TREES_AT_6):
-                rng, how = tr[r["pid"]], "trees"
+            rng, how, odds = None, "pooled", {}
+            if r["pid"] in tr:
+                (rng, odds), how = tr[r["pid"]], "trees"
             if rng is None:
-                rng = pooled_range(table["rows"], "y_" + name, r["kind"], h.add_days(latest, -hd))
+                cut = h.add_days(latest, -hd)
+                rng = pooled_range(table["rows"], "y_" + name, r["kind"], cut)
+                past = [x["y_" + name] for x in table["rows"] if x["kind"] == r["kind"] and x["origin"] <= cut and not math.isnan(x["y_" + name])]
+                odds = chances(past) if len(past) >= 200 else {}
             if rng:
                 lo, mid, hi = sorted(rng)
-                out[r["pid"]]["hz"][months] = {"months": months, "lo": round(lo, 4), "mid": round(mid, 4), "hi": round(hi, 4), "method": how}
+                out[r["pid"]]["hz"][months] = {"months": months, "lo": round(lo, 4), "mid": round(mid, 4), "hi": round(hi, 4), "method": how, **odds}
                 stats["method"][f"{months}m {how}"] = stats["method"].get(f"{months}m {how}", 0) + 1
     # One product speaks for each shared item key (the standard, non-special one with the longest history).
     chosen: dict[str, tuple[tuple, int]] = {}

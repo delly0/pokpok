@@ -102,7 +102,7 @@ export default defineSchema({
     itemKey: v.string(),
     asOf: v.string(),
     basisAud: v.number(),
-    horizons: v.array(v.object({ months: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), method: v.string() })),
+    horizons: v.array(v.object({ months: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), method: v.string(), pUp: v.optional(v.number()), pFees: v.optional(v.number()) })),
     advice: v.object({ label: v.string(), tone: v.union(v.literal("up"), v.literal("down"), v.literal("flat"), v.literal("none")), reason: v.string() }),
     updatedAt: v.number(),
   }).index("by_item", ["itemKey"]),

@@ -66,6 +66,14 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ] || [ -z "$INGEST_SECRET" ]; then FLAG="--dry-run"; echo "dry run: nothing will be sent"; fi
           set -o pipefail
           python model/forecast.py data/seed $FLAG | tee forecast.txt
+      - name: Keep a log of what was forecast, to score later
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        run: |
+          f="forecasts-$(date -u +%F).json"
+          cp data/seed/forecasts.json "$f"
+          gh release view forecast-log >/dev/null 2>&1 || gh release create forecast-log --title "Forecast log" --notes "One file per day, scored by model/score_log.py."
+          gh release upload forecast-log "$f" --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: forecast
