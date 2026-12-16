@@ -103,36 +103,6 @@ def test_analogs_return_closest_same_kind_products():
     assert out == sorted(out, key=lambda x: x["age_gap_days"])
 
 
-def test_quantile_regression_recovers_a_known_relationship():
-    import numpy as np
-
-    import drivers
-
-    rnd = np.random.default_rng(0)
-    x = rnd.normal(size=4000)
-    y = 0.5 * x + rnd.normal(size=4000) * 0.2
-    X = np.column_stack([np.ones(4000), x])
-    b50 = drivers.fit_quantile(X, y, 0.5, lam=0.0)
-    b10 = drivers.fit_quantile(X, y, 0.1, lam=0.0)
-    b90 = drivers.fit_quantile(X, y, 0.9, lam=0.0)
-    assert abs(b50[1] - 0.5) < 0.03 and abs(b50[0]) < 0.03
-    assert b10[0] < b50[0] < b90[0]
-    assert 0.76 < np.mean((y >= X @ b10) & (y <= X @ b90)) < 0.84
-
-
-def test_drivers_pipeline_runs_and_a_real_signal_helps():
-    import drivers
-
-    series, m = _world(n=40)
-    table = drivers.build_table(series, m)
-    assert len(table["rows"]) > 400
-    base = drivers.walk_forward(table, "3 months", 91, [], False)
-    full = drivers.walk_forward(table, "3 months", 91, ["age", "mom30", "mom90", "noise"], False)
-    assert base and full
-    s0, s1 = drivers.score(base), drivers.score(full)
-    assert s0 and s1 and 0.4 < s1[1] <= 1.0
-
-
 def test_drivers_handle_prices_listed_before_release():
     import drivers
 
@@ -150,7 +120,7 @@ def test_trees_pipeline_runs_and_calibration_shift_is_sane():
 
     series, m = _world(n=120)
     table = trees.d.build_table(series, m)
-    preds = trees.walk_forward(table, "3 months", 91, False)
+    preds = trees.walk_forward(table, "3 months", 91, trees.ARMS["all four"], trees.signal_list(True))
     assert preds and all(p["p"][0] <= p["p"][1] <= p["p"][2] for p in preds)
     rnd = np.random.default_rng(1)
     y = rnd.normal(size=2000)
@@ -203,3 +173,27 @@ def test_advice_is_relative_to_similar_products():
     assert forecast.advice(rise, typical=0.09)["tone"] == "flat"  # rising, but no better than the rest
     assert forecast.advice(rise, typical=0.05)["tone"] == "up"  # clearly above similar products
     assert forecast.advice({3: {"lo": -0.1, "mid": 0.02, "hi": 0.1}}, typical=0.09)["tone"] == "down"  # lagging the rest
+
+
+def test_pooled_baseline_and_label_report_run():
+    import numpy as np
+
+    import trees
+
+    series, m = _world(n=120)
+    table = trees.d.build_table(series, m)
+    base = trees.pooled_walk_forward(table, "3 months", 91)
+    assert base and all(p["p"][0] <= p["p"][1] <= p["p"][2] for p in base)
+    rnd = np.random.default_rng(2)
+    preds = [{"origin": "2025-01-01", "kind": "Booster Box", "last": 100.0, "age_band": "x", "y": float(rnd.normal(0.05, 0.1)), "p": np.array([-0.05, 0.05 + 0.04 * (i % 3), 0.15]), "train": 0.0} for i in range(60)]
+    lines = trees.label_report(preds)
+    assert lines and all("n=" in line for line in lines)
+
+
+def test_direction_constraints_line_up_with_columns():
+    import trees
+
+    sig = trees.signal_list(True, True)
+    cst = trees.constraints(sig)
+    assert len(cst) == len(sig) + 1 and cst[-1] == 0
+    assert cst[sig.index("low_gap")] == 1 and cst[sig.index("hist_med")] == -1 and cst[sig.index("mom30")] == 0

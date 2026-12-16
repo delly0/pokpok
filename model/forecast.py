@@ -28,6 +28,7 @@ from meta import load_meta
 
 LIVE = {3: ("3 months", 91), 6: ("6 months", 182), 12: ("1 year", 365)}
 NO_TREES_AT_6 = {"Booster Box", "Elite Trainer Box", "Booster Bundle", "Ultra Premium Collection"}
+LIVE_ARM = "trees (plain)"  # set from the walk-forward tests (see model/README.md)
 HURDLE_PER_YEAR = 0.045  # what the money would earn in savings; a hold has to beat it
 
 
@@ -43,23 +44,13 @@ def pooled_range(rows: list[dict], key: str, kind: str, cutoff: str) -> tuple[fl
 
 def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: str, signals: list[str]) -> dict[int, tuple[float, float, float]]:
     """Calibrated tree ranges for each of today's rows, keyed by product id. Empty when there is too little resolved history."""
-    rows, kinds, key = table["rows"], table["kinds"], "y_" + name
-    cutoff = h.add_days(latest, -hd)
-    known = [r for r in rows if r["origin"] <= cutoff and not math.isnan(r[key])]
-    cal_from = h.add_days(cutoff, -trees.CAL_DAYS)
-    fit = [r for r in known if r["origin"] <= cal_from]
-    cal = [r for r in known if r["origin"] > cal_from]
-    if len(fit) < 500 or not now_rows:
+    if not now_rows:
         return {}
-    yf = np.array([r[key] for r in fit])
-    lo_c, hi_c = np.percentile(yf, [1, 99])
-    models = trees.fit_trees(trees.matrix(fit, kinds, signals), np.clip(yf, lo_c, hi_c), len(signals))
-    shift = 0.0
-    if len(cal) >= 300:
-        P = np.sort(np.stack([models[t].predict(trees.matrix(cal, kinds, signals)) for t in d.Q], axis=1), axis=1)
-        shift = trees.cqr_shift(np.array([r[key] for r in cal]), P[:, 0], P[:, 2])
-    P = np.sort(np.stack([models[t].predict(trees.matrix(now_rows, kinds, signals)) for t in d.Q], axis=1), axis=1)
-    return {r["pid"]: (float(p[0] - shift), float(p[1]), float(p[2] + shift)) for r, p in zip(now_rows, P)}
+    state = trees.fit_state(table["rows"], table["kinds"], "y_" + name, hd, latest, signals, trees.ARMS[LIVE_ARM])
+    if state is None:
+        return {}
+    P = trees.predict_ranges(state, now_rows, table["kinds"], signals, trees.ARMS[LIVE_ARM])
+    return {r["pid"]: (float(p[0]), float(p[1]), float(p[2])) for r, p in zip(now_rows, P)}
 
 
 def advice(hz: dict[int, dict], typical: float | None = None) -> dict:
@@ -97,7 +88,7 @@ def build(data: Path) -> tuple[list[dict], dict]:
     facts = fmod.load(facts_path) if facts_path.exists() else None
     table = d.build_table(series, meta, facts=facts, extra_origins=[latest])
     d.GROUPS["kind"] = []
-    signals = trees.SIGNALS + (trees.FACT_SIGNALS if facts is not None else [])
+    signals = trees.signal_list(trees.ARMS[LIVE_ARM]["events"], facts is not None)
     now_rows = [r for r in table["rows"] if r["origin"] == latest]
     out: dict[int, dict] = {r["pid"]: {"row": r, "hz": {}} for r in now_rows}
     stats = {"asOf": latest, "products": len(now_rows), "method": {}}
