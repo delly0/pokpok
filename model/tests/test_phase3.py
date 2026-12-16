@@ -174,7 +174,7 @@ def test_facts_join_and_signals():
 def test_advice_rules():
     import forecast
 
-    up = forecast.advice({3: {"lo": 0.0, "mid": 0.12, "hi": 0.25}})
+    up = forecast.advice({3: {"lo": 0.0, "mid": 0.12, "hi": 0.25}}, typical=0.05)
     assert up["tone"] == "up"
     down = forecast.advice({3: {"lo": -0.25, "mid": -0.12, "hi": 0.02}})
     assert down["tone"] == "down"
@@ -194,3 +194,12 @@ def test_forecast_pipeline_writes_ranges_for_standard_items(tmp_path):
     assert now and all(math.isnan(r["y_3 months"]) for r in now)  # the future is unknown, as it should be
     rng = forecast.pooled_range(table["rows"], "y_3 months", "Elite Trainer Box", h.add_days("2026-06-30", -91))
     assert rng and rng[0] < rng[1] < rng[2]
+
+
+def test_advice_is_relative_to_similar_products():
+    import forecast
+
+    rise = {3: {"lo": 0.0, "mid": 0.09, "hi": 0.18}}
+    assert forecast.advice(rise, typical=0.09)["tone"] == "flat"  # rising, but no better than the rest
+    assert forecast.advice(rise, typical=0.05)["tone"] == "up"  # clearly above similar products
+    assert forecast.advice({3: {"lo": -0.1, "mid": 0.02, "hi": 0.1}}, typical=0.09)["tone"] == "down"  # lagging the rest
