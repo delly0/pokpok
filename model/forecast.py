@@ -1,0 +1,158 @@
+"""The daily forecast: train on everything resolved so far, forecast every current product, write the outlook to Convex.
+
+Plain code, no AI at run time. Which method gives each range, and why (from the walk-forward tests):
+  3 months   boosted quantile trees + conformal calibration (about 12% lower error than the pooled average, range 80%)
+  6 months   the same, except booster boxes, ETBs, bundles, ultra premium collections and anything over A$150, where the
+             tests showed no gain, so the pooled range is used
+  1 year     pooled range for the product's kind (the trees overfit at this length)
+Longer holds are not forecast: with under three years of history they cannot be tested.
+
+    python model/forecast.py data/seed [--dry-run]     (needs CONVEX_URL and INGEST_SECRET unless --dry-run)
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+import drivers as d
+import facts as fmod
+import harness as h
+import trees
+from meta import load_meta
+
+LIVE = {3: ("3 months", 91), 6: ("6 months", 182), 12: ("1 year", 365)}
+NO_TREES_AT_6 = {"Booster Box", "Elite Trainer Box", "Booster Bundle", "Ultra Premium Collection"}
+HURDLE_PER_YEAR = 0.045  # what the money would earn in savings; a hold has to beat it
+
+
+def pooled_range(rows: list[dict], key: str, kind: str, cutoff: str) -> tuple[float, float, float] | None:
+    ys = [r[key] for r in rows if r["origin"] <= cutoff and not math.isnan(r[key]) and r["kind"] == kind]
+    if len(ys) < 200:
+        ys = [r[key] for r in rows if r["origin"] <= cutoff and not math.isnan(r[key])]
+    if len(ys) < 200:
+        return None
+    lo, mid, hi = np.percentile(ys, [10, 50, 90])
+    return float(lo), float(mid), float(hi)
+
+
+def tree_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: str, signals: list[str]) -> dict[int, tuple[float, float, float]]:
+    """Calibrated tree ranges for each of today's rows, keyed by product id. Empty when there is too little resolved history."""
+    rows, kinds, key = table["rows"], table["kinds"], "y_" + name
+    cutoff = h.add_days(latest, -hd)
+    known = [r for r in rows if r["origin"] <= cutoff and not math.isnan(r[key])]
+    cal_from = h.add_days(cutoff, -trees.CAL_DAYS)
+    fit = [r for r in known if r["origin"] <= cal_from]
+    cal = [r for r in known if r["origin"] > cal_from]
+    if len(fit) < 500 or not now_rows:
+        return {}
+    yf = np.array([r[key] for r in fit])
+    lo_c, hi_c = np.percentile(yf, [1, 99])
+    models = trees.fit_trees(trees.matrix(fit, kinds, signals), np.clip(yf, lo_c, hi_c), len(signals))
+    shift = 0.0
+    if len(cal) >= 300:
+        P = np.sort(np.stack([models[t].predict(trees.matrix(cal, kinds, signals)) for t in d.Q], axis=1), axis=1)
+        shift = trees.cqr_shift(np.array([r[key] for r in cal]), P[:, 0], P[:, 2])
+    P = np.sort(np.stack([models[t].predict(trees.matrix(now_rows, kinds, signals)) for t in d.Q], axis=1), axis=1)
+    return {r["pid"]: (float(p[0] - shift), float(p[1]), float(p[2] + shift)) for r, p in zip(now_rows, P)}
+
+
+def advice(hz: dict[int, dict]) -> dict:
+    """Plain rules on the 3 and 12 month ranges. It states what the numbers say and how sure they are, never more."""
+    a = hz.get(3)
+    if not a:
+        return {"label": "Not enough history", "tone": "none", "reason": "This product has too little price history to forecast."}
+    lo, mid, hi = (math.exp(a[k]) - 1 for k in ("lo", "mid", "hi"))
+    hurdle3 = HURDLE_PER_YEAR / 4
+    year = hz.get(12)
+    ymid = f" Over a year the typical move for this kind of product is {math.exp(year['mid']) * 100 - 100:+.0f}%." if year else ""
+    pr = lambda x: f"{x * 100:+.0f}%"  # noqa: E731
+    span = f"Most likely {pr(mid)} over 3 months (range {pr(lo)} to {pr(hi)})."
+    if hi - lo > 0.6:
+        return {"label": "Too uncertain to call", "tone": "none", "reason": f"{span} That range is too wide to lean on.{ymid}"}
+    if mid >= max(0.05, hurdle3) and lo >= -0.08:
+        return {"label": "Good time to buy", "tone": "up", "reason": f"{span} Even the low end loses little.{ymid}"}
+    if mid <= -0.05 and hi <= 0.08:
+        return {"label": "Likely to get cheaper, consider waiting", "tone": "down", "reason": f"{span}{ymid}"}
+    return {"label": "No clear edge either way", "tone": "flat", "reason": f"{span}{ymid}"}
+
+
+def build(data: Path) -> tuple[list[dict], dict]:
+    meta = load_meta(data / "products.csv")
+    series = h.only_sealed(h.load_series(data / "sealed_prices.csv", data / "fx.csv", clean=True), meta)
+    latest = max(s[-1][0] for s in series.values() if s)
+    facts_path = data / "facts.csv"
+    facts = fmod.load(facts_path) if facts_path.exists() else None
+    table = d.build_table(series, meta, facts=facts, extra_origins=[latest])
+    d.GROUPS["kind"] = []
+    signals = trees.SIGNALS + (trees.FACT_SIGNALS if facts is not None else [])
+    now_rows = [r for r in table["rows"] if r["origin"] == latest]
+    out: dict[int, dict] = {r["pid"]: {"row": r, "hz": {}} for r in now_rows}
+    stats = {"asOf": latest, "products": len(now_rows), "method": {}}
+    for months, (name, hd) in LIVE.items():
+        tr = tree_ranges(table, name, hd, now_rows, latest, signals) if months in (3, 6) else {}
+        for r in now_rows:
+            rng, how = None, "pooled"
+            if r["pid"] in tr and not (months == 6 and (r["kind"] in NO_TREES_AT_6 or r["last"] >= 150)):
+                rng, how = tr[r["pid"]], "trees"
+            if rng is None:
+                rng = pooled_range(table["rows"], "y_" + name, r["kind"], h.add_days(latest, -hd))
+            if rng:
+                lo, mid, hi = sorted(rng)
+                out[r["pid"]]["hz"][months] = {"months": months, "lo": round(lo, 4), "mid": round(mid, 4), "hi": round(hi, 4), "method": how}
+                stats["method"][f"{months}m {how}"] = stats["method"].get(f"{months}m {how}", 0) + 1
+    # One product speaks for each shared item key (the standard, non-special one with the longest history).
+    chosen: dict[str, tuple[tuple, int]] = {}
+    for pid, o in out.items():
+        m = meta[pid]
+        key = fmod.item_key(m.get("category"), m.get("group_id"), m["kind"])
+        if not key or not o["hz"]:
+            continue
+        rank = (-int(m.get("special_name") or 0), len(series[pid]))
+        if key not in chosen or rank > chosen[key][0]:
+            chosen[key] = (rank, pid)
+    rows = []
+    for key, (_, pid) in chosen.items():
+        o = out[pid]
+        hz = {mo: v for mo, v in o["hz"].items()}
+        rows.append({"itemKey": key, "basisAud": round(o["row"]["last"], 2), "horizons": [hz[m] for m in sorted(hz)], "advice": advice({m: {k: v[k] for k in ("lo", "mid", "hi")} for m, v in hz.items()})})
+    stats["items"] = len(rows)
+    stats["advice"] = {}
+    for r in rows:
+        stats["advice"][r["advice"]["label"]] = stats["advice"].get(r["advice"]["label"], 0) + 1
+    return rows, stats
+
+
+def post(rows: list[dict], as_of: str, url: str, secret: str, chunk: int = 60) -> None:
+    for i in range(0, max(len(rows), 1), chunk):
+        body = json.dumps({"path": "ingest:saveForecasts", "format": "json", "args": {"secret": secret, "asOf": as_of, "rows": rows[i : i + chunk], "last": i + chunk >= len(rows)}}).encode()
+        req = urllib.request.Request(url.rstrip("/") + "/api/mutation", data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            res = json.loads(r.read())
+        if res.get("status") != "success":
+            raise RuntimeError(f"Convex refused the forecasts: {res.get('errorMessage') or res}")
+
+
+def main(argv: list[str]) -> int:
+    data = Path(argv[0])
+    rows, stats = build(data)
+    (data / "forecasts.json").write_text(json.dumps({"asOf": stats["asOf"], "rows": rows}))
+    print(json.dumps(stats, indent=2))
+    if "--dry-run" in argv:
+        return 0
+    url, secret = os.environ.get("CONVEX_URL"), os.environ.get("INGEST_SECRET")
+    if not url or not secret:
+        print("CONVEX_URL and INGEST_SECRET are not set, so nothing was sent.", file=sys.stderr)
+        return 1
+    post(rows, stats["asOf"], url, secret)
+    print(f"sent {len(rows)} outlooks to Convex")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

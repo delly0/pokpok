@@ -75,6 +75,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
   // Hooks stay above the early returns below.
   const [postageRaw, setPostage] = useStored("pokpok-postage", false);
   const item = useQuery(api.catalog.item, { key: itemKey });
+  const outlook = useQuery(api.catalog.forecast, { itemKey });
   const me = useMe();
   if (item === undefined) {
     return (
@@ -136,6 +137,8 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
       />
       {item.usAud ? <p className="hint">US market price for the same product: about {money(item.usAud)} before shipping.</p> : null}
 
+      {outlook && <Outlook f={outlook} />}
+
       <h3>Shops</h3>
       <label className="postage-toggle">
         <input type="checkbox" checked={postage} onChange={(e) => setPostage(e.target.checked)} />
@@ -179,5 +182,46 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
         <Stepper label="Owned" qty={have?.qty ?? 0} onChange={(qty) => void setOwned({ kind: "item", key: item.key, setKey: item.setKey, qty, name: item.name, image: item.image, aud: item.lowAud })} />
       </div>
     </Sheet>
+  );
+}
+
+
+type OutlookData = NonNullable<ReturnType<typeof useQuery<typeof api.catalog.forecast>>>;
+const pct = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`;
+const WHEN = (m: number) => (m < 12 ? `${m} months` : m === 12 ? "1 year" : `${m / 12} years`);
+
+// The model's price outlook: a range for each horizon, never a single number, and plain words on what it can and cannot say.
+function Outlook({ f }: { f: OutlookData }) {
+  const span = Math.max(0.3, ...f.horizons.map((h) => Math.max(Math.abs(h.lo), Math.abs(h.hi))));
+  const at = (x: number) => `${50 + (x / span) * 50}%`;
+  return (
+    <>
+      <h3>Price outlook</h3>
+      <div className={`outlook ${f.advice.tone}`}>
+        <strong>{f.advice.label}</strong>
+        <span className="muted small">{f.advice.reason}</span>
+      </div>
+      <ul className="horizons">
+        {f.horizons.map((h) => (
+          <li key={h.months}>
+            <span className="when">{WHEN(h.months)}</span>
+            <span className="rangebar" aria-hidden="true">
+              <i className="mid0" />
+              <i className="span" style={{ left: at(h.lo), right: `calc(100% - ${at(h.hi)})` }} />
+              <i className="dot" style={{ left: at(h.mid) }} />
+            </span>
+            <span className="vals">
+              <strong>{pct(h.mid)}</strong>
+              <span className="muted small">
+                {pct(h.lo)} to {pct(h.hi)}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="hint">
+        The market price (US price in AUD) is expected to land inside the range 8 times in 10, and outside it 2 times in 10. It is worked out from past price moves by fixed rules, not a promise. Updated {f.asOf}.
+      </p>
+    </>
   );
 }

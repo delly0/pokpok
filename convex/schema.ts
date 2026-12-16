@@ -97,6 +97,16 @@ export default defineSchema({
     updatedAt: v.number(),
   }).index("by_item", ["itemKey"]),
 
+  // The price outlook the model writes each day (model/forecast.py). Percent changes in the market price, as ratios.
+  forecasts: defineTable({
+    itemKey: v.string(),
+    asOf: v.string(),
+    basisAud: v.number(),
+    horizons: v.array(v.object({ months: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), method: v.string() })),
+    advice: v.object({ label: v.string(), tone: v.union(v.literal("up"), v.literal("down"), v.literal("flat"), v.literal("none")), reason: v.string() }),
+    updatedAt: v.number(),
+  }).index("by_item", ["itemKey"]),
+
   // One shop listing. Kept when it disappears from the shop (gone: true) so a return counts as a restock.
   offers: defineTable({
     offerId: v.string(),
