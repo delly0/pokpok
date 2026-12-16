@@ -75,10 +75,13 @@ class PooledBase:
 
 
 class Calibrated:
-    def __init__(self, table: dict, hname: str, hd: int, base, alpha0: float = TARGET_MISS, gamma: float = GAMMA, refit_every: int = 3, cal_days: int = 120, min_fit: int = 500, min_cal: int = 300):
+    def __init__(self, table: dict, hname: str, hd: int, base, alpha0: float = TARGET_MISS, gamma: float = GAMMA, refit_every: int = 3, cal_days: int = 120, min_fit: int = 500, min_cal: int = 300, refit_on_all: bool = False, recenter: bool = False, iso_min: int = 1000):
         self.rows, self.kinds, self.key, self.hd, self.base = table["rows"], table["kinds"], "y_" + hname, hd, base
         self.alpha = {"premium": alpha0, "other": alpha0}
         self.alpha0, self.gamma, self.refit_every, self.cal_days, self.min_fit, self.min_cal = alpha0, gamma, refit_every, cal_days, min_fit, min_cal
+        self.refit_on_all, self.recenter, self.iso_min, self.bias = refit_on_all, recenter, iso_min, 0.0
+        self.pairs: dict[str, tuple[list, list]] = {"pup": ([], []), "pfee": ([], [])}
+        self.iso: dict[str, object] = {}
         self.model = None
         self.scores: dict[str, np.ndarray] = {}
         self.resid = None
@@ -92,11 +95,28 @@ class Calibrated:
             if o2 in self.learned or h.add_days(o2, self.hd) > o:
                 continue
             self.learned.add(o2)
+            self._collect(o2)
             for g in self.alpha:
                 rs = [x for x in self.by_origin[o2] if trees.group_of(x["kind"]) == g]
                 if len(rs) >= 20:
                     miss = float(np.mean([not (x["p"][0] <= x["y"] <= x["p"][2]) for x in rs]))
                     self.alpha[g] = min(0.6, max(0.01, self.alpha[g] + self.gamma * (self.alpha0 - miss)))
+
+    def _collect(self, o2: str) -> None:
+        """Resolved forecasts become the examples the odds are corrected from."""
+        import forecast
+        from sklearn.isotonic import IsotonicRegression
+
+        fee = -math.log(1 - forecast.SELL_FEE)
+        for x in self.by_origin[o2]:
+            self.pairs["pup"][0].append(x["pup"])
+            self.pairs["pup"][1].append(float(x["y"] > 0))
+            self.pairs["pfee"][0].append(x["pfee"])
+            self.pairs["pfee"][1].append(float(x["y"] > fee))
+        self.iso = {}
+        for k, (xs, ys) in self.pairs.items():
+            if len(xs) >= self.iso_min:
+                self.iso[k] = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(xs, ys)
 
     def refit(self, o: str) -> bool:
         cutoff = h.add_days(o, -self.hd)
@@ -109,10 +129,13 @@ class Calibrated:
         if len(fit) < self.min_fit:
             return False
         self.model = self.base.fit(fit, self.kinds, self.key)
-        self.scores, self.resid = {}, None
+        self.scores, self.resid, self.bias = {}, None, 0.0
         if len(cal) >= self.min_cal:
             P = self.base.predict(self.model, cal, self.kinds)
             yc = np.array([r[self.key] for r in cal])
+            if self.recenter:  # the newest resolved forecasts show whether the middle has been running high or low
+                self.bias = float(np.median(yc - P[:, 1]))
+                P = P + self.bias
             sc = np.maximum(P[:, 0] - yc, yc - P[:, 2])
             g = np.array([trees.group_of(r["kind"]) for r in cal])
             self.scores["all"] = sc
@@ -120,6 +143,11 @@ class Calibrated:
                 if (g == name).sum() >= 100:
                     self.scores[name] = sc[g == name]
             self.resid = self.base.spread_of_misses(self.model, cal, self.kinds, self.key)
+            if self.resid is not None and self.recenter:
+                self.resid = self.resid - self.bias
+        if self.refit_on_all:  # ranges were checked against older data; predictions use everything resolved
+            fit = known
+            self.model = self.base.fit(fit, self.kinds, self.key)
         self.fit_y = {"all": np.array([r[self.key] for r in fit])}
         for k in {r["kind"] for r in fit}:
             v = np.array([r[self.key] for r in fit if r["kind"] == k])
@@ -127,10 +155,10 @@ class Calibrated:
                 self.fit_y[k] = v
         return True
 
-    def predict(self, rows: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def predict(self, rows: list[dict]):
         import forecast
 
-        P = self.base.predict(self.model, rows, self.kinds)
+        P = self.base.predict(self.model, rows, self.kinds) + self.bias
         sh = np.array([quantile_shift(self.scores.get(trees.group_of(r["kind"]), self.scores.get("all")), self.alpha[trees.group_of(r["kind"])]) for r in rows])
         P = P.copy()
         P[:, 0] -= sh
@@ -142,7 +170,9 @@ class Calibrated:
         else:  # moves = what the same kind did before
             pup = np.array([float(np.mean(self.fit_y.get(r["kind"], self.fit_y["all"]) > 0)) for r in rows])
             pfee = np.array([float(np.mean(self.fit_y.get(r["kind"], self.fit_y["all"]) > fee)) for r in rows])
-        return P, pup, pfee
+        pup_c = self.iso["pup"].predict(pup) if "pup" in self.iso else pup
+        pfee_c = self.iso["pfee"].predict(pfee) if "pfee" in self.iso else pfee
+        return P, pup, pfee, pup_c, pfee_c
 
     def run(self) -> list[dict]:
         out: list[dict] = []
@@ -153,9 +183,9 @@ class Calibrated:
             self.learn(o)
             if (self.model is None or i % self.refit_every == 0) and not self.refit(o) and self.model is None:
                 continue
-            P, pup, pfee = self.predict(test)
-            for r, p, u, f in zip(test, P, pup, pfee):
-                x = {"origin": o, "pid": r["pid"], "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[self.key], "p": p, "pup": float(u), "pfee": float(f), "train": 0.0}
+            P, pup, pfee, pup_c, pfee_c = self.predict(test)
+            for r, p, u, f, uc, fc in zip(test, P, pup, pfee, pup_c, pfee_c):
+                x = {"origin": o, "pid": r["pid"], "kind": r["kind"], "last": r["last"], "age_band": r["age_band"], "y": r[self.key], "p": p, "pup": float(u), "pfee": float(f), "pup_c": float(uc), "pfee_c": float(fc), "train": 0.0}
                 out.append(x)
                 self.by_origin.setdefault(o, []).append(x)
         return out
@@ -259,8 +289,9 @@ def report(name: str, hname: str, preds: list[dict], base: list[dict] | None) ->
     lk = split(preds)["locked"]
     if lk:
         for field, truth, what in (("pup", lambda r: r["y"] > 0, "chance of rising"), ("pfee", lambda r: r["y"] > fee, "chance of covering selling fees")):
-            lines, ok = reliability(preds, field, truth)
-            print(f"    odds check, {what} (all dates): {'PASS' if ok else 'FAIL'}")
+            _, raw_ok = reliability(preds, field, truth)
+            lines, ok = reliability(preds, field + "_c", truth)
+            print(f"    odds check, {what} (all dates): raw {'PASS' if raw_ok else 'FAIL'}; corrected from resolved forecasts {'PASS' if ok else 'FAIL'}")
             for ln in lines:
                 print(ln)
             gates[field] = ok
@@ -283,24 +314,25 @@ def main(argv: list[str]) -> int:
     summary = {}
     for hname, hd in d.HORIZONS.items():
         print(f"\n=== {hname}")
-        plain = Calibrated(table, hname, hd, PooledBase(), gamma=0.0, alpha0=0.2)
-        plain_preds = plain.run()
+        plain_preds = trees.pooled_walk_forward(table, hname, hd)  # the live 6 and 12 month method, and the fair baseline
         runs = {}
         if hname == "3 months":
             runs["trees, fixed 0.20 (the original setting)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), gamma=0.0, alpha0=0.2).run()
             runs["trees, fixed 0.15 (tuned on this data)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), gamma=0.0, alpha0=0.15).run()
             runs["trees, self-adjusting (candidate)"] = Calibrated(table, hname, hd, TreeBase(sig, opts)).run()
+            runs["trees, self-adjusting + recentred (candidate)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), recenter=True).run()
         runs["plain ranges, fixed (what 6 and 12 months use today)"] = plain_preds
-        runs["plain ranges, self-adjusting (candidate)"] = Calibrated(table, hname, hd, PooledBase()).run()
+        runs["plain ranges, self-adjusting (candidate)"] = Calibrated(table, hname, hd, PooledBase(), refit_on_all=True).run()
         for name, preds in runs.items():
             summary[(hname, name)] = report(name, hname, preds, None if preds is plain_preds else plain_preds)
     print("\n=== GATES (locked period)")
     for (hname, name), g in summary.items():
         if "candidate" not in name or "locked" not in g or "earlier" not in g:
             continue
-        rel = abs(g["locked"]["loss"] - g["earlier"]["loss"]) / g["earlier"]["loss"]
-        cov = 0.78 <= g["locked"]["cover"] <= 0.82
-        print(f"  {hname:9s} {name:40s} error within 10% of earlier: {'PASS' if rel <= 0.1 else 'FAIL'} ({rel:+.0%})   covers 78-82%: {'PASS' if cov else 'FAIL'} ({g['locked']['cover']:.0%})   odds: rising {'PASS' if g.get('pup') else 'FAIL'}, fees {'PASS' if g.get('pfee') else 'FAIL'}")
+        rel = (g["locked"]["loss"] - g["earlier"]["loss"]) / g["earlier"]["loss"]  # one-sided: only getting worse is a warning
+        c = g["locked"]["cover"]
+        cov = "PASS" if 0.78 <= c <= 0.82 else ("TOO WIDE" if c > 0.82 else "TOO NARROW")
+        print(f"  {hname:9s} {name:46s} error no more than 10% worse than earlier: {'PASS' if rel <= 0.1 else 'FAIL'} ({rel:+.0%})   locked range covers 78-82%: {cov} ({c:.0%})   odds: rising {'PASS' if g.get('pup') else 'FAIL'}, fees {'PASS' if g.get('pfee') else 'FAIL'}")
     return 0
 
 
