@@ -1,0 +1,36 @@
+# Honest test of the forecast: locked final period, self-adjusting ranges, odds checks and error bars.
+# Reads the current price data from the seed-data release; needs no secrets. Run by hand.
+name: validate-model
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r model/requirements.txt
+      - run: python -m pytest model/tests -q
+      - name: Price data and item facts
+        shell: bash
+        run: |
+          mkdir -p data/seed
+          gh release download seed-data -D data/seed -p '*.csv' --clobber
+          for i in 1 2 3; do python model/facts.py data/seed/facts.csv && break; sleep 20; done
+      - shell: bash
+        run: |
+          set -o pipefail
+          if [ -f data/seed/facts.csv ]; then F="--facts data/seed/facts.csv"; fi
+          python model/validate.py data/seed $F | tee validate.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validate
+          path: validate.txt

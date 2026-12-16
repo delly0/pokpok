@@ -197,3 +197,55 @@ def test_direction_constraints_line_up_with_columns():
     cst = trees.constraints(sig)
     assert len(cst) == len(sig) + 1 and cst[-1] == 0
     assert cst[sig.index("low_gap")] == 1 and cst[sig.index("hist_med")] == -1 and cst[sig.index("mom30")] == 0
+
+
+def test_self_adjusting_ranges_learn_only_from_resolved_forecasts_and_move_the_right_way():
+    import numpy as np
+
+    import validate
+
+    series, m = _world(n=120)
+    table = validate.d.build_table(series, m)
+    c = validate.Calibrated(table, "3 months", 91, validate.PooledBase(), min_fit=100, min_cal=60)
+    preds = c.run()
+    assert preds and all(p["p"][0] <= p["p"][1] <= p["p"][2] and 0 <= p["pup"] <= 1 for p in preds)
+    # a batch that missed far more than 20% must lower alpha (widen ranges); one that missed less must raise it
+    c2 = validate.Calibrated(table, "3 months", 91, validate.PooledBase())
+    bad = [{"origin": "2025-01-01", "kind": "Booster Box", "y": 5.0, "p": np.array([-0.1, 0.0, 0.1])} for _ in range(30)]
+    c2.by_origin["2025-01-01"] = bad
+    c2.learn("2025-03-01")  # only 59 days later: the outcome is not known yet
+    assert c2.alpha["premium"] == 0.2
+    c2.learn("2025-04-15")
+    assert c2.alpha["premium"] < 0.2
+    good = [{"origin": "2025-02-01", "kind": "Booster Box", "y": 0.0, "p": np.array([-0.1, 0.0, 0.1])} for _ in range(30)]
+    c2.by_origin["2025-02-01"] = good
+    before = c2.alpha["premium"]
+    c2.learn("2025-06-01")
+    assert c2.alpha["premium"] > before
+
+
+def test_block_bootstrap_margin_shrinks_with_more_dates_and_gain_is_detected():
+    import numpy as np
+
+    import validate
+
+    rng = np.random.default_rng(0)
+    few = np.column_stack([rng.normal(1, 1, 8), np.full(8, 10.0)])
+    many = np.column_stack([rng.normal(1, 1, 80), np.full(80, 10.0)])
+    f = validate.boot(few, lambda t: t[0] / t[1])
+    m = validate.boot(many, lambda t: t[0] / t[1])
+    assert (m[2] - m[1]) < (f[2] - f[1])
+    assert validate.boot(many[:4], lambda t: t[0] / t[1])[1] != validate.boot(many[:4], lambda t: t[0] / t[1])[1]  # too few dates: no margin offered
+
+
+def test_score_log_waits_for_outcomes_and_scores_the_ones_that_are_in():
+    import score_log
+
+    prices = {"en:1|elite-trainer-box": [("2026-12-16", 100.0), ("2027-03-17", 120.0)]}
+    log = {"asOf": "2026-12-16", "rows": [{"itemKey": "en:1|elite-trainer-box", "basisAud": 100.0, "advice": {"label": "x"}, "horizons": [
+        {"months": 3, "lo": 0.0, "mid": 0.1, "hi": 0.3, "pUp": 0.9, "pFees": 0.6}, {"months": 6, "lo": 0.0, "mid": 0.1, "hi": 0.3}]}]}
+    early = score_log.scored([log], prices, "2027-01-10")
+    assert early == []  # nothing is due yet
+    late = score_log.scored([log], prices, "2027-03-20")
+    assert [x["months"] for x in late] == [3] and abs(late[0]["y"] - math.log(1.2)) < 1e-9  # 6 months is not due yet
+    assert "no outcomes yet" in "\n".join(score_log.summary([], [log]))

@@ -1,0 +1,32 @@
+# Weekly: score the forecasts the site really showed against what happened. The one test that cannot be fooled.
+name: score-live-forecasts
+on:
+  schedule:
+    - cron: "0 22 * * 1" # Tuesday 08:00 Brisbane
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r model/requirements.txt
+      - name: Download prices and the forecast log
+        run: |
+          mkdir -p data/seed logs
+          gh release download seed-data -D data/seed -p '*.csv' --clobber
+          gh release download forecast-log -D logs -p 'forecasts-*.json' --clobber || echo "no forecast log yet"
+      - shell: bash
+        run: set -o pipefail; python model/score_log.py data/seed logs | tee score.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-score
+          path: score.txt
