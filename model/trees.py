@@ -25,11 +25,11 @@ FACT_SIGNALS = ["vs_rrp", "packs", "price_per_pack", "special_fact"]
 CAL_DAYS = 120  # the newest training rows are held out to calibrate the range
 
 
-def fit_trees(X: np.ndarray, y: np.ndarray, kind_col: int) -> dict[float, HistGradientBoostingRegressor]:
+def fit_trees(X: np.ndarray, y: np.ndarray, kind_col: int, min_leaf: int = 300) -> dict[float, HistGradientBoostingRegressor]:
     models = {}
     for tau in d.Q:
         m = HistGradientBoostingRegressor(
-            loss="quantile", quantile=tau, max_iter=80, learning_rate=0.05, max_depth=3, min_samples_leaf=300,
+            loss="quantile", quantile=tau, max_iter=80, learning_rate=0.05, max_depth=3, min_samples_leaf=min_leaf,
             l2_regularization=10.0, categorical_features=[kind_col], random_state=0,
         )
         models[tau] = m.fit(X, y)
@@ -49,8 +49,10 @@ def cqr_shift(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, alpha: float = 0.2)
     return float(np.sort(scores)[max(k, 0)])
 
 
-def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit_every: int = 3, signals: list[str] | None = None) -> list[dict]:
+def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit_every: int = 3, signals: list[str] | None = None, only=None, min_leaf: int = 300) -> list[dict]:
     rows, kinds = table["rows"], table["kinds"]
+    if only is not None:
+        rows = [r for r in rows if only(r)]
     key = "y_" + horizon_name
     out: list[dict] = []
     state = None
@@ -65,14 +67,14 @@ def walk_forward(table: dict, horizon_name: str, hd: int, calibrate: bool, refit
             cal_from = h.add_days(cutoff, -CAL_DAYS)
             fit = [r for r in known if r["origin"] <= cal_from] if calibrate else known
             cal = [r for r in known if r["origin"] > cal_from] if calibrate else []
-            if len(fit) < 500:
+            if len(fit) < (500 if only is None else 150):
                 continue
             yf = np.array([r[key] for r in fit])
             lo_c, hi_c = np.percentile(yf, [1, 99])
             kc = len(SIGNALS if signals is None else signals)
-            models = fit_trees(matrix(fit, kinds, signals), np.clip(yf, lo_c, hi_c), kc)
+            models = fit_trees(matrix(fit, kinds, signals), np.clip(yf, lo_c, hi_c), kc, min_leaf)
             shift = 0.0
-            if len(cal) >= 300:
+            if len(cal) >= (300 if only is None else 100):
                 P = np.sort(np.stack([models[t].predict(matrix(cal, kinds, signals)) for t in d.Q], axis=1), axis=1)
                 shift = cqr_shift(np.array([r[key] for r in cal]), P[:, 0], P[:, 2])
             tr = float(np.mean(d.pin(0.5, np.clip(yf, lo_c, hi_c), models[0.5].predict(matrix(fit, kinds, signals)))))
@@ -115,11 +117,16 @@ def main(argv: list[str]) -> int:
         }
         if facts is not None:
             runs["trees + facts + calibrated"] = walk_forward(table, hname, hd, True, signals=SIGNALS + FACT_SIGNALS)
+            has = lambda r: r.get("vs_rrp") == r.get("vs_rrp")  # noqa: E731 - rows whose product has a known recommended price
+            runs["facts rows: pooled"] = d.walk_forward({**table, "rows": [r for r in table["rows"] if has(r)]}, hname, hd, [], False)
+            runs["facts rows: trees no facts"] = walk_forward(table, hname, hd, True, signals=SIGNALS, only=has, min_leaf=60)
+            runs["facts rows: trees + facts"] = walk_forward(table, hname, hd, True, signals=SIGNALS + FACT_SIGNALS, only=has, min_leaf=60)
         for name, preds in runs.items():
             s, k = d.score(preds), d.score(preds, lambda r: r["kind"] in d.KEY_KINDS)
             if s:
                 print(f"  {name:28s} all {s[0]:.3f} cover {s[1]:.0%} n={s[2]:6d} | boxes+ETBs " + (f"{k[0]:.3f} cover {k[1]:.0%}" if k else "n/a") + f" | train {s[3]:.3f}")
         final = runs.get("trees + facts + calibrated") or runs["trees + calibrated range"]
+        final = runs["trees + calibrated range"]
         base = runs["pooled average (no signals)"]
         if final:
             print("  by kind (pooled -> trees+calibrated): pinball, coverage")
