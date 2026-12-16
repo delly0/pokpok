@@ -2,8 +2,8 @@
 
 Plain code, no AI at run time. Which method gives each range, and why (from the walk-forward tests):
   3 months   boosted quantile trees + conformal calibration (about 12% lower error than the pooled average, range 80%)
-  6 months   the same, except booster boxes, ETBs, bundles, ultra premium collections and anything over A$150, where the
-             tests showed no gain, so the pooled range is used
+  6 months   the same for battle decks, tins, mini tins and collections, where the tests showed a gain; the pooled range for
+             everything else
   1 year     pooled range for the product's kind (the trees overfit at this length)
 Longer holds are not forecast: with under three years of history they cannot be tested.
 
@@ -27,8 +27,8 @@ import trees
 from meta import load_meta
 
 LIVE = {3: ("3 months", 91), 6: ("6 months", 182), 12: ("1 year", 365)}
-NO_TREES_AT_6 = {"Booster Box", "Elite Trainer Box", "Booster Bundle", "Ultra Premium Collection"}
-LIVE_ARM = "trees (plain)"  # set from the walk-forward tests (see model/README.md)
+TREES_AT_6 = {"Battle Deck", "Mini Tin", "Tin", "Collection"}  # the only kinds where the 6 month tests showed a gain
+LIVE_ARM = "+ group calibration"  # set from the walk-forward tests (see model/README.md)
 HURDLE_PER_YEAR = 0.045  # what the money would earn in savings; a hold has to beat it
 
 
@@ -96,7 +96,7 @@ def build(data: Path) -> tuple[list[dict], dict]:
         tr = tree_ranges(table, name, hd, now_rows, latest, signals) if months in (3, 6) else {}
         for r in now_rows:
             rng, how = None, "pooled"
-            if r["pid"] in tr and not (months == 6 and (r["kind"] in NO_TREES_AT_6 or r["last"] >= 150)):
+            if r["pid"] in tr and not (months == 6 and r["kind"] not in TREES_AT_6):
                 rng, how = tr[r["pid"]], "trees"
             if rng is None:
                 rng = pooled_range(table["rows"], "y_" + name, r["kind"], h.add_days(latest, -hd))
