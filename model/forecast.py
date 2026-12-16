@@ -125,6 +125,18 @@ def build(data: Path) -> tuple[list[dict], dict]:
     stats["advice"] = {}
     for r in rows:
         stats["advice"][r["advice"]["label"]] = stats["advice"].get(r["advice"]["label"], 0) + 1
+    mids = np.array([r["horizons"][0]["mid"] for r in rows if r["horizons"] and r["horizons"][0]["months"] == 3])
+    if len(mids):
+        stats["mid3_percentiles"] = {str(q): round(float(np.percentile(mids, q)), 3) for q in (10, 25, 50, 75, 90)}
+        by_kind: dict[str, list[float]] = {}
+        for r in rows:
+            k = r["itemKey"].split("|")[-1]
+            if r["horizons"] and r["horizons"][0]["months"] == 3:
+                by_kind.setdefault(k, []).append(r["horizons"][0]["mid"])
+        stats["mid3_median_by_kind"] = {k: [len(v), round(float(np.median(v)), 3)] for k, v in by_kind.items()}
+        pooled = [r["horizons"][0]["mid"] for r in rows if r["horizons"] and r["horizons"][0]["method"] == "pooled"]
+        stats["mid3_historical_median_all_rows"] = round(float(np.median([r["y_3 months"] for r in table["rows"] if not math.isnan(r["y_3 months"])])), 3)
+        stats["mid3_historical_median_last_year"] = round(float(np.median([r["y_3 months"] for r in table["rows"] if not math.isnan(r["y_3 months"]) and r["origin"] >= h.add_days(latest, -365 - 91)])), 3)
     return rows, stats
 
 
