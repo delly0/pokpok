@@ -142,3 +142,33 @@ describe("rippedValue", () => {
     expect(rippedValue(entry, toy(), 0, 190)).toBeNull();
   });
 });
+
+// Real TCGCSV data for Pitch Black (group 24688), the chase-rarity cards only, US dollars as exported.
+import hits from "./fixtures/pitch-black-hits.json";
+
+describe("Pitch Black against its real TCGCSV export", () => {
+  const fx = 1.55;
+  const cards: Card[] = hits.map((h) => ({ rarity: h.rarity, aud: h.usd * fx }));
+  it("finds every published rarity, with the card counts the set has", () => {
+    const pools = poolsFor(cards, entry)!;
+    expect(pools).not.toBeNull();
+    expect(Object.fromEntries(Object.entries(pools).map(([k, v]) => [k, v.length]))).toEqual({
+      "Double Rare": 10,
+      "Ultra Rare": 18,
+      "Illustration Rare": 11,
+      "Special Illustration Rare": 6,
+      "Mega Hyper Rare": 1,
+    });
+  });
+  it("simulates close to the exact expected value", () => {
+    const pools = poolsFor(cards, entry)!;
+    const exact = entry.rates.reduce((sum, r) => {
+      const v = pools[r.rarity].map((x) => (x >= 1 ? x : 0));
+      return sum + 36 * r.rate * (v.reduce((a, b) => a + b, 0) / v.length);
+    }, 0);
+    const box = rippedValue(entry, cards, 36, null)!;
+    expect(box.mean).toBeGreaterThan(exact * 0.95);
+    expect(box.mean).toBeLessThan(exact * 1.05);
+    expect(box.typical).toBeLessThan(box.mean); // the chase cards pull the average above the middle opening
+  });
+});
