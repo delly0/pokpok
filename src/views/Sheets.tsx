@@ -1,4 +1,5 @@
 // The two detail panels: one card, and one thing you can buy.
+import { buyBelow, SELL_FEE, shouldSell } from "../../shared/advice";
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { delivered, postageFor } from "../../shared/shipping";
@@ -138,6 +139,13 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
       {item.usAud ? <p className="hint">US market price for the same product: about {money(item.usAud)} before shipping.</p> : null}
 
       {outlook && <Outlook f={outlook} />}
+      {outlook?.horizons[0]?.months === 3 && (
+        <p className="hint">
+          Worth buying under {money(buyBelow(outlook.basisAud, outlook.horizons[0].mid))} delivered, if you plan to sell at the US market price in 3 months and pay {SELL_FEE * 100}% in selling costs.
+          {best && ` Cheapest shop now: ${money(delivered(best.shopId, best.price))}${postageFor(best.shopId, best.price).cost == null ? " plus postage" : ""}, ${Math.round((delivered(best.shopId, best.price) / outlook.basisAud - 1) * 100)}% against the US market price.`}
+          {have && shouldSell(outlook.horizons[0].mid, outlook.advice.tone) ? " You own this: consider selling." : ""}
+        </p>
+      )}
 
       <h3>Shops</h3>
       <label className="postage-toggle">
@@ -215,12 +223,17 @@ function Outlook({ f }: { f: OutlookData }) {
               <span className="muted small">
                 {pct(h.lo)} to {pct(h.hi)}
               </span>
+              {h.months === 3 && h.pUp != null && (
+                <span className="muted small">
+                  {Math.round(h.pUp * 100)}% chance of rising
+                </span>
+              )}
             </span>
           </li>
         ))}
       </ul>
       <p className="hint">
-        The market price (US price in AUD) is expected to land inside the range 8 times in 10, and outside it 2 times in 10. It is worked out from past price moves by fixed rules, not a promise. Updated {f.asOf}.
+        The market price (US price in AUD) is meant to land inside the range about 8 times in 10, though in surges it has missed far more often. It is worked out from past price moves by fixed rules, not a promise. Updated {f.asOf}.
       </p>
     </>
   );

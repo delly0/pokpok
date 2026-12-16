@@ -4,6 +4,7 @@ import { deriveItemFacts } from "../shared/facts";
 import { SHOPS } from "../shared/shops";
 import { typicalPrice } from "../shared/text";
 import { mutation, query } from "./_generated/server";
+import { shouldSell } from "../shared/advice";
 import { addDays, aud, emit, getMeta, guard, setMeta, todayAU } from "./lib";
 
 const HISTORY_DAYS = 730;
@@ -434,6 +435,12 @@ export const saveForecasts = mutation({
         const cur = await ctx.db.query("forecasts").withIndex("by_item", (q) => q.eq("itemKey", row.itemKey)).first();
         if (cur) await ctx.db.replace(cur._id, row);
         else await ctx.db.insert("forecasts", row);
+        const three = row.horizons.find((h: { months: number }) => h.months === 3);
+        const owned = await ctx.db.query("collection").withIndex("by_key", (q) => q.eq("kind", "item").eq("key", row.itemKey)).first();
+        if (owned && three && shouldSell(three.mid, row.advice.tone)) {
+          const item = await ctx.db.query("items").withIndex("by_key", (q) => q.eq("key", row.itemKey)).first();
+          await emit(ctx, { type: "sell", setKey: owned.setKey, itemKey: row.itemKey, title: `Consider selling: ${item?.name ?? row.itemKey}`, body: `Expected to do worse than similar products and than savings over 3 months. US market about ${aud(row.basisAud)}.`, dedupe: `sell:${row.itemKey}:${asOf.slice(0, 7)}` });
+        }
       }
       if (last) for (const f of await ctx.db.query("forecasts").collect()) if (f.asOf < asOf) await ctx.db.delete(f._id);
       return rows.length;

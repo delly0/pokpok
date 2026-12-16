@@ -29,6 +29,7 @@ from meta import load_meta
 SIGNALS = [c for cs in d.GROUPS.values() for c in cs]
 EVENT_SIGNALS = ["newer_sets", "next_release_days", "releases_next_60"]
 FACT_SIGNALS = ["vs_rrp", "packs", "price_per_pack", "special_fact"]
+CAL_ALPHA = 0.15  # aim wider than 80%: 0.2 covered only 76% of outcomes in the walk-forward test, 0.15 covered 80%
 CAL_DAYS = 120  # the newest training rows are held out to calibrate the range
 PREMIUM = {"Booster Box", "Elite Trainer Box", "Booster Bundle", "Ultra Premium Collection"}
 # Which way a signal may push the forecast. +1: higher signal, higher future return. -1: higher signal, lower. 0: free.
@@ -81,7 +82,7 @@ def constraints(signals: list[str]) -> list[int]:
     return [DIRECTION.get(c, 0) for c in signals] + [0]  # the kind column is free
 
 
-def cqr_shift(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, alpha: float = 0.2) -> float:
+def cqr_shift(y: np.ndarray, lo: np.ndarray, hi: np.ndarray, alpha: float = CAL_ALPHA) -> float:
     """How far to widen (or narrow, if negative) the range so about 80% of known outcomes fall inside."""
     scores = np.maximum(lo - y, y - hi)
     k = min(len(scores) - 1, math.ceil((len(scores) + 1) * (1 - alpha)) - 1)
@@ -116,12 +117,13 @@ def fit_state(rows: list[dict], kinds: list[str], key: str, hd: int, o: str, sig
             for name in ("premium", "other"):
                 if (g == name).sum() >= 100:
                     shifts[name] = cqr_shift(yc[g == name], P[g == name, 0], P[g == name, 2])
+    resid = yc - P[:, 1] if len(cal) >= 300 else yf - models[0.5].predict(matrix(fit, kinds, signals))  # misses of the middle, for probabilities
     tr = float(np.mean(d.pin(0.5, np.clip(yf, lo_c, hi_c), models[0.5].predict(matrix(fit, kinds, signals)))))
-    return models, shifts, tr
+    return models, shifts, tr, resid
 
 
 def predict_ranges(state, rows: list[dict], kinds: list[str], signals: list[str], opts: dict) -> np.ndarray:
-    models, shifts, _ = state
+    models, shifts = state[0], state[1]
     P = np.sort(np.stack([models[t].predict(matrix(rows, kinds, signals)) for t in d.Q], axis=1), axis=1)
     sh = np.array([shifts.get(group_of(r["kind"]), shifts.get("all", 0.0)) if opts["group"] else shifts.get("all", 0.0) for r in rows])
     P[:, 0] -= sh
@@ -215,15 +217,17 @@ def main(argv: list[str]) -> int:
             s, k = d.score(preds), d.score(preds, lambda r: r["kind"] in PREMIUM)
             if s:
                 print(f"  {name:28s} all {s[0]:.3f} cover {s[1]:.0%} n={s[2]:6d} | boxes/ETBs/bundles " + (f"{k[0]:.3f} cover {k[1]:.0%}" if k else "n/a") + f" | train {s[3]:.3f}")
-        final = runs["all four"]
+        import forecast
+
+        final = runs[forecast.LIVE_ARM]
         base = runs["pooled quantiles (no model)"]
         if final:
-            print("  by kind (pooled -> all four): pinball, coverage")
+            print("  by kind (pooled -> live): pinball, coverage")
             for kind in sorted({r["kind"] for r in final}):
                 a, b = d.score(base, lambda r: r["kind"] == kind), d.score(final, lambda r: r["kind"] == kind)
                 if a and b and a[2] > 200:
                     print(f"    {kind:22s} {a[0]:.3f} -> {b[0]:.3f}   cover {a[1]:.0%} -> {b[1]:.0%}   n={b[2]}")
-            print("  stability by year of forecast date (pooled -> all four):")
+            print("  stability by year of forecast date (pooled -> live):")
             for yr in sorted({r["origin"][:4] for r in final}):
                 a, b = d.score(base, lambda r: r["origin"][:4] == yr), d.score(final, lambda r: r["origin"][:4] == yr)
                 if a and b and a[2] > 200:

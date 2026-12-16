@@ -126,7 +126,7 @@ def test_trees_pipeline_runs_and_calibration_shift_is_sane():
     y = rnd.normal(size=2000)
     shift = trees.cqr_shift(y, np.full(2000, -0.1), np.full(2000, 0.1))
     assert shift > 0.5  # a far-too-narrow range must be widened a lot
-    assert abs(trees.cqr_shift(y, np.full(2000, -1.2816), np.full(2000, 1.2816))) < 0.1  # a correct one barely moves
+    assert abs(trees.cqr_shift(y, np.full(2000, -1.2816), np.full(2000, 1.2816), alpha=0.2)) < 0.1  # a correct one barely moves
 
 
 def test_facts_join_and_signals():
