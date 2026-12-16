@@ -229,11 +229,6 @@ function Outlook({ f }: { f: OutlookData }) {
               <span className="muted small">
                 {pct(h.lo)} to {pct(h.hi)}
               </span>
-              {h.months === 3 && h.pUp != null && (
-                <span className="muted small">
-                  {Math.round(h.pUp * 100)}% chance of rising
-                </span>
-              )}
             </span>
           </li>
         ))}
