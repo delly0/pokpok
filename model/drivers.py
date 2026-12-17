@@ -95,7 +95,7 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
             cur.append(
                 {
                     **fx,
-                    "origin": o, "pid": pid, "kind": m["kind"], "last": last, "age_band": bucket(a),
+                    "origin": o, "pid": pid, "gid": str(m.get("group_id")), "kind": m["kind"], "last": last, "age_band": bucket(a),
                     "age": math.log1p(a / 30), "mom30": log_ratio(last, p30) if p30 else 0.0, "mom90": log_ratio(last, p90) if p90 else 0.0,
                     "off_high": log_ratio(last, max(w180)), "off_low": log_ratio(last, min(w180)),
                     "noise": statistics.pstdev(recent) if len(recent) > 2 else 0.0, "low_gap": gap, "hist_med": hist_med, "vs_first": vs_first, **{"y_" + k: v for k, v in ys.items()},
@@ -115,6 +115,15 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
         released = [d for d in release_dates if d <= o]
         since = h.days_between(o, released[-1]) if released else 365
         recent_sets = sum(1 for d in released if h.days_between(o, d) <= 180)
+        # Sibling momentum: what the set's other products (box, ETB, bundle...) did over the last 30 and 90 days. Community lore
+        # says chase-card and box demand move together, and the siblings share a set, a print run and a release date.
+        sibs = defaultdict(list)
+        for r in cur:
+            sibs[r["gid"]].append(r)
+        for r in cur:
+            others = [x for x in sibs[r["gid"]] if x is not r and x["kind"] != r["kind"]]
+            r["sib_mom30"] = statistics.median(x["mom30"] for x in others) if others else float("nan")
+            r["sib_mom90"] = statistics.median(x["mom90"] for x in others) if others else float("nan")
         for r in cur:
             r["idx30"], r["idx90"] = idx30[r["kind"]], idx90[r["kind"]]
             r["rel_peers"] = math.log(r["last"]) - peer_med[(r["kind"], r["age_band"])] if (r["kind"], r["age_band"]) in peer_med else 0.0

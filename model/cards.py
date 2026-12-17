@@ -72,7 +72,7 @@ def signals_for(cards: dict, fx: dict[str, float], group_id, last: float, origin
     Sealed price over the top 10 cards, top 25 cards and all cards worth US$1+ (all in AUD), and how much of the top
     25 sits in the top 3. NaN when the set has no card prices near that date."""
     nan = float("nan")
-    out = {"cards_top10": nan, "cards_top25": nan, "cards_all": nan, "cards_top3_share": nan}
+    out = {"cards_top10": nan, "cards_top25": nan, "cards_all": nan, "cards_top3_share": nan, "cards_top3_mom": nan, "cards_top10_mom": nan}
     try:
         dates, rows = cards[int(group_id)]
     except (KeyError, TypeError, ValueError):
@@ -87,6 +87,12 @@ def signals_for(cards: dict, fx: dict[str, float], group_id, last: float, origin
             out[k] = math.log(last / (r[f] * rate))
     if r["top25"] > 0:
         out["cards_top3_share"] = r["top3"] / r["top25"]
+    # chase-card momentum: the top cards' value now against the sample about four weeks earlier (USD, so no exchange rate)
+    j = bisect_right(dates, (date.fromisoformat(origin) - timedelta(days=28)).isoformat()) - 1
+    if j >= 0 and 21 <= (date.fromisoformat(dates[i]) - date.fromisoformat(dates[j])).days <= 38:
+        for k, f in (("cards_top3_mom", "top3"), ("cards_top10_mom", "top10")):
+            if rows[j][f] > 0 and r[f] > 0:
+                out[k] = math.log(r[f] / rows[j][f])
     return out
 
 

@@ -353,6 +353,9 @@ def main(argv: list[str]) -> int:
             runs["trees, self-adjusting + recentred (candidate)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), recenter=True).run()
             if cards:
                 runs["trees + card values, recentred (test)"] = Calibrated(table, hname, hd, TreeBase(trees.signal_list(opts["events"], facts is not None, True), opts), recenter=True).run()
+            runs["trees + sibling momentum, recentred (test)"] = Calibrated(table, hname, hd, TreeBase(trees.signal_list(opts["events"], facts is not None, False, trees.SIBLING_SIGNALS), opts), recenter=True).run()
+            if cards:
+                runs["trees + sibling + chase-card momentum, recentred (test)"] = Calibrated(table, hname, hd, TreeBase(trees.signal_list(opts["events"], facts is not None, False, trees.SIBLING_SIGNALS + trees.CHASE_MOMENTUM), opts), recenter=True).run()
             runs["trees on the product part + long-run market, recentred (test)"] = Calibrated(table, hname, hd, SplitBase(sig, opts), recenter=True).run()
             runs["trees on the product part + recent market (120 days), recentred (test)"] = Calibrated(table, hname, hd, SplitBase(sig, opts, 120), recenter=True).run()
         runs["plain ranges, fixed (what 6 and 12 months use today)"] = plain_preds
@@ -367,9 +370,16 @@ def main(argv: list[str]) -> int:
         for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("others", lambda r: trees.group_of(r["kind"]) != "premium")):
             fa, fb = [r for r in a if keep(r)], [r for r in b if keep(r)]
             print(f"  {label:22s} {gain_row(fa, fb, "the same trees without it").strip()}")
+    print("\n=== DO COMMUNITY-STYLE SIGNALS HELP? (3 months, against the same trees without them, both recentred)")
+    base0 = three["trees, self-adjusting + recentred (candidate)"]
+    for name in [n for n in three if "momentum" in n]:
+        print(f"  {name}")
+        for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("locked period (from " + LOCK_FROM + ")", lambda r: r["origin"] >= LOCK_FROM)):
+            fa, fb = [r for r in three[name] if keep(r)], [r for r in base0 if keep(r)]
+            print(f"    {label:34s} {gain_row(fa, fb, 'the same trees without it').strip()}")
     print("\n=== DOES SPLITTING MARKET FROM PRODUCT HELP? (3 months, against trees without the split, both recentred)")
     base3 = three["trees, self-adjusting + recentred (candidate)"]
-    for name in [n for n in three if "(test)" in n and "card" not in n]:
+    for name in [n for n in three if "(test)" in n and "card" not in n and "momentum" not in n]:
         print(f"  {name}")
         for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("locked period (from " + LOCK_FROM + ")", lambda r: r["origin"] >= LOCK_FROM)):
             fa, fb = [r for r in three[name] if keep(r)], [r for r in base3 if keep(r)]
