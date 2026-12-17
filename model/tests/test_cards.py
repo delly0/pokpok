@@ -18,3 +18,14 @@ def test_summary_takes_dearest_printing_and_top_sums():
 
 def test_too_few_priced_cards_gives_nothing():
     assert cards.summarise({"results": [{"productId": 1, "marketPrice": 5.0}]}, {1}) is None
+
+
+def test_signals_use_the_newest_sample_and_skip_stale_or_missing_sets():
+    import math
+
+    data = {7: (["2025-01-01", "2025-01-08"], [{"n_cards": 100, "top3": 30, "top10": 60, "top25": 100, "total_ge1": 200}, {"n_cards": 100, "top3": 40, "top10": 80, "top25": 100, "total_ge1": 250}])}
+    fx = {"2025-01-10": 1.5}
+    s = cards.signals_for(data, fx, 7, 240.0, "2025-01-10")
+    assert math.isclose(s["cards_top10"], math.log(240 / (80 * 1.5))) and math.isclose(s["cards_top3_share"], 0.4)
+    assert math.isnan(cards.signals_for(data, fx, 7, 240.0, "2025-03-01")["cards_top10"])  # sample too old (and no rate)
+    assert math.isnan(cards.signals_for(data, fx, 99, 240.0, "2025-01-10")["cards_all"])
