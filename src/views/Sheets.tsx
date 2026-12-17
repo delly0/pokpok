@@ -4,7 +4,7 @@ import { useQuery } from "convex/react";
 import { useMemo } from "react";
 import { api } from "../../convex/_generated/api";
 import { packsFor, pullRatesFor, rippedValue } from "../../shared/rip";
-import { methodWords, priceAt } from "../../shared/outlook";
+import { methodWords, priceAt, releaseNotes } from "../../shared/outlook";
 import { delivered, postageFor } from "../../shared/shipping";
 import { bigImage, money, useStored } from "../lib";
 import { ownedOf, setOwned, useMe, watchOf } from "../store";
@@ -216,10 +216,17 @@ function Outlook({ f, shop }: { f: OutlookData; shop: number | null }) {
         <span className="muted small">{f.advice.reason}</span>
       </div>
       <OutlookChart basis={f.basisAud} horizons={f.horizons} history={f.history ?? []} asOf={f.asOf} shop={shop} />
+      {f.release && (
+        <ul className="releasenotes">
+          {releaseNotes(f.release).map((t) => (
+            <li key={t} className="muted small">{t}</li>
+          ))}
+        </ul>
+      )}
       <ul className="horizons">
         {f.horizons.map((h) => (
           <li key={h.months}>
-            <span className="when">{WHEN(h.months)}</span>
+            <span className="when">{h.label ?? WHEN(h.months)}</span>
             <span className="vals">
               <strong>about {money(priceAt(f.basisAud, h.mid))}</strong>
               <span className="muted small">
@@ -231,7 +238,7 @@ function Outlook({ f, shop }: { f: OutlookData; shop: number | null }) {
         ))}
       </ul>
       <p className="hint">
-        These are US market prices in AUD, not shop prices. The range is meant to hold about 8 times in 10, though in sharp surges it has missed far more often. Most forecasts lean up because sealed prices have mostly risen since 2024, and these live forecasts have only just begun to be checked against real prices. It is a guide from past price moves, not a promise. Updated {f.asOf}.
+        These are US market prices in AUD, not shop prices. The range is meant to hold about 8 times in 10, though in sharp surges it has missed far more often. {f.release ? "For a preorder or new release the range comes from about 20 past sets, so it is rough, and a set with an unusual chase card or print run can sit outside it." : "Most forecasts lean up because sealed prices have mostly risen since 2024."} These live forecasts have only just begun to be checked against real prices. It is a guide from past price moves, not a promise. Updated {f.asOf}.
       </p>
     </>
   );

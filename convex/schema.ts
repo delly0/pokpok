@@ -102,10 +102,22 @@ export default defineSchema({
     itemKey: v.string(),
     asOf: v.string(),
     basisAud: v.number(),
-    horizons: v.array(v.object({ months: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), method: v.string(), pUp: v.optional(v.number()), pFees: v.optional(v.number()) })),
+    horizons: v.array(v.object({ months: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), method: v.string(), label: v.optional(v.string()), pUp: v.optional(v.number()), pFees: v.optional(v.number()) })),
     advice: v.object({ label: v.string(), tone: v.union(v.literal("up"), v.literal("down"), v.literal("flat"), v.literal("none")), reason: v.string() }),
     // One US market price a week in AUD (the series the forecast starts from), for the chart. Absent until the first run that sends it.
     history: v.optional(v.array(v.object({ d: v.string(), p: v.number() }))),
+    // Preorders and the first 90 days after release only (model/newrelease.py): the same range in release time, plus the usual low point and rebound.
+    release: v.optional(
+      v.object({
+        stage: v.union(v.literal("preorder"), v.literal("new")),
+        daysToRelease: v.number(),
+        releaseDate: v.string(),
+        points: v.array(v.object({ offset: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), pBelow: v.number(), n: v.number() })),
+        soFar: v.optional(v.object({ mine: v.number(), typical: v.number(), lo: v.number(), hi: v.number(), n: v.number() })),
+        dip: v.optional(v.object({ lo: v.number(), mid: v.number(), hi: v.number(), day: v.number(), n: v.number() })),
+        rise: v.optional(v.object({ lo: v.number(), mid: v.number(), hi: v.number(), n: v.number(), pSpike: v.number() })),
+      }),
+    ),
     updatedAt: v.number(),
   }).index("by_item", ["itemKey"]),
 

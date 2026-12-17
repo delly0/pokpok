@@ -23,6 +23,7 @@ import numpy as np
 import drivers as d
 import facts as fmod
 import harness as h
+import newrelease as nr
 import trees
 from meta import load_meta
 
@@ -144,11 +145,21 @@ def build(data: Path) -> tuple[list[dict], dict]:
         hz = {mo: v for mo, v in o["hz"].items()}
         rows.append({"itemKey": key, "basisAud": round(o["row"]["last"], 2), "horizons": [hz[m] for m in sorted(hz)], "advice": advice({m: {k: v[k] for k in ("lo", "mid", "hi")} for m, v in hz.items()}, typical.get(o["row"]["kind"]))})
         rows[-1]["hist"] = weekly_history(series[pid])
+    # Preorders and the first 90 days after release: the daily model cannot see these (it needs 90 days of history and
+    # treats price as moving with age, not with release time), so the release-anchored model speaks for them.
+    pre = nr.build_rows(series, meta, latest)
+    by_key = {r["itemKey"]: i for i, r in enumerate(rows)}
+    for r in pre:
+        if r["itemKey"] in by_key:
+            rows[by_key[r["itemKey"]]] = r
+        else:
+            rows.append(r)
+    stats["release_stage"] = {"preorder": sum(1 for r in pre if r["release"]["stage"] == "preorder"), "new": sum(1 for r in pre if r["release"]["stage"] == "new")}
     stats["items"] = len(rows)
     stats["advice"] = {}
     for r in rows:
         stats["advice"][r["advice"]["label"]] = stats["advice"].get(r["advice"]["label"], 0) + 1
-    mids = np.array([r["horizons"][0]["mid"] for r in rows if r["horizons"] and r["horizons"][0]["months"] == 3])
+    mids = np.array([r["horizons"][0]["mid"] for r in rows if r["horizons"] and r["horizons"][0]["months"] == 3 and "release" not in r])
     if len(mids):
         stats["mid3_percentiles"] = {str(q): round(float(np.percentile(mids, q)), 3) for q in (10, 25, 50, 75, 90)}
         by_kind: dict[str, list[float]] = {}

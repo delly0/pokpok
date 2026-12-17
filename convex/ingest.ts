@@ -438,7 +438,7 @@ export const saveForecasts = mutation({
       guard(secret);
       const now = Date.now();
       for (const r of rows) {
-        const row = { itemKey: String(r.itemKey), asOf, basisAud: Number(r.basisAud), horizons: r.horizons, advice: r.advice, history: cleanHistory(r.hist), updatedAt: now };
+        const row = { itemKey: String(r.itemKey), asOf, basisAud: Number(r.basisAud), horizons: r.horizons, advice: r.advice, history: cleanHistory(r.hist), release: r.release ?? undefined, updatedAt: now };
         const cur = await ctx.db.query("forecasts").withIndex("by_item", (q) => q.eq("itemKey", row.itemKey)).first();
         if (cur) await ctx.db.replace(cur._id, row);
         else await ctx.db.insert("forecasts", row);

@@ -9,11 +9,13 @@ Goal: semi-reliably say whether a cheap preorder is likely to gain value, and by
 - `model/rip.py`: simulates ripped value from a card price export and pull rates. Command line only. Not yet run with real pull rates.
 - Australian prices: already saved daily in Convex `itemHistory`. No change needed.
 
+- `model/newrelease.py`: release-anchored forecast for preorders and the first 90 days after release, written daily by `forecast.py` (`release` block in Convex, shown on the item page). Backtest in `model/README.md`.
+
 ## To do, in order
 1. Deploy Convex, then run the daily forecast (new probability fields).
 2. Get pull rates for one recent set and its TCGCSV card export; run `rip.py` and sanity-check against known box values.
 3. Export `itemHistory` and test whether Australian prices follow US ones.
-4. Preorder model: add Australian preorder price against recommended price, pack count, chase Pokemon. Keep only what improves the backtest.
+4. Preorder model: add recommended-price floor (market price rarely sits below it), Australian preorder price, pack count, chase card value. Keep only what improves the leave-one-set-out backtest (`newrelease.py --backtest`).
 5. Find sales prices from before February 2024 for more releases.
 6. Add demand signals (shop sell-outs, listing counts, reprint news, card prices), one at a time.
 7. Show preorder and ripped values on the item and set pages.

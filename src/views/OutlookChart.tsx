@@ -43,7 +43,7 @@ export function OutlookChart({ basis, horizons, history, asOf, shop }: { basis: 
           <g key={p.months}>
             <line x1={x(p.t)} x2={x(p.t)} y1={y(p.hi)} y2={y(p.lo)} className="ob" />
             <circle cx={x(p.t)} cy={y(p.mid)} r={4} className="od" />
-            <text x={x(p.t)} y={y(p.hi) - 7} textAnchor="middle">{p.months}m</text>
+            <text x={x(p.t)} y={y(p.hi) - 7} textAnchor="middle">{p.label ? p.label.replace(" after release", "").replace("Release day", "release").replace(" months", "m").replace(" month", "m").replace("1 year", "1y") : `${p.months}m`}</text>
           </g>
         ))}
         {shopOnAxis && (
