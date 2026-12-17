@@ -1,0 +1,30 @@
+name: inspect-site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          U="https://ardent-wildcat-124.convex.cloud/api/query"
+          def q(path, args):
+              b=json.dumps({"path":path,"args":args,"format":"json"}).encode()
+              r=urllib.request.urlopen(urllib.request.Request(U,data=b,headers={"Content-Type":"application/json"}),timeout=60)
+              return json.loads(r.read()).get("value")
+          sets=q("catalog:upcoming",{})
+          print(len(sets),"sets from upcoming")
+          for s in sorted(sets,key=lambda x:x["releaseDate"]):
+              items=q("catalog:items",{"setKey":s["key"]}) or []
+              withf=0; ks=[]
+              for it in items:
+                  f=q("catalog:forecast",{"itemKey":it["key"]})
+                  withf+= bool(f)
+                  if len(ks)<2: ks.append(it["key"])
+              print(s["key"],"|",s.get("name"),"|",s["releaseDate"],"| items",len(items),"| with forecast",withf,"|",ks)
+          PY
