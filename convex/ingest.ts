@@ -422,6 +422,13 @@ export const markAlerts = mutation({
   },
 });
 
+// Weekly prices as [date, price] pairs from the model; anything malformed is dropped rather than stored.
+const cleanHistory = (h: unknown): { d: string; p: number }[] | undefined => {
+  if (!Array.isArray(h)) return undefined;
+  const out = h.filter((x) => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(String(x[0])) && Number.isFinite(Number(x[1])) && Number(x[1]) > 0).map((x) => ({ d: String(x[0]), p: Number(x[1]) }));
+  return out.length >= 2 ? out : undefined;
+};
+
 // The daily price outlook from the model (model/forecast.py). The last chunk of a run removes outlooks from older runs.
 export const saveForecasts = mutation({
   args: { secret: v.string(), asOf: v.string(), rows: v.array(v.any()), last: v.boolean() },
@@ -431,7 +438,7 @@ export const saveForecasts = mutation({
       guard(secret);
       const now = Date.now();
       for (const r of rows) {
-        const row = { itemKey: String(r.itemKey), asOf, basisAud: Number(r.basisAud), horizons: r.horizons, advice: r.advice, updatedAt: now };
+        const row = { itemKey: String(r.itemKey), asOf, basisAud: Number(r.basisAud), horizons: r.horizons, advice: r.advice, history: cleanHistory(r.hist), updatedAt: now };
         const cur = await ctx.db.query("forecasts").withIndex("by_item", (q) => q.eq("itemKey", row.itemKey)).first();
         if (cur) await ctx.db.replace(cur._id, row);
         else await ctx.db.insert("forecasts", row);

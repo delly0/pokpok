@@ -336,10 +336,22 @@ code { background: var(--sunk); border: 1px solid var(--line); border-radius: 6p
 .ripped > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--sunk); border-left: 4px solid var(--accent-ink); }
 .ripped strong { font-size: 1.3rem; font-weight: 800; }
 .horizons { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.horizons li { display: grid; grid-template-columns: 74px 1fr 110px; align-items: center; gap: 10px; }
+.horizons li { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; }
 .horizons .when { font-weight: 700; font-size: 0.85rem; }
-.horizons .vals { display: flex; flex-direction: column; text-align: right; }
-.rangebar { position: relative; height: 10px; border-radius: 6px; background: var(--sunk); }
-.rangebar .mid0 { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: 0.5; }
-.rangebar .span { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; background: color-mix(in srgb, var(--accent-ink) 35%, transparent); }
-.rangebar .dot { position: absolute; top: -1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent-ink); }
+.horizons .vals { display: flex; flex-direction: column; text-align: left; }
+
+/* ---------- outlook chart ---------- */
+.ochart { display: block; width: 100%; height: auto; margin: 4px 0 6px; }
+.ochart text { font-size: 10px; fill: var(--muted); }
+.ochart .og { stroke: var(--line); stroke-width: 1; }
+.ochart .dash { stroke-dasharray: 3 3; }
+.ochart .oh { fill: none; stroke: var(--accent-ink); stroke-width: 2; }
+.ochart .of { fill: var(--accent2-ink); fill-opacity: 0.16; stroke: none; }
+.ochart .om { fill: none; stroke: var(--accent2-ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ochart .ob { stroke: var(--accent2-ink); stroke-width: 3; stroke-linecap: round; }
+.ochart .od { fill: var(--card); stroke: var(--accent2-ink); stroke-width: 2; }
+.ochart .os { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.olegend { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78rem; color: var(--muted); }
+.olegend .k { display: inline-block; width: 14px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--accent-ink); }
+.olegend .k.of { height: 8px; border: 0; background: var(--accent2-ink); opacity: 0.35; border-radius: 2px; }
+.olegend .k.os { border-top: 2px dotted var(--muted); }
