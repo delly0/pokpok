@@ -1,0 +1,40 @@
+# One-off, by hand: reads the TCGCSV archive one day a week for card prices, keeps a few numbers per set, and saves
+# cards_summary.csv in the seed-data release. Resumable (finished days are cached in the release as cards_days.zip).
+name: cards-summary
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "Last day to read (YYYY-MM-DD)"
+        required: true
+      probe:
+        description: "Only read the first day"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r model/requirements.txt
+      - run: python -m pytest model/tests -q
+      - name: Bring back finished days
+        run: |
+          mkdir -p data/seed
+          gh release download seed-data -D data/seed -p 'cards_days.zip' --clobber 2>/dev/null && unzip -q -o data/seed/cards_days.zip -d data/seed || echo "starting fresh"
+      - name: Read card prices
+        run: python model/cards.py data/seed --end "${{ inputs.end }}" ${{ inputs.probe && '--probe' || '' }}
+      - name: Save
+        if: ${{ always() }}
+        run: |
+          cd data/seed && zip -q -r cards_days.zip cards_days && cd ../..
+          gh release upload seed-data data/seed/cards_days.zip data/seed/cards_summary.csv --clobber || gh release upload seed-data data/seed/cards_days.zip --clobber
