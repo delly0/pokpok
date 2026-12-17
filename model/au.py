@@ -113,11 +113,30 @@ def q(xs, p=(10, 50, 90)):
     return [float(np.percentile(xs, x)) for x in p]
 
 
+def today(au: dict, us: dict[str, list]) -> list[str]:
+    """What needs no history: the shop's lowest price now against the US market price now, by kind, and how many days of
+    shop history there are (the pass-through study below needs months)."""
+    both = [k for k in au if k in us and au[k]]
+    days = sorted({p[0] for pts in au.values() for p in pts})
+    lines = [f"shop history: {len(days)} days ({days[0]} to {days[-1]}), {len(au)} items, {len(both)} matched to a US price" if days else "no shop history"]
+    by: dict[str, list[float]] = defaultdict(list)
+    for k in both:
+        p = max(au[k])  # newest day
+        u = at([d for d, _ in us[k]], [float(x) for _, x in us[k]], p[0], 10)
+        if u and p[2] > 0:
+            by[k.split("|")[-1]].append(float(np.log(p[2] / u)))
+    lines.append("Shop lowest price against the US market price now (share above; negative = the shop is cheaper)")
+    for kind, v in sorted(by.items(), key=lambda x: -len(x[1])):
+        if len(v) >= 5:
+            a, b, c = q(v)
+            lines.append(f"   {kind:30s} n={len(v):3d} median {np.expm1(b):+.0%} (10th {np.expm1(a):+.0%}, 90th {np.expm1(c):+.0%})")
+    return lines
+
+
 def report(au: dict, us: dict[str, list]) -> list[str]:
     data = pairs(au, us)
-    both = set(au) & set(us)
-    lines = [f"diagnostics: {len(both)} item keys in both; shop keys e.g. {sorted(au)[:4]}; US keys e.g. {sorted(us)[:4]}; shop points per item median {int(np.median([len(v) for v in au.values()]))}, max {max(len(v) for v in au.values())}"]
-    lines += [f"{len(au)} items with shop history, {len(data)} also have a US price (AUD) and 20+ shop days"]
+    lines = today(au, us)
+    lines += [f"\n{len(data)} items have a US price and 20+ shop days, enough for the pass-through study below"]
     if not data:
         return lines
     spans = [(d["ad"][0], d["ad"][-1]) for d in data.values()]

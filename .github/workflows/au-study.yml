@@ -1,6 +1,8 @@
 # Manual: do Australian shop prices follow the US market price? Reads the shop price history from Convex (public query).
 name: au-passthrough-study
 on:
+  schedule:
+    - cron: "0 22 1 * *" # monthly: the pass-through study starts to say something once there are months of shop history
   workflow_dispatch:
 permissions:
   contents: read
