@@ -53,3 +53,9 @@ long-run or recent (120 day) market median. Result (Dec 2026, 3 months, against 
 +3.4% error overall (margin +0.9% to +6.9%) and +4.0% for boxes, ETBs and bundles, so worse; the locked period was -0.9% with
 too few dates for a margin. The two market choices came out identical, because the recentring step already tracks the
 market level. The live model is unchanged.
+
+## Community-lore signals (tested, not used)
+
+Sibling momentum (what the set's other products did over 30 and 90 days) and chase-card momentum (top 3 and top 10 card value
+now against four weeks ago) were added to the 3 month trees. Result (Dec 2026): -0.3% error (margin -1.1% to +0.3%) for
+siblings and no change with chase-card momentum added, so no clear gain. The live model is unchanged.
