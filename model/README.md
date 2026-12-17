@@ -38,3 +38,10 @@ Honest check (`python model/newrelease.py data/seed --honest`: widening chosen w
 range held 86% at release, 90% at +30d, 82% at +90d and 70% at +180d (10 products, too few to trust). Error is 0.46x to 0.67x of "no change".
 The "likely to dip" label came true 91% of the time over 23 releases, but 92% of all preorders fell, so the label says little beyond
 "preorders usually fall". There is no case yet of a "likely to rise" label. Treat the labels as a base rate, not a signal for one product.
+
+## Card values (tested, not used)
+
+`cards.py` keeps the value of the top 3, 10 and 25 cards and all cards worth US$1+ per set per week (no pull rates needed), and
+`validate.py --cards` tests them as signals for the 3 month trees (sealed price against what is inside). Result (Dec 2026):
+no gain overall (+0.2% error), and slightly worse for boxes, ETBs and bundles (+1.1%, margin +0.3% to +1.6%). They stay out of
+the live model. A pull-rate-weighted ripped value was not tested, because pull rates would need typing in by hand.
