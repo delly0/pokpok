@@ -29,6 +29,8 @@ from meta import load_meta
 SIGNALS = [c for cs in d.GROUPS.values() for c in cs]
 EVENT_SIGNALS = ["newer_sets", "next_release_days", "releases_next_60"]
 CARD_SIGNALS = ["cards_top10", "cards_top25", "cards_all", "cards_top3_share"]
+SIBLING_SIGNALS = ["sib_mom30", "sib_mom90"]
+CHASE_MOMENTUM = ["cards_top3_mom", "cards_top10_mom"]
 FACT_SIGNALS = ["vs_rrp", "packs", "price_per_pack", "special_fact"]
 CAL_ALPHA = 0.15  # aim wider than 80%: 0.2 covered only 76% of outcomes in the walk-forward test, 0.15 covered 80%
 CAL_DAYS = 120  # the newest training rows are held out to calibrate the range
@@ -69,8 +71,8 @@ def fit_trees(X: np.ndarray, y: np.ndarray, kind_col: int, min_leaf: int = 300, 
     return out
 
 
-def signal_list(events: bool, facts: bool = False, cards: bool = False) -> list[str]:
-    return SIGNALS + (EVENT_SIGNALS if events else []) + (FACT_SIGNALS if facts else []) + (CARD_SIGNALS if cards else [])
+def signal_list(events: bool, facts: bool = False, cards: bool = False, extra: list[str] | None = None) -> list[str]:
+    return SIGNALS + (EVENT_SIGNALS if events else []) + (FACT_SIGNALS if facts else []) + (CARD_SIGNALS if cards else []) + (extra or [])
 
 
 def matrix(rows: list[dict], kinds: list[str], signals: list[str] | None = None) -> np.ndarray:
