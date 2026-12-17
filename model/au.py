@@ -115,7 +115,9 @@ def q(xs, p=(10, 50, 90)):
 
 def report(au: dict, us: dict[str, list]) -> list[str]:
     data = pairs(au, us)
-    lines = [f"{len(au)} items with shop history, {len(data)} also have a US price (AUD) and 20+ shop days"]
+    both = set(au) & set(us)
+    lines = [f"diagnostics: {len(both)} item keys in both; shop keys e.g. {sorted(au)[:4]}; US keys e.g. {sorted(us)[:4]}; shop points per item median {int(np.median([len(v) for v in au.values()]))}, max {max(len(v) for v in au.values())}"]
+    lines += [f"{len(au)} items with shop history, {len(data)} also have a US price (AUD) and 20+ shop days"]
     if not data:
         return lines
     spans = [(d["ad"][0], d["ad"][-1]) for d in data.values()]
