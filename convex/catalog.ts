@@ -164,6 +164,16 @@ export const factsExport = query({
     })),
 });
 
+// Australian shop prices, one light row per item, for the forecasting model's pass-through study (model/au.py). Paged: a page of
+// items at a time, so no single call grows too large.
+export const auHistoryExport = query({
+  args: { cursor: v.union(v.string(), v.null()) },
+  handler: async (ctx, { cursor }) => {
+    const page = await ctx.db.query("itemHistory").paginate({ numItems: 40, cursor });
+    return { rows: page.page.map((h) => ({ itemKey: h.itemKey, points: h.points.map((p) => [p.d, p.avg, p.low, p.shops]) })), next: page.isDone ? null : page.continueCursor };
+  },
+});
+
 // The model's price outlook for one item. Hidden once it is more than ten days old, so a stalled job never shows stale advice.
 export const forecast = query({
   args: { itemKey: v.string() },
