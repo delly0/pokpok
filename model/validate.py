@@ -329,10 +329,12 @@ def main(argv: list[str]) -> int:
                 runs["trees + card values, recentred (test)"] = Calibrated(table, hname, hd, TreeBase(trees.signal_list(opts["events"], facts is not None, True), opts), recenter=True).run()
         runs["plain ranges, fixed (what 6 and 12 months use today)"] = plain_preds
         runs["plain ranges, self-adjusting (candidate)"] = Calibrated(table, hname, hd, PooledBase(), refit_on_all=True).run()
+        if hname == "3 months":
+            three = runs
         for name, preds in runs.items():
             summary[(hname, name)] = report(name, hname, preds, None if preds is plain_preds else plain_preds)
     if cards:
-        a, b = runs["trees + card values, recentred (test)"], runs["trees, self-adjusting + recentred (candidate)"]
+        a, b = three["trees + card values, recentred (test)"], three["trees, self-adjusting + recentred (candidate)"]
         print("\n=== DO CARD VALUES HELP? (3 months, card-value trees against the same trees without them)")
         for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("others", lambda r: trees.group_of(r["kind"]) != "premium")):
             fa, fb = [r for r in a if keep(r)], [r for r in b if keep(r)]
