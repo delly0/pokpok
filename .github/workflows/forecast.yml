@@ -74,7 +74,16 @@ jobs:
           cp data/seed/forecasts.json "$f"
           gh release view forecast-log >/dev/null 2>&1 || gh release create forecast-log --title "Forecast log" --notes "One file per day, scored by model/score_log.py."
           gh release upload forecast-log "$f" --clobber
+      - name: Check the forecast (fails, and so emails you, if something looks wrong)
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        run: |
+          mkdir -p prev
+          gh release download forecast-log -D prev -p 'forecasts-*.json' --clobber 2>/dev/null || true
+          P=$(ls prev/forecasts-*.json 2>/dev/null | grep -v "$(date -u +%F)" | sort | tail -1)
+          python model/monitor.py daily data/seed/forecasts.json ${P:-none}
       - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
         with:
           name: forecast
           path: |
