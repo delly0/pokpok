@@ -306,7 +306,11 @@ def main(argv: list[str]) -> int:
     facts = fmod.load(Path(argv[argv.index("--facts") + 1])) if "--facts" in argv else None
     meta = load_meta(data / "products.csv")
     series = h.only_sealed(h.load_series(data / "sealed_prices.csv", data / "fx.csv", clean=True), meta)
-    table = d.build_table(series, meta, facts=facts)
+    import cards as cmod
+
+    cards = cmod.load(Path(argv[argv.index("--cards") + 1])) if "--cards" in argv else None
+    rates = cmod.load_fx(data / "fx.csv") if cards else None
+    table = d.build_table(series, meta, facts=facts, cards=cards, rates=rates)
     d.GROUPS["kind"] = []
     opts = trees.ARMS["+ group calibration"]
     sig = trees.signal_list(opts["events"], facts is not None)
@@ -321,10 +325,20 @@ def main(argv: list[str]) -> int:
             runs["trees, fixed 0.15 (tuned on this data)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), gamma=0.0, alpha0=0.15).run()
             runs["trees, self-adjusting (candidate)"] = Calibrated(table, hname, hd, TreeBase(sig, opts)).run()
             runs["trees, self-adjusting + recentred (candidate)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), recenter=True).run()
+            if cards:
+                runs["trees + card values, recentred (test)"] = Calibrated(table, hname, hd, TreeBase(trees.signal_list(opts["events"], facts is not None, True), opts), recenter=True).run()
         runs["plain ranges, fixed (what 6 and 12 months use today)"] = plain_preds
         runs["plain ranges, self-adjusting (candidate)"] = Calibrated(table, hname, hd, PooledBase(), refit_on_all=True).run()
+        if hname == "3 months":
+            three = runs
         for name, preds in runs.items():
             summary[(hname, name)] = report(name, hname, preds, None if preds is plain_preds else plain_preds)
+    if cards:
+        a, b = three["trees + card values, recentred (test)"], three["trees, self-adjusting + recentred (candidate)"]
+        print("\n=== DO CARD VALUES HELP? (3 months, card-value trees against the same trees without them)")
+        for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("others", lambda r: trees.group_of(r["kind"]) != "premium")):
+            fa, fb = [r for r in a if keep(r)], [r for r in b if keep(r)]
+            print(f"  {label:22s} {gain_row(fa, fb).strip()}")
     print("\n=== GATES (locked period)")
     for (hname, name), g in summary.items():
         if "candidate" not in name or "locked" not in g or "earlier" not in g:

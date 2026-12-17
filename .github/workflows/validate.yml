@@ -29,7 +29,8 @@ jobs:
         run: |
           set -o pipefail
           if [ -f data/seed/facts.csv ]; then F="--facts data/seed/facts.csv"; fi
-          python model/validate.py data/seed $F | tee validate.txt
+          if [ -f data/seed/cards_summary.csv ]; then C="--cards data/seed/cards_summary.csv"; fi
+          python model/validate.py data/seed $F $C | tee validate.txt
       - uses: actions/upload-artifact@v4
         with:
           name: validate

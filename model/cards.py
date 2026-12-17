@@ -17,6 +17,9 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
+import math
+from bisect import bisect_right
+
 import backfill
 
 COLUMNS = ["date", "group_id", "n_cards", "top3", "top10", "top25", "total_ge1"]
@@ -46,6 +49,45 @@ def summarise(prices_json: dict, cards: set[int]) -> dict | None:
         return None
     v = sorted(best.values(), reverse=True)
     return {"n_cards": len(v), "top3": round(sum(v[:3]), 2), "top10": round(sum(v[:10]), 2), "top25": round(sum(v[:25]), 2), "total_ge1": round(sum(x for x in v if x >= 1.0), 2)}
+
+
+def load(path: Path) -> dict[int, tuple[list[str], list[dict]]]:
+    """cards_summary.csv as {group_id: (dates, rows)}, oldest first."""
+    out: dict[int, tuple[list[str], list[dict]]] = {}
+    with path.open(newline="") as f:
+        for r in csv.DictReader(f):
+            d, rows = out.setdefault(int(r["group_id"]), ([], []))
+            d.append(r["date"])
+            rows.append({k: float(r[k]) for k in ("n_cards", "top3", "top10", "top25", "total_ge1")})
+    return out
+
+
+def load_fx(path: Path) -> dict[str, float]:
+    with path.open(newline="") as f:
+        return {r["date"]: float(r["aud_per_usd"]) for r in csv.DictReader(f)}
+
+
+def signals_for(cards: dict, fx: dict[str, float], group_id, last: float, origin: str, max_age: int = 14) -> dict[str, float]:
+    """Price against what is inside, at one forecast date, from the newest weekly sample on or before it.
+    Sealed price over the top 10 cards, top 25 cards and all cards worth US$1+ (all in AUD), and how much of the top
+    25 sits in the top 3. NaN when the set has no card prices near that date."""
+    nan = float("nan")
+    out = {"cards_top10": nan, "cards_top25": nan, "cards_all": nan, "cards_top3_share": nan}
+    try:
+        dates, rows = cards[int(group_id)]
+    except (KeyError, TypeError, ValueError):
+        return out
+    i = bisect_right(dates, origin) - 1
+    rate = fx.get(origin)
+    if i < 0 or not rate or last <= 0 or (date.fromisoformat(origin) - date.fromisoformat(dates[i])).days > max_age:
+        return out
+    r = rows[i]
+    for k, f in (("cards_top10", "top10"), ("cards_top25", "top25"), ("cards_all", "total_ge1")):
+        if r[f] > 0:
+            out[k] = math.log(last / (r[f] * rate))
+    if r["top25"] > 0:
+        out["cards_top3_share"] = r["top3"] / r["top25"]
+    return out
 
 
 def card_index(cache: Path) -> dict[int, set[int]]:

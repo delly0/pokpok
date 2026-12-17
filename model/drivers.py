@@ -44,7 +44,7 @@ def at_or_before(dates: list[str], s: h.Series, n: int, iso: str) -> float | Non
     return s[i][1] if i >= 0 else None
 
 
-def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 30, facts: dict | None = None, extra_origins: list[str] | None = None) -> dict:
+def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 30, facts: dict | None = None, extra_origins: list[str] | None = None, cards: dict | None = None, rates: dict | None = None) -> dict:
     """One row per (forecast date, product): signals known at that date, and what the price did next over each horizon."""
     release_dates = sorted({m["release_date"] for m in meta.values() if m.get("release_date")})
     kinds = sorted({meta[p]["kind"] for p in series if p in meta})
@@ -88,6 +88,10 @@ def build_table(series: dict[int, h.Series], meta: dict[int, dict], step: int = 
                 import facts as fmod
 
                 fx.update(fmod.signals_for(facts, m.get("category"), m.get("group_id"), m["kind"], last))
+            if cards is not None:
+                import cards as cmod
+
+                fx.update(cmod.signals_for(cards, rates or {}, m.get("group_id"), last, o))
             cur.append(
                 {
                     **fx,
