@@ -4,9 +4,11 @@ import { useQuery } from "convex/react";
 import { useMemo } from "react";
 import { api } from "../../convex/_generated/api";
 import { packsFor, pullRatesFor, rippedValue } from "../../shared/rip";
+import { methodWords, priceAt } from "../../shared/outlook";
 import { delivered, postageFor } from "../../shared/shipping";
 import { bigImage, money, useStored } from "../lib";
 import { ownedOf, setOwned, useMe, watchOf } from "../store";
+import { OutlookChart } from "./OutlookChart";
 import { Empty, Icon, LangChip, Loading, PriceChart, Sheet, StatusChip, Stepper, TargetPrice, WatchButton } from "../ui";
 
 export function CardSheet({ productId, onClose }: { productId: number; onClose: () => void }) {
@@ -144,7 +146,7 @@ export function ItemSheet({ itemKey, onClose }: { itemKey: string; onClose: () =
       />
       {item.usAud ? <p className="hint">US market price for the same product: about {money(item.usAud)} before shipping.</p> : null}
 
-      {outlook && <Outlook f={outlook} />}
+      {outlook && <Outlook f={outlook} shop={cheapestDelivered} />}
       {outlook?.horizons[0]?.months === 3 && (
         <p className="hint">
           Worth buying under {money(buyBelow(outlook.basisAud, outlook.horizons[0].mid))} delivered, if you plan to sell at the US market price in 3 months and pay {SELL_FEE * 100}% in selling costs.
@@ -204,10 +206,8 @@ type OutlookData = NonNullable<ReturnType<typeof useQuery<typeof api.catalog.for
 const pct = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`;
 const WHEN = (m: number) => (m < 12 ? `${m} months` : m === 12 ? "1 year" : `${m / 12} years`);
 
-// The model's price outlook: a range for each horizon, never a single number, and plain words on what it can and cannot say.
-function Outlook({ f }: { f: OutlookData }) {
-  const span = Math.max(0.3, ...f.horizons.map((h) => Math.max(Math.abs(h.lo), Math.abs(h.hi))));
-  const at = (x: number) => `${50 + (x / span) * 50}%`;
+// The model's price outlook: a picture and a range for each horizon, never a single number, and plain words on what it can and cannot say.
+function Outlook({ f, shop }: { f: OutlookData; shop: number | null }) {
   return (
     <>
       <h3>Price outlook</h3>
@@ -215,26 +215,23 @@ function Outlook({ f }: { f: OutlookData }) {
         <strong>{f.advice.label}</strong>
         <span className="muted small">{f.advice.reason}</span>
       </div>
+      <OutlookChart basis={f.basisAud} horizons={f.horizons} history={f.history ?? []} asOf={f.asOf} shop={shop} />
       <ul className="horizons">
         {f.horizons.map((h) => (
           <li key={h.months}>
             <span className="when">{WHEN(h.months)}</span>
-            <span className="rangebar" aria-hidden="true">
-              <i className="mid0" />
-              <i className="span" style={{ left: at(h.lo), right: `calc(100% - ${at(h.hi)})` }} />
-              <i className="dot" style={{ left: at(h.mid) }} />
-            </span>
             <span className="vals">
-              <strong>{pct(h.mid)}</strong>
+              <strong>about {money(priceAt(f.basisAud, h.mid))}</strong>
               <span className="muted small">
-                {pct(h.lo)} to {pct(h.hi)}
+                likely between {money(priceAt(f.basisAud, h.lo))} and {money(priceAt(f.basisAud, h.hi))} ({pct(h.mid)})
               </span>
+              <span className="muted small">Based on {methodWords(h.method)}.</span>
             </span>
           </li>
         ))}
       </ul>
       <p className="hint">
-        The market price (US price in AUD) is meant to land inside the range about 8 times in 10, though in surges it has missed far more often. It is worked out from past price moves by fixed rules, not a promise. Updated {f.asOf}.
+        These are US market prices in AUD, not shop prices. The range is meant to hold about 8 times in 10, though in sharp surges it has missed far more often. Most forecasts lean up because sealed prices have mostly risen since 2024, and these live forecasts have only just begun to be checked against real prices. It is a guide from past price moves, not a promise. Updated {f.asOf}.
       </p>
     </>
   );

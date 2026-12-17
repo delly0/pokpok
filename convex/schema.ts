@@ -104,6 +104,8 @@ export default defineSchema({
     basisAud: v.number(),
     horizons: v.array(v.object({ months: v.number(), lo: v.number(), mid: v.number(), hi: v.number(), method: v.string(), pUp: v.optional(v.number()), pFees: v.optional(v.number()) })),
     advice: v.object({ label: v.string(), tone: v.union(v.literal("up"), v.literal("down"), v.literal("flat"), v.literal("none")), reason: v.string() }),
+    // One US market price a week in AUD (the series the forecast starts from), for the chart. Absent until the first run that sends it.
+    history: v.optional(v.array(v.object({ d: v.string(), p: v.number() }))),
     updatedAt: v.number(),
   }).index("by_item", ["itemKey"]),
 

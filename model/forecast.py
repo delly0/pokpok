@@ -15,6 +15,7 @@ import math
 import os
 import sys
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -142,6 +143,7 @@ def build(data: Path) -> tuple[list[dict], dict]:
         o = out[pid]
         hz = {mo: v for mo, v in o["hz"].items()}
         rows.append({"itemKey": key, "basisAud": round(o["row"]["last"], 2), "horizons": [hz[m] for m in sorted(hz)], "advice": advice({m: {k: v[k] for k in ("lo", "mid", "hi")} for m, v in hz.items()}, typical.get(o["row"]["kind"]))})
+        rows[-1]["hist"] = weekly_history(series[pid])
     stats["items"] = len(rows)
     stats["advice"] = {}
     for r in rows:
@@ -161,6 +163,19 @@ def build(data: Path) -> tuple[list[dict], dict]:
     return rows, stats
 
 
+def weekly_history(points: list, max_weeks: int = 200) -> list[list]:
+    """One reading a week for the item chart: the newest in each 7 day bucket, counted back from the latest day, so the
+    last point is exactly the latest price. Oldest first."""
+    if not points:
+        return []
+    last = date.fromisoformat(points[-1][0])
+    newest: dict[int, tuple] = {}
+    for day, price in points:  # ascending, so a later reading replaces an earlier one in the same bucket
+        newest[(last - date.fromisoformat(day)).days // 7] = (day, price)
+    weeks = sorted(newest, reverse=True)[-max_weeks:]
+    return [[newest[w][0], round(float(newest[w][1]), 2)] for w in weeks]
+
+
 def post(rows: list[dict], as_of: str, url: str, secret: str, chunk: int = 60) -> None:
     for i in range(0, max(len(rows), 1), chunk):
         body = json.dumps({"path": "ingest:saveForecasts", "format": "json", "args": {"secret": secret, "asOf": as_of, "rows": rows[i : i + chunk], "last": i + chunk >= len(rows)}}).encode()
@@ -174,7 +189,7 @@ def post(rows: list[dict], as_of: str, url: str, secret: str, chunk: int = 60) -
 def main(argv: list[str]) -> int:
     data = Path(argv[0])
     rows, stats = build(data)
-    (data / "forecasts.json").write_text(json.dumps({"asOf": stats["asOf"], "rows": rows}))
+    (data / "forecasts.json").write_text(json.dumps({"asOf": stats["asOf"], "rows": [{k: v for k, v in r.items() if k != "hist"} for r in rows]}))  # the log stays small; history only goes to the site
     print(json.dumps(stats, indent=2))
     if "--dry-run" in argv:
         return 0
