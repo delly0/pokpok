@@ -45,3 +45,11 @@ The "likely to dip" label came true 91% of the time over 23 releases, but 92% of
 `validate.py --cards` tests them as signals for the 3 month trees (sealed price against what is inside). Result (Dec 2026):
 no gain overall (+0.2% error), and slightly worse for boxes, ETBs and bundles (+1.1%, margin +0.3% to +1.6%). They stay out of
 the live model. A pull-rate-weighted ripped value was not tested, because pull rates would need typing in by hand.
+
+## Market and product moves split (tested, not used)
+
+`validate.py` (SplitBase) trains the trees on each product's move minus that date's market-wide median move, then adds back a
+long-run or recent (120 day) market median. Result (Dec 2026, 3 months, against the same trees recentred without the split):
++3.4% error overall (margin +0.9% to +6.9%) and +4.0% for boxes, ETBs and bundles, so worse; the locked period was -0.9% with
+too few dates for a margin. The two market choices came out identical, because the recentring step already tracks the
+market level. The live model is unchanged.
