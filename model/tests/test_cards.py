@@ -1,0 +1,20 @@
+import cards
+
+
+def test_cards_are_the_products_with_a_number():
+    p = {"results": [{"productId": 1, "extendedData": [{"name": "Number", "value": "001/100"}]}, {"productId": 2, "extendedData": []}]}
+    assert cards.card_ids(p) == {1}
+
+
+def test_summary_takes_dearest_printing_and_top_sums():
+    res = [{"productId": i, "subTypeName": "Normal", "marketPrice": float(i)} for i in range(1, 31)]
+    res.append({"productId": 30, "subTypeName": "Holofoil", "marketPrice": 100.0})
+    res.append({"productId": 999, "subTypeName": "Normal", "marketPrice": 500.0})  # sealed product, not a card
+    s = cards.summarise({"results": res}, set(range(1, 31)))
+    assert s["top3"] == 100 + 29 + 28 and s["n_cards"] == 30
+    assert s["top25"] == 100 + sum(range(6, 30))
+    assert s["total_ge1"] == 100 + sum(range(1, 30))
+
+
+def test_too_few_priced_cards_gives_nothing():
+    assert cards.summarise({"results": [{"productId": 1, "marketPrice": 5.0}]}, {1}) is None
