@@ -91,8 +91,14 @@ def main(argv: list[str]) -> int:
         print("No forecast log files found.")
         return 0
     prices, latest = item_series(data)
-    print("\n".join(summary(scored(logs, prices, latest), logs)))
-    return 0
+    res = scored(logs, prices, latest)
+    print("\n".join(summary(res, logs)))
+    import monitor
+
+    problems = monitor.check_live_score(res)
+    for p in problems:
+        print(f"ALERT: {p}")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
