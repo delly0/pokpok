@@ -56,6 +56,32 @@ class TreeBase:
         return np.array([r[key] for r in rows]) - self.predict(model, rows, kinds)[:, 1]  # how far the middle was off, for the odds
 
 
+class SplitBase(TreeBase):
+    """Each move = the market-wide part (the median move of every product forecast on the same date) + the product's
+    own part. Trees learn only the product part, which has thousands of independent samples. The market part has about
+    30 independent dates, so it is not modelled: it is the long-run median of past market moves (`recent_days` None), or
+    the median over the newest `recent_days` of resolved dates."""
+
+    def __init__(self, signals: list[str], opts: dict, recent_days: int | None = None):
+        super().__init__(signals, opts)
+        self.recent_days = recent_days
+
+    def fit(self, rows, kinds, key):
+        by: dict[str, list[float]] = {}
+        for r in rows:
+            by.setdefault(r["origin"], []).append(r[key])
+        market = {o: float(np.median(v)) for o, v in by.items()}
+        newest = max(market)
+        use = [o for o in market if self.recent_days is None or h.days_between(newest, o) <= self.recent_days]
+        m_hat = float(np.median([market[o] for o in use]))
+        part = [{**r, key + "_own": r[key] - market[r["origin"]]} for r in rows]
+        model = super().fit(part, kinds, key + "_own")
+        return {"trees": model, "market": m_hat}
+
+    def predict(self, model, rows, kinds):
+        return super().predict(model["trees"], rows, kinds) + model["market"]
+
+
 class PooledBase:
     """What the same kind of product did before, as percentiles. Fits to the rows it is given; needs no features."""
 
@@ -239,7 +265,7 @@ def cover_row(preds: list[dict], premium: bool | None = None) -> str:
     return f"{p:.0%} ({lo:.0%} to {hi:.0%})" if lo == lo else f"{p:.0%} (too few dates for a margin)"
 
 
-def gain_row(preds: list[dict], base: list[dict]) -> str:
+def gain_row(preds: list[dict], base: list[dict], vs: str = "the plain average") -> str:
     bl = {(r["origin"], r["pid"]): loss_of(r) for r in base}
     rs = [(r, bl[(r["origin"], r["pid"])]) for r in preds if (r["origin"], r["pid"]) in bl]
     if not rs:
@@ -249,7 +275,7 @@ def gain_row(preds: list[dict], base: list[dict]) -> str:
     s = np.array([[sum(loss_of(r) - b for r, b in by[o]), sum(loss_of(r) for r, _ in by[o]), len(by[o])] for o in origins])
     p, lo, hi = boot(s, lambda t: (t[0] / t[2]) / (t[1] / t[2]))
     verdict = "no clear gain" if lo != lo or lo <= 0 <= hi else ("better" if hi < 0 else "worse")
-    return f"{p:+.1%} error vs the plain average ({lo:+.1%} to {hi:+.1%}): {verdict}" if lo == lo else f"{p:+.1%} (too few dates for a margin)"
+    return f"{p:+.1%} error vs {vs} ({lo:+.1%} to {hi:+.1%}): {verdict}" if lo == lo else f"{p:+.1%} (too few dates for a margin)"
 
 
 def reliability(preds: list[dict], field: str, truth) -> tuple[list[str], bool]:
@@ -327,6 +353,8 @@ def main(argv: list[str]) -> int:
             runs["trees, self-adjusting + recentred (candidate)"] = Calibrated(table, hname, hd, TreeBase(sig, opts), recenter=True).run()
             if cards:
                 runs["trees + card values, recentred (test)"] = Calibrated(table, hname, hd, TreeBase(trees.signal_list(opts["events"], facts is not None, True), opts), recenter=True).run()
+            runs["trees on the product part + long-run market, recentred (test)"] = Calibrated(table, hname, hd, SplitBase(sig, opts), recenter=True).run()
+            runs["trees on the product part + recent market (120 days), recentred (test)"] = Calibrated(table, hname, hd, SplitBase(sig, opts, 120), recenter=True).run()
         runs["plain ranges, fixed (what 6 and 12 months use today)"] = plain_preds
         runs["plain ranges, self-adjusting (candidate)"] = Calibrated(table, hname, hd, PooledBase(), refit_on_all=True).run()
         if hname == "3 months":
@@ -338,7 +366,14 @@ def main(argv: list[str]) -> int:
         print("\n=== DO CARD VALUES HELP? (3 months, card-value trees against the same trees without them)")
         for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("others", lambda r: trees.group_of(r["kind"]) != "premium")):
             fa, fb = [r for r in a if keep(r)], [r for r in b if keep(r)]
-            print(f"  {label:22s} {gain_row(fa, fb).strip()}")
+            print(f"  {label:22s} {gain_row(fa, fb, "the same trees without it").strip()}")
+    print("\n=== DOES SPLITTING MARKET FROM PRODUCT HELP? (3 months, against trees without the split, both recentred)")
+    base3 = three["trees, self-adjusting + recentred (candidate)"]
+    for name in [n for n in three if "(test)" in n and "card" not in n]:
+        print(f"  {name}")
+        for label, keep in (("all products", lambda r: True), ("boxes, ETBs, bundles", lambda r: trees.group_of(r["kind"]) == "premium"), ("locked period (from " + LOCK_FROM + ")", lambda r: r["origin"] >= LOCK_FROM)):
+            fa, fb = [r for r in three[name] if keep(r)], [r for r in base3 if keep(r)]
+            print(f"    {label:34s} {gain_row(fa, fb, "the same trees without it").strip()}")
     print("\n=== GATES (locked period)")
     for (hname, name), g in summary.items():
         if "candidate" not in name or "locked" not in g or "earlier" not in g:

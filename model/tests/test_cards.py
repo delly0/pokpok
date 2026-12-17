@@ -29,3 +29,22 @@ def test_signals_use_the_newest_sample_and_skip_stale_or_missing_sets():
     assert math.isclose(s["cards_top10"], math.log(240 / (80 * 1.5))) and math.isclose(s["cards_top3_share"], 0.4)
     assert math.isnan(cards.signals_for(data, fx, 7, 240.0, "2025-03-01")["cards_top10"])  # sample too old (and no rate)
     assert math.isnan(cards.signals_for(data, fx, 99, 240.0, "2025-01-10")["cards_all"])
+
+
+def test_split_base_learns_the_product_part_and_adds_the_market_part_back():
+    import numpy as np
+    import validate as v
+    import trees
+
+    rng = np.random.default_rng(0)
+    rows = []
+    for o in range(40):  # each date has its own market move; products differ by a signal
+        mkt = 0.1 * np.sin(o)
+        for i in range(60):
+            x = rng.normal()
+            rows.append({"origin": f"2025-01-{o + 1:02d}", "pid": i, "kind": "Booster Box", "mom30": x, "y_3 months": mkt + 0.05 * x + rng.normal(0, 0.01)})
+    b = v.SplitBase(["mom30"], {"mono": False, "bag": 1})
+    m = b.fit(rows, ["Booster Box"], "y_3 months")
+    assert abs(m["market"] - float(np.median([0.1 * np.sin(o) for o in range(40)]))) < 0.02
+    P = b.predict(m, rows[:5], ["Booster Box"])
+    assert P.shape == (5, 3) and np.all(P[:, 0] <= P[:, 2])
