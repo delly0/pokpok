@@ -33,7 +33,8 @@ import numpy as np
 
 import facts as fmod
 
-STAGE_KINDS = {"Elite Trainer Box", "Booster Box", "Booster Bundle", "Build & Battle", "Ultra Premium Collection"}
+STAGE_KINDS = {"Elite Trainer Box", "Booster Box", "Booster Bundle", "Build & Battle", "Ultra Premium Collection", "Booster Pack"}
+CATEGORIES = ("3",)  # English only: Japanese products first appear in TCGCSV on release day or later, so no Japanese set has a preorder window to learn from
 OFFSETS = (0, 30, 90, 180, 365)  # release-relative days the outlook is given at
 MAX_LEAD = 120  # first price more than this long before release: a reissue or a wrong date, not a preorder
 MIN_LEAD = 7  # needs at least this much preorder window to count as an analog
@@ -72,16 +73,27 @@ class Analog:
         return self.days[-1]
 
 
+def real_sets(meta: dict, category: str) -> set[str]:
+    """Groups with at least two different standard kinds. TCGplayer's catch-all groups (miscellaneous products, one-off
+    boxes) carry the date of their last edit, not a release date, so a lone product in one is not a set."""
+    kinds: dict[str, set] = {}
+    for m in meta.values():
+        if str(m.get("category")) == category and m.get("kind") in STAGE_KINDS:
+            kinds.setdefault(str(m.get("group_id")), set()).add(m["kind"])
+    return {g for g, k in kinds.items() if len(k) >= 2}
+
+
 def _ord(iso: str) -> int:
     return date.fromisoformat(iso).toordinal()
 
 
-def analogs(series: dict, meta: dict) -> list[Analog]:
+def analogs(series: dict, meta: dict, category: str = "3") -> list[Analog]:
     """One analog per (set, kind, special): the English standard product with the longest price history."""
     best: dict[tuple, Analog] = {}
+    ok = real_sets(meta, category)
     for pid, s in series.items():
         m = meta.get(pid) or {}
-        if str(m.get("category")) != "3" or m.get("kind") not in STAGE_KINDS or not m.get("release_date") or len(s) < 5:
+        if str(m.get("category")) != category or m.get("kind") not in STAGE_KINDS or not m.get("release_date") or len(s) < 5 or str(m.get("group_id")) not in ok:
             continue
         a = Analog(pid, str(m.get("group_id")), m["kind"], int(m.get("special_name") or 0), _ord(m["release_date"]), [_ord(d) for d, _ in s], [float(p) for _, p in s])
         if not (MIN_LEAD <= a.release - a.first <= MAX_LEAD):
@@ -358,14 +370,25 @@ def so_far(pool_all: list[Analog], kind: str, special: int, as_of: int, latest: 
 
 
 def build_rows(series: dict, meta: dict, latest: str, pool_all: list[Analog] | None = None) -> list[dict]:
-    """Outlooks for every standard product from first listing to MAX_AS_OF days after release.
+    """English and Japanese, each from its own past sets. `pool_all` (tests) replaces the English pool."""
+    rows = []
+    for c in CATEGORIES:
+        pool_c = pool_all if (pool_all is not None and c == "3") else analogs(series, meta, c)
+        rows += _build_rows(series, meta, latest, pool_c, c)
+    return rows
+
+
+def _build_rows(series: dict, meta: dict, latest: str, pool_all: list[Analog], category: str) -> list[dict]:
+    """Outlooks for every standard product of one language from first listing to MAX_AS_OF days after release.
     Same row shape as forecast.py, plus `release` (the release-time detail) and a stage-aware label."""
-    pool_all = pool_all if pool_all is not None else analogs(series, meta)
     today = _ord(latest)
     rows, chosen = [], {}
+    ok = real_sets(meta, category)
     for pid, s in series.items():
         m = meta.get(pid) or {}
-        if str(m.get("category")) != "3" or m.get("kind") not in STAGE_KINDS or not m.get("release_date") or len(s) < 3:
+        if str(m.get("group_id")) not in ok:
+            continue
+        if str(m.get("category")) != category or m.get("kind") not in STAGE_KINDS or not m.get("release_date") or len(s) < 3:
             continue
         rel = _ord(m["release_date"])
         as_of = today - rel
@@ -408,7 +431,8 @@ def main(argv: list[str]) -> int:
     data = Path(argv[0])
     meta = load_meta(data / "products.csv")
     series = h.only_sealed(h.load_series(data / "sealed_prices.csv", data / "fx.csv", clean=True), meta)
-    pool_all = analogs(series, meta)
+    cat = argv[argv.index("--category") + 1] if "--category" in argv else "3"
+    pool_all = analogs(series, meta, cat)
     print(f"{len(pool_all)} past products with a preorder window, {len({a.group for a in pool_all})} sets")
     if "--honest" in argv:
         print("\nOut of sample: widening chosen without the set being scored, one forecast day (45 days before release)")

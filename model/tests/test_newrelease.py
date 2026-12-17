@@ -20,6 +20,8 @@ def world(n=10, shape=lambda d: 200 * math.exp(-0.004 * min(d + 70, 100))):
         rel = (date(2024, 3, 1) + timedelta(days=60 * i)).isoformat()
         pid, pts, m = make(100 + i, rel, shape)
         series[pid], meta[pid] = pts, m
+        pid2, pts2, m2 = make(100 + i, rel, shape, kind="Booster Box", pid=pid + 5)  # a real set has more than one kind
+        series[pid2], meta[pid2] = pts2, m2
     return series, meta
 
 
@@ -91,6 +93,7 @@ def test_live_rows_cover_preorder_and_new_and_skip_older_stock():
     pid2, pts2, m2 = make(400, "2026-06-01", lambda d: 180 * math.exp(-0.004 * (d + 70)))
     series2[pid2] = [p for p in pts2 if p[0] <= "2026-05-02"]
     meta2[pid2] = m2
+    meta2[-1] = {**m2, "kind": "Booster Box"}  # the set's other kind (no prices needed)
     got = nr.build_rows({pid2: series2[pid2]}, meta2, "2026-05-02", pool_all=nr.analogs({k: v for k, v in series2.items() if k != pid2}, meta2))
     assert len(got) == 1
     r = got[0]
@@ -117,3 +120,11 @@ def test_label_hit_rate_on_a_family_that_always_falls():
     rate, n = lh["flagged_down_fell"]
     assert n > 0 and rate == 1.0
     assert lh["flagged_up_rose"][1] == 0
+
+
+def test_a_lone_product_in_a_catch_all_group_is_not_a_set():
+    series, meta = world(10)
+    pid, pts, m = make(777, "2026-05-10", lambda d: 100 * math.exp(-0.004 * (d + 70)), pid=7777)
+    series[pid], meta[pid] = [p for p in pts if p[0] <= "2026-05-09"], m  # the only standard product in its group
+    assert "777" not in {a.group for a in nr.analogs(series, meta)}
+    assert nr.build_rows({pid: series[pid]}, meta, "2026-05-09", pool_all=nr.analogs(series, meta)) == []
