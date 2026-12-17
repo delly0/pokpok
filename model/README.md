@@ -14,3 +14,27 @@ Limits: under three years of history, mostly a rising market, overlapping window
 Download the `forecast-log` release and run `PYTHONPATH=model python model/score_log.py data/seed <folder>`.
 
 Tests: `PYTHONPATH=model python -m pytest model/tests`.
+
+## Preorders and new releases (`newrelease.py`)
+
+The daily model needs 90 days of history, and a set is only listed 45 to 78 days before release, so preorders were never forecast.
+`newrelease.py` measures time from release instead (release-anchored analogs, one per past set and kind, newer sets weighted more,
+only outcomes known at the time). It speaks for products from first listing to 90 days after release.
+
+What the data shows (English sets, Feb 2024 to Dec 2026, TCGplayer market price in AUD):
+- The market price is highest at first listing and typically falls into release (80% of preorder products fell over the next 3 months, median -22%).
+- It keeps falling for about a month after release; the low usually comes 1 to 3 months after release.
+- After that, 2024 sets mostly spiked (+50% to +90% by a year) and 2025/26 sets mostly did not.
+
+Leave-one-set-out backtest (`python model/newrelease.py data/seed --backtest`), 21 sets, 83 products:
+range held 81-85% at release, +30, +90, +180 days; typical error 0.56x to 0.78x of "no change" through +90 days, 0.90x at +180 days
+(direction no better than a coin flip at +180). A year out cannot be tested yet (2 resolved cases). The lower side of the range is
+widened 1.5x because past releases fell below their range twice as often as they rose above it.
+
+Not predictive at this sample size (tested, left out): how much the price fell between first listing and now, and the shape of the
+pre-release decay. Not tested yet: chase card value, print run, reprint news, Australian shop sell-outs, recommended price floor.
+
+Honest check (`python model/newrelease.py data/seed --honest`: widening chosen without the set being scored, one forecast day, 45 days before release):
+range held 86% at release, 90% at +30d, 82% at +90d and 70% at +180d (10 products, too few to trust). Error is 0.46x to 0.67x of "no change".
+The "likely to dip" label came true 91% of the time over 23 releases, but 92% of all preorders fell, so the label says little beyond
+"preorders usually fall". There is no case yet of a "likely to rise" label. Treat the labels as a base rate, not a signal for one product.
