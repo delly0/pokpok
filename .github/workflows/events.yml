@@ -1,0 +1,37 @@
+# Daily: appends reprint, restock, sell-out, price and announcement headlines (public news RSS) to the event-log release.
+# Nothing to maintain by hand. Fails only if every feed is down, so a changed feed gets noticed by email.
+name: event-log
+on:
+  schedule:
+    - cron: "10 21 * * *" # 07:10 Brisbane, before the daily forecast
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: "Print sample headlines"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest numpy
+      - run: python -m pytest model/tests/test_events.py -q
+      - name: Bring back the log
+        run: |
+          mkdir -p data
+          gh release download event-log -D data -p events.jsonl --clobber 2>/dev/null || echo "starting a new log"
+      - run: python model/events.py data/events.jsonl ${{ inputs.probe && '--probe' || '' }}
+      - name: Save the log
+        run: |
+          gh release view event-log >/dev/null 2>&1 || gh release create event-log --title "Event log" --notes "News headlines tagged reprint, restock, sellout, price_up, price_down, announce. Appended daily by model/events.py."
+          gh release upload event-log data/events.jsonl --clobber
