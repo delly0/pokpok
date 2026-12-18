@@ -3,6 +3,7 @@ import events as ev
 RSS = b"""<rss><channel>
 <item><title>Pokemon TCG reprint announced for Destined Rivals - Example</title><link>https://x/1</link><pubDate>Tue, 16 Dec 2026 03:00:00 GMT</pubDate></item>
 <item><title>Prices surge as Surging Sparks sells out</title><link>https://x/2</link><pubDate>Wed, 17 Dec 2026 03:00:00 GMT</pubDate></item>
+<item><title>Magic reprint confirmed in precon</title><link>https://x/4</link><pubDate>Tue, 16 Dec 2026 03:00:00 GMT</pubDate></item>
 <item><title>No date here</title><link>https://x/3</link></item>
 </channel></rss>"""
 
