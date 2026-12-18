@@ -37,6 +37,7 @@ TAGS = {
     "price_down": r"\bplummet|\bcrash|price (?:drop|fall|cut)|\bdrop in price|\bcorrection\b",
     "announce": r"\bannounc|\bunveil|\breveal|\bnew set|\bexpansion",
 }
+POKEMON = re.compile(r"pok[eé]mon|\bptcg\b", re.I)  # the news search returns other card games too
 UA = "pokpok-research/1.0 (price tracker; public RSS only)"
 
 
@@ -51,7 +52,7 @@ def parse(xml: bytes, source: str) -> list[dict]:
         title = (it.findtext("title") or "").strip()
         link = (it.findtext("link") or "").strip()
         when = it.findtext("pubDate")
-        if not (title and link and when):
+        if not (title and link and when and POKEMON.search(title)):
             continue
         try:
             dt = parsedate_to_datetime(when).astimezone(timezone.utc)
@@ -92,6 +93,7 @@ def main(argv: list[str]) -> int:
         for e in got[:8]:
             print(e["date"], e["tags"], e["title"][:110])
     existing = [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+    existing = [e for e in existing if POKEMON.search(e["title"])]  # drop earlier non-Pokemon headlines
     merged, added = merge(existing, got)
     path.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in merged))
     print(f"event log: {added} new, {len(merged)} total, {failed}/{len(FEEDS)} feeds failed")
