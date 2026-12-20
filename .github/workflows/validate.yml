@@ -3,6 +3,10 @@
 name: validate-model
 on:
   workflow_dispatch:
+    inputs:
+      step:
+        description: "Days between forecast dates (default 30)"
+        required: false
 permissions:
   contents: read
 jobs:
@@ -30,7 +34,7 @@ jobs:
           set -o pipefail
           if [ -f data/seed/facts.csv ]; then F="--facts data/seed/facts.csv"; fi
           if [ -f data/seed/cards_summary.csv ]; then C="--cards data/seed/cards_summary.csv"; fi
-          python model/validate.py data/seed $F $C | tee validate.txt
+          python model/validate.py data/seed $F $C ${{ inputs.step && format('--step {0}', inputs.step) || '' }} | tee validate.txt
       - uses: actions/upload-artifact@v4
         with:
           name: validate
