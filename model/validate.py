@@ -233,8 +233,12 @@ def per_origin(preds: list[dict], fn) -> tuple[list[str], np.ndarray]:
     return origins, np.array([fn(by[o]) for o in origins], dtype=float)
 
 
-def boot(sums: np.ndarray, ratio, reps: int = 400, block: int = 3, seed: int = 0) -> tuple[float, float, float]:
+BLOCK = 3  # forecast dates per resampled block: about 100 days of overlap, so 3 at the 30 day step, 14 at weekly
+
+
+def boot(sums: np.ndarray, ratio, reps: int = 400, block: int | None = None, seed: int = 0) -> tuple[float, float, float]:
     """Point value and 90% margin, resampling blocks of consecutive forecast dates (they overlap and move together)."""
+    block = block or BLOCK
     point = ratio(sums.sum(0))
     n = len(sums)
     if n < 2 * block:
@@ -336,7 +340,10 @@ def main(argv: list[str]) -> int:
 
     cards = cmod.load(Path(argv[argv.index("--cards") + 1])) if "--cards" in argv else None
     rates = cmod.load_fx(data / "fx.csv") if cards else None
-    table = d.build_table(series, meta, facts=facts, cards=cards, rates=rates)
+    global BLOCK
+    step = int(argv[argv.index("--step") + 1]) if "--step" in argv else 30
+    BLOCK = max(3, round(100 / step))
+    table = d.build_table(series, meta, step=step, facts=facts, cards=cards, rates=rates)
     d.GROUPS["kind"] = []
     opts = trees.ARMS["+ group calibration"]
     sig = trees.signal_list(opts["events"], facts is not None)

@@ -29,6 +29,7 @@ from meta import load_meta
 
 LIVE = {3: ("3 months", 91), 6: ("6 months", 182), 12: ("1 year", 365)}
 SELL_FEE = 0.13  # assumed cost of selling, as a share of the sale price
+STEP = 7  # days between forecast dates in the training table. Weekly, not monthly: with monthly dates the self-correction rested on about 4 dates and the typical forecast jumped 5 points when one entered (tested in validation, Dec 2026)
 LIVE_ARM = "+ group calibration"  # set from the walk-forward tests (see model/README.md)
 HURDLE_PER_YEAR = 0.045  # what the money would earn in savings; a hold has to beat it
 
@@ -58,7 +59,7 @@ def live_ranges(table: dict, name: str, hd: int, now_rows: list[dict], latest: s
     if not now_rows:
         return {}
     if trees_on:
-        run = v.Calibrated(table, name, hd, v.TreeBase(signals, trees.ARMS[LIVE_ARM]), recenter=True)
+        run = v.Calibrated(table, name, hd, v.TreeBase(signals, trees.ARMS[LIVE_ARM]), recenter=False)
     else:
         run = v.Calibrated(table, name, hd, v.PooledBase(), refit_on_all=True)
     got = run.forecast_now(now_rows, latest)
@@ -101,7 +102,7 @@ def build(data: Path) -> tuple[list[dict], dict]:
     latest = max(s[-1][0] for s in series.values() if s)
     facts_path = data / "facts.csv"
     facts = fmod.load(facts_path) if facts_path.exists() else None
-    table = d.build_table(series, meta, facts=facts, extra_origins=[latest])
+    table = d.build_table(series, meta, step=STEP, facts=facts, extra_origins=[latest])
     d.GROUPS["kind"] = []
     signals = trees.signal_list(trees.ARMS[LIVE_ARM]["events"], facts is not None)
     now_rows = [r for r in table["rows"] if r["origin"] == latest]

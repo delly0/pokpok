@@ -59,3 +59,11 @@ market level. The live model is unchanged.
 Sibling momentum (what the set's other products did over 30 and 90 days) and chase-card momentum (top 3 and top 10 card value
 now against four weeks ago) were added to the 3 month trees. Result (Dec 2026): -0.3% error (margin -1.1% to +0.3%) for
 siblings and no change with chase-card momentum added, so no clear gain. The live model is unchanged.
+
+## Weekly forecast dates, no recentring (Dec 2026)
+
+The live 3 month forecast jumped between days (typical middle +6.9% to +12.2% with the same price data) because the
+self-correction rested on about four monthly forecast dates. Validation with weekly dates: trees with self-adjusting ranges
+-4.7% error vs the plain average (-5.6% to -1.5%, clear gain), ranges cover 78% (72% to 89%); the recentred version lost its
+edge (-2.8%, -6.7% to +0.1%) so recentring was dropped. Live now trains on weekly dates without recentring; two runs one day
+apart moved the typical middle by 0.0 points (items: 10th to 90th percentile of the change -1.0 to +0.6 points).
