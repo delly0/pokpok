@@ -55,6 +55,18 @@ describe("packValue", () => {
     expect(rows[0].cost).toBe(55);
   });
 
+  it("lists sold out products last, without pricing extras off them", () => {
+    const rows = packValue(
+      [offer("Booster Box", 200, { status: "out_of_stock" }), offer("Booster Pack", 9), offer("Elite Trainer Box", 89, { status: "out_of_stock" })],
+      "en",
+    );
+    expect(rows.map((r) => [r.kind, r.status, r.extras])).toEqual([
+      ["Booster Pack", "preorder", null],
+      ["Booster Box", "out_of_stock", null],
+      ["Elite Trainer Box", "out_of_stock", 8],
+    ]);
+  });
+
   it("adds postage when asked", () => {
     expect(packValue([offer("Booster Bundle", 50)], "en", true)[0].cost).toBe(59);
   });
