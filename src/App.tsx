@@ -96,7 +96,7 @@ export default function App() {
       <main className="wrap">
         {section === "" && <Upcoming />}
         {section === "sets" && <Sets />}
-        {section === "set" && route.path[1] && <SetPage setKey={route.path[1]} tab={route.path[2] === "cards" ? "cards" : "shop"} />}
+        {section === "set" && route.path[1] && <SetPage setKey={route.path[1]} tab={route.path[2] === "cards" || route.path[2] === "value" ? route.path[2] : "shop"} />}
         {section === "collection" && <Collection />}
         {section === "alerts" && <Alerts />}
         {section === "search" && <Search q={q} />}

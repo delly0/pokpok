@@ -2,12 +2,14 @@ import { useQuery } from "convex/react";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../../convex/_generated/api";
 import { KIND_ORDER } from "../../shared/catalog";
+import { postageFor } from "../../shared/shipping";
+import { packValue } from "../../shared/value";
 import { useSheets } from "../App";
-import { countdown, daysUntil, go, longDate, money } from "../lib";
+import { countdown, daysUntil, go, longDate, money, useStored } from "../lib";
 import { call, ownedOf, setOwned, useMe } from "../store";
 import { Chips, Empty, Icon, LangChip, Loading, Segmented, Sparkline, StatusChip, WatchButton } from "../ui";
 
-type Tab = "shop" | "cards";
+type Tab = "shop" | "value" | "cards";
 const syncing = new Set<string>();
 
 export default function SetPage({ setKey, tab }: { setKey: string; tab: Tab }) {
@@ -51,14 +53,15 @@ export default function SetPage({ setKey, tab }: { setKey: string; tab: Tab }) {
       <Segmented
         label="Section"
         value={tab}
-        onChange={(t) => go(`/set/${setKey}${t === "cards" ? "/cards" : ""}`, true)}
+        onChange={(t) => go(`/set/${setKey}${t === "shop" ? "" : `/${t}`}`, true)}
         options={[
           { value: "shop", label: `Shop${set.items ? ` · ${set.items}` : ""}` },
+          { value: "value", label: "Per pack" },
           { value: "cards", label: `Cards${set.cardCount ? ` · ${set.cardCount}` : ""}` },
         ]}
       />
 
-      {tab === "shop" ? <Shop setKey={setKey} upcoming={daysUntil(set.releaseDate) > 0} /> : <Cards setKey={setKey} loading={!set.cardsSyncedAt} error={syncError} announced={setKey.includes(":s:")} />}
+      {tab === "shop" ? <Shop setKey={setKey} upcoming={daysUntil(set.releaseDate) > 0} /> : tab === "value" ? <PerPack setKey={setKey} lang={set.lang} /> : <Cards setKey={setKey} loading={!set.cardsSyncedAt} error={syncError} announced={setKey.includes(":s:")} />}
     </>
   );
 }
@@ -105,6 +108,52 @@ function Shop({ setKey, upcoming }: { setKey: string; upcoming: boolean }) {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+// What a pack costs in each thing you can buy, and what the extras in a box cost on top.
+function PerPack({ setKey, lang }: { setKey: string; lang: "en" | "ja" }) {
+  const offers = useQuery(api.catalog.setOffers, { setKey });
+  // The same choice as the item panel's "Include postage".
+  const [postageRaw, setPostage] = useStored("pokpok-postage", false);
+  const postage = postageRaw === true;
+  if (!offers) return <Loading label="Loading prices" />;
+  const rows = packValue(offers, lang, postage);
+  if (!rows.length) {
+    return <Empty title="Nothing to compare yet">This fills in once a shop has something from this set for sale or preorder with a known number of packs.</Empty>;
+  }
+  return (
+    <>
+      <label className="postage-toggle">
+        <input type="checkbox" checked={postage} onChange={(e) => setPostage(e.target.checked)} />
+        <span>
+          Include postage <span className="muted small">(to Brisbane, where the shop says what it charges)</span>
+        </span>
+      </label>
+      <ul className="offers per-pack">
+        {rows.map((r) => (
+          <li key={`${r.itemKey}|${r.packs}`}>
+            <a href={r.url} target="_blank" rel="noreferrer">
+              <div>
+                <strong>{r.name}</strong>
+                <span className="muted small">
+                  {money(r.cost)} at {r.retailer} · {r.packs} {r.packs === 1 ? "pack" : "packs"}
+                  {r.assumed ? " (usual count)" : ""}
+                  {postage ? ` · ${postageFor(r.shopId, r.price).text}` : ""}
+                </span>
+                {r.extras !== null && <span className="small">{r.extras > 0 ? `Extras cost you ${money(r.extras)}` : "Extras come free"}</span>}
+              </div>
+              <div className="offer-end">
+                <strong>{money(r.perPack)}</strong>
+                <span className="muted small">per pack</span>
+                <StatusChip status={r.status} />
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="hint">Cheapest shop for each product, sold out listings left out. Extras cost is the price minus the same number of packs at the cheapest packs-only price. Products whose pack count is unknown are not listed.</p>
     </>
   );
 }
