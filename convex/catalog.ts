@@ -106,6 +106,24 @@ export const item = query({
   },
 });
 
+// Every current listing in a set, for comparing the price per pack (shared/value.ts).
+export const setOffers = query({
+  args: { setKey: v.string() },
+  handler: async (ctx, { setKey }) => {
+    const items = await ctx.db.query("items").withIndex("by_set", (q) => q.eq("setKey", setKey)).collect();
+    const out = [];
+    for (const it of items) {
+      const offers = await ctx.db.query("offers").withIndex("by_item", (q) => q.eq("itemKey", it.key)).collect();
+      for (const o of offers) {
+        if (o.gone) continue;
+        const { itemKey, kind, name, title, shopId, retailer, url, price, status } = o;
+        out.push({ itemKey, kind, name, title, shopId, retailer, url, price, status });
+      }
+    }
+    return out;
+  },
+});
+
 // Card search. Each hit carries what a result row needs: picture, card name, set name, number, price.
 export const searchCards = query({
   args: { q: v.string(), lang: v.optional(v.union(v.literal("en"), v.literal("ja"))) },

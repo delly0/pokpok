@@ -265,6 +265,7 @@ code { background: var(--sunk); border: 1px solid var(--line); border-radius: 6p
 .offers a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; text-decoration: none; color: var(--fg); }
 .offers a > div:first-child { min-width: 0; display: flex; flex-direction: column; }
 .offers a > div:first-child span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.offers.per-pack a > div:first-child span { white-space: normal; }
 .offer-end { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .offer-end strong { font-size: 1.05rem; font-weight: 800; }
 .pad { padding: 14px; }
