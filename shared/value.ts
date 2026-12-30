@@ -23,16 +23,15 @@ export type ValueRow = ValueOffer & {
 };
 
 // Products that hold nothing but packs. The cheapest of these is what a pack costs on its own.
-const PACKS_ONLY = new Set(["Booster Pack", "Booster Bundle", "Booster Box"]);
+const PACKS_ONLY = new Set(["Booster Pack", "Booster Bundle", "Booster Box", "Half Booster Box"]);
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-// Packs in one listing. Read from that listing's own title, because an 18 pack half box and a 36 pack box
-// are filed as the same item.
+// Packs in one listing. Read from that listing's own title, because shops can file boxes of different
+// sizes under one item.
 export function offerPacks(title: string, kind: string, lang: "en" | "ja"): { packs: number; assumed: boolean } | null {
   const found = packCount(title, kind);
   if (found?.sure === "high") return { packs: found.packs, assumed: false };
-  if (/\bhalf\b/i.test(title)) return kind === "Booster Box" && lang === "en" ? { packs: 18, assumed: true } : null;
   if (kind === "Booster Pack") return { packs: 1, assumed: false };
   // The usual counts are for English products. Japanese boxes and Pokémon Center boxes differ, so no guess.
   if (!found || lang === "ja" || /pok[eé]mon cent(er|re)/i.test(title)) return null;

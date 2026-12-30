@@ -35,6 +35,8 @@ const KINDS: [string, RegExp][] = [
   ["Ultra Premium Collection", /\bultra premium\b|\bupc\b/],
   ["Elite Trainer Box", /\belite trainer box\b|\betb\b/],
   ["Booster Bundle", /\bbooster bundle\b/],
+  // 18 packs: its own product, so it never sets the full box's lowest or average price.
+  ["Half Booster Box", /\bhalf (booster )?(box|display)\b|\bbooster (box|display) half\b|^(?=.*\b(box|display)\b).*\b18 (booster )?packs?\b/],
   ["Booster Box", /\bbooster (box|display)\b|\bdisplay box\b|\b36 (booster )?packs?\b/],
   ["Build & Battle", /\bbuild (and|&)? ?battle\b/],
   ["Battle Deck", /\bbattle deck\b|\bstarter (deck|set)\b|\bdeck set\b/],
@@ -46,9 +48,9 @@ const KINDS: [string, RegExp][] = [
 ];
 
 // Kinds that are the same product in every shop, so shops can be compared and averaged.
-export const STANDARD_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "Booster Box", "Booster Pack", "Ultra Premium Collection", "Build & Battle"]);
+export const STANDARD_KINDS = new Set(["Elite Trainer Box", "Booster Bundle", "Booster Box", "Half Booster Box", "Booster Pack", "Ultra Premium Collection", "Build & Battle"]);
 
-export const KIND_ORDER = ["Booster Box", "Elite Trainer Box", "Booster Bundle", "Ultra Premium Collection", "Booster Pack", "Build & Battle", "Collection", "Tin", "Mini Tin", "Blister", "Battle Deck"];
+export const KIND_ORDER = ["Booster Box", "Half Booster Box", "Elite Trainer Box", "Booster Bundle", "Ultra Premium Collection", "Booster Pack", "Build & Battle", "Collection", "Tin", "Mini Tin", "Blister", "Battle Deck"];
 
 const FOREIGN = /\b(japanese|japan|jp|import|imported)\b/g;
 

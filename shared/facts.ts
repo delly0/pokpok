@@ -10,6 +10,7 @@ export type Sure = "high" | "low";
 // Usual pack counts when a shop does not say. Eras differ a little, so these are only the fallback.
 const TYPICAL_PACKS: Record<string, number> = {
   "Booster Box": 36,
+  "Half Booster Box": 18,
   "Elite Trainer Box": 9,
   "Booster Bundle": 6,
   "Ultra Premium Collection": 16,
