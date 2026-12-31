@@ -45,6 +45,9 @@ def scored(logs: list[dict], prices: dict[str, list], latest: str) -> list[dict]
             if not s or r["basisAud"] <= 0:
                 continue
             for z in r["horizons"]:
+                # Release-time horizons (model/newrelease.py) use odd month counts and are not scored here.
+                if z.get("method") == "release analogs" or z["months"] not in DAYS:
+                    continue
                 target = h.add_days(log["asOf"], DAYS[z["months"]])
                 if target > latest:
                     continue  # the answer is not in yet
