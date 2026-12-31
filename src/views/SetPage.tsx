@@ -153,7 +153,7 @@ function PerPack({ setKey, lang }: { setKey: string; lang: "en" | "ja" }) {
           </li>
         ))}
       </ul>
-      <p className="hint">Cheapest shop for each product, sold out listings left out. Extras cost is the price minus the same number of packs at the cheapest packs-only price. Products whose pack count is unknown are not listed.</p>
+      <p className="hint">Cheapest shop you can buy each product from. Sold out products are at the bottom with their last listed price. Extras cost is the price minus the same number of packs at the cheapest packs-only price. Products whose pack count is unknown are not listed.</p>
     </>
   );
 }

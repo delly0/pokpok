@@ -49,14 +49,14 @@ export const PULL_RATES: PullRateSet[] = [
       readFrom: ["tcgspikes.com/guides/pokemon/is-pitch-black-worth-it", "samuraiswordtokyo.com (Pitch Black pull rates)", "playqub.it/blog/pokemon-pull-rates"],
     },
     sample: { packs: 4000, atLeast: true, label: "more than 4,000 packs" },
-    packsByKind: { "Booster Box": 36, "Elite Trainer Box": 9, "Booster Bundle": 6, "Build & Battle": 4, "Booster Pack": 1 },
+    packsByKind: { "Booster Box": 36, "Half Booster Box": 18, "Elite Trainer Box": 9, "Booster Bundle": 6, "Build & Battle": 4, "Booster Pack": 1 },
     packsSource: "Retailer listings for the English products: a 36-pack booster box, 6-pack booster bundle, 9-pack Elite Trainer Box and a Build & Battle box with 4 packs.",
   },
 ];
 
 // Products the ripped value is shown for: plain boosters in known quantities. Collections, tins and premium boxes
 // hold promo cards, other sets' packs or extra packs, so they are left out.
-export const RIPPABLE_KINDS = new Set(["Booster Box", "Elite Trainer Box", "Booster Bundle", "Booster Pack", "Build & Battle"]);
+export const RIPPABLE_KINDS = new Set(["Booster Box", "Half Booster Box", "Elite Trainer Box", "Booster Bundle", "Booster Pack", "Build & Battle"]);
 
 // The pull-rate entry for a set, or null when the set has no sourced rates. Matches the English set by TCGplayer
 // group id, or by its name, so a wrong id cannot silently hide the feature.
